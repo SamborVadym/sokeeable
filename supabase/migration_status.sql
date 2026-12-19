@@ -55,7 +55,9 @@ with files (version, name) as (
     ('20261219153000', '20261219153000_league_tiers'),
     ('20261219170000', '20261219170000_achievements'),
     ('20261219190000', '20261219190000_picture_match'),
-    ('20261219200000', '20261219200000_my_activity')
+    ('20261219200000', '20261219200000_my_activity'),
+    ('20261219210000', '20261219210000_word_dice'),
+    ('20261219210100', '20261219210100_word_dice_words')
 )
 select
   coalesce(f.version, a.version) as version,

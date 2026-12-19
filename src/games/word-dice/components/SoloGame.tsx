@@ -1,0 +1,18 @@
+import { useI18n } from '../hooks/useI18n';
+import { useWordDice } from '../hooks/useWordDice';
+import { DiceBoard } from './DiceBoard';
+import { DiceIntro } from './DiceIntro';
+import { DiceResults } from './DiceResults';
+
+/** A solo round: the start screen, the dice, then the results. */
+export const SoloGame = () => {
+  const { t } = useI18n();
+  const game = useWordDice();
+  const { phase, finish, score, found } = game.round.state;
+  const challenge = { can: game.canChallenge, state: game.duel, onChallenge: game.challenge };
+  if (phase === 'intro') return <DiceIntro signedIn={game.signedIn} challenge={challenge} onStart={game.start} />;
+  if (phase === 'done' || phase === 'ended') {
+    return <DiceResults finish={finish} score={score} found={found} ended={phase === 'ended'} online={game.round.online} signedIn={game.signedIn} challenge={challenge} onAgain={game.start} />;
+  }
+  return <DiceBoard round={game.round} onRetry={game.start} retryLabel={t('board.newRound')} end={game.end} endText={t('end.text')} />;
+};

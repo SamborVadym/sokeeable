@@ -5,7 +5,7 @@ const withRpc = (rpc: () => Promise<unknown>) => ({ rpc }) as unknown as Supabas
 
 describe('fetchAchievements', () => {
   it('reads the counts from my_achievements', async () => {
-    const rpc = jest.fn(async () => ({ data: { results: 1, games: 1, streak: 1, early: 0, night: 0, photo: 0, duel_wins: 0, words: 3, long_word: 3, daily: 0, typing_wpm: 0, typing_perfect: 0, traps_best: 0, grammar_best: 0, sentences: 0, memory_boards: 0, memory_clean: 0, memory_fastest_ms: null, picture_rounds: 0, picture_perfect: 0 }, error: null }));
+    const rpc = jest.fn(async () => ({ data: { results: 1, games: 1, streak: 1, early: 0, night: 0, photo: 0, duel_wins: 0, words: 3, long_word: 3, daily: 0, typing_wpm: 0, typing_perfect: 0, traps_best: 0, grammar_best: 0, sentences: 0, memory_boards: 0, memory_clean: 0, memory_fastest_ms: null, picture_rounds: 0, picture_perfect: 0, dice_rounds: 0, dice_best: 0, dice_long: 0 }, error: null }));
     await expect(fetchAchievements(withRpc(rpc))).resolves.toEqual(expect.objectContaining({ results: 1, words: 3 }));
     expect(rpc).toHaveBeenCalledWith('my_achievements');
   });

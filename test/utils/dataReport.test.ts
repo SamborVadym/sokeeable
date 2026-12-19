@@ -20,6 +20,8 @@ const EMPTY: DataExport = {
   memoryRuns: [],
   memoryDuels: [],
   pictureRuns: [],
+  diceRuns: [],
+  diceDuels: [],
 };
 
 const test = (index: number, accuracy = 95) => ({
@@ -77,6 +79,7 @@ describe('the data report', () => {
     expect(report.sentences).toEqual({ solved: 0, firstTry: 0, best: 0 });
     expect(report.memory).toEqual({ boards: 0, fastestMs: null });
     expect(report.pictures).toEqual({ rounds: 0, perfect: 0 });
+    expect(report.dice).toEqual({ rounds: 0, best: 0, words: 0 });
     expect(report.recentTests).toEqual([]);
     expect(report.leagueWeeks).toEqual([]);
     expect(report.savedWords).toEqual([]);
@@ -118,6 +121,13 @@ describe('the data report', () => {
         { finished_at: null, correct: 3 },
         'junk',
       ],
+      diceRuns: [
+        { score: 14, found: ['cat', 'seat', 'stone'], duel: false, ended: false },
+        { score: 30, found: ['a', 'b'], duel: true, ended: false },
+        { score: 20, found: ['tea'], duel: false, ended: true },
+        { score: 'x', found: null },
+        'junk',
+      ],
     });
     expect(report.records.tests).toBe(RECENT_LIMIT + 5);
     expect(report.records.wordsFound).toBe(3);
@@ -137,6 +147,8 @@ describe('the data report', () => {
     expect(report.memory).toEqual({ boards: 4, fastestMs: 32000 });
     // A round left unfinished is not a round played.
     expect(report.pictures).toEqual({ rounds: 2, perfect: 1 });
+    // Duel turns and ended rounds are played rounds and their words count, but not toward the best score.
+    expect(report.dice).toEqual({ rounds: 4, best: 14, words: 6 });
   });
 
   it('names the file after the day', () => {

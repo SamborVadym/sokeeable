@@ -1,0 +1,15 @@
+# Word Dice module
+
+A word game: 16 letter dice are rolled, and the player has 3 minutes to make words from them. A module of Sokeeable (`src/games/word-dice`, route `/word-dice`). The repo-wide conventions are in the root `CLAUDE.md`.
+
+## Product decisions
+
+- Rules (Vadym, after showing a game he likes; only the mechanic is borrowed, never another game's name, look, colours or assets): tap any dice in any order (they don't have to touch), each die once per word, then Enter (or Cancel). Words have 3–7 letters and must be on our list (no names, abbreviations or hyphens). Points are length − 2: 3 letters 1, 4 letters 2, 5 letters 3, 6 letters 4, 7 letters 5. One die shows "Qu" (two letters, one tap).
+- No count of the possible words and no list of missed words (Vadym: "we don't need any number of words"). The end screen lists the words found, with the Ukrainian word where the dictionary has one.
+- The name is Word Dice (Vadym chose it; using the original game's name was declined).
+- The word list (`dice_words`, about 7,900 words) is built from Word Builder's dictionary rules by `npm run build:dice-words -- <migration name>` (`scripts/word-dice/build-words.mjs`), which writes both the bundled list (`data/dice-words.json`) and a migration seeding the table. A test keeps the two equal. A change to the list is a new migration, never an edit of an applied one. Vadym asked about checking words with an online dictionary API instead; we use our own list so the server can check every word (boards, leagues and duels need that), and that's still open with him.
+- A round is a server run (`dice_runs`): `start_dice_run` rolls the dice, `submit_dice_word` checks each word (tiles, length, list, already found, at most 2 words a second on average, and the clock kept on the server), `finish_dice_run` gives the result once the time is over. Signed out it plays the same way on the server (the run has no user and counts nowhere). Without a client, or when the server gives no round, the browser rolls the dice and checks words with the bundled list; that counts nowhere either.
+- Counting: a finished solo round of a signed-in player is on the Word Dice board (best score, `board_scores`), its words found are league points (`league_points`), and rounds, best score and longest word are badges (`dice_rounds`, `dice_best`, `dice_long` in `my_achievements`). "End game" asks first, closes the run (`end_dice_run`) and shows the words found, but that round doesn't count.
+- Duels (link based, like Memory Match): `create_dice_duel` rolls one board for both players (accounts only; guests can join and play), each plays one 3-minute turn, the higher score wins and more words break a tie. Ending a turn keeps its score and goes home. Duel turns never count on the board. No rematch button (Vadym).
+- Keyboard: letters pick a matching die (a "u" right after the Qu die is skipped), Backspace removes the last letter, Enter sends, Esc clears.
+- Strings: `src/locales/en/word-dice.ts` is the reference, `src/locales/uk/word-dice.ts` has the same keys. A test fails on hard-coded visible text in `components/`.

@@ -37,6 +37,9 @@ export const home = {
   'game.picture-match.title': 'Picture Match',
   'game.picture-match.description':
     'Для дітей: подивись на картинку й натисни її англійське слово. Великі кнопки, слова звучать уголос, і жодного таймера.',
+  'game.word-dice.title': 'Word Dice',
+  'game.word-dice.description':
+    'Кинь 16 кубиків з літерами й склади якомога більше англійських слів за 3 хвилини. Довші слова дають більше балів. Грай сам або виклич друга на ті самі кубики.',
   'homeStats.title': 'Sokeeable у цифрах',
   'homeStats.more': 'Уся статистика й рейтинги →',
   'daily.streak': 'Днів поспіль: {count}',
