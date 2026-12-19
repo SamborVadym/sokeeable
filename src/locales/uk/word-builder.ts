@@ -41,11 +41,7 @@ export const wordBuilder: Record<keyof typeof en, Message> = {
   'words.none': 'Слів ще немає',
   'words.all': 'Усі можливі слова',
 
-  'end.button': 'Завершити гру',
-  'end.title': 'Точно хочеш вийти?',
   'end.text': 'Таймер на паузі. Якщо вийдеш, раунд завершиться, і ти побачиш результати.',
-  'end.confirm': 'Так, вийти',
-  'end.cancel': 'Ні, продовжити гру',
 
   'results.roundOver': 'Раунд завершено!',
   'results.timesUp': 'Час вийшов!',

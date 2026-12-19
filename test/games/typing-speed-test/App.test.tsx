@@ -26,6 +26,20 @@ describe('TypingSpeedTest', () => {
     jest.useRealTimers();
   });
 
+  it('offers End game only while a test is on, and asks first', () => {
+    render(<TypingSpeedTest />);
+    expect(screen.queryByRole('button', { name: 'End game' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Start typing' }));
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('doesn’t count');
+    fireEvent.click(screen.getByRole('button', { name: 'No, keep playing' }));
+    act(() => jest.advanceTimersByTime(3000));
+    expect(screen.getByRole('button', { name: 'End game' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('shows the settings, the text and a focused input', () => {
     render(<TypingSpeedTest />);
 

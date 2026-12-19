@@ -39,6 +39,7 @@ const ANON_FUNCTIONS = new Set([
   // Memory Match: signed-out boards, and a shared memory duel link (the board is never in its reply).
   'start_memory_run',
   'flip_memory_card',
+  'end_memory_run',
   'get_memory_duel',
   // Pure date helpers: nothing to leak.
   'kyiv_today',

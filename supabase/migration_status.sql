@@ -48,7 +48,8 @@ with files (version, name) as (
     ('20261218160000', '20261218160000_signup_profile'),
     ('20261218170000', '20261218170000_sokeeable_name'),
     ('20261218184500', '20261218184500_sentence_builder'),
-    ('20261219090000', '20261219090000_memory_match')
+    ('20261219090000', '20261219090000_memory_match'),
+    ('20261219110000', '20261219110000_memory_fixes')
 )
 select
   coalesce(f.version, a.version) as version,

@@ -174,4 +174,14 @@ describe('Sentence Builder (bundled sentences, checked in the browser)', () => {
     expect(screen.getByRole('button', { name: 'Показати переклад' })).toHaveAttribute('aria-expanded', 'false');
     expect(current().level === 'B1' || current().level === 'B2').toBe(true);
   });
+
+  it('can be ended at any sentence, after a question', async () => {
+    renderGame();
+    expect(screen.queryByRole('button', { name: 'End game' })).not.toBeInTheDocument();
+    await start();
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('This run stops here');
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });

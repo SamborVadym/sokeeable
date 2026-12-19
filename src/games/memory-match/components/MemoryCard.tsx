@@ -13,14 +13,20 @@ type Props = {
 
 const stateOf = (up: boolean) => (up ? 'up' : 'down');
 
+/** Each language has its own colour on the face, so an English card never looks like a Ukrainian one. */
+const LANG_STYLE = {
+  en: { face: 'bg-sky-500/15', ring: 'ring-sky-400', tag: 'bg-sky-500/25 text-sky-300', text: 'text-sky-300' },
+  uk: { face: 'bg-amber-500/15', ring: 'ring-amber-400', tag: 'bg-amber-500/25 text-amber-300', text: 'text-amber-300' },
+} as const;
+
 /** One card: the back (with its number for screen readers) until flipped, then the word; it turns over in 3D. */
 export const MemoryCard = ({ index, face, matched, wrong, pending, onFlip }: Props) => {
   const { t } = useI18n();
   const up = face !== null;
-  let ring = 'ring-slate-700';
+  const style = face ? LANG_STYLE[face.lang] : null;
+  let ring = style?.ring ?? 'ring-slate-700';
   if (matched) ring = 'ring-emerald-400';
   else if (wrong) ring = 'ring-rose-400';
-  else if (up) ring = 'ring-fuchsia-300';
   return (
     <button
       type="button"
@@ -41,20 +47,17 @@ export const MemoryCard = ({ index, face, matched, wrong, pending, onFlip }: Pro
           ?
         </span>
         <span
-          className={`absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-2xl bg-slate-800 p-1.5 ring-2 rotate-y-180 backface-hidden ${ring} ${matched ? 'opacity-70' : ''}`}
+          className={`absolute inset-0 overflow-hidden rounded-2xl bg-slate-800 ring-2 rotate-y-180 backface-hidden ${ring} ${matched ? 'opacity-70' : ''}`}
         >
-          {face && (
-            <>
-              <span aria-hidden="true" className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-500">
+          {face && style && (
+            <span className={`flex size-full flex-col items-center justify-center gap-1 p-1.5 ${style.face}`}>
+              <span className={`rounded-full px-2 py-0.5 text-[0.65rem] font-black tracking-wider sm:text-xs ${style.tag}`}>
                 {face.lang === 'en' ? t('board.en') : t('board.uk')}
               </span>
-              <span
-                lang={face.lang}
-                className={`text-center text-sm leading-tight font-bold break-words hyphens-auto sm:text-lg ${face.lang === 'en' ? 'text-slate-100' : 'text-amber-300'}`}
-              >
+              <span lang={face.lang} className={`text-center text-sm leading-tight font-bold break-words hyphens-auto sm:text-lg ${style.text}`}>
                 {face.text}
               </span>
-            </>
+            </span>
           )}
         </span>
       </span>

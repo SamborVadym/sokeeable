@@ -5,7 +5,8 @@ import { keepInputFocus } from '../hooks/focus';
 import { errorMessage } from '../utils/validation';
 import { formatTime } from '../utils/time';
 import { DefinitionHint } from './DefinitionHint';
-import { EndGameButton } from './EndGameButton';
+import { EndGameButton } from '../../../components/EndGameButton';
+import type { EndGame } from '../../../types/endGame';
 import { LetterTiles } from './LetterTiles';
 import { WordList } from './WordList';
 import { useI18n } from '../hooks/useI18n';
@@ -31,7 +32,7 @@ type Props = {
   /** The input row; shakes when a word is rejected. */
   shakeRef?: Ref<HTMLDivElement>;
   /** "End game": finish the round early, after a confirm. */
-  end?: { confirming: boolean; onAsk: () => void; onConfirm: () => void; onCancel: () => void } | undefined;
+  end?: EndGame | undefined;
 };
 
 const LOW_TIME_SECONDS = 30;
@@ -155,7 +156,7 @@ export const GameScreen = ({
 
       <WordList words={words} emptyText={t('game.empty')} />
 
-      {end && <EndGameButton {...end} />}
+      {end && <EndGameButton {...end} text={t('end.text')} />}
     </section>
   );
 };

@@ -21,7 +21,8 @@ export type LocalBoard = { pairs: readonly WordPair[]; layout: readonly number[]
 /** A card found before (a duel turn picked up again). */
 export type FoundCard = { card: number; face: CardFace };
 
-type MemoryPhase = 'intro' | 'loading' | 'playing' | 'done' | 'failed';
+/** `ended`: the player left the board before the last pair (End game). */
+type MemoryPhase = 'intro' | 'loading' | 'playing' | 'done' | 'ended' | 'failed';
 
 export type MemoryState = {
   phase: MemoryPhase;
@@ -47,6 +48,7 @@ export type MemoryAction =
   | { type: 'flipped'; reply: FlipReply; now: number }
   | { type: 'hide'; cards: readonly number[] }
   | { type: 'failed' }
+  | { type: 'end'; now: number }
   | { type: 'reset' };
 
 /** A memory duel as the server shows it to the viewer (`get_memory_duel`). */

@@ -34,6 +34,7 @@ export const typingSpeedTest = {
   'typing.tapToKeep': 'Tap the text to keep typing.',
   'typing.practice': "Practice: the words you got wrong. It isn't saved to your results. Press New text to leave.",
 
+  'end.text': 'The test stops here and doesn’t count. You go to the home page.',
   'controls.restart': 'Restart',
   'controls.newText': 'New text',
   'controls.tipEsc': 'Tip: press Esc to restart.',

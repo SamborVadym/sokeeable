@@ -100,6 +100,11 @@ export const startRun = async (client: SupabaseClient, level: BoardLevel): Promi
 export const flipCard = async (client: SupabaseClient, run: string, card: number): Promise<FlipReply | null> =>
   parseFlip(await call(client, 'flip_memory_card', { p_run: run, p_card: card }));
 
+/** Ends a run before the last pair (End game); never fails (a run left alone is over after 30 minutes anyway). */
+export const endRun = async (client: SupabaseClient, run: string): Promise<void> => {
+  await call(client, 'end_memory_run', { p_run: run });
+};
+
 /** Makes a duel on a new board; its id, or null. */
 export const createDuel = async (client: SupabaseClient, level: BoardLevel): Promise<string | null> => {
   const id = await call(client, 'create_memory_duel', { p_level: level });

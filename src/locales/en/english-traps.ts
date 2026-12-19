@@ -2,6 +2,7 @@ import type { Message } from '../../types/i18n';
 
 /** All text of the game's interface. The keys here are the reference: every other language has exactly the same ones. The traps, their options and examples stay English; their explanations are Ukrainian. */
 export const englishTraps = {
+  'end.text': 'This run stops here and you go to the home page.',
   'intro.text': '{count} quick questions on the traps of English: false friends, word-for-word translations, prepositions and words that are easy to mix up. After each answer you see why.',
   'intro.start': 'Start',
   'intro.loading': 'Loading the traps…',

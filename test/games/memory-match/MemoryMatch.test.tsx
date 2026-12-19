@@ -131,6 +131,40 @@ describe('Memory Match without a server', () => {
     expect(await screen.findByText('Tap any card to start.')).toBeInTheDocument();
   });
 
+  it('turns two cards in one language back without a wrong pair, and says why', async () => {
+    renderGame();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await screen.findByText('Tap any card to start.');
+    await flip(cardOf(0));
+    expect(card(cardOf(0))).toHaveTextContent('EN');
+    await flip(cardOf(1));
+    expect(screen.getByTestId('memory-wrong')).toHaveTextContent('0');
+    expect(screen.getByText(/Both cards are in one language/)).toBeInTheDocument();
+    await flip(cardOf(8));
+    expect(card(cardOf(8))).toHaveTextContent('UA');
+    await flip(cardOf(9));
+    expect(screen.getByTestId('memory-wrong')).toHaveTextContent('0');
+  });
+
+  it('ends a board after asking, and starts a new one from there', async () => {
+    renderGame();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await screen.findByText('Tap any card to start.');
+    await flip(cardOf(0));
+    await flip(cardOf(8));
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    fireEvent.click(screen.getByRole('button', { name: 'No, keep playing' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByTestId('memory-pairs')).toHaveTextContent('1/8');
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    expect(screen.getByTestId('memory-ended')).toHaveTextContent('You found 1 of 8 pairs.');
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
+    expect(await screen.findByText('Tap any card to start.')).toBeInTheDocument();
+    expect(screen.getByTestId('memory-pairs')).toHaveTextContent('0/8');
+  });
+
   it('turns two wrong cards back at once when a third is tapped', async () => {
     renderGame();
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
@@ -158,6 +192,20 @@ describe('Memory Match on the server', () => {
     expect(screen.getByTestId('memory-note')).toHaveTextContent('New personal best! Your best was 41.0 s.');
     expect(screen.getByText('one')).toHaveAttribute('lang', 'en');
     expect(screen.getByText('один')).toHaveAttribute('lang', 'uk');
+  });
+
+  it('closes the run on the server when a board is ended', async () => {
+    const { client, rpc } = server({ end_memory_run: () => null });
+    renderGame(client);
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await screen.findByText('Tap any card to start.');
+    await flip(0);
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    });
+    expect(rpc).toHaveBeenCalledWith('end_memory_run', { p_run: 'run-1' });
+    expect(screen.getByTestId('memory-ended')).toHaveTextContent('You found 0 of 8 pairs.');
   });
 
   it('says when the connection is lost, and starts a new board', async () => {

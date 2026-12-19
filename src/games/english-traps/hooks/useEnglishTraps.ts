@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
+import { useEndGame } from '../../../hooks/useEndGame';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { toSeed } from '../../../utils/seededRandom';
 import { answerTrap, endRun, localTraps, nextTraps, startRun } from '../lib/traps';
@@ -107,6 +108,8 @@ export const useEnglishTraps = () => {
     streak: state.streak,
     best: state.best,
     summary,
+    /** "End game": asks, then goes to the home page (leaving ends the run). */
+    end: useEndGame(),
     start: () => void start(),
     pick: (index: number) => void pick(index),
     next: () => dispatch({ type: 'next' }),

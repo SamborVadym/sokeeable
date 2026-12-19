@@ -2,16 +2,20 @@ import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import { useI18n } from '../hooks/useI18n';
 import type { MemoryBoardApi } from '../hooks/useMemoryBoard';
-import { formatSeconds, PAIRS, pairsFound } from '../utils/board';
+import { formatSeconds, openSameLanguage, PAIRS, pairsFound } from '../utils/board';
 import { MemoryCard } from './MemoryCard';
+import { EndGameButton } from '../../../components/EndGameButton';
+import type { EndGame } from '../../../types/endGame';
 import { cardClass } from '../../../utils/cardClass';
 
-type Props = { board: MemoryBoardApi; onRetry: () => void; retryLabel: string };
+/** `end`: the "End game" button under the cards, and what ending means here. */
+type Props = { board: MemoryBoardApi; onRetry: () => void; retryLabel: string; end: EndGame; endText: string };
 
 /** The clock, the pairs found and the wrong pairs above a 4 × 4 grid of cards that fits a phone screen. */
-export const MemoryBoard = ({ board, onRetry, retryLabel }: Props) => {
+export const MemoryBoard = ({ board, onRetry, retryLabel, end, endText }: Props) => {
   const { t, language } = useI18n();
   const { state } = board;
+  const sameLanguage = openSameLanguage(state);
   if (state.phase === 'loading') return <output className="text-slate-400">{t('board.loading')}</output>;
   return (
     <section aria-label={t('board.label')} className="mx-auto flex w-full max-w-2xl flex-col gap-4">
@@ -52,13 +56,21 @@ export const MemoryBoard = ({ board, onRetry, retryLabel }: Props) => {
             index={index}
             face={face}
             matched={state.matched[index] === true}
-            wrong={state.open.length === 2 && state.open.includes(index)}
+            wrong={!sameLanguage && state.open.length === 2 && state.open.includes(index)}
             pending={state.pending === index}
             onFlip={board.flip}
           />
         ))}
       </div>
-      {state.startedAt === null && state.phase === 'playing' && <p className="text-center text-sm text-slate-400">{t('board.hint')}</p>}
+      <output className="block min-h-5 text-center text-sm text-slate-400">
+        {sameLanguage && t('board.sameLanguage')}
+        {!sameLanguage && state.startedAt === null && state.phase === 'playing' && t('board.hint')}
+      </output>
+      {(state.phase === 'playing' || state.phase === 'failed') && (
+        <div className="flex justify-center">
+          <EndGameButton {...end} text={endText} />
+        </div>
+      )}
     </section>
   );
 };

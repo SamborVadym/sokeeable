@@ -3,6 +3,8 @@ import { useMemoryMatch } from '../hooks/useMemoryMatch';
 import { MemoryBoard } from './MemoryBoard';
 import { MemoryIntro } from './MemoryIntro';
 import { MemoryResults } from './MemoryResults';
+import { MemoryEnded } from './MemoryEnded';
+import { pairsFound } from '../utils/board';
 
 /** A solo round: the start screen, the board, then the results. */
 export const SoloGame = () => {
@@ -14,5 +16,6 @@ export const SoloGame = () => {
   if (phase === 'done' && finish) {
     return <MemoryResults finish={finish} wrong={game.board.state.wrong} flips={game.board.state.flips} online={game.board.online} signedIn={game.signedIn} challenge={challenge} onAgain={game.start} />;
   }
-  return <MemoryBoard board={game.board} onRetry={game.start} retryLabel={t('board.newBoard')} />;
+  if (phase === 'ended') return <MemoryEnded found={pairsFound(game.board.state)} onAgain={game.start} />;
+  return <MemoryBoard board={game.board} onRetry={game.start} retryLabel={t('board.newBoard')} end={game.end} endText={t('end.text')} />;
 };

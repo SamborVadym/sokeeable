@@ -40,11 +40,7 @@ export const wordBuilder = {
   'words.none': 'No words yet',
   'words.all': 'All possible words',
 
-  'end.button': 'End game',
-  'end.title': 'Are you sure you want to leave?',
   'end.text': 'The timer is paused. If you leave, the round ends and you see your results.',
-  'end.confirm': 'Yes, leave',
-  'end.cancel': 'No, keep playing',
 
   'results.roundOver': 'Round over!',
   'results.timesUp': "Time's up!",

@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { render } from '../../../mocks/renderInRouter';
 import userEvent from '@testing-library/user-event';
-import { EndGameButton } from '../../../../src/games/word-builder/components/EndGameButton';
+import { EndGameButton } from '../../../../src/components/EndGameButton';
 import { GameScreen } from '../../../../src/games/word-builder/components/GameScreen';
 import { LetterTiles } from '../../../../src/games/word-builder/components/LetterTiles';
 import { ResultsScreen } from '../../../../src/games/word-builder/components/ResultsScreen';
@@ -436,10 +436,10 @@ describe('EndGameButton', () => {
     await userEvent.click(screen.getByRole('button', { name: 'End game' }));
     expect(end.onAsk).toHaveBeenCalled();
     rerender(<GameScreen {...gameProps} end={{ ...end, confirming: true }} />);
-    expect(screen.getByRole('dialog', { name: 'Are you sure you want to leave?' })).toHaveTextContent('The timer is paused');
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('The timer is paused');
     expect(screen.getByRole('button', { name: 'No, keep playing' })).toHaveFocus();
     await userEvent.click(screen.getByRole('button', { name: 'No, keep playing' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Yes, leave' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
     expect(end.onCancel).toHaveBeenCalledTimes(1);
     expect(end.onConfirm).toHaveBeenCalled();
   });
@@ -464,7 +464,7 @@ describe('EndGameButton', () => {
   it('opens as a modal where the browser can', () => {
     const showModal = jest.fn();
     HTMLDialogElement.prototype.showModal = showModal;
-    render(<EndGameButton confirming onAsk={jest.fn()} onConfirm={jest.fn()} onCancel={jest.fn()} />);
+    render(<EndGameButton confirming text="Sure?" onAsk={jest.fn()} onConfirm={jest.fn()} onCancel={jest.fn()} />);
     expect(showModal).toHaveBeenCalled();
     // @ts-expect-error -- jsdom has no showModal; put it back the way it was
     delete HTMLDialogElement.prototype.showModal;

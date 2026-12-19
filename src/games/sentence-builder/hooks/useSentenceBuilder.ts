@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { useEndGame } from '../../../hooks/useEndGame';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { checkOrder, endRun, localSentences, nextSentences, startRun } from '../lib/sentences';
@@ -216,6 +217,8 @@ export const useSentenceBuilder = () => {
     canPractice: signedIn && online,
     translationOpen,
     toggleTranslation: () => setTranslationOpen((open) => !open),
+    /** "End game": asks, then goes to the home page (leaving ends the run). */
+    end: useEndGame(),
     start: () => void start(false),
     practiseTricky: () => void start(true),
     place: (tile: number) => dispatch({ type: 'place', tile }),

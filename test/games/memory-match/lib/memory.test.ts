@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { createDuel, fetchDuel, flipCard, joinDuel, loadDuel, parseDuel, parseFlip, parseTurn, startRun, startTurn } from '../../../../src/games/memory-match/lib/memory';
+import { createDuel, endRun, fetchDuel, flipCard, joinDuel, loadDuel, parseDuel, parseFlip, parseTurn, startRun, startTurn } from '../../../../src/games/memory-match/lib/memory';
 
 const ID = '0f8b2c3d-1234-4abc-9def-0123456789ab';
 const client = (answer: (name: string, args?: Record<string, unknown>) => unknown) => {
@@ -97,6 +97,7 @@ describe('the calls', () => {
     await expect(createDuel(failing, 'easy')).resolves.toBeNull();
     const { client: throwing } = client(() => new Error('offline'));
     await expect(flipCard(throwing, 'run-1', 0)).resolves.toBeNull();
+    await expect(endRun(throwing, 'run-1')).resolves.toBeUndefined();
   });
 
   it('make, read, join and play a duel', async () => {

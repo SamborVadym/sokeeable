@@ -108,4 +108,14 @@ describe('GrammarQuiz (bundled questions, checked in the browser)', () => {
     unmount();
     await act(async () => Promise.resolve());
   });
+
+  it('can be ended at any question, after a question', async () => {
+    renderQuiz();
+    expect(screen.queryByRole('button', { name: 'End game' })).not.toBeInTheDocument();
+    await start();
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('This run stops here');
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });

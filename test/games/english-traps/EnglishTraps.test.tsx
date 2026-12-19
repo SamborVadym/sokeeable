@@ -60,4 +60,15 @@ describe('English Traps', () => {
     }
     expect(screen.getByText('Жодна пастка тебе не впіймала. Чудово!')).toBeInTheDocument();
   });
+
+  it('can be ended at any trap, after a question', async () => {
+    renderGame();
+    expect(screen.queryByRole('button', { name: 'End game' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await screen.findByRole('heading', { level: 2 });
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('This run stops here');
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });

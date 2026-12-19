@@ -69,7 +69,7 @@ describe('duels in Word Builder', () => {
     await waitFor(() => expect(rpc).toHaveBeenCalledWith('submit_word', { p_session: 's-1', p_word: 'rot' }));
     duel = { ...DUEL, mine: { turn: 'done', score: 1, words: ['rot'], longest: 3 }, theirs: { turn: 'ready' } };
     await user.click(screen.getByRole('button', { name: 'End game' }));
-    await user.click(screen.getByRole('button', { name: 'Yes, leave' }));
+    await user.click(screen.getByRole('button', { name: 'Yes, end it' }));
     await waitFor(() => expect(rpc).toHaveBeenCalledWith('finish_session', { p_session: 's-1' }));
     expect(screen.queryByTestId('challenge')).not.toBeInTheDocument();
 
@@ -140,7 +140,7 @@ describe('duels in Word Builder', () => {
       big_word: 'trouble',
     };
     await user.click(screen.getByRole('button', { name: 'End game' }));
-    await user.click(screen.getByRole('button', { name: 'Yes, leave' }));
+    await user.click(screen.getByRole('button', { name: 'Yes, end it' }));
     expect(await screen.findByText('You won!')).toBeInTheDocument();
     expect(screen.getByTestId('duel-score')).toHaveTextContent('You 4 : 2 Ann_A');
     expect(within(screen.getByRole('region', { name: 'Ann_A' })).getByText('tub')).toBeInTheDocument();
@@ -312,7 +312,7 @@ describe('duels in Word Builder', () => {
     expect(await screen.findByRole('timer')).toHaveTextContent('1:00');
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/word-builder$/);
     await user.click(screen.getByRole('button', { name: 'End game' }));
-    await user.click(screen.getByRole('button', { name: 'Yes, leave' }));
+    await user.click(screen.getByRole('button', { name: 'Yes, end it' }));
     await user.click(screen.getByRole('button', { name: 'Play again' }));
     // A new round starts at once, by the player's own settings.
     expect(await screen.findByRole('timer')).toHaveTextContent('3:00');

@@ -7,6 +7,7 @@ import { createDuel, startRun } from '../lib/memory';
 import { makeLocalBoard } from '../utils/board';
 import { boardLevelFor } from '../utils/levels';
 import { useMemoryBoard } from './useMemoryBoard';
+import { useEndGame } from '../../../hooks/useEndGame';
 
 /**
  * A solo round: a board from the server for the profile's level (cards checked there, the time counts on the board and
@@ -19,7 +20,7 @@ export const useMemoryMatch = () => {
   const level = boardLevelFor(useAppStore((state) => state.settings.level));
   const navigate = useNavigate();
   const board = useMemoryBoard();
-  const { loading, begin } = board;
+  const { loading, begin, end } = board;
   const [duel, setDuel] = useState<'idle' | 'creating' | 'failed'>('idle');
   const request = useRef(0);
 
@@ -47,6 +48,8 @@ export const useMemoryMatch = () => {
     signedIn: member,
     canChallenge: member && client !== null,
     duel,
+    /** "End game": asks first, then leaves the board (it doesn't count). */
+    end: useEndGame(end),
     start: () => void start(),
     challenge: () => void challenge(),
   };

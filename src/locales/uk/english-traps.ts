@@ -2,6 +2,7 @@ import type { Message } from '../../types/i18n';
 import type { englishTraps as en } from '../en/english-traps';
 
 export const englishTraps = {
+  'end.text': 'Гра зупиниться тут, і ти перейдеш на головну сторінку.',
   'intro.text': '{count} коротких запитань про пастки англійської: хибні друзі перекладача, дослівний переклад, прийменники та слова, які легко сплутати. Після кожної відповіді побачиш пояснення.',
   'intro.start': 'Почати',
   'intro.loading': 'Завантажуємо пастки…',

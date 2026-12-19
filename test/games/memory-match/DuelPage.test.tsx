@@ -97,6 +97,19 @@ describe('a memory duel', () => {
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
 
+  it('ends a turn after asking: the server closes it, and the player goes home', async () => {
+    as('signedIn');
+    const { client, rpc } = server(() => ({ id: ID, status: 'open', me: 'creator', creator: olena, opponent: null, mine: ready, theirs: { turn: 'none' } }), {
+      end_memory_run: () => true,
+    });
+    await renderDuel(client);
+    await click('Play your turn');
+    await click('End game');
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('Your turn ends unfinished');
+    await click('Yes, end it');
+    expect(rpc).toHaveBeenCalledWith('end_memory_run', { p_run: 'turn-1' });
+  });
+
   it('says when copying the link fails', async () => {
     as('signedIn');
     const { client } = server(() => ({ id: ID, status: 'open', me: 'creator', creator: olena, opponent: null, mine: ready, theirs: { turn: 'none' } }));

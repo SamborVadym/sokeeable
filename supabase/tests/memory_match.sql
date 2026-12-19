@@ -289,3 +289,69 @@ grant select on duel to authenticated;
 set local role authenticated;
 select public.delete_my_results();
 select (select count(*) from public.memory_runs) as runs, public.get_memory_duel((select id from duel)) -> 'mine' as mine
+
+-- case: two cards in one language turn back without a wrong pair; an English card and the wrong translation is one
+insert into public.words (word, is_answer, translation_uk) values ('cat', true, 'кіт'), ('dog', true, 'пес'), ('sun', true, 'сонце'),
+  ('tea', true, 'чай'), ('map', true, 'мапа'), ('egg', true, 'яйце'), ('box', true, 'коробка'), ('pen', true, 'ручка');
+create temp table run on commit drop as select public.start_memory_run('easy') as id;
+do $$
+declare
+  id uuid := (select r.id from run r);
+  lay smallint[] := (select layout from public.memory_runs where memory_runs.id = (select r.id from run r));
+  r jsonb;
+begin
+  perform public.flip_memory_card(id, array_position(lay, 0::smallint) - 1);
+  r := public.flip_memory_card(id, array_position(lay, 1::smallint) - 1);
+  if (r ->> 'match')::boolean or (r ->> 'wrong')::int <> 0 then
+    raise exception 'two English cards made a wrong pair: %', r;
+  end if;
+  perform public.flip_memory_card(id, array_position(lay, 8::smallint) - 1);
+  r := public.flip_memory_card(id, array_position(lay, 9::smallint) - 1);
+  if (r ->> 'wrong')::int <> 0 then
+    raise exception 'two Ukrainian cards made a wrong pair: %', r;
+  end if;
+  perform public.flip_memory_card(id, array_position(lay, 0::smallint) - 1);
+  r := public.flip_memory_card(id, array_position(lay, 9::smallint) - 1);
+  if (r ->> 'wrong')::int <> 1 or (r ->> 'flips')::int <> 6 then
+    raise exception 'an English card and the wrong translation: %', r;
+  end if;
+end $$;
+
+-- case: ending a duel turn leaves it unfinished at once: it can't go on or be picked up again, and loses to a finished one
+insert into public.words (word, is_answer, translation_uk) values ('cat', true, 'кіт'), ('dog', true, 'пес'), ('sun', true, 'сонце'),
+  ('tea', true, 'чай'), ('map', true, 'мапа'), ('egg', true, 'яйце'), ('box', true, 'коробка'), ('pen', true, 'ручка');
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+create temp table duel on commit drop as select public.create_memory_duel('easy') as id;
+create temp table turn on commit drop as select public.start_memory_duel_turn((select id from duel)) as reply;
+grant select on duel, turn to authenticated;
+set local role authenticated;
+select public.flip_memory_card(((select reply from turn) ->> 'run')::uuid, 0);
+select public.end_memory_run(((select reply from turn) ->> 'run')::uuid);
+do $$
+declare
+  run uuid := ((select reply from turn) ->> 'run')::uuid;
+  mine jsonb := public.get_memory_duel((select id from duel)) -> 'mine';
+begin
+  if mine ->> 'turn' <> 'done' or (mine ->> 'finished')::boolean then
+    raise exception 'turn not ended: %', mine;
+  end if;
+  begin
+    perform public.flip_memory_card(run, 1);
+    raise exception 'flipped after the end';
+  exception when sqlstate '22023' then null;
+  end;
+  begin
+    perform public.start_memory_duel_turn((select id from duel));
+    raise exception 'picked up after the end';
+  exception when sqlstate 'P0001' then null;
+  end;
+end $$;
+select public.get_memory_duel((select id from duel)) -> 'mine' ->> 'turn' as turn
+
+-- case: FAIL ending a run that is already over
+insert into public.words (word, is_answer, translation_uk) values ('cat', true, 'кіт'), ('dog', true, 'пес'), ('sun', true, 'сонце'),
+  ('tea', true, 'чай'), ('map', true, 'мапа'), ('egg', true, 'яйце'), ('box', true, 'коробка'), ('pen', true, 'ручка');
+create temp table run on commit drop as select public.start_memory_run('easy') as id;
+select public.end_memory_run((select id from run));
+select public.end_memory_run((select id from run));

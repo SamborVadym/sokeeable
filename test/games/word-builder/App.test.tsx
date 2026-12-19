@@ -214,7 +214,7 @@ describe('WordBuilder end game', () => {
     act(() => jest.advanceTimersByTime(5_000));
     expect(screen.getByRole('timer')).toHaveTextContent('2:45');
     await user.click(screen.getByRole('button', { name: 'End game' }));
-    await user.click(screen.getByRole('button', { name: 'Yes, leave' }));
+    await user.click(screen.getByRole('button', { name: 'Yes, end it' }));
     expect(screen.getByRole('heading', { name: 'Round over!' })).toBeInTheDocument();
     // Leaving with no words isn't a played round: it is not added to the stats.
     expect(sessionStorage.getItem('word-builder:stats')).toBeNull();
@@ -294,7 +294,7 @@ describe('WordBuilder in Ukrainian', () => {
     await user.type(input, 'rare{Enter}');
     expect(screen.getByRole('list', { name: 'Знайдені слова' })).toHaveTextContent('rare');
     await user.click(screen.getByRole('button', { name: 'Завершити гру' }));
-    await user.click(screen.getByRole('button', { name: 'Так, вийти' }));
+    await user.click(screen.getByRole('button', { name: 'Так, завершити' }));
     expect(screen.getByRole('heading', { name: 'Раунд завершено!' })).toBeInTheDocument();
     expect(screen.getByText(/слово знайдено з \d+ можливих/)).toBeInTheDocument();
   });

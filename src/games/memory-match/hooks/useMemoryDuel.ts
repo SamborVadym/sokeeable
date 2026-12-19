@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { loadDuel, startTurn } from '../lib/memory';
 import type { MemoryDuel } from '../types/memory';
 import { duelLink } from '../utils/duel';
 import { useMemoryBoard } from './useMemoryBoard';
+import { useEndGame } from '../../../hooks/useEndGame';
 
 type Shared = 'copied' | 'failed' | null;
 
@@ -19,7 +21,13 @@ export const useMemoryDuel = (id: string) => {
   const openDialog = useAppStore((state) => state.openDialog);
   const signedIn = authStatus === 'signedIn' || authStatus === 'guest';
   const board = useMemoryBoard();
-  const { loading, begin, reset } = board;
+  const { loading, begin, reset, end: endBoard } = board;
+  // Ending a turn closes it on the server and goes to the home page.
+  const navigate = useNavigate();
+  const end = useEndGame(() => {
+    endBoard();
+    void navigate('/');
+  });
   const [duel, setDuel] = useState<MemoryDuel | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing'>(client ? 'loading' : 'missing');
   const [turnFailed, setTurnFailed] = useState(false);
@@ -78,6 +86,7 @@ export const useMemoryDuel = (id: string) => {
     /** The board is on the page (being loaded, played, or lost). */
     playing: phase === 'loading' || phase === 'playing' || phase === 'failed',
     signedIn,
+    end,
     turnFailed,
     link,
     shared,

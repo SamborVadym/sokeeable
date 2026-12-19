@@ -2,12 +2,15 @@ import { QuestionView } from './components/QuestionView';
 import { QuizIntro } from './components/QuizIntro';
 import { QuizResults } from './components/QuizResults';
 import { useGrammarQuiz } from './hooks/useGrammarQuiz';
+import { useI18n } from './hooks/useI18n';
+import { EndGameButton } from '../../components/EndGameButton';
 import { ruleText } from './utils/quiz';
 
 /** English Grammar Quiz: 10 questions for the person's level, the rule after each one. */
 export const GrammarQuiz = () => {
   const quiz = useGrammarQuiz();
   const { presented, summary } = quiz;
+  const { t } = useI18n();
   return (
     <div data-game="grammar-quiz" className="flex flex-col gap-6">
       <h1 className="text-3xl font-extrabold text-slate-100">English Grammar Quiz</h1>
@@ -27,6 +30,11 @@ export const GrammarQuiz = () => {
           onPick={quiz.pick}
           onNext={quiz.next}
         />
+      )}
+      {presented && !summary && (
+        <div className="flex justify-center">
+          <EndGameButton {...quiz.end} text={t('end.text')} />
+        </div>
       )}
       {summary && (
         <QuizResults summary={summary} explainIn={quiz.explainIn} onNewQuestions={quiz.start} />

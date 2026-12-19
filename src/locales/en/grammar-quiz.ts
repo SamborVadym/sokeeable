@@ -2,6 +2,7 @@ import type { Message } from '../../types/i18n';
 
 /** All text of the game's interface. The keys here are the reference: every other language has exactly the same ones. The questions, answer options and the title stay English. */
 export const grammarQuiz = {
+  'end.text': 'This run stops here and you go to the home page.',
   'intro.level': 'Your level: {level}',
   'intro.text': '{count} questions on English grammar, picked for your level. Choose the right answer; after each one you see the rule.',
   'intro.start': 'Start the quiz',

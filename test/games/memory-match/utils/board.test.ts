@@ -9,9 +9,11 @@ import {
   localFace,
   localFlip,
   makeLocalBoard,
+  openSameLanguage,
   PAIRS,
   pairsFound,
   reduceMemory,
+  sameLanguage,
   shuffle,
 } from '../../../../src/games/memory-match/utils/board';
 
@@ -83,13 +85,32 @@ describe('reduceMemory', () => {
     expect(state).toMatchObject({ pending: null, open: [3], flips: 1 });
     expect(canFlip(state, 3)).toBe(false);
     state = reduceMemory(state, { type: 'flip', card: 7, now: 1700 });
-    state = reduceMemory(state, { type: 'flipped', reply: reply({ card: 7, pair: true }), now: 1800 });
+    state = reduceMemory(state, { type: 'flipped', reply: reply({ card: 7, pair: true, face: { text: 'пес', lang: 'uk' } }), now: 1800 });
     expect(state).toMatchObject({ open: [3, 7], wrong: 1, flips: 2, startedAt: 1500 });
+    expect(openSameLanguage(state)).toBe(false);
     expect(reduceMemory(state, { type: 'hide', cards: [7, 3] })).toBe(state);
     const hidden = reduceMemory(state, { type: 'hide', cards: [3, 7] });
     expect(hidden.open).toEqual([]);
     expect(hidden.faces[3]).toBeNull();
     expect(reduceMemory(hidden, { type: 'hide', cards: [3, 7] })).toBe(hidden);
+  });
+
+  it('turns two cards in one language back without a wrong pair', () => {
+    let state = reduceMemory(playing(), { type: 'flip', card: 3, now: 1500 });
+    state = reduceMemory(state, { type: 'flipped', reply: reply({ card: 3 }), now: 1600 });
+    state = reduceMemory(state, { type: 'flip', card: 7, now: 1700 });
+    state = reduceMemory(state, { type: 'flipped', reply: reply({ card: 7, pair: true, face: { text: 'dog', lang: 'en' } }), now: 1800 });
+    expect(state).toMatchObject({ open: [3, 7], wrong: 0, flips: 2 });
+    expect(openSameLanguage(state)).toBe(true);
+    expect(sameLanguage(face, null)).toBe(false);
+    expect(sameLanguage(undefined, face)).toBe(false);
+  });
+
+  it('ends a board being played, and nothing else', () => {
+    expect(reduceMemory(initialMemoryState, { type: 'end', now: 5 })).toBe(initialMemoryState);
+    expect(reduceMemory(playing(), { type: 'end', now: 5 })).toMatchObject({ phase: 'ended', finishedAt: null });
+    const started = { ...playing(), startedAt: 1000, open: [2], pending: 4 };
+    expect(reduceMemory(started, { type: 'end', now: 3000 })).toMatchObject({ phase: 'ended', open: [], pending: null, finishedAt: 3000 });
   });
 
   it('turns two wrong cards back at once when another card is tapped', () => {

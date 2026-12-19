@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { flipCard } from '../lib/memory';
+import { endRun, flipCard } from '../lib/memory';
 import type { FoundCard, LocalBoard } from '../types/memory';
 import { canFlip, elapsedMs, initialMemoryState, localFlip, MISMATCH_MS, reduceMemory } from '../utils/board';
 
@@ -65,6 +65,15 @@ export const useMemoryBoard = () => {
     dispatch({ type: 'reset' });
   }, []);
 
+  /** Leaves the board (End game): the server closes the run, and an answer still on its way changes nothing. */
+  const end = useCallback(() => {
+    const current = source.current;
+    if (current?.kind === 'server') void endRun(current.client, current.run);
+    request.current += 1;
+    source.current = null;
+    dispatch({ type: 'end', now: Date.now() });
+  }, []);
+
   const flip = useCallback(
     async (card: number) => {
       const current = source.current;
@@ -94,6 +103,7 @@ export const useMemoryBoard = () => {
     begin,
     fail,
     reset,
+    end,
     flip: (card: number) => void flip(card),
   };
 };

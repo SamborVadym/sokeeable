@@ -31,6 +31,14 @@ export const canFlip = (state: MemoryState, card: number): boolean =>
   !state.matched[card] &&
   !(state.open.length === 1 && state.open[0] === card);
 
+/** Whether two face-up cards are in the same language (and so can't be a pair). */
+export const sameLanguage = (first: CardFace | null | undefined, second: CardFace | null | undefined): boolean =>
+  first !== null && first !== undefined && second !== null && second !== undefined && first.lang === second.lang;
+
+/** The two face-up cards that don't match are in one language: they turn back without counting as a wrong pair. */
+export const openSameLanguage = (state: Pick<MemoryState, 'faces' | 'open'>): boolean =>
+  state.open.length === 2 && sameLanguage(state.faces[state.open[0] as number], state.faces[state.open[1] as number]);
+
 const set = <T>(list: readonly T[], at: readonly number[], value: T): T[] => list.map((item, index) => (at.includes(index) ? value : item));
 
 const withoutFaces = (faces: readonly (CardFace | null)[], cards: readonly number[]) => set(faces, cards, null);
@@ -63,7 +71,8 @@ export const reduceMemory = (state: MemoryState, action: MemoryAction): MemorySt
       const base = { ...state, faces, pending: null, flips: state.flips + 1 };
       if (!reply.pair) return { ...base, open: [reply.card] };
       const first = state.open[0] as number;
-      if (!reply.match) return { ...base, open: [first, reply.card], wrong: state.wrong + 1 };
+      // Two English (or two Ukrainian) cards can never be a pair, so they only turn back: no wrong pair.
+      if (!reply.match) return { ...base, open: [first, reply.card], wrong: state.wrong + (sameLanguage(state.faces[first], reply.face) ? 0 : 1) };
       const matched = set(state.matched, [first, reply.card], true);
       if (!reply.done) return { ...base, open: [], matched };
       return { ...base, open: [], matched, phase: 'done', finishedAt: action.now, finish: reply.finish };
@@ -74,6 +83,10 @@ export const reduceMemory = (state: MemoryState, action: MemoryAction): MemorySt
       return { ...state, faces: withoutFaces(state.faces, state.open), open: [] };
     case 'failed':
       return { ...state, phase: 'failed', pending: null };
+    case 'end':
+      // Only a board being played can be left; the clock stops where it was.
+      if (state.phase !== 'playing') return state;
+      return { ...state, phase: 'ended', open: [], pending: null, finishedAt: state.startedAt === null ? null : action.now };
     case 'reset':
       return initialMemoryState;
   }

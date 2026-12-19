@@ -1,3 +1,4 @@
+import { useEndGame } from '../../hooks/useEndGame';
 import { AppearanceBar } from './components/AppearanceBar';
 import { CertificatePanel } from './components/CertificatePanel';
 import { Controls } from './components/Controls';
@@ -18,6 +19,8 @@ import { useTypingTest } from './hooks/useTypingTest';
 /** Typing Speed Test as a Sokeeable module: the theme is Sokeeable's. */
 export const TypingSpeedTest = () => {
   const test = useTypingTest();
+  // "End game" during the countdown or the test: asks, then goes to the home page (the test doesn't count).
+  const end = useEndGame();
   const certificate = useCertificate(test.lastResult);
   const { t } = useI18n();
   const isTouch = useMediaQuery(TOUCH_QUERY);
@@ -64,7 +67,7 @@ export const TypingSpeedTest = () => {
           onFocus={onFocus}
         />
       )}
-      <Controls isTouch={isTouch} onRestart={test.restart} onNewText={test.newText} />
+      <Controls isTouch={isTouch} onRestart={test.restart} onNewText={test.newText} end={test.status === 'running' || test.status === 'countdown' ? end : null} />
       <HistoryList history={test.history} best={test.best} />
     </div>
     </ErrorBoundary>

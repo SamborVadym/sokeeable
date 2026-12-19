@@ -2,11 +2,14 @@ import { TrapsIntro } from './components/TrapsIntro';
 import { TrapsResults } from './components/TrapsResults';
 import { TrapView } from './components/TrapView';
 import { useEnglishTraps } from './hooks/useEnglishTraps';
+import { useI18n } from './hooks/useI18n';
+import { EndGameButton } from '../../components/EndGameButton';
 
 /** English Traps: 10 quick questions on mistakes Ukrainian speakers really make, with an explanation after each. */
 export const EnglishTraps = () => {
   const game = useEnglishTraps();
   const { presented, summary } = game;
+  const { t } = useI18n();
   return (
     <div data-game="english-traps" className="flex flex-col gap-6">
       <h1 className="text-3xl font-extrabold text-slate-100">English Traps</h1>
@@ -25,6 +28,11 @@ export const EnglishTraps = () => {
           onPick={game.pick}
           onNext={game.next}
         />
+      )}
+      {presented && !summary && (
+        <div className="flex justify-center">
+          <EndGameButton {...game.end} text={t('end.text')} />
+        </div>
       )}
       {summary && <TrapsResults summary={summary} onAgain={game.start} />}
     </div>
