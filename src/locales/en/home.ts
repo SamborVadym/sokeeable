@@ -35,6 +35,9 @@ export const home = {
   'game.picture-match.title': 'Picture Match',
   'game.picture-match.description':
     'For kids: look at the picture and tap its English word. Big buttons, words read aloud, and no clock.',
+  'game.word-dice.title': 'Word Dice',
+  'game.word-dice.description':
+    'Roll 16 letter dice and make as many English words as you can in 3 minutes. Longer words score more. Play solo or challenge a friend to the same dice.',
   'homeStats.title': 'Sokeeable in numbers',
   'homeStats.more': 'All statistics and leaderboards →',
   'daily.streak': 'Days in a row: {count}',

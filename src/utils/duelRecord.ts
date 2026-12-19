@@ -17,6 +17,7 @@ const text = (value: unknown): string | null => (typeof value === 'string' && va
 
 const STATUSES: readonly DuelRecordItem['status'][] = ['open', 'ready', 'done', 'expired', 'invited'];
 const OUTCOMES: readonly NonNullable<DuelRecordItem['outcome']>[] = ['won', 'lost', 'draw'];
+const DUEL_GAMES: readonly DuelGame[] = ['word-builder', 'memory-match', 'word-dice'];
 const TURNS: readonly NonNullable<DuelRecordItem['myTurn']>[] = ['ready', 'playing', 'done'];
 
 const parseItem = (raw: unknown): DuelRecordItem | null => {
@@ -30,7 +31,7 @@ const parseItem = (raw: unknown): DuelRecordItem | null => {
   return {
     id,
     // Lists from before memory duels have no game: those are all Word Builder's.
-    game: raw['game'] === 'memory-match' ? 'memory-match' : 'word-builder',
+    game: DUEL_GAMES.find((game) => game === raw['game']) ?? 'word-builder',
     at,
     opponent: isRecord(opponent) ? { name: text(opponent['name']), avatar: text(opponent['avatar']), deleted: opponent['deleted'] === true } : null,
     status,
@@ -76,15 +77,15 @@ export const duelItemState = (item: DuelRecordItem): DuelItemState => {
  * Each duel game's emoji, as on its card in `src/data/games.ts` (not imported from there: the registry loads the games,
  * and Word Builder shows the duel list, which would make a cycle).
  */
-export const DUEL_GAME_EMOJI: Readonly<Record<DuelGame, string>> = { 'word-builder': '🧩', 'memory-match': '🃏' };
+export const DUEL_GAME_EMOJI: Readonly<Record<DuelGame, string>> = { 'word-builder': '🧩', 'memory-match': '🃏', 'word-dice': '🎲' };
 
 /** Where a duel of the record opens: its game's duel page. */
 export const duelRecordPath = (item: Pick<DuelRecordItem, 'id' | 'game'>): string =>
-  item.game === 'memory-match' ? `/memory-match?duel=${item.id}` : `/word-builder/duel/${item.id}`;
+  item.game === 'word-builder' ? `/word-builder/duel/${item.id}` : `/${item.game}?duel=${item.id}`;
 
-/** How a decided duel's two scores are written: words as they are, times as seconds with one decimal ("—" unfinished). */
+/** How a decided duel's two scores are written: words and points as they are, times as seconds with one decimal ("—" unfinished). */
 export const duelScores = (item: Pick<DuelRecordItem, 'game' | 'mine' | 'theirs'>, language: string): { mine: string; theirs: string } => {
-  if (item.game === 'word-builder') return { mine: String(item.mine ?? 0), theirs: String(item.theirs ?? 0) };
+  if (item.game !== 'memory-match') return { mine: String(item.mine ?? 0), theirs: String(item.theirs ?? 0) };
   const seconds = (ms: number | null) =>
     ms === null ? '—' : (Math.floor(ms / 100) / 10).toLocaleString(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return { mine: seconds(item.mine), theirs: seconds(item.theirs) };

@@ -26,6 +26,9 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   { id: 'memoryFast', group: 'memory-match', emoji: '⚡', metric: 'memoryFastestMs', levels: [60_000, 45_000, 30_000], lower: true },
   { id: 'pictureRounds', group: 'picture-match', emoji: '🖼️', metric: 'pictureRounds', levels: [1, 10, 50] },
   { id: 'pictureStars', group: 'picture-match', emoji: '⭐', metric: 'picturePerfect', levels: [1, 10, 25] },
+  { id: 'diceRounds', group: 'word-dice', emoji: '🎲', metric: 'diceRounds', levels: [1, 10, 50] },
+  { id: 'diceScore', group: 'word-dice', emoji: '🏆', metric: 'diceBest', levels: [20, 40, 70] },
+  { id: 'diceLong', group: 'word-dice', emoji: '🐍', metric: 'diceLong', levels: [5, 6, 7] },
 ];
 
 /** Every badge level there is: earning them all unlocks the gold frame. */
