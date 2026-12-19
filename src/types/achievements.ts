@@ -21,6 +21,9 @@ export type AchievementProgress = {
   memoryFastestMs: number | null;
   pictureRounds: number;
   picturePerfect: number;
+  diceRounds: number;
+  diceBest: number;
+  diceLong: number;
 };
 
 type AchievementMetric = keyof AchievementProgress;
@@ -45,10 +48,13 @@ type AchievementId =
   | 'memoryClean'
   | 'memoryFast'
   | 'pictureRounds'
-  | 'pictureStars';
+  | 'pictureStars'
+  | 'diceRounds'
+  | 'diceScore'
+  | 'diceLong';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
-export type AchievementGroup = 'platform' | 'word-builder' | 'typing-speed-test' | 'english-traps' | 'grammar-quiz' | 'sentence-builder' | 'memory-match' | 'picture-match';
+export type AchievementGroup = 'platform' | 'word-builder' | 'typing-speed-test' | 'english-traps' | 'grammar-quiz' | 'sentence-builder' | 'memory-match' | 'picture-match' | 'word-dice';
 
 /**
  * A badge: the count it watches and the goal of each level, easiest first. `lower`: a smaller count is better (a time),

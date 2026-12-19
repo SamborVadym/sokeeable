@@ -208,6 +208,12 @@ const statsSection = (w: Writer, report: DataReport, t: Translate) => {
     [t('report.pictureRounds'), String(report.pictures.rounds)],
     [t('report.picturePerfect'), String(report.pictures.perfect)],
   ]);
+  w.subheading(t('game.word-dice.title'));
+  w.pairs([
+    [t('report.diceRounds'), String(report.dice.rounds)],
+    [t('report.diceBest'), String(report.dice.best)],
+    [t('report.diceWords'), String(report.dice.words)],
+  ]);
 };
 
 const tablesSection = (w: Writer, report: DataReport, t: Translate, language: Language) => {

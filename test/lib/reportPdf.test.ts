@@ -50,6 +50,7 @@ const EMPTY: DataReport = {
   sentences: { solved: 0, firstTry: 0, best: 0 },
   memory: { boards: 0, fastestMs: null },
   pictures: { rounds: 0, perfect: 0 },
+  dice: { rounds: 0, best: 0, words: 0 },
   recentTests: [],
   recentRounds: [],
   leagueWeeks: [],
@@ -60,6 +61,7 @@ const FULL: DataReport = {
   ...EMPTY,
   memory: { boards: 4, fastestMs: 31_250 },
   pictures: { rounds: 6, perfect: 2 },
+  dice: { rounds: 9, best: 37, words: 120 },
   profile: {
     email: 'olena@example.com',
     firstName: 'Olena',
@@ -124,7 +126,7 @@ describe('the PDF report', () => {
     await makeReportPdf(FULL, translator('uk'), 'uk');
     expect(mockPages.added).toBeGreaterThan(0);
     expect(mockTexts).toEqual(
-      expect.arrayContaining(['Звіт про твої дані', 'Olena', 'Хочу навчатися', 'Середній (B1)', 'Українська', 'Так', 'GARDEN', 'Срібло', 'Підвищення', 'apple, garden', '96%', 'Memory Match', '31.3 с', 'Picture Match', 'Раундів з усіма десятьма зірками']),
+      expect.arrayContaining(['Звіт про твої дані', 'Olena', 'Хочу навчатися', 'Середній (B1)', 'Українська', 'Так', 'GARDEN', 'Срібло', 'Підвищення', 'apple, garden', '96%', 'Memory Match', '31.3 с', 'Picture Match', 'Раундів з усіма десятьма зірками', 'Word Dice', 'Знайдено слів', '37']),
     );
     expect(mockTexts.filter((text) => text === 'Дата').length).toBeGreaterThan(2);
     expect(mockTexts.at(-1)).toMatch(/^Sokeeable · сторінка \d з \d$/);

@@ -35,6 +35,9 @@ const RAW = {
   memory_fastest_ms: 41_200,
   picture_rounds: 12,
   picture_perfect: 0,
+  dice_rounds: 4,
+  dice_best: 25,
+  dice_long: 6,
 };
 
 const progress = parseAchievements(RAW) as AchievementProgress;
@@ -77,8 +80,8 @@ describe('badge levels', () => {
   });
 
   it('adds up the levels earned', () => {
-    expect(levelsEarned(achievementStates(progress))).toBe(23);
-    expect(ALL_LEVELS).toBe(52);
+    expect(levelsEarned(achievementStates(progress))).toBe(27);
+    expect(ALL_LEVELS).toBe(61);
   });
 
   it('fills the bar from the last level reached to the next', () => {
