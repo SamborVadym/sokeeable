@@ -59,7 +59,7 @@ export const stats = {
   'league.points': 'Your points this week: {count}',
   'league.daysLeft': 'Days left: {count}',
   'league.hoursLeft': 'Hours left: {count}',
-  'league.join': 'Play any game this week to join a league of up to 30 players. Every word found, typing test, right answer in Traps or the Grammar Quiz and sentence built right on the first try and Memory Match board cleared scores points, up to 300 a day.',
+  'league.join': 'Play any game this week to join a league of up to 30 players. Every word found (in Word Builder or Word Dice), typing test, right answer in Traps or the Grammar Quiz, sentence built right on the first try, Memory Match board cleared and Picture Match star scores points, up to 300 a day.',
   'league.hidden': 'You are hidden from leaderboards, so you are not in a league. Turn leaderboards on in your profile to join one.',
   'league.rules': 'On Monday the top {up} move up a league, the bottom {down} move down.',
   'league.rulesNoDown': 'On Monday the top {up} move up a league. Nobody moves down from Bronze.',
@@ -88,7 +88,6 @@ export const stats = {
   'dailyBoard.play': 'Play today’s challenge',
   'platform.players': 'Players',
   'platform.activeToday': 'Played in the last 24 hours',
-  'platform.rounds': 'Word Builder rounds',
-  'platform.tests': 'Typing tests',
+  'platform.games': 'Games played',
   'platform.wordsFound': 'Words found',
 } as const;

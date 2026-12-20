@@ -11,12 +11,11 @@ export const parseSummary = (raw: unknown): PlatformSummary | null => {
   if (typeof raw !== 'object' || raw === null) return null;
   const value = raw as Record<string, unknown>;
   const players = count(value['players']);
-  const rounds = count(value['rounds']);
-  const tests = count(value['tests']);
+  const games = count(value['games']);
   const wordsFound = count(value['words_found']);
   const activeToday = count(value['active_today']);
-  if (players === null || rounds === null || tests === null || wordsFound === null || activeToday === null) return null;
-  return { players, rounds, tests, wordsFound, activeToday };
+  if (players === null || games === null || wordsFound === null || activeToday === null) return null;
+  return { players, games, wordsFound, activeToday };
 };
 
 /** The platform's totals for everyone (signed out too); null when they can't be read. */

@@ -49,7 +49,14 @@ describe('activity', () => {
         { seconds: 60, wpm: 60 },
         { seconds: 30, wpm: 70 },
       ],
+      games: [
+        { game: 'word-builder', count: 3 },
+        { game: 'typing-speed-test', count: 3 },
+      ],
+      memoryFastestMs: null,
+      diceBest: null,
     });
+    expect(personalRecords([], [TEST]).games).toEqual([{ game: 'typing-speed-test', count: 1 }]);
   });
 
   it('shades a day by how much was played, up to four results', () => {

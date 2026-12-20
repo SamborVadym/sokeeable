@@ -40,7 +40,7 @@ const EMPTY: DataReport = {
     memberSince: null,
     showOnLeaderboards: false,
   },
-  records: { rounds: 0, tests: 0, wordsFound: 0, bestWords: [], bestWpm: [] },
+  records: { rounds: 0, tests: 0, wordsFound: 0, bestWords: [], bestWpm: [], games: [], memoryFastestMs: null, diceBest: null },
   accuracy: null,
   dailyAttempts: 0,
   collectedWords: 0,
@@ -73,7 +73,7 @@ const FULL: DataReport = {
     memberSince: '2026-12-15T10:00:00Z',
     showOnLeaderboards: true,
   },
-  records: { rounds: 30, tests: 40, wordsFound: 120, bestWords: [{ minutes: 3, words: 14 }], bestWpm: [{ seconds: 60, wpm: 72 }] },
+  records: { rounds: 30, tests: 40, wordsFound: 120, bestWords: [{ minutes: 3, words: 14 }], bestWpm: [{ seconds: 60, wpm: 72 }], games: [], memoryFastestMs: null, diceBest: null },
   accuracy: 96,
   recentTests: Array.from({ length: 20 }, (_, index) => ({
     clientId: `t${index}`,

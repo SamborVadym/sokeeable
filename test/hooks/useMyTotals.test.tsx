@@ -5,7 +5,7 @@ import { useMyTotals } from '../../src/hooks/useMyTotals';
 import { SupabaseContext } from '../../src/hooks/useSupabase';
 import { useAppStore } from '../../src/store/appStore';
 
-const TOTALS = { rounds: 600, tests: 12, words_found: 9000, best_words: [], best_wpm: [] };
+const TOTALS = { rounds: 600, tests: 12, words_found: 9000, best_words: [], best_wpm: [], games: { 'word-builder': 600 }, memory_fastest_ms: null, dice_best: null };
 
 const wrap = (rpc: jest.Mock) => ({ children }: { children: ReactNode }) => (
   <SupabaseContext value={{ rpc } as unknown as SupabaseClient}>{children}</SupabaseContext>

@@ -78,6 +78,13 @@ export const personalRecords = (rounds: readonly WordBuilderRound[], tests: read
   wordsFound: rounds.reduce((sum, round) => sum + round.foundWords.length, 0),
   bestWords: bestBy(rounds, (round) => round.durationMinutes, (round) => round.foundWords.length).map(([minutes, words]) => ({ minutes, words })),
   bestWpm: bestBy(tests, (test) => test.durationS, (test) => test.wpm).map(([seconds, wpm]) => ({ seconds, wpm })),
+  // Only these two games' rows are held in the browser; the database's totals have every game.
+  games: [
+    { game: 'word-builder' as const, count: rounds.length },
+    { game: 'typing-speed-test' as const, count: tests.length },
+  ].filter(({ count }) => count > 0),
+  memoryFastestMs: null,
+  diceBest: null,
 });
 
 /** How bright a day of the activity chart is: 0 (nothing played) to 4 (four results or more). */

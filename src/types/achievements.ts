@@ -1,3 +1,5 @@
+import type { GameId } from './game';
+
 /** The counts `my_achievements` works out on the server from the player's own rows. */
 export type AchievementProgress = {
   results: number;
@@ -54,7 +56,7 @@ type AchievementId =
   | 'diceLong';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
-export type AchievementGroup = 'platform' | 'word-builder' | 'typing-speed-test' | 'english-traps' | 'grammar-quiz' | 'sentence-builder' | 'memory-match' | 'picture-match' | 'word-dice';
+export type AchievementGroup = 'platform' | GameId;
 
 /**
  * A badge: the count it watches and the goal of each level, easiest first. `lower`: a smaller count is better (a time),
