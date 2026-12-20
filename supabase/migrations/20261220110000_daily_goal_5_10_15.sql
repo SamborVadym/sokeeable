@@ -51,4 +51,4 @@ $$;
 
 revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
-select private.record_migration('20261220090000_daily_goal_5_10_15');
+select private.record_migration('20261220110000_daily_goal_5_10_15');
