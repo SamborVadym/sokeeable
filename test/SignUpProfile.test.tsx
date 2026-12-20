@@ -66,7 +66,7 @@ describe('sign-up asks for the profile', () => {
     await userEvent.type(screen.getByLabelText('Прізвище (необов’язково)'), 'Kovalenko');
     await userEvent.selectOptions(screen.getByLabelText('Твій рівень англійської'), 'advanced');
     await userEvent.selectOptions(screen.getByLabelText('Мова інтерфейсу'), 'en');
-    await userEvent.selectOptions(screen.getByLabelText('Мета на день'), '5');
+    await userEvent.selectOptions(screen.getByLabelText('Мета на день'), '15');
     await userEvent.click(screen.getByRole('checkbox', { name: /Показувати мене в рейтингах/ }));
     expect(screen.getByText('Фото можна додати на сторінці профілю.')).toBeInTheDocument();
     await submit();
@@ -81,7 +81,7 @@ describe('sign-up asks for the profile', () => {
             last_name: 'Kovalenko',
             english_level: 'advanced',
             ui_language: 'en',
-            daily_goal: 5,
+            daily_goal: 15,
             show_on_leaderboards: false,
           },
         },
@@ -171,12 +171,12 @@ describe('an account without a nickname', () => {
 
 describe('the daily goal', () => {
   it('is changed on the profile page and saved to the account', async () => {
-    const fake = fakeSupabase({ session: { user }, profile: { english_level: 'beginner', ui_language: 'uk', nickname: 'olena', preferences: { dailyGoal: 1 } } });
+    const fake = fakeSupabase({ session: { user }, profile: { english_level: 'beginner', ui_language: 'uk', nickname: 'olena', preferences: { dailyGoal: 5 } } });
     renderApp(fake, '/profile');
     const goal = await screen.findByLabelText('Мета на день');
-    await waitFor(() => expect(goal).toHaveValue('1'));
-    await userEvent.selectOptions(goal, '5');
-    await waitFor(() => expect(fake.updates).toContainEqual({ preferences: expect.objectContaining({ dailyGoal: 5 }) }));
+    await waitFor(() => expect(goal).toHaveValue('5'));
+    await userEvent.selectOptions(goal, '15');
+    await waitFor(() => expect(fake.updates).toContainEqual({ preferences: expect.objectContaining({ dailyGoal: 15 }) }));
   });
 });
 
@@ -184,6 +184,6 @@ describe('settings that follow the account', () => {
   it('fills the theme, daily goal and avatar frame in one go, without one write undoing another', async () => {
     const fake = fakeSupabase({ session: { user }, profile: { english_level: 'beginner', ui_language: 'uk', nickname: 'olena', preferences: {} } });
     renderApp(fake);
-    await waitFor(() => expect(fake.updates.at(-1)).toEqual({ preferences: { theme: 'dark', dailyGoal: 3, avatarFrame: 'none' } }));
+    await waitFor(() => expect(fake.updates.at(-1)).toEqual({ preferences: { theme: 'dark', dailyGoal: 10, avatarFrame: 'none' } }));
   });
 });

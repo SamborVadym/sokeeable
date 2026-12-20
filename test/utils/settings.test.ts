@@ -3,14 +3,14 @@ import { applySettings, DEFAULT_SETTINGS, isTheme, loadSettings, parseSettings, 
 describe('settings', () => {
   it('falls back to defaults for invalid values', () => {
     expect(parseSettings(null)).toEqual(DEFAULT_SETTINGS);
-    expect(parseSettings({ theme: 'pink', language: 'fr' })).toEqual({ theme: 'dark', language: 'uk', level: 'intermediate', dailyGoal: 3 });
-    expect(parseSettings({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 3 })).toEqual({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 3 });
+    expect(parseSettings({ theme: 'pink', language: 'fr' })).toEqual({ theme: 'dark', language: 'uk', level: 'intermediate', dailyGoal: 10 });
+    expect(parseSettings({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 10 })).toEqual({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 10 });
   });
 
   it('saves and loads from sessionStorage', () => {
-    saveSettings({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 3 });
+    saveSettings({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 10 });
     expect(sessionStorage.getItem('sokeeable:settings')).toContain('light');
-    expect(loadSettings()).toEqual({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 3 });
+    expect(loadSettings()).toEqual({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 10 });
   });
 
   it('keeps settings saved in this tab under the old name (Lexiplay)', () => {
@@ -20,7 +20,7 @@ describe('settings', () => {
   });
 
   it('never uses localStorage', () => {
-    saveSettings({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 3 });
+    saveSettings({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 10 });
     expect(localStorage.length).toBe(0);
   });
 
@@ -33,7 +33,7 @@ describe('settings', () => {
 
   it('puts theme, language and bar colour on the page', () => {
     document.head.innerHTML = '<meta name="theme-color" content="#000" />';
-    applySettings({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 3 });
+    applySettings({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 10 });
     expect(document.documentElement.dataset['theme']).toBe('light');
     expect(document.documentElement.lang).toBe('en');
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#f8fafc');

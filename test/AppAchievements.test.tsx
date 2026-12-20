@@ -7,13 +7,13 @@ import { fakeSupabase } from './mocks/fakeSupabase';
 
 const user = { id: 'u1', email: 'olena.k@example.com' };
 const COUNTS = {
-  results: 12, games: 2, streak: 3, early: 0, night: 0, photo: 0, duel_wins: 0, words: 150, long_word: 6, daily: 0,
-  typing_wpm: 31, typing_perfect: 0, traps_best: 0, grammar_best: 0, sentences: 0, memory_boards: 1, memory_clean: 0,
+  results: 120, games: 4, streak: 8, early: 0, night: 0, photo: 0, duel_wins: 0, words: 1200, long_word: 7, daily: 3,
+  typing_wpm: 52, typing_perfect: 0, traps_best: 0, grammar_best: 0, sentences: 0, memory_boards: 12, memory_clean: 0,
   memory_fastest_ms: null,
   picture_rounds: 0,
   picture_perfect: 0,
   dice_rounds: 0,
-  dice_best: 0,
+  dice_best: 25,
   dice_long: 0,
 };
 
@@ -36,14 +36,14 @@ const headerLink = () => screen.getByRole('link', { name: 'Your profile (olena.k
 describe('achievements on the profile', () => {
   it('shows every badge by game with its level and progress, from the server’s counts', async () => {
     const { fake, section } = await openProfile();
-    // Streak 1, regular 1, explorer 1, word hunter 1, long word 1, speed 1, memory boards 1.
-    expect(await within(section).findByText('Badge levels earned: 7 of 61')).toBeInTheDocument();
+    // Two levels each for streak, regular, explorer, word hunter, long word and speed; one each for daily word, memory boards and dice score.
+    expect(await within(section).findByText('Badge levels earned: 15 of 98')).toBeInTheDocument();
     expect(within(section).getByRole('heading', { name: 'Word Builder' })).toBeInTheDocument();
     expect(within(section).getByRole('heading', { name: 'All games' })).toBeInTheDocument();
     const streak = within(section).getByTestId('badge-streak');
-    expect(streak).toHaveAttribute('data-level', '1');
-    expect(streak).toHaveTextContent('Level 1 of 3');
-    expect(streak).toHaveTextContent('3 / 7');
+    expect(streak).toHaveAttribute('data-level', '2');
+    expect(streak).toHaveTextContent('Level 2 of 5');
+    expect(streak).toHaveTextContent('8 / 30');
     expect(within(section).getByTestId('badge-memoryFast')).toHaveTextContent('Next: under 60 s');
     expect(within(section).getByTestId('badge-photogenic')).toHaveTextContent('0 / 1');
     // Read on sign-in and again when the profile opened.
@@ -52,10 +52,10 @@ describe('achievements on the profile', () => {
 
   it('unlocks frames by the levels earned; the picked one goes round the photo and to the account', async () => {
     const { fake, section } = await openProfile();
-    await within(section).findByText('Badge levels earned: 7 of 61');
+    await within(section).findByText('Badge levels earned: 15 of 98');
     expect(within(section).getByTestId('frame-none')).toHaveAttribute('aria-pressed', 'true');
     expect(within(section).getByTestId('frame-sky')).toBeDisabled();
-    expect(within(section).getByTestId('frame-sky')).toHaveTextContent('Levels needed: 12');
+    expect(within(section).getByTestId('frame-sky')).toHaveTextContent('Levels needed: 35');
     expect(headerLink().querySelector('[data-frame]')).toBeNull();
 
     await userEvent.click(within(section).getByTestId('frame-emerald'));
@@ -66,8 +66,8 @@ describe('achievements on the profile', () => {
   });
 
   it('takes the account’s frame on sign-in, but shows it only while the badges unlock it', async () => {
-    const { section } = await openProfile({ ...COUNTS, results: 0, games: 0, streak: 0, words: 0, long_word: 0, typing_wpm: 0, memory_boards: 0 }, { avatarFrame: 'amber' });
-    await within(section).findByText('Badge levels earned: 0 of 61');
+    const { section } = await openProfile({ ...COUNTS, results: 0, games: 0, streak: 0, words: 0, long_word: 0, typing_wpm: 0, memory_boards: 0, daily: 0, dice_best: 0 }, { avatarFrame: 'amber' });
+    await within(section).findByText('Badge levels earned: 0 of 98');
     await waitFor(() => expect(useAppStore.getState().avatarFrame).toBe('amber'));
     expect(within(section).getByTestId('frame-none')).toHaveAttribute('aria-pressed', 'true');
     expect(headerLink().querySelector('[data-frame]')).toBeNull();

@@ -1,7 +1,7 @@
 import type { Settings } from '../../src/types/settings';
 import { applyProfileUpdate, parseProfile, profileUpdate, settingsFromProfile } from '../../src/utils/profile';
 
-const settings: Settings = { theme: 'dark', language: 'uk', level: 'intermediate', dailyGoal: 3 };
+const settings: Settings = { theme: 'dark', language: 'uk', level: 'intermediate', dailyGoal: 10 };
 
 describe('profile', () => {
   it('reads a row, treating unknown values as not chosen', () => {

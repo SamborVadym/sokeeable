@@ -63,12 +63,12 @@ describe('badge levels', () => {
   it('counts the levels reached and gives the next goal', () => {
     expect(achievementState(byId('streak'), progress)).toEqual(expect.objectContaining({ level: 2, next: 30, value: 8 }));
     expect(achievementState(byId('photogenic'), progress)).toEqual(expect.objectContaining({ level: 1, next: null }));
-    expect(achievementState(byId('duelist'), progress)).toEqual(expect.objectContaining({ level: 0, next: 1 }));
+    expect(achievementState(byId('duelist'), progress)).toEqual(expect.objectContaining({ level: 0, next: 3 }));
   });
 
   it('reaches a time badge’s level only under its goal, and none without a time', () => {
-    expect(achievementState(byId('memoryFast'), progress)).toEqual(expect.objectContaining({ level: 2, next: 30_000 }));
-    expect(achievementState(byId('memoryFast'), { ...progress, memoryFastestMs: 30_000 }).level).toBe(2);
+    expect(achievementState(byId('memoryFast'), progress)).toEqual(expect.objectContaining({ level: 2, next: 35_000 }));
+    expect(achievementState(byId('memoryFast'), { ...progress, memoryFastestMs: 35_000 }).level).toBe(2);
     expect(achievementState(byId('memoryFast'), { ...progress, memoryFastestMs: null }).level).toBe(0);
   });
 
@@ -80,8 +80,8 @@ describe('badge levels', () => {
   });
 
   it('adds up the levels earned', () => {
-    expect(levelsEarned(achievementStates(progress))).toBe(27);
-    expect(ALL_LEVELS).toBe(61);
+    expect(levelsEarned(achievementStates(progress))).toBe(21);
+    expect(ALL_LEVELS).toBe(98);
   });
 
   it('fills the bar from the last level reached to the next', () => {
@@ -94,9 +94,9 @@ describe('badge levels', () => {
 
   it('writes the line under the bar', () => {
     expect(progressText(achievementState(byId('wordHunter'), { ...progress, words: 1450 }), 'en')).toEqual(['achievements.progress', { value: '1,450', goal: '5,000' }]);
-    expect(progressText(achievementState(byId('duelist'), null), 'en')).toEqual(['achievements.progress', { value: '0', goal: '1' }]);
+    expect(progressText(achievementState(byId('duelist'), null), 'en')).toEqual(['achievements.progress', { value: '0', goal: '3' }]);
     expect(progressText(achievementState(byId('photogenic'), progress), 'en')).toEqual(['achievements.done', {}]);
-    expect(progressText(achievementState(byId('memoryFast'), progress), 'en')).toEqual(['achievements.fast', { value: '42', goal: '30' }]);
+    expect(progressText(achievementState(byId('memoryFast'), progress), 'en')).toEqual(['achievements.fast', { value: '42', goal: '35' }]);
     expect(progressText(achievementState(byId('memoryFast'), null), 'en')).toEqual(['achievements.fastNone', { goal: '60' }]);
   });
 });
@@ -104,7 +104,8 @@ describe('badge levels', () => {
 describe('avatar frames', () => {
   it('unlocks frames by the levels earned', () => {
     expect(unlockedFrames(0)).toEqual(['none']);
-    expect(unlockedFrames(5)).toEqual(['none', 'amber', 'emerald']);
+    expect(unlockedFrames(14)).toEqual(['none', 'amber']);
+    expect(unlockedFrames(15)).toEqual(['none', 'amber', 'emerald']);
     expect(unlockedFrames(ALL_LEVELS)).toHaveLength(7);
   });
 
