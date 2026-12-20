@@ -4,7 +4,7 @@ import { DEFAULT_LEVEL, parseLevel } from './learner';
 import { storageKey } from './storageKeys';
 
 /** The daily goals people can pick. Keep in step with `handle_new_user` in the database (sign-up). */
-export const DAILY_GOALS: readonly DailyGoal[] = [1, 3, 5];
+export const DAILY_GOALS: readonly DailyGoal[] = [5, 10, 15];
 
 /** A daily goal the app offers. */
 export const isDailyGoal = (value: unknown): value is DailyGoal => DAILY_GOALS.includes(value as DailyGoal);
@@ -15,7 +15,7 @@ export const parseDailyGoal = (value: unknown): DailyGoal => {
   return isDailyGoal(goal) ? goal : DEFAULT_SETTINGS.dailyGoal;
 };
 
-export const DEFAULT_SETTINGS: Settings = { theme: 'dark', language: DEFAULT_LANGUAGE, level: DEFAULT_LEVEL, dailyGoal: 3 };
+export const DEFAULT_SETTINGS: Settings = { theme: 'dark', language: DEFAULT_LANGUAGE, level: DEFAULT_LEVEL, dailyGoal: 10 };
 
 /** Keeps only valid values, so a hand-edited or old stored value can't break the page. */
 export const parseSettings = (raw: unknown): Settings => {

@@ -20,7 +20,7 @@ const DETAILS: SignUpDetails = {
   role: 'student',
   level: 'intermediate',
   language: 'uk',
-  dailyGoal: 5,
+  dailyGoal: 15,
   showOnLeaderboards: false,
 };
 
@@ -82,7 +82,7 @@ describe('auth', () => {
           last_name: null,
           english_level: 'intermediate',
           ui_language: 'uk',
-          daily_goal: 5,
+          daily_goal: 15,
           show_on_leaderboards: false,
         },
       },

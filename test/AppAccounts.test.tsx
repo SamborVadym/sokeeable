@@ -156,7 +156,7 @@ describe('accounts', () => {
           last_name: null,
           english_level: 'intermediate',
           ui_language: 'uk',
-          daily_goal: 3,
+          daily_goal: 10,
           show_on_leaderboards: true,
         },
       },

@@ -56,7 +56,7 @@ describe('statistics on the home page', () => {
   it('shows a signed-in player’s streak and daily goal', async () => {
     renderApp('/', { signedIn: true });
     expect(await screen.findByText('Days in a row: 1')).toBeInTheDocument();
-    expect(screen.getByText('Games played today: 2 of 3')).toBeInTheDocument();
+    expect(screen.getByText('Games played today: 2 of 10')).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: 'Today’s goal' })).toHaveAttribute('value', '2');
   });
 
