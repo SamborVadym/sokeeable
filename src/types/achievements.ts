@@ -26,6 +26,9 @@ export type AchievementProgress = {
   diceRounds: number;
   diceBest: number;
   diceLong: number;
+  swipeRounds: number;
+  swipeBest: number;
+  swipeClean: number;
 };
 
 type AchievementMetric = keyof AchievementProgress;
@@ -53,7 +56,10 @@ type AchievementId =
   | 'pictureStars'
   | 'diceRounds'
   | 'diceScore'
-  | 'diceLong';
+  | 'diceLong'
+  | 'swipeRounds'
+  | 'swipeScore'
+  | 'swipeClean';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
 export type AchievementGroup = 'platform' | GameId;

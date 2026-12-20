@@ -15,6 +15,7 @@
     "test:sql": "node scripts/test-sql.mjs",
     "build:words": "node scripts/word-builder/build-words.mjs",
     "build:dice-words": "node scripts/word-dice/build-words.mjs",
+    "build:swipe-cards": "node scripts/swipe-cards/build-cards.mjs",
     "knip": "knip",
     "deps": "depcruise src --config .dependency-cruiser.cjs --ignore-known",
     "a11y": "node scripts/a11y.mjs",

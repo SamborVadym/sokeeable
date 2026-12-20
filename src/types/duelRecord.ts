@@ -1,10 +1,10 @@
 /** The games with duels in the player's lists. */
-export type DuelGame = 'word-builder' | 'memory-match' | 'word-dice';
+export type DuelGame = 'word-builder' | 'memory-match' | 'word-dice' | 'swipe-cards';
 
 /** One of the player's recent duels, as the profile lists it. */
 export type DuelRecordItem = {
   id: string;
-  /** Which game's duel: Word Builder (scores are words), Memory Match (times in milliseconds) or Word Dice (points). */
+  /** Which game's duel: Word Builder (scores are words), Memory Match (times in milliseconds), Word Dice (points) or Swipe Cards (right answers). */
   game: DuelGame;
   at: string;
   opponent: { name: string | null; avatar: string | null; deleted: boolean } | null;

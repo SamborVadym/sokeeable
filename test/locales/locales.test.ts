@@ -6,6 +6,7 @@ import { grammarQuiz as grammarQuizEn } from '../../src/locales/en/grammar-quiz'
 import { memoryMatch as memoryMatchEn } from '../../src/locales/en/memory-match';
 import { pictureMatch as pictureMatchEn } from '../../src/locales/en/picture-match';
 import { wordDice as wordDiceEn } from '../../src/locales/en/word-dice';
+import { swipeCards as swipeCardsEn } from '../../src/locales/en/swipe-cards';
 import { sentenceBuilder as sentenceBuilderEn } from '../../src/locales/en/sentence-builder';
 import { typingSpeedTest as typingSpeedTestEn } from '../../src/locales/en/typing-speed-test';
 import { wordBuilder as wordBuilderEn } from '../../src/locales/en/word-builder';
@@ -15,6 +16,7 @@ import { grammarQuiz as grammarQuizUk } from '../../src/locales/uk/grammar-quiz'
 import { memoryMatch as memoryMatchUk } from '../../src/locales/uk/memory-match';
 import { pictureMatch as pictureMatchUk } from '../../src/locales/uk/picture-match';
 import { wordDice as wordDiceUk } from '../../src/locales/uk/word-dice';
+import { swipeCards as swipeCardsUk } from '../../src/locales/uk/swipe-cards';
 import { sentenceBuilder as sentenceBuilderUk } from '../../src/locales/uk/sentence-builder';
 import { typingSpeedTest as typingSpeedTestUk } from '../../src/locales/uk/typing-speed-test';
 import { wordBuilder as wordBuilderUk } from '../../src/locales/uk/word-builder';
@@ -33,6 +35,7 @@ const CATALOGS: readonly (readonly [string, Catalog, Catalog])[] = [
   ['memory-match', memoryMatchEn, memoryMatchUk],
   ['picture-match', pictureMatchEn, pictureMatchUk],
   ['word-dice', wordDiceEn, wordDiceUk],
+  ['swipe-cards', swipeCardsEn, swipeCardsUk],
 ];
 
 const texts = (message: Message): string[] => (typeof message === 'string' ? [message] : Object.values(message));

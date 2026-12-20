@@ -51,6 +51,7 @@ const EMPTY: DataReport = {
   memory: { boards: 0, fastestMs: null },
   pictures: { rounds: 0, perfect: 0 },
   dice: { rounds: 0, best: 0, words: 0 },
+  swipe: { rounds: 0, best: 0, correct: 0 },
   recentTests: [],
   recentRounds: [],
   leagueWeeks: [],
@@ -62,6 +63,7 @@ const FULL: DataReport = {
   memory: { boards: 4, fastestMs: 31_250 },
   pictures: { rounds: 6, perfect: 2 },
   dice: { rounds: 9, best: 37, words: 120 },
+  swipe: { rounds: 5, best: 31, correct: 140 },
   profile: {
     email: 'olena@example.com',
     firstName: 'Olena',

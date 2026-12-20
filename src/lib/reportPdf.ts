@@ -214,6 +214,12 @@ const statsSection = (w: Writer, report: DataReport, t: Translate) => {
     [t('report.diceBest'), String(report.dice.best)],
     [t('report.diceWords'), String(report.dice.words)],
   ]);
+  w.subheading(t('game.swipe-cards.title'));
+  w.pairs([
+    [t('report.swipeRounds'), String(report.swipe.rounds)],
+    [t('report.swipeBest'), String(report.swipe.best)],
+    [t('report.swipeCorrect'), String(report.swipe.correct)],
+  ]);
 };
 
 const tablesSection = (w: Writer, report: DataReport, t: Translate, language: Language) => {

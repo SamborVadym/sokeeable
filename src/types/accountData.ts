@@ -41,6 +41,10 @@ export type DataExport = {
   diceRuns: unknown[];
   /** Word Dice duels the person played (the scores stay on the duel's page). */
   diceDuels: unknown[];
+  /** Swipe Cards rounds: the answers given, how many were right and wrong, when, whether it was left early and whether it counted. */
+  swipeRuns: unknown[];
+  /** Swipe Cards duels the person played (the scores stay on the duel's page). */
+  swipeDuels: unknown[];
 };
 
 /** English Traps or Grammar Quiz runs, added up. */
@@ -57,6 +61,9 @@ export type PictureTotals = { rounds: number; perfect: number };
 
 /** Word Dice: rounds played, the best score of a solo round played to the end and the words found in all. */
 export type DiceTotals = { rounds: number; best: number; words: number };
+
+/** Swipe Cards: rounds played, the most right answers in a solo round played to the end, and right answers in all. */
+export type SwipeTotals = { rounds: number; best: number; correct: number };
 
 /** The profile as the report shows it; null = not set. */
 export type ReportProfile = {
@@ -87,6 +94,7 @@ export type DataReport = {
   memory: MemoryTotals;
   pictures: PictureTotals;
   dice: DiceTotals;
+  swipe: SwipeTotals;
   /** The latest tests and rounds, newest first. */
   recentTests: TypingTestRecord[];
   recentRounds: WordBuilderRound[];

@@ -240,3 +240,76 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
     transform: none;
   }
 }
+
+/* Swipe Cards: the top card follows the finger (no transition while dragged, a spring back when let go), the card
+   under it waits a little smaller, an answered card flies off to its side, and the flash under the cards pops (right)
+   or shakes (wrong). All of it stops when the system asks for less motion. */
+@keyframes swipe-in {
+  0% {
+    transform: scale(0.94) translateY(10px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes swipe-out-right {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(130%) rotate(18deg);
+  }
+}
+@keyframes swipe-out-left {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-130%) rotate(-18deg);
+  }
+}
+@layer components {
+  .swipe-top {
+    animation: swipe-in 180ms ease-out;
+    transition: transform 160ms ease-out;
+  }
+  .swipe-top:active {
+    transition: none;
+  }
+  .swipe-under {
+    transform: scale(0.94) translateY(10px);
+    opacity: 0.7;
+  }
+  .swipe-out-right {
+    pointer-events: none;
+    animation: swipe-out-right 280ms ease-in both;
+  }
+  .swipe-out-left {
+    pointer-events: none;
+    animation: swipe-out-left 280ms ease-in both;
+  }
+  .swipe-pop {
+    animation: dice-pop 360ms ease-out both;
+  }
+  .swipe-shake {
+    animation: dice-shake 360ms ease-in-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipe-top,
+  .swipe-out-right,
+  .swipe-out-left,
+  .swipe-pop,
+  .swipe-shake {
+    animation: none;
+    transition: none;
+  }
+  .swipe-out-right,
+  .swipe-out-left {
+    opacity: 0;
+  }
+}

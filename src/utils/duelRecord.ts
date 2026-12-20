@@ -17,7 +17,7 @@ const text = (value: unknown): string | null => (typeof value === 'string' && va
 
 const STATUSES: readonly DuelRecordItem['status'][] = ['open', 'ready', 'done', 'expired', 'invited'];
 const OUTCOMES: readonly NonNullable<DuelRecordItem['outcome']>[] = ['won', 'lost', 'draw'];
-const DUEL_GAMES: readonly DuelGame[] = ['word-builder', 'memory-match', 'word-dice'];
+const DUEL_GAMES: readonly DuelGame[] = ['word-builder', 'memory-match', 'word-dice', 'swipe-cards'];
 const TURNS: readonly NonNullable<DuelRecordItem['myTurn']>[] = ['ready', 'playing', 'done'];
 
 const parseItem = (raw: unknown): DuelRecordItem | null => {
@@ -77,7 +77,7 @@ export const duelItemState = (item: DuelRecordItem): DuelItemState => {
  * Each duel game's emoji, as on its card in `src/data/games.ts` (not imported from there: the registry loads the games,
  * and Word Builder shows the duel list, which would make a cycle).
  */
-export const DUEL_GAME_EMOJI: Readonly<Record<DuelGame, string>> = { 'word-builder': '🧩', 'memory-match': '🃏', 'word-dice': '🎲' };
+export const DUEL_GAME_EMOJI: Readonly<Record<DuelGame, string>> = { 'word-builder': '🧩', 'memory-match': '🃏', 'word-dice': '🎲', 'swipe-cards': '👆' };
 
 /** Where a duel of the record opens: its game's duel page. */
 export const duelRecordPath = (item: Pick<DuelRecordItem, 'id' | 'game'>): string =>
