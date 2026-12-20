@@ -1,3 +1,4 @@
+import { PlayFromAddress } from '../../components/PlayFromAddress';
 import { EndGameButton } from '../../components/EndGameButton';
 import { PictureIntro } from './components/PictureIntro';
 import { PictureResults } from './components/PictureResults';
@@ -13,6 +14,7 @@ export const PictureMatch = () => {
   return (
     <div ref={game.topRef} data-game="picture-match" className="flex scroll-mt-4 flex-col gap-6">
       <h1 className="text-3xl font-extrabold text-slate-100">Picture Match</h1>
+      <PlayFromAddress onStart={game.start} />
       {(game.phase === 'intro' || game.phase === 'loading') && (
         <PictureIntro
           settings={game.settings}

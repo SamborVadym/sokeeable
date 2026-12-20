@@ -318,6 +318,12 @@ describe('duels in Word Builder', () => {
     expect(await screen.findByRole('timer')).toHaveTextContent('3:00');
   });
 
+  it('starts a round by the player’s own settings when the address asks for a plain round (the league’s button)', async () => {
+    renderAt('/word-builder?play=round', null);
+    expect(await screen.findByRole('timer')).toHaveTextContent('3:00');
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/word-builder$/);
+  });
+
   it('shows both players side by side, with no rematch or refresh once the duel is over', async () => {
     signIn();
     const duel = {

@@ -3,15 +3,15 @@ import { useSearchParams } from 'react-router';
 import type { RoundRules } from '../types/round';
 import { LAUNCH_PARAMS, parseLaunch } from '../utils/launch';
 
-type Starters = { startDaily: () => void; startWith: (rules: RoundRules) => void; startDuel: () => void };
+type Starters = { start: () => void; startDaily: () => void; startWith: (rules: RoundRules) => void; startDuel: () => void };
 
 /**
  * Starts what the address asks for once the game is ready: today's daily word (`?play=daily`, the "Play today's
  * challenge" buttons) or one round by a leaderboard's rules (`?play=round&minutes=3&min=3`, its "Play" button; the
- * player's saved settings stay as they are), or a new duel (`?play=duel`, the "Start a new duel" button). The request is then dropped from the address, so going back or reloading
+ * player's saved settings stay as they are), a round by the player's settings (`?play=round`, the league's button), or a new duel (`?play=duel`, the "Start a new duel" button). The request is then dropped from the address, so going back or reloading
  * doesn't start it again.
  */
-export const useLaunch = (ready: boolean, { startDaily, startWith, startDuel }: Starters) => {
+export const useLaunch = (ready: boolean, { start, startDaily, startWith, startDuel }: Starters) => {
   const [params, setParams] = useSearchParams();
   const launch = parseLaunch(params);
   const wanted = launch !== null;
@@ -36,6 +36,7 @@ export const useLaunch = (ready: boolean, { startDaily, startWith, startDuel }: 
     );
     if (request.kind === 'daily') startDaily();
     else if (request.kind === 'duel') startDuel();
+    else if (request.kind === 'plain') start();
     else startWith(request.rules);
-  }, [wanted, ready, startDaily, startWith, startDuel, setParams]);
+  }, [wanted, ready, start, startDaily, startWith, startDuel, setParams]);
 };

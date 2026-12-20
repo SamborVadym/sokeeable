@@ -119,7 +119,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
   if (duelId) return <DuelLobby id={duelId} onPlay={game.startDuel} starting={game.starting} startFailed={game.startFailed} />;
   return (
     <>
-    <LaunchFromAddress ready={!game.starting} onStartDaily={game.startDaily} onStartWith={game.startWith} />
+    <LaunchFromAddress ready={!game.starting} onStart={game.start} onStartDaily={game.startDaily} onStartWith={game.startWith} />
     <StartScreen
       minutes={durationSeconds / 60}
       minLength={minLength}

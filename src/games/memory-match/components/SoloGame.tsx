@@ -1,3 +1,4 @@
+import { PlayFromAddress } from '../../../components/PlayFromAddress';
 import { useI18n } from '../hooks/useI18n';
 import { useMemoryMatch } from '../hooks/useMemoryMatch';
 import { MemoryBoard } from './MemoryBoard';
@@ -16,6 +17,7 @@ export const SoloGame = () => {
   if (phase === 'intro') {
     return (
       <div className="flex flex-col gap-8">
+        <PlayFromAddress onStart={game.start} />
         <MemoryIntro level={game.level} signedIn={game.signedIn} challenge={challenge} onStart={game.start} />
         <CardBackPicker backs={game.backs} />
       </div>

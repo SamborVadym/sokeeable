@@ -71,7 +71,7 @@ export const LeagueCard = ({ id }: Props) => {
         </>
       )}
 
-      <ButtonLink to="/word-builder" className="self-start">
+      <ButtonLink to="/word-builder?play=round" className="self-start">
         {t(buttonKey(league), { count: buttonCount(league) })}
       </ButtonLink>
       {league.result && <LeagueResultDialog result={league.result} onClose={closeResult} />}

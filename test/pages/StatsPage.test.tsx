@@ -103,7 +103,7 @@ describe('the Statistics page', () => {
     const typing = screen.getByRole('region', { name: 'Typing Speed Test: fastest speed' });
     expect(await within(typing).findByText('(you)')).toBeInTheDocument();
     expect(within(typing).getByText(/down 1 this week/)).toBeInTheDocument();
-    expect(within(typing).getByRole('link', { name: 'Keep your first place: play again' })).toHaveAttribute('href', '/typing-speed-test?seconds=60');
+    expect(within(typing).getByRole('link', { name: 'Keep your first place: play again' })).toHaveAttribute('href', '/typing-speed-test?seconds=60&play=round');
   });
 
   it('says when a signed-in player has no result, and when a board fails', async () => {
@@ -112,10 +112,10 @@ describe('the Statistics page', () => {
     expect(await screen.findAllByText('You have no result on this board yet.')).toHaveLength(7);
     const traps = screen.getByRole('region', { name: 'English Traps: longest streak without mistakes' });
     expect(within(traps).queryByRole('combobox')).not.toBeInTheDocument();
-    expect(within(traps).getByRole('link', { name: 'Play to get on the board' })).toHaveAttribute('href', '/english-traps');
+    expect(within(traps).getByRole('link', { name: 'Play to get on the board' })).toHaveAttribute('href', '/english-traps?play=round');
     const quiz = screen.getByRole('region', { name: 'Grammar Quiz: longest streak without mistakes' });
     expect(within(quiz).queryByRole('combobox')).not.toBeInTheDocument();
-    expect(within(quiz).getByRole('link', { name: 'Play to get on the board' })).toHaveAttribute('href', '/grammar-quiz');
+    expect(within(quiz).getByRole('link', { name: 'Play to get on the board' })).toHaveAttribute('href', '/grammar-quiz?play=round');
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not load the board.');
   });
 

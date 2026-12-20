@@ -58,7 +58,7 @@ describe('the league card', () => {
     expect(rows[8]).toHaveTextContent('Demotion zone');
     expect(rows[9]).toHaveTextContent('You');
     expect(rows[13]).toHaveClass('border-rose-400');
-    expect(within(card).getByRole('link', { name: 'Points to the promotion zone: 31. Play' })).toHaveAttribute('href', '/word-builder');
+    expect(within(card).getByRole('link', { name: 'Points to the promotion zone: 31. Play' })).toHaveAttribute('href', '/word-builder?play=round');
   });
 
   it('counts hours on the last day, and tells a player in the demotion zone what keeps them safe', async () => {

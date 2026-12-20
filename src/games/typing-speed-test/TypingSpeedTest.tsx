@@ -30,7 +30,7 @@ export const TypingSpeedTest = () => {
   return (
     <ErrorBoundary t={t}>
     <div data-game="typing-speed-test" className="mx-auto flex w-full max-w-4xl flex-col gap-8 py-2 text-slate-200">
-      <DurationFromAddress onChoose={test.chooseDurationOnce} />
+      <DurationFromAddress onChoose={test.chooseDurationOnce} onStart={test.start} />
       <header className="flex flex-col items-center gap-4">
         <h1 className="text-3xl font-bold text-amber-400">Typing Speed Test</h1>
         <SettingsBar
