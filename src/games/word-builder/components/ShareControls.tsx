@@ -16,7 +16,7 @@ export const ShareControls = ({ content }: Props) => {
         {t('share.button')}
       </Button>
       {share.sheetFirst && (
-        <Button variant="link" onClick={share.openMenu}>
+        <Button variant="link" size="lg" onClick={share.openMenu}>
           {t('share.other')}
         </Button>
       )}

@@ -1,5 +1,6 @@
 import { useDialog } from '../hooks/useDialog';
 import { useI18n } from '../hooks/useI18n';
+import type { ButtonSize } from '../types/button';
 import type { EndGame } from '../types/endGame';
 import { Button } from './Button';
 import { Dialog } from './Dialog';
@@ -7,6 +8,8 @@ import { Dialog } from './Dialog';
 type Props = EndGame & {
   /** What ending means in this game (the timer, whether the round counts, where the player goes). */
   text: string;
+  /** Small on its own; the size of the buttons beside it when it sits in a row with them (they must be level). */
+  size?: ButtonSize;
 };
 
 type QuestionProps = { text: string; onConfirm: () => void; onCancel: () => void };
@@ -32,11 +35,11 @@ const EndGameQuestion = ({ text, onConfirm, onCancel }: QuestionProps) => {
 };
 
 /** Every game's "End game" button (Vadym: any game can be stopped at any moment), and its "Are you sure?" question. */
-export const EndGameButton = ({ confirming, onAsk, onConfirm, onCancel, text }: Props) => {
+export const EndGameButton = ({ confirming, onAsk, onConfirm, onCancel, text, size = 'sm' }: Props) => {
   const { t } = useI18n();
   return (
     <>
-      <Button type="button" variant="secondary" size="sm" onClick={onAsk}>
+      <Button type="button" variant="secondary" size={size} onClick={onAsk}>
         {t('endGame.button')}
       </Button>
       {confirming && <EndGameQuestion text={text} onConfirm={onConfirm} onCancel={onCancel} />}

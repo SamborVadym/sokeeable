@@ -30,7 +30,7 @@ export const Controls = ({ isTouch, onRestart, onNewText, end }: ControlsProps) 
       >
         {t('controls.newText')}
       </Button>
-      {end && <EndGameButton {...end} text={t('end.text')} />}
+      {end && <EndGameButton {...end} text={t('end.text')} size="md" />}
       {!isTouch && <p className="self-center text-xs text-slate-500">{t('controls.tipEsc')}</p>}
     </div>
   );

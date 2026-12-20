@@ -30,6 +30,9 @@ describe('TypingSpeedTest', () => {
     render(<TypingSpeedTest />);
     expect(screen.queryByRole('button', { name: 'End game' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Start typing' }));
+    // Level with Restart and New text beside it.
+    expect(screen.getByRole('button', { name: 'End game' })).toHaveClass('h-11');
+    expect(screen.getByRole('button', { name: /Restart/ })).toHaveClass('h-11');
     fireEvent.click(screen.getByRole('button', { name: 'End game' }));
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('doesn’t count');
     fireEvent.click(screen.getByRole('button', { name: 'No, keep playing' }));

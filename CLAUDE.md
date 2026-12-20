@@ -10,6 +10,7 @@ This file holds only what you can't learn from the code. Read `package.json` and
 - Components only render. State, effects and event handlers go into custom hooks in `src/hooks/`; pure logic goes into `src/utils/`; types into `src/types/`.
 - Tests use Jest (with `@swc/jest`), not Vitest. They live in the top-level `test/` folder, mirroring `src/`, never next to the code. Coverage must stay at 95% or more.
 - Shared UI (Vadym: the platform must look like one product): buttons are `Button`/`ButtonLink` (variant + size props; one height per size), fields `TextInput`/`Select`, filters `Chip`, errors `Alert`, boxes `cardClass(tone)`, modals `Dialog` + `useDialog`. Don't write a new button, field, card or modal style at a call site; add a variant or tone to the shared piece instead.
+- **Same height side by side (Vadym, firm rule):** buttons, links that look like buttons and fields in one row must be the same height. Give every button in a row the same `size` (`sm` 36px, `md` 44px, `lg` 56px; `TextInput`/`Select` are 44px like `md`), including shared ones (`HomeButton size`, `EndGameButton size`, `ChallengeButton`). Never put a `lg` next to a `md`.
 - Browser storage: `sessionStorage` only, never `localStorage` (oxlint blocks it).
 - Don't add a dependency without saying why. Never commit secrets.
 
