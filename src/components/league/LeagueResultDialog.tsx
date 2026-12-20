@@ -4,6 +4,7 @@ import type { LeagueResult } from '../../types/league';
 import { medalOf, nextTier, TIER_KEYS } from '../../utils/league';
 import { Button } from '../Button';
 import { Dialog } from '../Dialog';
+import { LeagueIcon } from './LeagueIcon';
 import { TierBadge } from './TierBadge';
 
 type Props = { result: LeagueResult; onClose: () => void };
@@ -27,11 +28,14 @@ export const LeagueResultDialog = ({ result, onClose }: Props) => {
       testId="league-result"
     >
       <div className="flex flex-col items-center gap-3 text-center">
-        {medal && (
-          <span aria-hidden="true" className="text-5xl">
-            {medal}
-          </span>
-        )}
+        <span className="relative">
+          <LeagueIcon tier={tier} className="size-20" />
+          {medal && (
+            <span aria-hidden="true" className="absolute -right-3 -bottom-1 text-3xl">
+              {medal}
+            </span>
+          )}
+        </span>
         <TierBadge tier={tier} />
         <p id="league-result-text" className="text-slate-300">
           {t('leagueResult.text', { place: result.place, size: result.size, tier: t(TIER_KEYS[result.tier]), points: result.points })}

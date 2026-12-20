@@ -128,7 +128,7 @@ describe('the profile’s league history', () => {
     const { unmount } = renderWith(LEAGUE, <LeagueSection />);
     const section = await screen.findByRole('region', { name: 'Weekly leagues' });
     const weeks = within(section).getAllByRole('listitem');
-    expect(within(section).getByText(/Highest league:/)).toHaveTextContent('Highest league: 🛡Silver· Top 3 finishes in these weeks: 1');
+    expect(within(section).getByText(/Highest league:/)).toHaveTextContent('Highest league: Silver· Top 3 finishes in these weeks: 1');
     expect(weeks[0]).toHaveTextContent(/Bronze.*🥈 #2, 900 points.*Moved up/);
     expect(weeks[1]).toHaveTextContent(/Stayed/);
     expect(weeks[1]).not.toHaveTextContent(/🥇|🥈|🥉/);
