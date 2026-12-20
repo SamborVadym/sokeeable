@@ -1,4 +1,4 @@
-import type { DataExport, DataReport, DiceTotals, MemoryTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals } from '../types/accountData';
+import type { DataExport, DataReport, DiceTotals, MemoryTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals } from '../types/accountData';
 import type { Language } from '../types/i18n';
 import { personalRecords } from './activity';
 import { parseLanguage } from './i18n';
@@ -65,6 +65,13 @@ const diceTotals = (rows: readonly unknown[]): DiceTotals => {
   return { rounds: all.length, best: scores.length > 0 ? Math.max(...scores) : 0, words };
 };
 
+const swipeTotals = (rows: readonly unknown[]): SwipeTotals => {
+  const all = records(rows);
+  const counted = all.filter((row) => row['duel'] !== true && row['ended'] !== true && row['paced'] !== false).map((row) => count(row['correct']));
+  const correct = all.reduce((total, row) => total + count(row['correct']), 0);
+  return { rounds: all.length, best: counted.length > 0 ? Math.max(...counted) : 0, correct };
+};
+
 /** The readable summary of everything the account holds, for the PDF report. */
 export const buildReport = (data: DataExport): DataReport => {
   const rounds = data.wordBuilderRounds.map(fromRoundRow).filter(present);
@@ -84,6 +91,7 @@ export const buildReport = (data: DataExport): DataReport => {
     memory: memoryTotals(data.memoryRuns),
     pictures: pictureTotals(data.pictureRuns),
     dice: diceTotals(data.diceRuns),
+    swipe: swipeTotals(data.swipeRuns),
     recentTests: newestFirst(tests).slice(0, RECENT_LIMIT),
     recentRounds: newestFirst(rounds).slice(0, RECENT_LIMIT),
     leagueWeeks: data.leagueResults

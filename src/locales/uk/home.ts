@@ -40,6 +40,9 @@ export const home = {
   'game.word-dice.title': 'Word Dice',
   'game.word-dice.description':
     'Кинь 16 кубиків з літерами й склади якомога більше англійських слів за 3 хвилини. Довші слова дають більше балів. Грай сам або виклич друга на ті самі кубики.',
+  'game.swipe-cards.title': 'Swipe Cards',
+  'game.swipe-cards.description':
+    'Чи підходить визначення до слова? Свайпай вправо чи вліво якомога більше карток за 60 секунд. Помилка коштує 3 секунди. Грай сам або виклич друга на ті самі картки.',
   'homeStats.title': 'Sokeeable у цифрах',
   'homeStats.more': 'Уся статистика й рейтинги →',
   'daily.streak': 'Днів поспіль: {count}',

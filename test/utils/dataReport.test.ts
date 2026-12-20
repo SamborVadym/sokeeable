@@ -22,6 +22,8 @@ const EMPTY: DataExport = {
   pictureRuns: [],
   diceRuns: [],
   diceDuels: [],
+  swipeRuns: [],
+  swipeDuels: [],
 };
 
 const test = (index: number, accuracy = 95) => ({
@@ -80,6 +82,7 @@ describe('the data report', () => {
     expect(report.memory).toEqual({ boards: 0, fastestMs: null });
     expect(report.pictures).toEqual({ rounds: 0, perfect: 0 });
     expect(report.dice).toEqual({ rounds: 0, best: 0, words: 0 });
+    expect(report.swipe).toEqual({ rounds: 0, best: 0, correct: 0 });
     expect(report.recentTests).toEqual([]);
     expect(report.leagueWeeks).toEqual([]);
     expect(report.savedWords).toEqual([]);
@@ -128,6 +131,13 @@ describe('the data report', () => {
         { score: 'x', found: null },
         'junk',
       ],
+      swipeRuns: [
+        { correct: 21, wrong: 2, duel: false, ended: false, paced: true },
+        { correct: 40, wrong: 0, duel: true, ended: false, paced: true },
+        { correct: 30, wrong: 0, duel: false, ended: false, paced: false },
+        { correct: 5, wrong: 1, duel: false, ended: true, paced: true },
+        'junk',
+      ],
     });
     expect(report.records.tests).toBe(RECENT_LIMIT + 5);
     expect(report.records.wordsFound).toBe(3);
@@ -149,6 +159,8 @@ describe('the data report', () => {
     expect(report.pictures).toEqual({ rounds: 2, perfect: 1 });
     // Duel turns and ended rounds are played rounds and their words count, but not toward the best score.
     expect(report.dice).toEqual({ rounds: 4, best: 14, words: 6 });
+    // Duel turns, rounds too fast to count and ended rounds are rounds played, but not toward the best.
+    expect(report.swipe).toEqual({ rounds: 4, best: 21, correct: 96 });
   });
 
   it('names the file after the day', () => {

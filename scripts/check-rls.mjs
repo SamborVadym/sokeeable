@@ -12,7 +12,7 @@
 import { createMigratedDb } from './lib/migrated-db.mjs';
 
 /** RLS on, no policy on purpose: only SECURITY DEFINER functions or the service role touch them. */
-const SERVICE_ONLY_TABLES = new Set(['round_answers', 'grammar_seen', 'daily_words', 'platform_stats', 'nickname_holds', 'player_lookups', 'sentences', 'picture_words', 'dice_words']);
+const SERVICE_ONLY_TABLES = new Set(['round_answers', 'grammar_seen', 'daily_words', 'platform_stats', 'nickname_holds', 'player_lookups', 'sentences', 'picture_words', 'dice_words', 'swipe_cards']);
 /** Functions signed-out visitors may call (public boards and totals, by design). */
 const ANON_FUNCTIONS = new Set([
   'leaderboard',
@@ -51,6 +51,12 @@ const ANON_FUNCTIONS = new Set([
   'finish_dice_run',
   'end_dice_run',
   'get_dice_duel',
+  // Swipe Cards: signed-out rounds (every answer is checked on the server), and a shared swipe duel link.
+  'start_swipe_run',
+  'answer_swipe_card',
+  'finish_swipe_run',
+  'end_swipe_run',
+  'get_swipe_duel',
   // Pure date helpers: nothing to leak.
   'kyiv_today',
   'kyiv_week',

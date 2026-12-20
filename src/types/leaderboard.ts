@@ -1,5 +1,5 @@
 /** The games that have leaderboards (the ids the database's `leaderboard` function takes). */
-export type BoardGame = 'word-builder' | 'typing-test' | 'english-traps' | 'grammar-quiz' | 'sentence-builder' | 'memory-match' | 'word-dice';
+export type BoardGame = 'word-builder' | 'typing-test' | 'english-traps' | 'grammar-quiz' | 'sentence-builder' | 'memory-match' | 'word-dice' | 'swipe-cards';
 
 /** Today (since midnight in Kyiv), the last 7 days, or all time. */
 export type BoardPeriod = 'today' | 'week' | 'all';

@@ -1,0 +1,262 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import { SwipeCards } from '../../../src/games/swipe-cards/SwipeCards';
+import { LanguageContext } from '../../../src/hooks/useI18n';
+import { SupabaseContext } from '../../../src/hooks/useSupabase';
+import { useAppStore } from '../../../src/store/appStore';
+
+const ID = '0f8b2c3d-1234-4abc-9def-0123456789ab';
+const APPLE = 'A round fruit with red or green skin that grows on trees.';
+const CARDS = [
+  { word: 'apple', definition: APPLE },
+  { word: 'horse', definition: APPLE },
+  { word: 'honey', definition: APPLE },
+];
+const olena = { name: 'Olena', avatar: null };
+const petro = { name: 'Petro', avatar: null };
+const ready = { turn: 'ready' };
+const done = (score: number, wrong: number) => ({ turn: 'done', score, wrong });
+
+type Handlers = Record<string, (args: Record<string, unknown>) => unknown>;
+
+/** A server with one duel; only the first card (apple with its own definition) is true. */
+const server = (duel: () => unknown, overrides: Handlers = {}) => {
+  const answers: boolean[] = [];
+  const handlers: Handlers = {
+    get_swipe_duel: () => duel(),
+    join_swipe_duel: () => duel(),
+    start_swipe_duel_turn: () => ({ run: 'turn-1', cards: CARDS, answered: 0, correct: 0, wrong: 0, ms_left: 60_000 }),
+    answer_swipe_card: ({ p_yes }) => {
+      answers.push(p_yes as boolean);
+      return { ok: true, right: p_yes === (answers.length === 1), correct: answers.length, wrong: 0, ms_left: 50_000 };
+    },
+    finish_swipe_run: () => ({ correct: answers.length, wrong: 0, mistakes: [], counted: false, best: null }),
+    end_swipe_run: () => null,
+    ...overrides,
+  };
+  const rpc = jest.fn(async (name: string, args: Record<string, unknown> = {}) => {
+    const data = handlers[name]?.(args);
+    return data === undefined ? { data: null, error: { message: 'no' } } : { data, error: null };
+  });
+  return { client: { rpc } as unknown as SupabaseClient, rpc };
+};
+
+const renderDuel = async (client: SupabaseClient | null) => {
+  render(
+    <LanguageContext value="en">
+      <SupabaseContext value={client}>
+        <MemoryRouter initialEntries={[`/swipe-cards?duel=${ID}`]}>
+          <Routes>
+            <Route path="/swipe-cards" element={<SwipeCards />} />
+            <Route path="/" element={<p>Home page</p>} />
+          </Routes>
+        </MemoryRouter>
+      </SupabaseContext>
+    </LanguageContext>,
+  );
+  await act(async () => {});
+};
+
+const as = (status: 'signedIn' | 'signedOut') => {
+  useAppStore.setState({ auth: { status, account: status === 'signedIn' ? { id: 'u1', email: 'a@b.c' } : null } } as never);
+};
+
+const click = async (name: string) => {
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name }));
+  });
+};
+
+const press = async (key: string) => {
+  await act(async () => {
+    fireEvent.keyDown(window, { key });
+  });
+};
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
+describe('a swipe duel', () => {
+  it('lets its creator send the link, play the turn on the shared deck, then wait for the other player', async () => {
+    jest.useFakeTimers();
+    as('signedIn');
+    let mine: unknown = ready;
+    const { client, rpc } = server(() => ({ id: ID, status: 'open', me: 'creator', creator: olena, opponent: null, mine, theirs: { turn: 'none' } }));
+    const writeText = jest.fn(async () => undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    await renderDuel(client);
+
+    expect(screen.getByText('Waiting for a friend')).toBeInTheDocument();
+    expect(screen.getByTestId('duel-link')).toHaveTextContent(`?duel=${ID}`);
+    await click('Copy link');
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining(`?duel=${ID}`));
+    expect(screen.getByText('Link copied.')).toBeInTheDocument();
+
+    await click('Play your turn');
+    expect(rpc).toHaveBeenCalledWith('start_swipe_duel_turn', { p_duel: ID });
+    await press('ArrowRight');
+    expect(rpc).toHaveBeenCalledWith('answer_swipe_card', { p_run: 'turn-1', p_index: 0, p_yes: true });
+    mine = done(1, 0);
+    await act(async () => {
+      jest.advanceTimersByTime(61_000);
+    });
+    await act(async () => {});
+    expect(screen.getByTestId('duel-waiting')).toBeInTheDocument();
+    expect(screen.getByText('1 right · 0 wrong')).toBeInTheDocument();
+    expect(screen.getByText('No mistakes. Well done!')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
+  });
+
+  it('ends a turn after asking: the server closes it, and the player goes home', async () => {
+    as('signedIn');
+    const { client, rpc } = server(() => ({ id: ID, status: 'open', me: 'creator', creator: olena, opponent: null, mine: ready, theirs: { turn: 'none' } }));
+    await renderDuel(client);
+    await click('Play your turn');
+    await click('End game');
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('Your turn ends now');
+    await click('Yes, end it');
+    expect(rpc).toHaveBeenCalledWith('end_swipe_run', { p_run: 'turn-1' });
+    expect(screen.getByText('Home page')).toBeInTheDocument();
+  });
+
+  it('says when copying the link fails', async () => {
+    as('signedIn');
+    const { client } = server(() => ({ id: ID, status: 'open', me: 'creator', creator: olena, opponent: null, mine: ready, theirs: { turn: 'none' } }));
+    Object.assign(navigator, { clipboard: { writeText: jest.fn(async () => Promise.reject(new Error('denied'))) } });
+    await renderDuel(client);
+    await click('Copy link');
+    expect(screen.getByText(/Couldn’t copy/)).toBeInTheDocument();
+  });
+
+  it('joins a friend who opens the link signed in, and shows the winner once both have played', async () => {
+    as('signedIn');
+    const { client, rpc } = server(() => ({ id: ID, status: 'open', me: null, creator: olena, opponent: null }), {
+      join_swipe_duel: () => ({ id: ID, status: 'done', me: 'opponent', creator: olena, opponent: petro, mine: done(12, 7), theirs: done(9, 6), winner: 'me' }),
+    });
+    await renderDuel(client);
+    expect(rpc).toHaveBeenCalledWith('join_swipe_duel', { p_duel: ID });
+    expect(screen.getByTestId('duel-winner')).toHaveTextContent('You won!');
+    expect(screen.getByText('Petro')).toBeInTheDocument();
+    expect(screen.getByText('9 right · 6 wrong')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/swipe-cards');
+  });
+
+  it('picks up a turn where it was left', async () => {
+    as('signedIn');
+    const { client } = server(() => ({ id: ID, status: 'ready', me: 'opponent', creator: olena, opponent: petro, mine: { turn: 'playing' }, theirs: done(3, 2) }), {
+      start_swipe_duel_turn: () => ({ run: 'turn-1', cards: CARDS, answered: 2, correct: 1, wrong: 1, ms_left: 30_000 }),
+    });
+    await renderDuel(client);
+    expect(screen.getByText('Playing now')).toBeInTheDocument();
+    await click('Continue your turn');
+    expect(screen.getByTestId('swipe-time')).toHaveTextContent('0:30');
+    expect(screen.getByRole('group', { name: 'Card 3' })).toHaveTextContent('honey');
+    expect(screen.getByTestId('swipe-right')).toHaveTextContent('1');
+    expect(screen.getByTestId('swipe-wrong')).toHaveTextContent('1');
+  });
+
+  it('says when a turn can’t start', async () => {
+    as('signedIn');
+    const { client } = server(() => ({ id: ID, status: 'ready', me: 'creator', creator: olena, opponent: petro, mine: ready, theirs: ready }), {
+      start_swipe_duel_turn: () => undefined,
+    });
+    await renderDuel(client);
+    await click('Play your turn');
+    expect(screen.getByRole('alert')).toHaveTextContent('Your turn couldn’t start');
+  });
+
+  it('asks a signed-out visitor to sign in', async () => {
+    as('signedOut');
+    const { client } = server(() => ({ id: ID, status: 'open', me: null, creator: olena, opponent: null }));
+    await renderDuel(client);
+    await click('Sign in');
+    expect(useAppStore.getState().dialog).toBe('signIn');
+  });
+
+  it('lets a visitor play as a guest, shows guests as guests, and offers an account after the turn', async () => {
+    jest.useFakeTimers();
+    as('signedOut');
+    let joined = false;
+    let mine: unknown = ready;
+    const ira = { name: 'Ira', avatar: null, guest: true };
+    const { client, rpc } = server(
+      () => (joined ? { id: ID, status: 'ready', me: 'opponent', creator: olena, opponent: ira, mine, theirs: ready } : { id: ID, status: 'open', me: null, creator: olena, opponent: null }),
+      {
+        set_guest_name: () => ira,
+        join_swipe_duel: () => {
+          joined = true;
+          return { id: ID, status: 'ready', me: 'opponent', creator: olena, opponent: ira, mine, theirs: ready };
+        },
+      },
+    );
+    const signInAnonymously = jest.fn(async () => {
+      act(() => useAppStore.getState().setAuth('guest', { id: 'g1', email: '' }));
+      return { data: {}, error: null };
+    });
+    Object.assign(client, { auth: { signInAnonymously } });
+    await renderDuel(client);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Your name' }), { target: { value: 'Ira' } });
+    await click('Play as a guest');
+    await act(async () => {});
+    expect(rpc).toHaveBeenCalledWith('set_guest_name', { p_name: 'Ira' });
+    expect(rpc).toHaveBeenCalledWith('join_swipe_duel', { p_duel: ID });
+    expect(screen.getByText('Ira (guest)')).toBeInTheDocument();
+    expect(screen.queryByText('Create an account')).not.toBeInTheDocument();
+
+    await click('Play your turn');
+    mine = done(0, 0);
+    await act(async () => {
+      jest.advanceTimersByTime(61_000);
+    });
+    await act(async () => {});
+    expect(screen.getByText(/Want to keep your results/)).toBeInTheDocument();
+    await click('Create an account');
+    expect(useAppStore.getState().dialog).toBe('signIn');
+  });
+
+  it('shows a visitor the result of a played duel, with a deleted player', async () => {
+    as('signedOut');
+    const { client } = server(() => ({
+      id: ID,
+      status: 'done',
+      me: null,
+      creator: { name: null, avatar: null, deleted: true },
+      opponent: petro,
+      sides: [done(4, 3), done(8, 5)],
+      winner: 'opponent',
+    }));
+    await renderDuel(client);
+    expect(screen.getByTestId('duel-winner')).toHaveTextContent('The second player won.');
+    expect(screen.getByText('Deleted player')).toBeInTheDocument();
+    expect(screen.getByText('8 right · 5 wrong')).toBeInTheDocument();
+  });
+
+  it('tells a third player the duel is full', async () => {
+    as('signedIn');
+    const { client } = server(() => ({ id: ID, status: 'ready', me: null, creator: olena, opponent: { avatar: null } }));
+    await renderDuel(client);
+    expect(screen.getByText('This duel already has two players.')).toBeInTheDocument();
+    expect(screen.getByText('Player')).toBeInTheDocument();
+  });
+
+  it('says when it expired', async () => {
+    as('signedIn');
+    const { client } = server(() => ({ id: ID, status: 'expired', me: 'creator', creator: olena, opponent: null, mine: ready, theirs: { turn: 'none' } }));
+    await renderDuel(client);
+    expect(screen.getByText('This duel has expired.')).toBeInTheDocument();
+    expect(screen.getAllByText('Not played yet')).toHaveLength(1);
+  });
+
+  it('says when there is no such duel, or no server', async () => {
+    as('signedIn');
+    await renderDuel(server(() => null).client);
+    expect(screen.getByText('This duel doesn’t exist.')).toBeInTheDocument();
+  });
+
+  it('has nothing to show without a server', async () => {
+    await renderDuel(null);
+    expect(screen.getByText('This duel doesn’t exist.')).toBeInTheDocument();
+  });
+});

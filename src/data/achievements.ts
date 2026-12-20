@@ -32,6 +32,9 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   { id: 'diceRounds', group: 'word-dice', emoji: '🎲', metric: 'diceRounds', levels: [10, 50, 150, 400, 1000] },
   { id: 'diceScore', group: 'word-dice', emoji: '🏆', metric: 'diceBest', levels: [25, 40, 60, 80, 100] },
   { id: 'diceLong', group: 'word-dice', emoji: '🐍', metric: 'diceLong', levels: [5, 6, 7] },
+  { id: 'swipeRounds', group: 'swipe-cards', emoji: '👆', metric: 'swipeRounds', levels: [10, 50, 150, 400, 1000] },
+  { id: 'swipeScore', group: 'swipe-cards', emoji: '⚡', metric: 'swipeBest', levels: [15, 25, 35, 45, 55] },
+  { id: 'swipeClean', group: 'swipe-cards', emoji: '🎯', metric: 'swipeClean', levels: [1, 10, 50, 150] },
 ];
 
 /** Every badge level there is: earning them all unlocks the gold frame. */

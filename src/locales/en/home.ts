@@ -38,6 +38,9 @@ export const home = {
   'game.word-dice.title': 'Word Dice',
   'game.word-dice.description':
     'Roll 16 letter dice and make as many English words as you can in 3 minutes. Longer words score more. Play solo or challenge a friend to the same dice.',
+  'game.swipe-cards.title': 'Swipe Cards',
+  'game.swipe-cards.description':
+    'Does the definition match the word? Swipe right or left, as many cards as you can in 60 seconds. A wrong answer costs 3 seconds. Play solo or challenge a friend to the same cards.',
   'homeStats.title': 'Sokeeable in numbers',
   'homeStats.more': 'All statistics and leaderboards →',
   'daily.streak': 'Days in a row: {count}',

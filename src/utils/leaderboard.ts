@@ -15,6 +15,8 @@ export const BOARD_GAMES: Readonly<Record<BoardGame, { path: string; a: readonly
   'memory-match': { path: '/memory-match', a: [0], b: [0] },
   // One board: the best score of a round.
   'word-dice': { path: '/word-dice', a: [0], b: [0] },
+  // One board: the most right answers in a round.
+  'swipe-cards': { path: '/swipe-cards', a: [0], b: [0] },
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
