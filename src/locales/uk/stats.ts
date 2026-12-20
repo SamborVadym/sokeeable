@@ -61,7 +61,7 @@ export const stats = {
   'league.points': 'Твої бали цього тижня: {count}',
   'league.daysLeft': 'Днів до кінця: {count}',
   'league.hoursLeft': 'Годин до кінця: {count}',
-  'league.join': 'Зіграй будь-яку гру цього тижня, щоб потрапити в лігу до 30 гравців. Кожне знайдене слово, тест друку, правильна відповідь у Traps чи Grammar Quiz речення, складене з першої спроби, і пройдене поле в Memory Match дають бали, до 300 на день.',
+  'league.join': 'Зіграй будь-яку гру цього тижня, щоб потрапити в лігу до 30 гравців. Кожне знайдене слово (у Word Builder чи Word Dice), тест друку, правильна відповідь у Traps чи Grammar Quiz, речення, складене з першої спроби, пройдене поле в Memory Match і зірка в Picture Match дають бали, до 300 на день.',
   'league.hidden': 'Ти прихований у рейтингах, тому не в лізі. Увімкни рейтинги в профілі, щоб приєднатися.',
   'league.rules': 'У понеділок перші {up} перейдуть у вищу лігу, останні {down} опустяться.',
   'league.rulesNoDown': 'У понеділок перші {up} перейдуть у вищу лігу. З Бронзи ніхто не опускається.',
@@ -90,7 +90,6 @@ export const stats = {
   'dailyBoard.play': 'Зіграти виклик дня',
   'platform.players': 'Гравців',
   'platform.activeToday': 'Грали за останню добу',
-  'platform.rounds': 'Раундів Word Builder',
-  'platform.tests': 'Тестів друку',
+  'platform.games': 'Зіграно ігор',
   'platform.wordsFound': 'Знайдено слів',
 } as const satisfies Record<keyof typeof english, string>;

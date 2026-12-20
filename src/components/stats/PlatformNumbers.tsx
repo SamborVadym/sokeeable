@@ -8,8 +8,7 @@ type Props = { summary: PlatformSummary };
 const NUMBERS: ReadonlyArray<{ key: keyof PlatformSummary; label: MessageKey }> = [
   { key: 'players', label: 'platform.players' },
   { key: 'activeToday', label: 'platform.activeToday' },
-  { key: 'rounds', label: 'platform.rounds' },
-  { key: 'tests', label: 'platform.tests' },
+  { key: 'games', label: 'platform.games' },
   { key: 'wordsFound', label: 'platform.wordsFound' },
 ];
 
@@ -17,7 +16,7 @@ const NUMBERS: ReadonlyArray<{ key: keyof PlatformSummary; label: MessageKey }> 
 export const PlatformNumbers = ({ summary }: Props) => {
   const { t, language } = useI18n();
   return (
-    <dl className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+    <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {NUMBERS.map(({ key, label }) => (
         <div key={key} className={`${cardClass('soft')} flex flex-col-reverse justify-end gap-1`}>
           <dt className="text-sm leading-snug text-slate-400">{t(label)}</dt>

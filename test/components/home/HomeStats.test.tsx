@@ -5,12 +5,13 @@ import { MemoryRouter } from 'react-router';
 import { App } from '../../../src/App';
 import { DailyGoal } from '../../../src/components/home/DailyGoal';
 import { StatsSection } from '../../../src/components/profile/StatsSection';
+import { SupabaseContext } from '../../../src/hooks/useSupabase';
 import { useAppStore } from '../../../src/store/appStore';
 import { toRoundRow, toTestRow } from '../../../src/utils/resultRows';
 import { fakeSupabase } from '../../mocks/fakeSupabase';
 import { ROUND, TEST } from '../../mocks/results';
 
-const SUMMARY = { players: 1234, rounds: 50, tests: 20, words_found: 900, active_today: 7 };
+const SUMMARY = { players: 1234, rounds: 50, tests: 20, games: 310, words_found: 900, active_today: 7 };
 const today = (hour: number) => {
   const date = new Date();
   date.setHours(hour, 0, 0, 0);
@@ -44,6 +45,8 @@ describe('statistics on the home page', () => {
     const block = await screen.findByRole('region', { name: 'Sokeeable in numbers' });
     expect(within(block).getByText('Players')).toBeInTheDocument();
     expect(within(block).getByText('1,234')).toBeInTheDocument();
+    expect(within(block).getByText('Games played')).toBeInTheDocument();
+    expect(within(block).getByText('310')).toBeInTheDocument();
     expect(within(block).queryByText(/Days in a row/)).not.toBeInTheDocument();
     await userEvent.click(within(block).getByRole('link', { name: 'All statistics and leaderboards →' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Statistics' })).toBeInTheDocument();
@@ -91,5 +94,38 @@ describe('the daily goal and empty records', () => {
     expect(screen.getByText('Play a game to set your first record.')).toBeInTheDocument();
     expect(screen.queryByText('Latest')).not.toBeInTheDocument();
     expect(screen.getByText('Finish two typing tests to see how your speed changes.')).toBeInTheDocument();
+  });
+});
+
+describe('every game in the profile’s statistics', () => {
+  it('counts each game played and shows the Memory Match and Word Dice records', async () => {
+    const totals = {
+      rounds: 1,
+      tests: 2,
+      words_found: 12,
+      best_words: [],
+      best_wpm: [],
+      games: { 'word-builder': 1, 'typing-speed-test': 2, 'memory-match': 3, 'picture-match': 4, 'word-dice': 5 },
+      memory_fastest_ms: 41_250,
+      dice_best: 37,
+    };
+    const rpc = jest.fn(async (name: string) => ({ data: name === 'my_totals' ? totals : [], error: null }));
+    useAppStore.getState().setAuth('signedIn', { id: 'u1', email: 'olena@example.com' });
+    useAppStore.getState().setRounds([]);
+    useAppStore.getState().setTests([]);
+    render(
+      <SupabaseContext value={{ rpc } as unknown as SupabaseClient}>
+        <StatsSection />
+      </SupabaseContext>,
+    );
+    const byGame = await screen.findByRole('heading', { name: 'Games played, by game' });
+    expect(screen.getByText('Memory Match: fastest board, 41.2 s')).toBeInTheDocument();
+    expect(screen.getByText('Word Dice: best round, 37 points')).toBeInTheDocument();
+    expect(byGame).toBeInTheDocument();
+    expect(screen.getByText('Picture Match')).toBeInTheDocument();
+    // 15 games in all, of 5 different ones.
+    expect(screen.getByText('15')).toBeInTheDocument();
+    expect(screen.getByText('Different games')).toBeInTheDocument();
+    useAppStore.getState().setAuth('signedOut', null);
   });
 });

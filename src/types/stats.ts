@@ -1,5 +1,7 @@
+import type { GameId } from './game';
+
 /** The platform's totals (refreshed every 10 minutes in the database). */
-export type PlatformSummary = { players: number; rounds: number; tests: number; wordsFound: number; activeToday: number };
+export type PlatformSummary = { players: number; games: number; wordsFound: number; activeToday: number };
 
 /** One day of the activity chart: how many results were played that day, and whether it is still to come this week. */
 export type ActivityDay = { day: string; count: number; future: boolean };
@@ -32,4 +34,10 @@ export type PersonalRecords = {
   bestWords: ReadonlyArray<{ minutes: number; words: number }>;
   /** Fastest test, per test length (seconds), longest first. */
   bestWpm: ReadonlyArray<{ seconds: number; wpm: number }>;
+  /** Finished results of each game played at least once, in the home page's order. */
+  games: ReadonlyArray<{ game: GameId; count: number }>;
+  /** The fastest Memory Match board at a person's pace, in milliseconds; null if none. */
+  memoryFastestMs: number | null;
+  /** The best Word Dice round; null if none. */
+  diceBest: number | null;
 };
