@@ -3,9 +3,13 @@
 -- case: a new account takes the nickname, names, level, language, daily goal and leaderboard choice from sign-up
 insert into auth.users (id, raw_user_meta_data) values
   ('11111111-1111-1111-1111-111111111111',
-   '{"role":"teacher","nickname":" Olena_K ","first_name":"  Olena   Maria ","last_name":"Kovalenko-Shevchenko","english_level":"intermediate","ui_language":"en","daily_goal":5,"show_on_leaderboards":false}');
+   '{"role":"teacher","nickname":" Olena_K ","first_name":"  Olena   Maria ","last_name":"Kovalenko-Shevchenko","english_level":"intermediate","ui_language":"en","daily_goal":15,"show_on_leaderboards":false}');
 select nickname = 'Olena_K' and first_name = 'Olena Maria' and last_name = 'Kovalenko-Shevchenko' and english_level = 'intermediate'
-  and ui_language = 'en' and preferences = '{"dailyGoal":5}'::jsonb and role = 'teacher' and not show_on_leaderboards as ok
+  and ui_language = 'en' and preferences = '{"dailyGoal":15}'::jsonb and role = 'teacher' and not show_on_leaderboards as ok
+from public.profiles
+-- case: a daily goal from before 5, 10 and 15 is left out
+insert into auth.users (id, raw_user_meta_data) values ('11111111-1111-1111-1111-111111111111', '{"daily_goal":3}');
+select preferences = '{}'::jsonb as ok
 from public.profiles
 -- case: values that are not allowed are left out, and the account is still made
 insert into auth.users (id, raw_user_meta_data) values
