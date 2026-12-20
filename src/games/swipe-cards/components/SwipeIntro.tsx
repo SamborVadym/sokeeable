@@ -22,7 +22,7 @@ export const SwipeIntro = ({ signedIn, challenge, onStart }: Props) => {
       </ul>
       <p className="max-w-xl text-sm text-slate-400">{signedIn ? t('intro.counts') : t('intro.signIn')}</p>
       <div className="flex flex-wrap gap-3">
-        <Button type="button" size="lg" onClick={onStart}>
+        <Button type="button" onClick={onStart}>
           {t('intro.start')}
         </Button>
         <ChallengeButton challenge={challenge} />

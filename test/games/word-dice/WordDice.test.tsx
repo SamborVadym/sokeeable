@@ -284,3 +284,11 @@ describe('Word Dice on the server', () => {
     expect(screen.getByTestId('dice-tray')).toHaveTextContent('ear');
   });
 });
+
+describe('Play from a board', () => {
+  it('skips the start page and rolls a round at once', async () => {
+    renderGame(null, '/word-dice?play=round');
+    expect(await screen.findByTestId('dice-0')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Roll the dice' })).not.toBeInTheDocument();
+  });
+});

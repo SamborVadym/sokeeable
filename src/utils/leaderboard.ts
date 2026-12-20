@@ -74,12 +74,14 @@ export const parseDailyBoard = (raw: unknown): DailyBoard | null => {
 };
 
 /**
- * Where a board's button goes: the game, set up for one round by the board's filters (the player's saved settings stay
- * as they are). Word Builder starts the round at once; the Typing Test opens with that test length chosen.
+ * Where a board's button goes: straight into a round of the game (`?play=round`), never its start page, set up by the
+ * board's filters (the player's saved settings stay as they are): Word Builder by round length and shortest word, the
+ * Typing Test by test length (its countdown starts at once).
  */
 export const boardPlayLink = ({ game, a, b }: Pick<BoardQuery, 'game' | 'a' | 'b'>): string => {
-  if (game === 'word-builder') return `${BOARD_GAMES[game].path}?play=round&minutes=${a}&min=${b}`;
-  return game === 'typing-test' ? `${BOARD_GAMES[game].path}?seconds=${a}` : BOARD_GAMES[game].path;
+  const { path } = BOARD_GAMES[game];
+  if (game === 'word-builder') return `${path}?play=round&minutes=${a}&min=${b}`;
+  return game === 'typing-test' ? `${path}?seconds=${a}&play=round` : `${path}?play=round`;
 };
 
 /** Loading until this player's answer for this query is in, then ready, or failed when the board couldn't be read. */

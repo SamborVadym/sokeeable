@@ -43,4 +43,4 @@ This file holds only what you can't learn from the code. Don't add a map of the 
 - Signed in, the history and best come from the account's tests (`useAppStore().tests`), so they follow the player to every device; the best is over every test in the account, the list shows the last 10. Signed out, `typing-speed-test:history` is used as before.
 - A test that ends before its time (text finished) is timed from the end of the countdown and must still be a speed a person can type.
 
-- A leaderboard's button opens the test with its length (`/typing-speed-test?seconds=60`): `useDurationFromAddress` sets it for this visit only (`chooseDurationOnce`), without changing the saved settings; picking a length yourself clears it.
+- A leaderboard's button opens the test with its length and starts the countdown at once (`/typing-speed-test?seconds=60&play=round`): `useDurationFromAddress` sets it for this visit only (`chooseDurationOnce`), without changing the saved settings; picking a length yourself clears it.

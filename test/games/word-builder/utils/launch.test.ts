@@ -6,6 +6,7 @@ describe('parseLaunch', () => {
     expect(parseLaunch(new URLSearchParams('play=duel'))).toEqual({ kind: 'duel' });
     expect(parseLaunch(new URLSearchParams('play=round&minutes=5&min=4'))).toEqual({ kind: 'round', rules: { minLength: 4, seconds: 300 } });
     expect(parseLaunch(new URLSearchParams('play=round&minutes=2&min=4'))).toBeNull();
+    expect(parseLaunch(new URLSearchParams('play=round'))).toEqual({ kind: 'plain' });
     expect(parseLaunch(new URLSearchParams('play=round&minutes=3'))).toBeNull();
     expect(parseLaunch(new URLSearchParams('play=other'))).toBeNull();
     expect(parseLaunch(new URLSearchParams(''))).toBeNull();

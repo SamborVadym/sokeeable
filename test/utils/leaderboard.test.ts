@@ -30,7 +30,7 @@ describe('leaderboard replies', () => {
     expect(scoreToPass('english-traps', { place: 2, score: 12, above: 12, change: null })).toBe(1);
     // Memory Match: lower is better, so 0.1 s under the player above.
     expect(scoreToPass('memory-match', { place: 2, score: 33.4, above: 30.1, change: null })).toBe(3.4);
-    expect(boardPlayLink({ game: 'english-traps', a: 0, b: 0 })).toBe('/english-traps');
+    expect(boardPlayLink({ game: 'english-traps', a: 0, b: 0 })).toBe('/english-traps?play=round');
   });
 });
 
@@ -56,6 +56,6 @@ describe('parseDailyBoard', () => {
 describe('boardPlayLink', () => {
   it('opens the game set up by the board’s filters', () => {
     expect(boardPlayLink({ game: 'word-builder', a: 5, b: 4 })).toBe('/word-builder?play=round&minutes=5&min=4');
-    expect(boardPlayLink({ game: 'typing-test', a: 30, b: 3 })).toBe('/typing-speed-test?seconds=30');
+    expect(boardPlayLink({ game: 'typing-test', a: 30, b: 3 })).toBe('/typing-speed-test?seconds=30&play=round');
   });
 });

@@ -3,6 +3,7 @@ import { TrapsResults } from './components/TrapsResults';
 import { TrapView } from './components/TrapView';
 import { useEnglishTraps } from './hooks/useEnglishTraps';
 import { useI18n } from './hooks/useI18n';
+import { PlayFromAddress } from '../../components/PlayFromAddress';
 import { EndGameButton } from '../../components/EndGameButton';
 
 /** English Traps: 10 quick questions on mistakes Ukrainian speakers really make, with an explanation after each. */
@@ -13,6 +14,7 @@ export const EnglishTraps = () => {
   return (
     <div data-game="english-traps" className="flex flex-col gap-6">
       <h1 className="text-3xl font-extrabold text-slate-100">English Traps</h1>
+      <PlayFromAddress onStart={game.start} />
       {game.phase !== 'playing' && <TrapsIntro loading={game.phase === 'loading'} onStart={game.start} />}
       {presented && (
         <TrapView

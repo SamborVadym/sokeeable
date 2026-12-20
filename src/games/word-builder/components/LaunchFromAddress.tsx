@@ -3,11 +3,11 @@ import { useChallengeFriend } from '../hooks/useChallengeFriend';
 import { useLaunch } from '../hooks/useLaunch';
 import type { RoundRules } from '../types/round';
 
-type Props = { ready: boolean; onStartDaily: () => void; onStartWith: (rules: RoundRules) => void };
+type Props = { ready: boolean; onStart: () => void; onStartDaily: () => void; onStartWith: (rules: RoundRules) => void };
 
-const Starter = ({ ready, onStartDaily, onStartWith }: Props) => {
+const Starter = ({ ready, onStart, onStartDaily, onStartWith }: Props) => {
   const { challenge } = useChallengeFriend();
-  useLaunch(ready, { startDaily: onStartDaily, startWith: onStartWith, startDuel: challenge });
+  useLaunch(ready, { start: onStart, startDaily: onStartDaily, startWith: onStartWith, startDuel: challenge });
   return null;
 };
 

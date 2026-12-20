@@ -80,6 +80,15 @@ describe('routing', () => {
     expect(await screen.findByRole('button', { name: 'Старт' })).toBeInTheDocument();
   });
 
+  it.each(['/grammar-quiz', '/english-traps', '/sentence-builder', '/memory-match', '/picture-match', '/word-dice', '/swipe-cards'])(
+    'skips the start page of %s when a Play button asks for a round',
+    async (path) => {
+      renderAt(`${path}?play=round`);
+      // The round is on: its "End game" button shows.
+      expect(await screen.findByRole('button', { name: 'Завершити гру' }, { timeout: 5000 })).toBeInTheDocument();
+    },
+  );
+
   it('shows a page for an unknown route, with a way home', async () => {
     renderAt('/nope');
     expect(await screen.findByRole('heading', { level: 1, name: 'Сторінку не знайдено' })).toBeInTheDocument();
