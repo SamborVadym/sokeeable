@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router';
+import { createBrowserRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
 import { App } from './App';
 import './index.css';
 import { authLanding, googleEnabled, supabase } from './lib/supabase';
@@ -16,10 +17,13 @@ if (!rootElement) {
   throw new Error('Root element #root not found');
 }
 
+// A data router (one route; `App` keeps its own `<Routes>`), so a game page can hold back leaving a round (`useBlocker`).
+const router = createBrowserRouter([{ path: '*', element: <App client={supabase} google={googleEnabled} landing={authLanding} /> }], {
+  basename: routerBasename(import.meta.env.BASE_URL),
+});
+
 createRoot(rootElement).render(
   <StrictMode>
-    <BrowserRouter basename={routerBasename(import.meta.env.BASE_URL)}>
-      <App client={supabase} google={googleEnabled} landing={authLanding} />
-    </BrowserRouter>
+    <RouterProvider router={router} />
   </StrictMode>,
 );

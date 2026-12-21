@@ -430,23 +430,23 @@ describe('StatsPanel', () => {
 
 describe('EndGameButton', () => {
   it('opens a dialog that asks before leaving', async () => {
-    const end = { confirming: false, onAsk: jest.fn(), onConfirm: jest.fn(), onCancel: jest.fn() };
+    const end = { confirming: false, onAsk: jest.fn(), onConfirm: jest.fn(), onCancel: jest.fn(), onLeave: jest.fn() };
     const { rerender } = render(<GameScreen {...gameProps} end={end} />);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'End game' }));
     expect(end.onAsk).toHaveBeenCalled();
     rerender(<GameScreen {...gameProps} end={{ ...end, confirming: true }} />);
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('The timer is paused');
-    expect(screen.getByRole('button', { name: 'No, keep playing' })).toHaveFocus();
-    await userEvent.click(screen.getByRole('button', { name: 'No, keep playing' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    expect(screen.getByRole('button', { name: 'Keep playing' })).toHaveFocus();
+    await userEvent.click(screen.getByRole('button', { name: 'Keep playing' }));
+    await userEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(end.onCancel).toHaveBeenCalledTimes(1);
     expect(end.onConfirm).toHaveBeenCalled();
   });
 
   it('cancels on Esc and gives focus back', () => {
     const onCancel = jest.fn();
-    const end = { confirming: false, onAsk: jest.fn(), onConfirm: jest.fn(), onCancel };
+    const end = { confirming: false, onAsk: jest.fn(), onConfirm: jest.fn(), onCancel, onLeave: jest.fn() };
     const { rerender } = render(<GameScreen {...gameProps} end={end} />);
     const input = screen.getByRole('textbox', { name: 'Your word' });
     expect(input).toHaveFocus();
@@ -464,7 +464,7 @@ describe('EndGameButton', () => {
   it('opens as a modal where the browser can', () => {
     const showModal = jest.fn();
     HTMLDialogElement.prototype.showModal = showModal;
-    render(<EndGameButton confirming text="Sure?" onAsk={jest.fn()} onConfirm={jest.fn()} onCancel={jest.fn()} />);
+    render(<EndGameButton confirming text="Sure?" onAsk={jest.fn()} onConfirm={jest.fn()} onCancel={jest.fn()} onLeave={jest.fn()} />);
     expect(showModal).toHaveBeenCalled();
     // @ts-expect-error -- jsdom has no showModal; put it back the way it was
     delete HTMLDialogElement.prototype.showModal;

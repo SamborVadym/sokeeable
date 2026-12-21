@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, createMemoryRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
 import { App } from '../src/App';
 import { useAppStore } from '../src/store/appStore';
 
@@ -124,12 +125,28 @@ describe('routing', () => {
     expect(await screen.findByRole('button', { name: 'Завершити гру' }, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: '← На головну' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('link', { name: `← ${title}` }));
+    // Leaving the round asks first, like "End game".
+    await userEvent.click(screen.getByRole('button', { name: 'Завершити' }));
     // The game opens afresh on its start screen; the round is gone.
     expect(await screen.findByRole('link', { name: '← На головну' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Завершити гру' })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('link', { name: '← На головну' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
+  });
+
+  it.each(['/typing-speed-test', '/grammar-quiz', '/word-dice'])('asks before the logo or Back leaves a round of %s', async (path) => {
+    // As in main.tsx: a data router, which can hold back links outside the game and Back.
+    const router = createMemoryRouter([{ path: '*', element: <App /> }], { initialEntries: ['/', `${path}?play=round`], initialIndex: 1 });
+    render(<RouterProvider router={router} />);
+    expect(await screen.findByRole('button', { name: 'Завершити гру' }, { timeout: 5000 })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('link', { name: 'Sokeeable, головна' }));
+    expect(screen.getByRole('dialog', { name: 'Завершити гру?' })).toHaveTextContent('Якщо ти вийдеш зараз, гра закінчиться.');
+    await userEvent.click(screen.getByRole('button', { name: 'Грати далі' }));
+    expect(screen.getByRole('button', { name: 'Завершити гру' })).toBeInTheDocument();
+    await act(() => router.navigate(-1));
+    await userEvent.click(screen.getByRole('button', { name: 'Завершити' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
   });
 
   it('shows a page for an unknown route, with a way home', async () => {

@@ -26,6 +26,7 @@ export const memoryMatch = {
 
   'end.text': 'The board ends now and its time doesn’t count.',
   'end.duelText': 'Your turn ends unfinished, and you go to the home page. An unfinished turn loses to a finished one.',
+  'end.duelLeaveText': 'If you leave now, your turn ends unfinished. An unfinished turn loses to a finished one.',
   'ended.title': 'Board ended',
   'ended.text': 'You found {found} of {total} pairs.',
 

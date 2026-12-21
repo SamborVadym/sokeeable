@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { loadDuel, startTurn } from '../lib/memory';
@@ -24,12 +23,8 @@ export const useMemoryDuel = (id: string) => {
   const board = useMemoryBoard();
   const { back } = useCardBacks(board.state.finish);
   const { loading, begin, reset, end: endBoard } = board;
-  // Ending a turn closes it on the server and goes to the home page.
-  const navigate = useNavigate();
-  const end = useEndGame(() => {
-    endBoard();
-    void navigate('/');
-  });
+  // Ending a turn closes it on the server and goes to the home page (leaving the page closes it too).
+  const end = useEndGame(endBoard, true);
   const [duel, setDuel] = useState<MemoryDuel | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing'>(client ? 'loading' : 'missing');
   const [turnFailed, setTurnFailed] = useState(false);

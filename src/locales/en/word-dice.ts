@@ -40,6 +40,7 @@ export const wordDice = {
 
   'end.text': 'The round ends now. You’ll see your words, but the score doesn’t count.',
   'end.duelText': 'Your turn ends now with the score you have, and you go to the home page.',
+  'end.duelLeaveText': 'If you leave now, your turn ends with the score you have.',
 
   'results.title': 'Results',
   'results.score': { one: '{count} point', other: '{count} points' },

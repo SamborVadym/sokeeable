@@ -106,7 +106,7 @@ describe('a memory duel', () => {
     await click('Play your turn');
     await click('End game');
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('Your turn ends unfinished');
-    await click('Yes, end it');
+    await click('End it');
     expect(rpc).toHaveBeenCalledWith('end_memory_run', { p_run: 'turn-1' });
   });
 

@@ -139,9 +139,9 @@ describe('Swipe Cards without a server', () => {
     // Keys don't reach the cards while the question is open.
     await press('ArrowLeft');
     expect(screen.getByTestId('swipe-wrong')).toHaveTextContent('1');
-    await click('No, keep playing');
+    await click('Keep playing');
     await click('End game');
-    await click('Yes, end it');
+    await click('End it');
     expect(screen.getByTestId('swipe-final')).toHaveTextContent('2 right');
     expect(screen.getByTestId('swipe-note')).toHaveTextContent('Played offline');
     expect(screen.getByText('Your mistakes')).toBeInTheDocument();
@@ -277,7 +277,7 @@ describe('Swipe Cards on the server', () => {
     await screen.findByRole('group', { name: 'Card 1' });
     await press('ArrowRight');
     await click('End game');
-    await click('Yes, end it');
+    await click('End it');
     expect(rpc).toHaveBeenCalledWith('end_swipe_run', { p_run: 'run-1' });
     expect(screen.getByTestId('swipe-final')).toHaveTextContent('1 right');
     expect(screen.getByTestId('swipe-note')).toHaveTextContent('ended this round early');
@@ -289,7 +289,7 @@ describe('Swipe Cards on the server', () => {
     await click('Start');
     await screen.findByRole('group', { name: 'Card 1' });
     await click('End game');
-    await click('Yes, end it');
+    await click('End it');
     expect(screen.getByTestId('swipe-note')).toHaveTextContent('Played offline');
   });
 

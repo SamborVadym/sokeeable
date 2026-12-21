@@ -153,11 +153,11 @@ describe('Memory Match without a server', () => {
     await flip(cardOf(0));
     await flip(cardOf(8));
     fireEvent.click(screen.getByRole('button', { name: 'End game' }));
-    fireEvent.click(screen.getByRole('button', { name: 'No, keep playing' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Keep playing' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByTestId('memory-pairs')).toHaveTextContent('1/8');
     fireEvent.click(screen.getByRole('button', { name: 'End game' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    fireEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(screen.getByTestId('memory-ended')).toHaveTextContent('You found 1 of 8 pairs.');
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
@@ -243,7 +243,7 @@ describe('Memory Match on the server', () => {
     await flip(0);
     fireEvent.click(screen.getByRole('button', { name: 'End game' }));
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+      fireEvent.click(screen.getByRole('button', { name: 'End it' }));
     });
     expect(rpc).toHaveBeenCalledWith('end_memory_run', { p_run: 'run-1' });
     expect(screen.getByTestId('memory-ended')).toHaveTextContent('You found 0 of 8 pairs.');

@@ -154,9 +154,9 @@ describe('Word Dice without a server', () => {
     // Keys don't reach the dice while the question is open.
     await type('n');
     expect(screen.getByText('Tap the letters')).toBeInTheDocument();
-    await click('No, keep playing');
+    await click('Keep playing');
     await click('End game');
-    await click('Yes, end it');
+    await click('End it');
     expect(screen.getByTestId('dice-final')).toHaveTextContent('1 point');
     expect(screen.getByTestId('dice-note')).toHaveTextContent('Played offline');
     expect(screen.getByTestId('dice-word-list')).toHaveTextContent('ear+1');
@@ -236,7 +236,7 @@ describe('Word Dice on the server', () => {
     await type('cat');
     await press('Enter');
     await click('End game');
-    await click('Yes, end it');
+    await click('End it');
     expect(rpc).toHaveBeenCalledWith('end_dice_run', { p_run: 'run-1' });
     expect(screen.getByTestId('dice-note')).toHaveTextContent('You ended this round early');
     expect(screen.getByText('кіт')).toBeInTheDocument();
@@ -250,7 +250,7 @@ describe('Word Dice on the server', () => {
     await type('cat');
     await press('Enter');
     await click('End game');
-    await click('Yes, end it');
+    await click('End it');
     expect(screen.getByText('Your words couldn’t be loaded, but your score is saved.')).toBeInTheDocument();
     expect(screen.getByTestId('dice-word-list')).toHaveTextContent('cat');
   });

@@ -14,10 +14,10 @@ import { DiceTile } from './DiceTile';
 import { FoundWords } from './FoundWords';
 
 /** `end`: the "End game" button under the board, and what ending means here. */
-type Props = { round: DiceRoundApi; onRetry: () => void; retryLabel: string; end: EndGame; endText: string };
+type Props = { round: DiceRoundApi; onRetry: () => void; retryLabel: string; end: EndGame; endText: string; leaveText?: string | undefined };
 
 /** The clock, the score and the words above the 16 dice, the word being made with Clear, ⌫ and Enter, and the words found. */
-export const DiceBoard = ({ round, onRetry, retryLabel, end, endText }: Props) => {
+export const DiceBoard = ({ round, onRetry, retryLabel, end, endText, leaveText }: Props) => {
   const { t } = useI18n();
   const { state, path, word } = round;
   const playing = state.phase === 'playing';
@@ -107,7 +107,7 @@ export const DiceBoard = ({ round, onRetry, retryLabel, end, endText }: Props) =
       {(playing || state.phase === 'failed') && (
         <div className="flex flex-wrap items-center justify-center gap-4">
           <p className="hidden text-xs text-slate-500 md:block pointer-coarse:hidden">{t('board.keys')}</p>
-          <EndGameButton {...end} text={endText} />
+          <EndGameButton {...end} text={endText} leaveText={leaveText} />
         </div>
       )}
     </section>
