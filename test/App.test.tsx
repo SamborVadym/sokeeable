@@ -16,23 +16,14 @@ describe('the home page', () => {
     renderAt();
     expect(screen.getByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
     const links = screen.getAllByRole('link', { name: /Грати/ });
-    expect(links).toHaveLength(9);
+    expect(links).toHaveLength(3);
     expect(links[0]).toHaveAttribute('href', '/word-builder');
     expect(links[0]).toHaveTextContent('Word Builder');
     expect(links[1]).toHaveAttribute('href', '/typing-speed-test');
     expect(links[1]).toHaveTextContent('Typing Speed Test');
     expect(links[2]).toHaveAttribute('href', '/grammar-quiz');
     expect(links[2]).toHaveTextContent('English Grammar Quiz');
-    expect(links[3]).toHaveAttribute('href', '/english-traps');
-    expect(links[3]).toHaveTextContent('English Traps');
-    expect(links[4]).toHaveAttribute('href', '/sentence-builder');
-    expect(links[5]).toHaveAttribute('href', '/memory-match');
-    expect(links[6]).toHaveAttribute('href', '/picture-match');
-    expect(links[7]).toHaveAttribute('href', '/word-dice');
-    expect(links[7]).toHaveTextContent('Word Dice');
-    expect(links[8]).toHaveAttribute('href', '/swipe-cards');
-    expect(links[8]).toHaveTextContent('Swipe Cards');
-    expect(links[4]).toHaveTextContent('Sentence Builder');
+    expect(screen.getByRole('link', { name: 'Показати всі ігри (9)' })).toHaveAttribute('href', '/games');
     expect(document.documentElement.lang).toBe('uk');
   });
 
@@ -60,6 +51,37 @@ describe('the home page', () => {
     renderAt();
     expect(screen.getByRole('heading', { level: 1, name: 'Learn English by playing' })).toBeInTheDocument();
     expect(document.documentElement.dataset['theme']).toBe('light');
+  });
+});
+
+describe('the Games page', () => {
+  it('opens from the home page and lists every game, with a way back', async () => {
+    renderAt();
+    await userEvent.click(screen.getByRole('link', { name: 'Показати всі ігри (9)' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
+    const links = screen.getAllByRole('link', { name: /Грати/ });
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/word-builder',
+      '/typing-speed-test',
+      '/grammar-quiz',
+      '/english-traps',
+      '/sentence-builder',
+      '/memory-match',
+      '/picture-match',
+      '/word-dice',
+      '/swipe-cards',
+    ]);
+    expect(links[7]).toHaveTextContent('Word Dice');
+    expect(screen.getByText('Незабаром з’являться нові ігри та інструменти.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '← Назад' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
+  });
+
+  it('opens from its own address, in English too', () => {
+    useAppStore.getState().adoptSettings({ language: 'en' });
+    renderAt('/games');
+    expect(screen.getByRole('heading', { level: 1, name: 'All games' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Play/ })).toHaveLength(9);
   });
 });
 

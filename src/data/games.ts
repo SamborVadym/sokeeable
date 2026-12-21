@@ -24,5 +24,11 @@ export const GAMES = [
   { id: 'swipe-cards', path: '/swipe-cards', load: swipeCards, component: lazy(swipeCards), emoji: '👆', accent: 'orange' },
 ] as const satisfies readonly Game[];
 
+/** How many games the home page shows; the rest are on the Games page (`/games`). */
+const HOME_GAME_COUNT = 3;
+
+/** The first games of the registry, shown on the home page. Reorder `GAMES` to change which ones. */
+export const HOME_GAMES = GAMES.slice(0, HOME_GAME_COUNT);
+
 /** A registry entry with its literal id, so `game.${id}.title` is a checked locale key. */
 export type GameEntry = (typeof GAMES)[number];
