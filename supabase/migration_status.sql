@@ -63,7 +63,8 @@ with files (version, name) as (
     ('20261220140000', '20261220140000_swipe_cards'),
     ('20261220140100', '20261220140100_swipe_cards_bank'),
     ('20261221100000', '20261221100000_bug_reports'),
-    ('20261221120000', '20261221120000_fresh_big_words')
+    ('20261221120000', '20261221120000_fresh_big_words'),
+    ('20261221130000', '20261221130000_fresh_cards')
 )
 select
   coalesce(f.version, a.version) as version,
