@@ -1,7 +1,9 @@
-import { GAMES } from '../data/games';
+import { GAMES, HOME_GAMES } from '../data/games';
 import { useI18n } from '../hooks/useI18n';
-import { GameCard } from './GameCard';
+import { ButtonLink } from './Button';
+import { GameList } from './GameList';
 
+/** The home page's games: the first few, and a button to the Games page with all of them. */
 export const GamesSection = () => {
   const { t } = useI18n();
   return (
@@ -9,14 +11,14 @@ export const GamesSection = () => {
       <h2 id="games-title" className="mb-5 text-2xl font-bold text-slate-100">
         {t('games.title')}
       </h2>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {GAMES.map((game) => (
-          <li key={game.id}>
-            <GameCard game={game} />
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6 text-slate-400">{t('games.more')}</p>
+      <GameList games={HOME_GAMES} />
+      {HOME_GAMES.length < GAMES.length && (
+        <div className="mt-6 flex justify-center">
+          <ButtonLink to="/games" variant="secondary" size="md">
+            {t('games.all', { count: GAMES.length })} <span aria-hidden="true">→</span>
+          </ButtonLink>
+        </div>
+      )}
     </section>
   );
 };

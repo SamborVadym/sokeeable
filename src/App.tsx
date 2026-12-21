@@ -20,6 +20,7 @@ import { useApp } from './hooks/useApp';
 import { LanguageContext } from './hooks/useI18n';
 import { SupabaseContext } from './hooks/useSupabase';
 import { GamePage } from './pages/GamePage';
+import { GamesPage } from './pages/GamesPage';
 import { HomePage } from './pages/HomePage';
 import type { AuthLanding } from './types/auth';
 
@@ -47,6 +48,7 @@ export const App = ({ client = null, google = false, landing = null }: Props) =>
             {GAMES.map((game) => (
               <Route key={game.id} path={`${game.path}/*`} element={<GamePage game={game} />} />
             ))}
+            <Route path="games" element={<GamesPage />} />
             <Route path="profile" element={<ProfilePage />} />
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="stats" element={<StatsPage />} />
