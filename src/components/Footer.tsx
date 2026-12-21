@@ -6,9 +6,6 @@ export const Footer = () => {
   return (
     <footer className="flex flex-col items-center gap-2 py-8 text-center text-sm text-slate-400">
       <span>{t('footer.text')}</span>
-      <Link to="/stats" className="underline-offset-4 hover:text-slate-200 hover:underline">
-        {t('stats.link')}
-      </Link>
       <Link to="/privacy" className="underline-offset-4 hover:text-slate-200 hover:underline">
         {t('privacy.link')}
       </Link>
