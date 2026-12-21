@@ -8,6 +8,7 @@ const TONES: Record<CardTone, string> = {
   soft: 'rounded-2xl bg-slate-900/60 p-4 ring-1 ring-slate-800',
   note: 'rounded-2xl bg-slate-800/60 p-4',
   stat: 'rounded-2xl bg-slate-800 px-2 py-2',
+  dice: 'rounded-3xl bg-slate-900/60 p-2.5 ring-1 ring-slate-800 sm:p-4',
 };
 
 export const cardClass = (tone: CardTone = 'panel') => TONES[tone];

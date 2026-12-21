@@ -57,6 +57,24 @@ describe('useTypingTest', () => {
     expect(result.current.history[0]).toMatchObject({ wpm: 1, accuracy: 100, duration: 60 });
   });
 
+  it('remembers the paragraph typed, so the next texts open with another one', () => {
+    const { result } = renderHook(() => useTypingTest());
+    const opening = result.current.text.slice(0, 40);
+    startTest(result);
+    typeText(result, result.current.text.slice(0, 5));
+    act(() => jest.advanceTimersByTime(60_000 + TICK_MS));
+    expect(JSON.parse(sessionStorage.getItem('typing-speed-test:recent') as string)).toHaveLength(1);
+
+    for (let test = 0; test < 5; test += 1) {
+      act(() => result.current.playAgain());
+      expect(result.current.text.startsWith(opening)).toBe(false);
+      act(() => jest.advanceTimersByTime(COUNTDOWN_MS));
+      typeText(result, result.current.text.slice(0, 5));
+      act(() => jest.advanceTimersByTime(60_000 + TICK_MS));
+    }
+    expect(JSON.parse(sessionStorage.getItem('typing-speed-test:recent') as string)).toHaveLength(6);
+  });
+
   it('finishes early when the whole text is typed and records once', () => {
     const { result, rerender } = renderHook(() => useTypingTest());
 

@@ -18,7 +18,8 @@ import {
 } from '../utils/session';
 import { defaultSettings, isSettings, SETTINGS_KEY } from '../utils/settings';
 import { computeStats } from '../utils/stats';
-import { generateText } from '../utils/text';
+import { generateText, typedParagraphs } from '../utils/text';
+import { readRecent, rememberRecent } from '../../../utils/recentPicks';
 import { useHistory } from './useHistory';
 import { useTypingRun } from './useTypingRun';
 import { usePreference } from '../../../hooks/usePreference';
@@ -32,13 +33,19 @@ export const TICK_MS = 100;
 /** Keys that would move the cursor inside the hidden input and break the comparison. */
 const BLOCKED_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End']);
 
+/** The paragraphs this tab typed lately (`recentPicks`): the next text opens with another one. */
+const RECENT_PARAGRAPHS_KEY = 'typing-speed-test:recent';
+
+const newDeal = () => ({ seed: newSeed(), recent: readRecent(RECENT_PARAGRAPHS_KEY) });
+
 export const useTypingTest = () => {
   const [saved, setSettings] = useSessionState(SETTINGS_KEY, isSettings, defaultSettings);
   usePreference('typingTest', saved, isSettings, setSettings);
   // A test length chosen for this visit only (a leaderboard's button); choosing a length clears it.
   const [durationOverride, setDurationOverride] = useState<Duration | null>(null);
   const settings = useMemo(() => (durationOverride === null ? saved : { ...saved, duration: durationOverride }), [saved, durationOverride]);
-  const [seed, setSeed] = useState(newSeed);
+  // The text's seed, and the paragraphs this tab typed lately (read with the seed, so the text stays put while typing).
+  const [deal, setDeal] = useState(newDeal);
   const [session, setSession] = useState<TestSession>(createSession);
   /** Words to practise after a test; null for a normal text. */
   const [practiceWords, setPracticeWords] = useState<readonly string[] | null>(null);
@@ -54,9 +61,9 @@ export const useTypingTest = () => {
   const { text, paragraphStarts } = useMemo(
     () =>
       practiceWords === null
-        ? generateText(settings.variant, seed)
-        : { text: buildPracticeText(practiceWords, seed), paragraphStarts: [] },
-    [practiceWords, settings.variant, seed],
+        ? generateText(settings.variant, deal.seed, deal.recent)
+        : { text: buildPracticeText(practiceWords, deal.seed), paragraphStarts: [] },
+    [practiceWords, settings.variant, deal],
   );
   const isPractice = practiceWords !== null;
   const isRunning = session.status === 'running';
@@ -122,6 +129,7 @@ export const useTypingTest = () => {
     }
 
     recordedRef.current = session;
+    rememberRecent(RECENT_PARAGRAPHS_KEY, typedParagraphs(text, paragraphStarts, session.typing.typed.length));
     const run = typingRun.take();
     record({
       wpm: stats.wpm,
@@ -135,7 +143,7 @@ export const useTypingTest = () => {
       typed: session.typing.typed,
       keystrokes: session.typing.keystrokes,
     });
-  }, [isFinished, isPractice, session, stats, settings, record, typingRun]);
+  }, [isFinished, isPractice, session, stats, settings, record, typingRun, text, paragraphStarts]);
 
   useEffect(() => {
     if (session.status === 'idle') {
@@ -197,10 +205,10 @@ export const useTypingTest = () => {
    */
   const launch = useCallback(
     (words: readonly string[] | null) => {
-      const nextSeed = newSeed();
-      const nextText = words === null ? generateText(settings.variant, nextSeed).text : buildPracticeText(words, nextSeed);
+      const next = newDeal();
+      const nextText = words === null ? generateText(settings.variant, next.seed, next.recent).text : buildPracticeText(words, next.seed);
       setPracticeWords(words);
-      setSeed(nextSeed);
+      setDeal(next);
       setSession(createSession());
       beginCountdown(nextText, words !== null);
     },
@@ -237,7 +245,7 @@ export const useTypingTest = () => {
   /** A new random text, from the start. Also leaves practice. */
   const newText = useCallback(() => {
     setPracticeWords(null);
-    setSeed(newSeed());
+    setDeal(newDeal());
     reset();
   }, [reset]);
 
@@ -266,7 +274,7 @@ export const useTypingTest = () => {
     (variant: TextVariant) => {
       setSettings({ ...saved, variant });
       setPracticeWords(null);
-      setSeed(newSeed());
+      setDeal(newDeal());
       reset();
     },
     [saved, setSettings, reset],
