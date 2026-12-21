@@ -12,10 +12,10 @@ import { formatClock, hurry } from '../utils/format';
 import { WordCard } from './WordCard';
 
 /** `end`: the "End game" button under the cards, and what ending means here. */
-type Props = { round: SwipeRoundApi; onRetry: () => void; retryLabel: string; end: EndGame; endText: string };
+type Props = { round: SwipeRoundApi; onRetry: () => void; retryLabel: string; end: EndGame; endText: string; leaveText?: string | undefined };
 
 /** The clock and the score above the card stack, the ✗ and ✓ buttons under it, and End game. */
-export const SwipeBoard = ({ round, onRetry, retryLabel, end, endText }: Props) => {
+export const SwipeBoard = ({ round, onRetry, retryLabel, end, endText, leaveText }: Props) => {
   const { t } = useI18n();
   const { state } = round;
   const playing = state.phase === 'playing';
@@ -93,7 +93,7 @@ export const SwipeBoard = ({ round, onRetry, retryLabel, end, endText }: Props) 
       {(playing || state.phase === 'failed') && (
         <div className="flex flex-wrap items-center justify-center gap-4">
           <p className="hidden text-xs text-slate-500 md:block pointer-coarse:hidden">{t('board.keys')}</p>
-          <EndGameButton {...end} text={endText} />
+          <EndGameButton {...end} text={endText} leaveText={leaveText} />
         </div>
       )}
     </section>

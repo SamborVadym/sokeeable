@@ -35,6 +35,7 @@ export const common = {
   'endGame.title': 'End the game?',
   'endGame.confirm': 'Yes, end it',
   'endGame.cancel': 'No, keep playing',
+  'endGame.leaveText': 'If you leave now, the game ends.',
   'level.beginner': 'Beginner (A1)',
   'level.elementary': 'Elementary (A2)',
   'level.pre-intermediate': 'Pre-intermediate (A2–B1)',

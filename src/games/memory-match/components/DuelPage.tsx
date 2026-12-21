@@ -23,7 +23,7 @@ export const DuelPage = ({ id }: Props) => {
   const page = useMemoryDuel(id);
   const { duel } = page;
 
-  if (page.playing) return <MemoryBoard board={page.board} onRetry={page.play} retryLabel={t('duel.continue')} end={page.end} endText={t('end.duelText')} back={page.back} />;
+  if (page.playing) return <MemoryBoard board={page.board} onRetry={page.play} retryLabel={t('duel.continue')} end={page.end} endText={t('end.duelText')} leaveText={t('end.duelLeaveText')} back={page.back} />;
   if (page.status === 'loading') return <output className="text-slate-400">{t('duel.loading')}</output>;
 
   const footer = (

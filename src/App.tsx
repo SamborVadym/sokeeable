@@ -29,7 +29,7 @@ import type { AuthLanding } from './types/auth';
 /** `client` is null where Supabase isn't configured: the site then works as before, without sign-in. */
 type Props = { client?: SupabaseClient | null; google?: boolean; landing?: AuthLanding | null };
 
-/** Needs a router around it (`BrowserRouter` in `main.tsx`, `MemoryRouter` in tests). */
+/** Needs a router around it (a data router from `createBrowserRouter` in `main.tsx`, `MemoryRouter` in tests). */
 export const App = ({ client = null, google = false, landing = null }: Props) => {
   const app = useApp(client, landing);
   return (

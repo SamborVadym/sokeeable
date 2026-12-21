@@ -37,6 +37,7 @@ export const common = {
   'endGame.title': 'Завершити гру?',
   'endGame.confirm': 'Так, завершити',
   'endGame.cancel': 'Ні, продовжити гру',
+  'endGame.leaveText': 'Якщо ти вийдеш зараз, гра закінчиться.',
   'level.beginner': 'Початковий (A1)',
   'level.elementary': 'Елементарний (A2)',
   'level.pre-intermediate': 'Нижче середнього (A2–B1)',

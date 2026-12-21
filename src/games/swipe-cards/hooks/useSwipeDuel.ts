@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
@@ -24,12 +23,8 @@ export const useSwipeDuel = (id: string) => {
   const signedIn = authStatus === 'signedIn' || authStatus === 'guest';
   const round = useSwipeRound();
   const { loading, begin, reset, end: endRound } = round;
-  // Ending a turn closes it on the server (it keeps its score) and goes to the home page.
-  const navigate = useNavigate();
-  const end = useEndGame(() => {
-    endRound();
-    void navigate('/');
-  });
+  // Ending a turn closes it on the server (it keeps its score) and goes to the home page (leaving the page closes it too).
+  const end = useEndGame(endRound, true);
   const [duel, setDuel] = useState<SwipeDuel | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing'>(client ? 'loading' : 'missing');
   const [turnFailed, setTurnFailed] = useState(false);

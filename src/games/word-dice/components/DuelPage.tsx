@@ -23,7 +23,7 @@ export const DuelPage = ({ id }: Props) => {
   const page = useDiceDuel(id);
   const { duel } = page;
 
-  if (page.playing) return <DiceBoard round={page.round} onRetry={page.play} retryLabel={t('duel.continue')} end={page.end} endText={t('end.duelText')} />;
+  if (page.playing) return <DiceBoard round={page.round} onRetry={page.play} retryLabel={t('duel.continue')} end={page.end} endText={t('end.duelText')} leaveText={t('end.duelLeaveText')} />;
   if (page.status === 'loading') return <output className="text-slate-400">{t('duel.loading')}</output>;
 
   const footer = (

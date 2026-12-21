@@ -10,10 +10,10 @@ import type { CardBack } from '../utils/backs';
 import { cardClass } from '../../../utils/cardClass';
 
 /** `end`: the "End game" button under the cards, and what ending means here. */
-type Props = { board: MemoryBoardApi; onRetry: () => void; retryLabel: string; end: EndGame; endText: string; back: CardBack };
+type Props = { board: MemoryBoardApi; onRetry: () => void; retryLabel: string; end: EndGame; endText: string; leaveText?: string | undefined; back: CardBack };
 
 /** The clock, the pairs found and the wrong pairs above a 4 × 4 grid of cards that fits a phone screen. */
-export const MemoryBoard = ({ board, onRetry, retryLabel, end, endText, back }: Props) => {
+export const MemoryBoard = ({ board, onRetry, retryLabel, end, endText, leaveText, back }: Props) => {
   const { t, language } = useI18n();
   const { state } = board;
   const sameLanguage = openSameLanguage(state);
@@ -70,7 +70,7 @@ export const MemoryBoard = ({ board, onRetry, retryLabel, end, endText, back }: 
       </output>
       {(state.phase === 'playing' || state.phase === 'failed') && (
         <div className="flex justify-center">
-          <EndGameButton {...end} text={endText} />
+          <EndGameButton {...end} text={endText} leaveText={leaveText} />
         </div>
       )}
     </section>
