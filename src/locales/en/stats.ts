@@ -1,6 +1,5 @@
 /** The Statistics page and its leaderboards. */
 export const stats = {
-  'stats.link': 'Statistics',
   'stats.title': 'Statistics',
   'stats.intro': 'The best players of each game. Only results played live count; results sent later stay in your own stats.',
   'stats.unavailable': 'Leaderboards are not available right now.',

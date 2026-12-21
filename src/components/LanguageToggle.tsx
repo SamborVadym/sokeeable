@@ -2,10 +2,14 @@ import { useI18n } from '../hooks/useI18n';
 import type { Language } from '../types/i18n';
 import { LANGUAGES } from '../utils/i18n';
 
-type Props = { onChange: (language: Language) => void };
+type Props = {
+  onChange: (language: Language) => void;
+  /** The radios' group name. Two switches on one page (the header's and the phone menu's) need different ones. */
+  name?: string;
+};
 
 /** A compact UA | EN switch. Native radio buttons, so the arrow keys and Tab work as in any radio group. */
-export const LanguageToggle = ({ onChange }: Props) => {
+export const LanguageToggle = ({ onChange, name = 'language' }: Props) => {
   const { language, t } = useI18n();
   return (
     <div
@@ -22,7 +26,7 @@ export const LanguageToggle = ({ onChange }: Props) => {
         >
           <input
             type="radio"
-            name="language"
+            name={name}
             value={value}
             checked={language === value}
             onChange={() => onChange(value)}
