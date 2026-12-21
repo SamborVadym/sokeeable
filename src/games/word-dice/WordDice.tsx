@@ -6,8 +6,8 @@ import { useDuelId } from './hooks/useDuelId';
 export const WordDice = () => {
   const duelId = useDuelId();
   return (
-    <div data-game="word-dice" className="flex flex-col gap-6">
-      <h1 className="text-3xl font-extrabold text-slate-100">Word Dice</h1>
+    <div data-game="word-dice" className="flex flex-col gap-3 sm:gap-6">
+      <h1 className="text-2xl font-extrabold sm:text-3xl text-slate-100">Word Dice</h1>
       {duelId ? <DuelPage key={duelId} id={duelId} /> : <SoloGame />}
     </div>
   );

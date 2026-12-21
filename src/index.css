@@ -204,6 +204,11 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
   }
 }
 @layer components {
+  /* The dice box gets narrower on short screens, so on a phone the board, the word and the Enter button all fit
+     on the screen with the browser's bars showing (svh). From md the board sits beside the word and fills its column. */
+  .dice-board {
+    max-width: clamp(13.5rem, calc(100svh - 25rem), 24rem);
+  }
   .dice-roll {
     animation: dice-roll 520ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
   }

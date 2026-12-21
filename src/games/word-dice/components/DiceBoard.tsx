@@ -25,23 +25,23 @@ export const DiceBoard = ({ round, onRetry, retryLabel, end, endText }: Props) =
   if (state.phase === 'loading') return <output className="text-slate-400">{t('board.loading')}</output>;
   const { feedback } = state;
   return (
-    <section aria-label={t('board.label')} className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+    <section aria-label={t('board.label')} className="mx-auto flex w-full max-w-4xl flex-col gap-3 sm:gap-4">
       <dl className="grid grid-cols-3 gap-2 text-center">
         <div className={cardClass('stat')}>
           <dt className="text-xs text-slate-400">{t('board.time')}</dt>
-          <dd data-testid="dice-time" className={`text-xl font-bold tabular-nums sm:text-2xl ${hurry(round.secondsLeft) ? 'text-rose-400' : 'text-slate-100'}`}>
+          <dd data-testid="dice-time" className={`text-lg leading-6 font-bold tabular-nums sm:text-2xl sm:leading-8 ${hurry(round.secondsLeft) ? 'text-rose-400' : 'text-slate-100'}`}>
             {formatClock(round.secondsLeft)}
           </dd>
         </div>
         <div className={cardClass('stat')}>
           <dt className="text-xs text-slate-400">{t('board.score')}</dt>
-          <dd data-testid="dice-score" className="text-xl font-bold text-teal-300 tabular-nums sm:text-2xl">
+          <dd data-testid="dice-score" className="text-lg leading-6 font-bold text-teal-300 tabular-nums sm:text-2xl sm:leading-8">
             {state.score}
           </dd>
         </div>
         <div className={cardClass('stat')}>
           <dt className="text-xs text-slate-400">{t('board.words')}</dt>
-          <dd data-testid="dice-words" className="text-xl font-bold text-slate-100 tabular-nums sm:text-2xl">
+          <dd data-testid="dice-words" className="text-lg leading-6 font-bold text-slate-100 tabular-nums sm:text-2xl sm:leading-8">
             {state.found.length}
           </dd>
         </div>
@@ -54,8 +54,8 @@ export const DiceBoard = ({ round, onRetry, retryLabel, end, endText }: Props) =
           </Button>
         </div>
       )}
-      <div className="grid gap-5 md:grid-cols-[minmax(0,25rem)_1fr] md:items-start">
-        <div className={`${cardClass('board')} mx-auto grid w-full max-w-sm grid-cols-4 gap-2.5 p-3 sm:gap-3 sm:p-4 md:max-w-none`}>
+      <div className="grid gap-3 sm:gap-5 md:grid-cols-[minmax(0,25rem)_1fr] md:items-start">
+        <div className={`${cardClass('dice')} dice-board mx-auto grid w-full grid-cols-4 gap-2 sm:gap-3 md:max-w-none`}>
           {state.tiles.map((tile, index) => (
             <DiceTile
               // The 16 dice never move during a round.
@@ -69,10 +69,10 @@ export const DiceBoard = ({ round, onRetry, retryLabel, end, endText }: Props) =
             />
           ))}
         </div>
-        <div className="flex flex-col gap-3">
-          <div className={`${cardClass('soft')} flex min-h-24 flex-col items-center justify-center gap-1`}>
-            <p className="text-xs text-slate-400">{t('board.tray')}</p>
-            <p data-testid="dice-tray" lang="en" className="min-h-10 text-3xl font-black tracking-[0.2em] text-slate-100 uppercase sm:text-4xl">
+        <div className="flex flex-col gap-2 sm:gap-3">
+          <div className={`${cardClass('soft')} flex min-h-[5.25rem] flex-col sm:min-h-24 items-center justify-center gap-1`}>
+            <p className="text-xs text-slate-400 max-sm:sr-only">{t('board.tray')}</p>
+            <p data-testid="dice-tray" lang="en" className="min-h-8 text-2xl leading-8 sm:min-h-10 sm:text-4xl sm:leading-10 font-black tracking-[0.2em] text-slate-100 uppercase">
               {word || <span className="text-base font-normal tracking-normal text-slate-500 normal-case">{t('board.trayEmpty')}</span>}
             </p>
             {word.length >= 3 && <p className="text-xs text-teal-300">{t('board.points', { count: pointsFor(word) })}</p>}
