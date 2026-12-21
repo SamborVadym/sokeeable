@@ -12,8 +12,18 @@ const ACCOUNT_PAGES: readonly NavItem[] = [
   { id: 'profile', to: '/profile', inBar: false },
 ];
 
-/** The links of the site menu, in order: duels and the profile only when someone is signed in. */
-export const navItems = (signedIn: boolean): readonly NavItem[] => (signedIn ? [...PAGES, ...ACCOUNT_PAGES] : PAGES);
+/** The address of the bug report page. */
+export const REPORT_PATH = '/report-bug';
+
+/** "Report a bug": last, only in the menu panel (wide screens have it in the footer), and only where reports can be sent. */
+const REPORT: NavItem = { id: 'report', to: REPORT_PATH, inBar: false };
+
+/** The links of the site menu, in order: duels and the profile only when someone is signed in, then "Report a bug". */
+export const navItems = (signedIn: boolean, canReport = false): readonly NavItem[] => [
+  ...PAGES,
+  ...(signedIn ? ACCOUNT_PAGES : []),
+  ...(canReport ? [REPORT] : []),
+];
 
 /** Whether a menu link points at the page that is open. Home only on `/`, the others on their page and below it. */
 export const isActivePath = (pathname: string, to: string): boolean => {

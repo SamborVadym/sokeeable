@@ -45,6 +45,8 @@ export type DataExport = {
   swipeRuns: unknown[];
   /** Swipe Cards duels the person played (the scores stay on the duel's page). */
   swipeDuels: unknown[];
+  /** Bug reports sent while signed in: the text, the email for a reply, the page and browser (the screenshots stay private). */
+  bugReports: unknown[];
 };
 
 /** English Traps or Grammar Quiz runs, added up. */

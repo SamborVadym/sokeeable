@@ -7,6 +7,7 @@ const SECTIONS: ReadonlyArray<{ title: MessageKey; text: MessageKey }> = [
   { title: 'privacy.never.title', text: 'privacy.never.text' },
   { title: 'privacy.control.title', text: 'privacy.control.text' },
   { title: 'privacy.guest.title', text: 'privacy.guest.text' },
+  { title: 'privacy.reports.title', text: 'privacy.reports.text' },
 ];
 
 /** What Sokeeable keeps about players, in plain words. */

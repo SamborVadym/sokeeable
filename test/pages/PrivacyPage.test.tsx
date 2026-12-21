@@ -14,7 +14,7 @@ describe('privacy', () => {
     await userEvent.click(screen.getByRole('link', { name: 'Конфіденційність' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Конфіденційність' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Що ніколи не показується' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(5);
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(6);
   });
 
   it('says it at sign-up, with a link that closes the dialog', async () => {
