@@ -68,7 +68,7 @@ describe('routing', () => {
     renderAt();
     await userEvent.click(screen.getAllByRole('link', { name: /Грати/ })[1] as HTMLElement);
     expect(await screen.findByRole('heading', { level: 1, name: 'Typing Speed Test' })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('link', { name: '← Усі ігри' }));
+    await userEvent.click(screen.getByRole('link', { name: '← На головну' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
   });
 
@@ -76,7 +76,7 @@ describe('routing', () => {
     renderAt('/word-builder');
     expect(screen.getByText('Завантажуємо гру…')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { level: 1, name: 'Word Builder' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '← Усі ігри' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '← На головну' })).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: 'Старт' })).toBeInTheDocument();
   });
 
@@ -88,6 +88,27 @@ describe('routing', () => {
       expect(await screen.findByRole('button', { name: 'Завершити гру' }, { timeout: 5000 })).toBeInTheDocument();
     },
   );
+
+  it.each([
+    ['/grammar-quiz', 'English Grammar Quiz'],
+    ['/english-traps', 'English Traps'],
+    ['/sentence-builder', 'Sentence Builder'],
+    ['/memory-match', 'Memory Match'],
+    ['/picture-match', 'Picture Match'],
+    ['/word-dice', 'Word Dice'],
+    ['/swipe-cards', 'Swipe Cards'],
+  ])('leads from a round of %s back to its own start screen, and from there home', async (path, title) => {
+    renderAt(`${path}?play=round`);
+    expect(await screen.findByRole('button', { name: 'Завершити гру' }, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '← На головну' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('link', { name: `← ${title}` }));
+    // The game opens afresh on its start screen; the round is gone.
+    expect(await screen.findByRole('link', { name: '← На головну' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Завершити гру' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('link', { name: '← На головну' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
+  });
 
   it('shows a page for an unknown route, with a way home', async () => {
     renderAt('/nope');

@@ -4,12 +4,14 @@ import { useWordDice } from '../hooks/useWordDice';
 import { DiceBoard } from './DiceBoard';
 import { DiceIntro } from './DiceIntro';
 import { DiceResults } from './DiceResults';
+import { useGameStart } from '../../../hooks/useGameStart';
 
 /** A solo round: the start screen, the dice, then the results. */
 export const SoloGame = () => {
   const { t } = useI18n();
   const game = useWordDice();
   const { phase, finish, score, found } = game.round.state;
+  useGameStart(phase === 'intro');
   const challenge = { can: game.canChallenge, state: game.duel, onChallenge: game.challenge };
   if (phase === 'intro') {
     return (

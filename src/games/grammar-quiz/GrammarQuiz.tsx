@@ -6,12 +6,14 @@ import { useI18n } from './hooks/useI18n';
 import { PlayFromAddress } from '../../components/PlayFromAddress';
 import { EndGameButton } from '../../components/EndGameButton';
 import { ruleText } from './utils/quiz';
+import { useGameStart } from '../../hooks/useGameStart';
 
 /** English Grammar Quiz: 10 questions for the person's level, the rule after each one. */
 export const GrammarQuiz = () => {
   const quiz = useGrammarQuiz();
   const { presented, summary } = quiz;
   const { t } = useI18n();
+  useGameStart(quiz.phase !== 'playing');
   return (
     <div data-game="grammar-quiz" className="flex flex-col gap-6">
       <h1 className="text-3xl font-extrabold text-slate-100">English Grammar Quiz</h1>

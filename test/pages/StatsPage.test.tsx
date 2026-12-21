@@ -60,7 +60,7 @@ describe('the Statistics page', () => {
       </MemoryRouter>,
     );
     await userEvent.click(screen.getByRole('button', { name: '← Back' }));
-    expect(await screen.findByRole('link', { name: '← All games' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: '← Home' })).toBeInTheDocument();
   });
 
   it('shows each game’s board, with tabs and filters, and asks a visitor to sign in', async () => {
