@@ -15,7 +15,9 @@ describe('rounds from the database', () => {
   it('asks for a random round or the day’s, sending the big words already loaded', async () => {
     const { rpc, client: db } = client(() => ({ data: ROUND_ROW, error: null }));
     expect(await fetchRound(db, ['kitchen'])).toMatchObject({ kind: 'round' });
-    expect(rpc).toHaveBeenLastCalledWith('random_round', { p_known: ['kitchen'] });
+    expect(rpc).toHaveBeenLastCalledWith('random_round', { p_known: ['kitchen'], p_recent: [] });
+    await fetchRound(db, [], undefined, ['quarter', 'kitchen']);
+    expect(rpc).toHaveBeenLastCalledWith('random_round', { p_known: [], p_recent: ['quarter', 'kitchen'] });
     await fetchRound(db, [], '2026-12-15');
     expect(rpc).toHaveBeenLastCalledWith('daily_round', { p_day: '2026-12-15', p_known: [] });
   });
@@ -34,7 +36,15 @@ describe('rounds from the database', () => {
 
     const again = client(() => ({ data: { big_word: 'trouble', known: true }, error: null }));
     expect(await loadRound(again.client)).toEqual(round);
-    expect(again.rpc).toHaveBeenCalledWith('random_round', { p_known: ['trouble'] });
+    expect(again.rpc).toHaveBeenCalledWith('random_round', { p_known: ['trouble'], p_recent: [] });
+  });
+
+  it('sends the big words this tab played lately, so the database skips them', async () => {
+    sessionStorage.setItem('word-builder:recent', JSON.stringify(['quarter', 'kitchen']));
+    const db = client(() => ({ data: ROUND_ROW, error: null }));
+    await loadRound(db.client);
+    expect(db.rpc).toHaveBeenCalledWith('random_round', { p_known: [], p_recent: ['quarter', 'kitchen'] });
+    sessionStorage.removeItem('word-builder:recent');
   });
 
   it('gives null without Supabase, without an answer, or for a "known" round the store lost', async () => {

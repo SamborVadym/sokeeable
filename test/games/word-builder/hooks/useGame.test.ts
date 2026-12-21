@@ -41,6 +41,18 @@ describe('useGame', () => {
     expect(result.current.words).toEqual(['tea']);
   });
 
+  it('deals every big word once before any comes back, oldest first', () => {
+    const { result } = renderHook(() => useGame({ ...options, bigWords: ['teacher', 'kitchen', 'quarter'] }));
+    const dealt: string[] = [];
+    for (let round = 0; round < 4; round += 1) {
+      act(() => result.current.start());
+      dealt.push(result.current.bigWord);
+    }
+    expect(new Set(dealt.slice(0, 3)).size).toBe(3);
+    expect(dealt[3]).toBe(dealt[0]);
+    expect(JSON.parse(sessionStorage.getItem('word-builder:recent') as string)).toEqual([dealt[1], dealt[2], dealt[3]]);
+  });
+
   it('tells the player when characters other than a-z were typed', () => {
     const { result } = renderHook(() => useGame(options));
     act(() => result.current.start());

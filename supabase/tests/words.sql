@@ -82,3 +82,24 @@ select count(*) > 9000 as loaded, count(*) = count(distinct word) as unique_word
 insert into public.words (word, is_answer, is_big) values ('aah', true, false);
 \i supabase/seed/extra_words.sql
 select is_answer, is_extra from public.words where word = 'aah'
+
+-- case: a random round skips the big words the tab played lately, then deals the one played longest ago
+insert into public.words (word, is_answer, is_big) values
+  ('trouble', false, true), ('kitchen', false, true), ('quarter', false, true), ('rot', true, false);
+select public.rebuild_round_answers();
+set local role anon;
+select (public.random_round('{}', array['trouble', 'quarter']) ->> 'big_word') = 'kitchen' as unseen,
+  (public.random_round('{}', array['kitchen', 'trouble', 'quarter']) ->> 'big_word') = 'kitchen' as oldest
+-- case: signed in, a random round deals a big word the account never played, then the one played longest ago
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+insert into public.words (word, is_answer, is_big) values
+  ('trouble', false, true), ('kitchen', false, true), ('quarter', false, true), ('rot', true, false);
+select public.rebuild_round_answers();
+alter table public.word_builder_rounds disable trigger user;
+insert into public.word_builder_rounds (user_id, client_id, duration_minutes, min_word_length, big_word, found_words, played_at) values
+  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), 3, 3, 'trouble', '{}', now() - interval '2 days'),
+  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), 3, 3, 'quarter', '{}', now() - interval '1 day');
+alter table public.word_builder_rounds enable trigger user;
+set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
+select (public.random_round() ->> 'big_word') = 'kitchen' as never_played,
+  (public.random_round('{}', array['kitchen']) ->> 'big_word') = 'trouble' as played_longest_ago
