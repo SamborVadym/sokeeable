@@ -4,6 +4,7 @@ import type { GeneratedText, TextVariant, TextWord } from '../types/text';
 import type { ChoiceOption } from '../types/common';
 import type { MessageKey, Translate } from '../types/i18n';
 import { defaultTranslate } from './i18n';
+import { freshFirst } from '../../../utils/recentPicks';
 
 export const TEXT_VARIANTS: readonly { id: TextVariant; labelKey: MessageKey }[] = [
   { id: 'paragraphs', labelKey: 'text.paragraphs' },
@@ -72,14 +73,20 @@ export const addPunctuation = (words: readonly string[], random: () => number): 
   });
 };
 
-/** Shuffled paragraphs, reshuffled and repeated until the text is long enough. */
-export const generateParagraphs = (minLength: number, random: () => number): GeneratedText => {
+const PARAGRAPH_IDS = PARAGRAPHS.map((_, index) => String(index));
+
+/**
+ * Shuffled paragraphs, reshuffled and repeated until the text is long enough. The first pass puts the paragraphs in
+ * `recent` (their indexes in PARAGRAPHS, oldest first) last, so a test opens with one this tab hasn't typed lately.
+ */
+export const generateParagraphs = (minLength: number, random: () => number, recent: readonly string[] = []): GeneratedText => {
   const paragraphs: string[] = [];
   const paragraphStarts: number[] = [];
   let length = 0;
 
   while (length < minLength) {
-    for (const paragraph of shuffle(PARAGRAPHS, random)) {
+    const order = length === 0 ? freshFirst(PARAGRAPH_IDS, recent, random).map(Number).map((index) => PARAGRAPHS[index] as string) : shuffle(PARAGRAPHS, random);
+    for (const paragraph of order) {
       if (length > 0) {
         paragraphStarts.push(length);
       }
@@ -92,8 +99,19 @@ export const generateParagraphs = (minLength: number, random: () => number): Gen
   return { text: paragraphs.join(' '), paragraphStarts };
 };
 
-/** The text to type for a variant; the same seed always gives the same text. */
-export const generateText = (variant: TextVariant, seed: number): GeneratedText => {
+/** The indexes in PARAGRAPHS (as text, for `recentPicks`) of the paragraphs the typist reached in `text`. */
+export const typedParagraphs = (text: string, paragraphStarts: readonly number[], typedLength: number): string[] => {
+  if (typedLength === 0) return [];
+  const starts = [0, ...paragraphStarts];
+  return starts
+    .filter((start) => start < typedLength)
+    .map((start, index) => PARAGRAPHS.indexOf(text.slice(start, (starts[index + 1] ?? text.length + 1) - 1)))
+    .filter((index) => index >= 0)
+    .map(String);
+};
+
+/** The text to type for a variant; the same seed (and `recent` paragraphs) always gives the same text. */
+export const generateText = (variant: TextVariant, seed: number, recent: readonly string[] = []): GeneratedText => {
   const random = createRandom(seed);
 
   switch (variant) {
@@ -103,7 +121,7 @@ export const generateText = (variant: TextVariant, seed: number): GeneratedText 
         paragraphStarts: [],
       };
     case 'paragraphs':
-      return generateParagraphs(MIN_PARAGRAPHS_LENGTH, random);
+      return generateParagraphs(MIN_PARAGRAPHS_LENGTH, random, recent);
   }
 };
 

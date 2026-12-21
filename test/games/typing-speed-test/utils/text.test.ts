@@ -5,6 +5,7 @@ import {
   capitalize,
   generateParagraphs,
   generateText,
+  typedParagraphs,
   generateWords,
   isTextVariant,
   MIN_PARAGRAPHS_LENGTH,
@@ -83,6 +84,29 @@ describe('generateParagraphs', () => {
       expect(text[start - 1]).toBe(' ');
       expect(PARAGRAPHS.some((paragraph) => text.startsWith(paragraph, start))).toBe(true);
     });
+  });
+});
+
+describe('fresh paragraphs', () => {
+  it('opens with a paragraph this tab hasn’t typed lately, and puts the typed ones last', () => {
+    const recent = PARAGRAPHS.slice(1).map((_, index) => String(index + 1));
+    const { text } = generateParagraphs(MIN_PARAGRAPHS_LENGTH, createRandom(3), recent);
+    expect(text.startsWith(PARAGRAPHS[0] as string)).toBe(true);
+    expect(generateText('paragraphs', 5, recent).text.startsWith(PARAGRAPHS[0] as string)).toBe(true);
+    const lastTyped = String(PARAGRAPHS.length - 1);
+    const opening = generateParagraphs(MIN_PARAGRAPHS_LENGTH, createRandom(4), [lastTyped]).text;
+    expect(opening.startsWith(PARAGRAPHS[PARAGRAPHS.length - 1] as string)).toBe(false);
+  });
+
+  it('lists the paragraphs the typist reached', () => {
+    const { text, paragraphStarts } = generateParagraphs(MIN_PARAGRAPHS_LENGTH, createRandom(3));
+    const first = String(PARAGRAPHS.indexOf(text.slice(0, (paragraphStarts[0] as number) - 1)));
+    const second = String(PARAGRAPHS.findIndex((paragraph) => text.startsWith(paragraph, paragraphStarts[0] as number)));
+    expect(typedParagraphs(text, paragraphStarts, 0)).toEqual([]);
+    expect(typedParagraphs(text, paragraphStarts, 5)).toEqual([first]);
+    expect(typedParagraphs(text, paragraphStarts, (paragraphStarts[0] as number) + 1)).toEqual([first, second]);
+    expect(typedParagraphs(text, paragraphStarts, text.length)).toHaveLength(paragraphStarts.length + 1);
+    expect(typedParagraphs('not a paragraph', [], 3)).toEqual([]);
   });
 });
 
