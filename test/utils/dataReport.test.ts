@@ -24,6 +24,7 @@ const EMPTY: DataExport = {
   diceDuels: [],
   swipeRuns: [],
   swipeDuels: [],
+  bugReports: [],
 };
 
 const test = (index: number, accuracy = 95) => ({

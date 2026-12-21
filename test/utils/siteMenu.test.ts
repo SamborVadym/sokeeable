@@ -12,6 +12,13 @@ describe('navItems', () => {
   });
 });
 
+describe('navItems with bug reports', () => {
+  it('adds "Report a bug" last, only in the panel, where reports can be sent', () => {
+    expect(navItems(false, true).map((item) => item.id)).toEqual(['home', 'games', 'stats', 'report']);
+    expect(navItems(true, true).at(-1)).toEqual({ id: 'report', to: '/report-bug', inBar: false });
+  });
+});
+
 describe('isActivePath', () => {
   it('marks Home only on the home page', () => {
     expect(isActivePath('/', '/')).toBe(true);

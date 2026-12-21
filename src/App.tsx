@@ -7,6 +7,7 @@ import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { GAMES } from './data/games';
 import {
   AuthLandingDialog,
+  BugReportPage,
   DuelsPage,
   NicknameQuestion,
   NotFoundPage,
@@ -17,6 +18,7 @@ import {
   StatsPage,
 } from './components/lazy';
 import { useApp } from './hooks/useApp';
+import { REPORT_PATH } from './utils/siteMenu';
 import { LanguageContext } from './hooks/useI18n';
 import { SupabaseContext } from './hooks/useSupabase';
 import { GamePage } from './pages/GamePage';
@@ -53,6 +55,7 @@ export const App = ({ client = null, google = false, landing = null }: Props) =>
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="stats" element={<StatsPage />} />
             <Route path="duels" element={<DuelsPage />} />
+            <Route path={REPORT_PATH.slice(1)} element={<BugReportPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

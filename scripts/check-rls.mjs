@@ -57,6 +57,10 @@ const ANON_FUNCTIONS = new Set([
   'finish_swipe_run',
   'end_swipe_run',
   'get_swipe_duel',
+  // Bug reports from anyone, signed in or not: rate-limited, returns only the new report's id. The storage rule for
+  // its screenshots calls bug_screenshot_allowed, which answers only true or false.
+  'submit_bug_report',
+  'bug_screenshot_allowed',
   // Pure date helpers: nothing to leak.
   'kyiv_today',
   'kyiv_week',

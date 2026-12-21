@@ -1,4 +1,4 @@
-import { squareThumbnail } from '../../src/lib/image';
+import { shrinkImage, squareThumbnail } from '../../src/lib/image';
 
 type Encoded = Record<string, Blob | null>;
 
@@ -52,5 +52,26 @@ describe('squareThumbnail', () => {
     jest.restoreAllMocks();
     setUp({});
     await expect(squareThumbnail(new Blob(['photo']))).rejects.toThrow('Could not encode');
+  });
+});
+
+describe('shrinkImage', () => {
+  it('fits the picture inside the longer side and keeps its shape', async () => {
+    const { canvas, drawImage, close } = setUp({ 'image/webp': webp }, { width: 3200, height: 1800 });
+    expect(await shrinkImage(new Blob(['shot']), 1600)).toBe(webp);
+    expect([canvas.width, canvas.height]).toEqual([1600, 900]);
+    expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, 1600, 900);
+    expect(close).toHaveBeenCalled();
+  });
+
+  it('keeps a small picture as it is, as JPEG where WebP cannot be written', async () => {
+    const { canvas } = setUp({ 'image/webp': png, 'image/jpeg': jpeg }, { width: 400, height: 300 });
+    expect(await shrinkImage(new Blob(['shot']), 1600)).toBe(jpeg);
+    expect(canvas.width).toBe(400);
+  });
+
+  it('rejects when nothing can be drawn', async () => {
+    setUp({}, { context: false });
+    await expect(shrinkImage(new Blob(['shot']), 1600)).rejects.toThrow('No 2D canvas');
   });
 });

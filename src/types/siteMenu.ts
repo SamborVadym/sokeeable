@@ -1,5 +1,5 @@
 /** The pages of the site menu. Each one's text is `menu.<id>`. */
-type NavId = 'home' | 'games' | 'stats' | 'duels' | 'profile';
+type NavId = 'home' | 'games' | 'stats' | 'duels' | 'profile' | 'report';
 
 /** One link of the site menu. */
 export type NavItem = {
@@ -7,4 +7,6 @@ export type NavItem = {
   to: string;
   /** Also in the bar on wide screens. The profile isn't: the photo beside the bar already opens it. */
   inBar: boolean;
+  /** Sent along with the link (the bug report form is told which page the player was on). */
+  state?: unknown;
 };

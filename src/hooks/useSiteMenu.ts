@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { isActivePath, navItems } from '../utils/siteMenu';
 import { useAccount } from './useAuth';
+import { useReportLink } from './useReportLink';
+import { useSupabase } from './useSupabase';
 
 /**
  * The site menu: its links (with the open page marked) and, on narrow screens, the menu button's panel. The panel closes
@@ -10,6 +12,8 @@ import { useAccount } from './useAuth';
 export const useSiteMenu = () => {
   const { pathname } = useLocation();
   const { status } = useAccount();
+  const report = useReportLink();
+  const canReport = useSupabase() !== null;
   const [open, setOpen] = useState(false);
   const [openedOn, setOpenedOn] = useState(pathname);
   const headerRef = useRef<HTMLElement>(null);
@@ -42,6 +46,10 @@ export const useSiteMenu = () => {
     };
   }, [open]);
 
-  const items = navItems(status === 'signedIn').map((item) => ({ ...item, active: isActivePath(pathname, item.to) }));
+  const items = navItems(status === 'signedIn', canReport).map((item) => ({
+    ...item,
+    ...(item.id === 'report' ? { state: report.state } : {}),
+    active: isActivePath(pathname, item.to),
+  }));
   return { items, open, toggle, close, headerRef, buttonRef };
 };

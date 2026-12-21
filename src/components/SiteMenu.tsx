@@ -11,6 +11,7 @@ const MenuLink = ({ item, onClick, fullWidth = false }: { item: Item; onClick?: 
   return (
     <ButtonLink
       to={item.to}
+      state={item.state}
       variant={item.active ? 'secondary' : 'nav'}
       size="md"
       fullWidth={fullWidth}

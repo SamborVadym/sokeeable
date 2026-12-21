@@ -12,6 +12,7 @@ export const common = {
   'menu.stats': 'Statistics',
   'menu.duels': 'Duels',
   'menu.profile': 'Profile',
+  'menu.report': 'Report a bug',
   'notFound.title': 'Page not found',
   'notFound.text': 'That page does not exist. Pick a game on the home page.',
   'notFound.home': 'Go to the home page',
