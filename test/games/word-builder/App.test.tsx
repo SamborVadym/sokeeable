@@ -7,6 +7,10 @@ import { LanguageContext } from '../../../src/hooks/useI18n';
 import { useAppStore } from '../../../src/store/appStore';
 import { BIG_WORDS } from '../../../src/games/word-builder/data/words';
 
+// The next random round deals the one big word this tab hasn't played yet.
+const dealNext = (word: string) =>
+  sessionStorage.setItem('word-builder:recent', JSON.stringify(BIG_WORDS.filter((big) => big !== word)));
+
 // Sokeeable provides the interface language; where nothing does, it is English.
 const inUkrainian = <WordBuilder />;
 describe('WordBuilder', () => {
@@ -77,7 +81,7 @@ describe('WordBuilder', () => {
 
 describe('WordBuilder with the big word "traveler"', () => {
   it('accepts "rare" and "tree", warns about non-English input', async () => {
-    jest.spyOn(Math, 'random').mockReturnValue((BIG_WORDS.indexOf('traveler') + 0.5) / BIG_WORDS.length);
+    dealNext('traveler');
     const user = userEvent.setup();
     render(<WordBuilder />);
     await user.click(await screen.findByRole('button', { name: 'Start' }));
@@ -131,7 +135,7 @@ describe('WordBuilder settings', () => {
 
 describe('WordBuilder extras', () => {
   it('applies the minimum word length setting', async () => {
-    jest.spyOn(Math, 'random').mockReturnValue((BIG_WORDS.indexOf('traveler') + 0.5) / BIG_WORDS.length);
+    dealNext('traveler');
     const user = userEvent.setup();
     render(<WordBuilder />);
     await screen.findByRole('button', { name: 'Start' });
@@ -163,7 +167,7 @@ describe('WordBuilder extras', () => {
 
 describe('WordBuilder with the big word "adoption"', () => {
   it('rejects the acronym "nato" even if the online dictionary knows it', async () => {
-    jest.spyOn(Math, 'random').mockReturnValue((BIG_WORDS.indexOf('adoption') + 0.5) / BIG_WORDS.length);
+    dealNext('adoption');
     globalThis.fetch = jest.fn(() => Promise.resolve({ status: 200, json: () => Promise.resolve([]) })) as unknown as typeof fetch;
     const user = userEvent.setup();
     render(<WordBuilder />);
@@ -260,7 +264,7 @@ describe('WordBuilder level', () => {
 
 describe('WordBuilder translation note', () => {
   it('shows the translation of an accepted word at a low level only', async () => {
-    jest.spyOn(Math, 'random').mockReturnValue((BIG_WORDS.indexOf('traveler') + 0.5) / BIG_WORDS.length);
+    dealNext('traveler');
     useAppStore.getState().setLevel('beginner');
     useRoundsStore.getState().keep({ bigWord: 'seeded', answers: [], translations: { rare: 'рідкісний' } });
     const user = userEvent.setup();
@@ -284,7 +288,7 @@ describe('WordBuilder in Ukrainian', () => {
   });
 
   it('shows the Ukrainian messages during a round', async () => {
-    jest.spyOn(Math, 'random').mockReturnValue((BIG_WORDS.indexOf('traveler') + 0.5) / BIG_WORDS.length);
+    dealNext('traveler');
     const user = userEvent.setup();
     render(<LanguageContext value="uk">{inUkrainian}</LanguageContext>);
     await user.click(await screen.findByRole('button', { name: 'Старт' }));

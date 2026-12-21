@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { BIG_WORDS, checkWordOnlineIfKnown } from '../data/words';
-import { DAILY_DURATION_SECONDS, DAILY_MIN_LENGTH, GAME_DURATION_SECONDS, MIN_WORD_LENGTH } from '../utils/config';
+import { DAILY_DURATION_SECONDS, DAILY_MIN_LENGTH, GAME_DURATION_SECONDS, MIN_WORD_LENGTH, RECENT_WORDS_KEY } from '../utils/config';
 import { dailyWord, dateKey } from '../utils/daily';
 import { feedbackFor } from '../utils/feedback';
 import { gameReducer, initialGameState } from '../utils/game';
@@ -12,7 +12,7 @@ import type { RoundRules, RoundSource } from '../types/round';
 import { checkedError } from '../utils/checked';
 import { roundDictionary } from '../utils/round';
 import { possibleWords, totalWords } from '../utils/possible';
-import { pickRandom } from '../utils/random';
+import { pickFresh, readRecent, rememberRecent } from '../../../utils/recentPicks';
 import { validateWord } from '../utils/validation';
 import { useCountdown } from './useCountdown';
 
@@ -136,6 +136,7 @@ export const useGame = ({
     ownWords: ReadonlySet<string> | null = null,
     rules: RoundRules = { minLength, seconds: null },
   ) => {
+    rememberRecent(RECENT_WORDS_KEY, [bigWord]);
     setFixedSeconds(date === null ? rules.seconds : DAILY_DURATION_SECONDS);
     setRoundWords(ownWords);
     setEntry(EMPTY_ENTRY);
@@ -187,7 +188,7 @@ export const useGame = ({
       return;
     }
     const rules = rulesFor(date, custom);
-    begin(date ? dailyWord(date, bigWords) : pickRandom(bigWords, random), date, fallback, rules);
+    begin(date ? dailyWord(date, bigWords) : pickFresh(bigWords, readRecent(RECENT_WORDS_KEY), random), date, fallback, rules);
   };
 
   /** A normal round, by the player's settings or, for this round only, by `custom` rules (a leaderboard's button). */
@@ -197,7 +198,7 @@ export const useGame = ({
     // A finished daily round's result must not be shown on the next (plain) one.
     setCheckedResult(null);
     if (rounds) void startFromDatabase(rounds, null, custom);
-    else begin(pickRandom(bigWords, random), null, null, rulesFor(null, custom));
+    else begin(pickFresh(bigWords, readRecent(RECENT_WORDS_KEY), random), null, null, rulesFor(null, custom));
   };
 
   /**
