@@ -29,16 +29,17 @@ export const Header = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
       ref={menu.headerRef}
       className="sticky top-0 z-30 bg-slate-900 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
     >
-      <div className="mx-auto flex w-full max-w-4xl items-center gap-3 px-5 py-4">
+      {/* Wide screens: a three-column grid with equal side columns, so the menu sits in the middle of the header. */}
+      <div className="mx-auto flex w-full max-w-4xl items-center gap-3 px-5 py-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
           aria-label={t('header.home')}
-          className="shrink-0 rounded-xl text-2xl font-extrabold tracking-tight text-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60"
+          className="shrink-0 justify-self-start rounded-xl text-2xl font-extrabold tracking-tight text-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60"
         >
           So<span className="text-amber-400">kee</span>able
         </Link>
         <SiteMenuBar items={menu.items} />
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 justify-self-end">
           <div className="hidden items-center gap-2 sm:flex">
             <LanguageToggle onChange={onLanguageChange} />
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
