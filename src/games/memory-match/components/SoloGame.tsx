@@ -7,12 +7,14 @@ import { MemoryResults } from './MemoryResults';
 import { MemoryEnded } from './MemoryEnded';
 import { pairsFound } from '../utils/board';
 import { CardBackPicker } from './CardBackPicker';
+import { useGameStart } from '../../../hooks/useGameStart';
 
 /** A solo round: the start screen, the board, then the results. */
 export const SoloGame = () => {
   const { t } = useI18n();
   const game = useMemoryMatch();
   const { phase, finish } = game.board.state;
+  useGameStart(phase === 'intro');
   const challenge = { can: game.canChallenge, state: game.duel, onChallenge: game.challenge };
   if (phase === 'intro') {
     return (

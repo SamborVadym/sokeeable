@@ -1,0 +1,56 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { MemoryRouter } from 'react-router';
+import { GameShell } from '../../src/components/GameShell';
+import { useGameStart } from '../../src/hooks/useGameStart';
+
+/** A tiny game: a start screen with a Play button, then a round. */
+const FakeGame = () => {
+  const [playing, setPlaying] = useState(false);
+  useGameStart(!playing);
+  return playing ? <p>Round on</p> : <button type="button" onClick={() => setPlaying(true)}>Play</button>;
+};
+
+const renderShell = (child = <FakeGame />) =>
+  render(
+    <MemoryRouter initialEntries={['/fake']}>
+      <GameShell path="/fake" title="Fake Game">
+        {child}
+      </GameShell>
+    </MemoryRouter>,
+  );
+
+describe('GameShell', () => {
+  it('links home from the start screen', () => {
+    renderShell();
+    expect(screen.getByRole('link', { name: '← Home' })).toHaveAttribute('href', '/');
+  });
+
+  it('links back to the game, and opens it on its start screen again', async () => {
+    renderShell();
+    await userEvent.click(screen.getByRole('button', { name: 'Play' }));
+    const back = screen.getByRole('link', { name: '← Fake Game' });
+    expect(back).toHaveAttribute('href', '/fake');
+    await userEvent.click(back);
+    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
+    expect(screen.queryByText('Round on')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '← Home' })).toBeInTheDocument();
+  });
+
+  it('links home when the game does not say where it is', () => {
+    renderShell(<p>Some game</p>);
+    expect(screen.getByRole('link', { name: '← Home' })).toBeInTheDocument();
+  });
+});
+
+describe('useGameStart outside a game page', () => {
+  it('does nothing', () => {
+    const Lone = () => {
+      useGameStart(false);
+      return <p>alone</p>;
+    };
+    render(<Lone />);
+    expect(screen.getByText('alone')).toBeInTheDocument();
+  });
+});

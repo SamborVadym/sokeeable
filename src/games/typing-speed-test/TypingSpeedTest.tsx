@@ -15,6 +15,7 @@ import { useCertificate } from './hooks/useCertificate';
 import { useKeyboardFocus } from './hooks/useKeyboardFocus';
 import { TOUCH_QUERY, useMediaQuery } from './hooks/useMediaQuery';
 import { useTypingTest } from './hooks/useTypingTest';
+import { useGameStart } from '../../hooks/useGameStart';
 
 /** Typing Speed Test as a Sokeeable module: the theme is Sokeeable's. */
 export const TypingSpeedTest = () => {
@@ -23,6 +24,7 @@ export const TypingSpeedTest = () => {
   const end = useEndGame();
   const certificate = useCertificate(test.lastResult);
   const { t } = useI18n();
+  useGameStart(test.status === 'idle');
   const isTouch = useMediaQuery(TOUCH_QUERY);
   const { areaRef, onFocus } = useKeyboardFocus(isTouch);
   const { appearance, textStyle, selectTextSize } = useAppearance();

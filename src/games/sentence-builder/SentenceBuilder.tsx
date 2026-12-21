@@ -5,11 +5,13 @@ import { useSentenceBuilder } from './hooks/useSentenceBuilder';
 import { useI18n } from './hooks/useI18n';
 import { PlayFromAddress } from '../../components/PlayFromAddress';
 import { EndGameButton } from '../../components/EndGameButton';
+import { useGameStart } from '../../hooks/useGameStart';
 
 /** Sentence Builder: put the shuffled words of 10 English sentences in the right order. */
 export const SentenceBuilder = () => {
   const game = useSentenceBuilder();
   const { t } = useI18n();
+  useGameStart(game.phase !== 'playing');
   return (
     <div data-game="sentence-builder" className="flex flex-col gap-6">
       <h1 className="text-3xl font-extrabold text-slate-100">Sentence Builder</h1>

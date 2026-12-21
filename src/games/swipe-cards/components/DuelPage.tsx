@@ -10,11 +10,14 @@ import { SwipeBoard } from './SwipeBoard';
 import { DuelInvite } from './DuelInvite';
 import { DuelScores } from './DuelScores';
 import { MistakeList } from './MistakeList';
+import { useGameStart } from '../../../hooks/useGameStart';
 
 type Props = { id: string };
 
 /** A duel: who plays whom, the viewer's turn on the shared deck, the invitation link, and the result once both have played. */
 export const DuelPage = ({ id }: Props) => {
+  // A duel is never the start screen: the back link goes to the game's own start screen.
+  useGameStart(false);
   const { t } = useI18n();
   const { t: tShell } = useShellI18n();
   const page = useSwipeDuel(id);

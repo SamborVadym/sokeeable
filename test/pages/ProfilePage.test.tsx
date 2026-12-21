@@ -47,13 +47,13 @@ describe('the profile page', () => {
       </MemoryRouter>,
     );
     await userEvent.click(screen.getByRole('button', { name: '← Назад' }));
-    expect(await screen.findByRole('link', { name: '← Усі ігри' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: '← На головну' })).toBeInTheDocument();
   });
 
   it('has the Back button while the session loads', () => {
     renderProfile({ client: fakeSupabase({ session: { user } }).client });
     expect(screen.getByRole('button', { name: '← Назад' })).toBeInTheDocument();
-    // The same look and hover as the "← All games" link (the style is in index.css).
+    // The same look and hover as the "← Home" link (the style is in index.css).
     expect(screen.getByRole('button', { name: '← Назад' })).toHaveClass('back-link');
   });
 

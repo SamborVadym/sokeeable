@@ -4,12 +4,14 @@ import { useSwipeCards } from '../hooks/useSwipeCards';
 import { SwipeBoard } from './SwipeBoard';
 import { SwipeIntro } from './SwipeIntro';
 import { SwipeResults } from './SwipeResults';
+import { useGameStart } from '../../../hooks/useGameStart';
 
 /** A solo round: the start screen, the cards, then the results. */
 export const SoloGame = () => {
   const { t } = useI18n();
   const game = useSwipeCards();
   const { phase, finish, correct, wrong } = game.round.state;
+  useGameStart(phase === 'intro');
   const challenge = { can: game.canChallenge, state: game.duel, onChallenge: game.challenge };
   if (phase === 'intro') {
     return (

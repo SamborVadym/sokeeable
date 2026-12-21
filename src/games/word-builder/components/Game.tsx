@@ -19,6 +19,7 @@ import { LaunchFromAddress } from './LaunchFromAddress';
 import { GameScreen } from './GameScreen';
 import { ResultsScreen } from './ResultsScreen';
 import { StartScreen } from './StartScreen';
+import { useGameStart } from '../../../hooks/useGameStart';
 
 type Props = {
   dictionary: ReadonlySet<string>;
@@ -68,6 +69,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
   const place = useChallengePlace(game.challenge);
   const newWords = useNewWords(counted, game.words);
   const playing = game.phase === 'playing';
+  useGameStart(game.phase === 'idle' && !duelId);
 
   useEffect(() => {
     onPlayingChange?.(playing);
