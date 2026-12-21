@@ -64,8 +64,8 @@ const renderDataRouter = (props: GameProps = {}) => {
 };
 
 const play = () => fireEvent.click(screen.getByRole('button', { name: 'Play' }));
-const yes = () => fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
-const no = () => fireEvent.click(screen.getByRole('button', { name: 'No, keep playing' }));
+const yes = () => fireEvent.click(screen.getByRole('button', { name: 'End it' }));
+const no = () => fireEvent.click(screen.getByRole('button', { name: 'Keep playing' }));
 
 describe('Leaving a round', () => {
   it('asks before the back link restarts the game, and ends the round on Yes', () => {

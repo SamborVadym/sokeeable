@@ -116,7 +116,7 @@ describe('a swipe duel', () => {
     await click('Play your turn');
     await click('End game');
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('Your turn ends now');
-    await click('Yes, end it');
+    await click('End it');
     expect(rpc).toHaveBeenCalledWith('end_swipe_run', { p_run: 'turn-1' });
     expect(screen.getByText('Home page')).toBeInTheDocument();
   });

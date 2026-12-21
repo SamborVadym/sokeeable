@@ -126,7 +126,7 @@ describe('routing', () => {
     expect(screen.queryByRole('link', { name: '← На головну' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('link', { name: `← ${title}` }));
     // Leaving the round asks first, like "End game".
-    await userEvent.click(screen.getByRole('button', { name: 'Так, завершити' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Завершити' }));
     // The game opens afresh on its start screen; the round is gone.
     expect(await screen.findByRole('link', { name: '← На головну' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Завершити гру' })).not.toBeInTheDocument();
@@ -142,10 +142,10 @@ describe('routing', () => {
     expect(await screen.findByRole('button', { name: 'Завершити гру' }, { timeout: 5000 })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('link', { name: 'Sokeeable, головна' }));
     expect(screen.getByRole('dialog', { name: 'Завершити гру?' })).toHaveTextContent('Якщо ти вийдеш зараз, гра закінчиться.');
-    await userEvent.click(screen.getByRole('button', { name: 'Ні, продовжити гру' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Грати далі' }));
     expect(screen.getByRole('button', { name: 'Завершити гру' })).toBeInTheDocument();
     await act(() => router.navigate(-1));
-    await userEvent.click(screen.getByRole('button', { name: 'Так, завершити' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Завершити' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
   });
 

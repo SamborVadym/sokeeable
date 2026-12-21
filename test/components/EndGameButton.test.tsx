@@ -24,10 +24,10 @@ describe('EndGameButton', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'End game' }));
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('The round stops here.');
-    fireEvent.click(screen.getByRole('button', { name: 'No, keep playing' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Keep playing' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'End game' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    fireEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(screen.getByText('Home page')).toBeInTheDocument();
   });
 
@@ -35,7 +35,7 @@ describe('EndGameButton', () => {
     const onEnd = jest.fn();
     renderGame(onEnd);
     fireEvent.click(screen.getByRole('button', { name: 'End game' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    fireEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(onEnd).toHaveBeenCalledTimes(1);
     expect(screen.queryByText('Home page')).not.toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

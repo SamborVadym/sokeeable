@@ -211,10 +211,10 @@ describe('Picture Match', () => {
     await click(screen.getByRole('button', { name: 'Play' }));
     await click(screen.getByRole('button', { name: 'End game' }));
     expect(screen.getByRole('dialog')).toHaveTextContent('Pictures named so far don’t count.');
-    await click(screen.getByRole('button', { name: 'No, keep playing' }));
+    await click(screen.getByRole('button', { name: 'Keep playing' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     await click(screen.getByRole('button', { name: 'End game' }));
-    await click(screen.getByRole('button', { name: 'Yes, end it' }));
+    await click(screen.getByRole('button', { name: 'End it' }));
     expect(screen.getByText('Home page')).toBeInTheDocument();
     expect(rpc).toHaveBeenCalledWith('end_picture_run', { p_run: 'run-1' });
   });

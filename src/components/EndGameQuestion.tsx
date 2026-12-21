@@ -14,11 +14,12 @@ export const EndGameQuestion = ({ text, onConfirm, onCancel }: Props) => {
       <p id="end-game-text" className="text-slate-300">
         {text}
       </p>
-      <div className="mt-5 flex flex-wrap justify-end gap-3">
-        <Button variant="danger" onClick={onConfirm}>
+      {/* Side by side, the same width and height (Vadym: never two rows of buttons here). */}
+      <div className="mt-5 grid grid-cols-2 gap-3">
+        <Button variant="danger" fullWidth onClick={onConfirm}>
           {t('endGame.confirm')}
         </Button>
-        <Button ref={focusRef} variant="quiet" onClick={onCancel}>
+        <Button ref={focusRef} variant="quiet" fullWidth onClick={onCancel}>
           {t('endGame.cancel')}
         </Button>
       </div>

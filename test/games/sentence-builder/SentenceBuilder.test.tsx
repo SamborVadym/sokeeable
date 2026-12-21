@@ -181,7 +181,7 @@ describe('Sentence Builder (bundled sentences, checked in the browser)', () => {
     await start();
     fireEvent.click(screen.getByRole('button', { name: 'End game' }));
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('This run stops here');
-    fireEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    fireEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

@@ -437,9 +437,9 @@ describe('EndGameButton', () => {
     expect(end.onAsk).toHaveBeenCalled();
     rerender(<GameScreen {...gameProps} end={{ ...end, confirming: true }} />);
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('The timer is paused');
-    expect(screen.getByRole('button', { name: 'No, keep playing' })).toHaveFocus();
-    await userEvent.click(screen.getByRole('button', { name: 'No, keep playing' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Yes, end it' }));
+    expect(screen.getByRole('button', { name: 'Keep playing' })).toHaveFocus();
+    await userEvent.click(screen.getByRole('button', { name: 'Keep playing' }));
+    await userEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(end.onCancel).toHaveBeenCalledTimes(1);
     expect(end.onConfirm).toHaveBeenCalled();
   });
