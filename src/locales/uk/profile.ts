@@ -104,6 +104,8 @@ export const profile = {
   'duelsPage.filter.all': 'Усі',
   'duelsPage.filter.waiting': 'Очікують',
   'duelsPage.filter.finished': 'Завершені',
+  'duelsPage.games': 'Гра',
+  'duelsPage.game.all': 'Усі ігри',
   'duelsPage.loading': 'Завантажуємо дуелі…',
   'duelsPage.failed': 'Не вдалося завантажити дуелі. Спробуй пізніше.',
   'duelsPage.empty': 'Тут дуелей немає.',

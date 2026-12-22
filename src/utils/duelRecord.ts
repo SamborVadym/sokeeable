@@ -1,4 +1,4 @@
-import type { DuelFilter, DuelGame, DuelItemState, DuelRecord, DuelRecordItem } from '../types/duelRecord';
+import type { DuelFilter, DuelGame, DuelGameFilter, DuelItemState, DuelRecord, DuelRecordItem } from '../types/duelRecord';
 
 /** Duels on the "Your duels" card, and on a page of "All duels". */
 export const CARD_DUELS = 5;
@@ -11,13 +11,17 @@ export const INCOMING_SHOWN = 3;
 
 export const DUEL_FILTERS: readonly DuelFilter[] = ['all', 'waiting', 'finished'];
 
+/** The games with duels, in the order of their cards. */
+const DUEL_GAMES: readonly DuelGame[] = ['word-builder', 'memory-match', 'word-dice', 'swipe-cards'];
+/** The game chips of "All duels": every game, then each game with duels. */
+export const DUEL_GAME_FILTERS: readonly DuelGameFilter[] = ['all', ...DUEL_GAMES];
+
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const count = (value: unknown): number | null => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : null);
 const text = (value: unknown): string | null => (typeof value === 'string' && value !== '' ? value : null);
 
 const STATUSES: readonly DuelRecordItem['status'][] = ['open', 'ready', 'done', 'expired', 'invited'];
 const OUTCOMES: readonly NonNullable<DuelRecordItem['outcome']>[] = ['won', 'lost', 'draw'];
-const DUEL_GAMES: readonly DuelGame[] = ['word-builder', 'memory-match', 'word-dice', 'swipe-cards'];
 const TURNS: readonly NonNullable<DuelRecordItem['myTurn']>[] = ['ready', 'playing', 'done'];
 
 const parseItem = (raw: unknown): DuelRecordItem | null => {

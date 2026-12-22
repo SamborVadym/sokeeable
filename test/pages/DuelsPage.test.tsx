@@ -1,11 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router';
 import { SupabaseContext } from '../../src/hooks/useSupabase';
 import { DuelsPage } from '../../src/pages/DuelsPage';
 import { useAppStore } from '../../src/store/appStore';
 
-type Args = { p_filter: string; p_limit: number; p_offset: number };
+type Args = { p_filter: string; p_limit: number; p_offset: number; p_game?: string };
+
+const Address = () => <output data-testid="address">{useLocation().search}</output>;
 
 const item = (n: number) => ({
   id: `d${n}`,
@@ -27,6 +29,7 @@ const renderAt = (reply: (args: Args) => unknown, address = '/duels', client: Su
     <MemoryRouter initialEntries={[address]}>
       <SupabaseContext value={client ?? ({ rpc } as unknown as SupabaseClient)}>
         <DuelsPage />
+        <Address />
       </SupabaseContext>
     </MemoryRouter>,
   );
@@ -77,8 +80,9 @@ describe('the "All duels" page', () => {
     }));
     expect(await screen.findByText('Won 30.5 s vs 41.2 s')).toBeInTheDocument();
     expect(screen.getByText('Lost 4:9')).toBeInTheDocument();
-    expect(screen.getByText('Memory Match')).toBeInTheDocument();
-    expect(screen.getByText('Word Builder')).toBeInTheDocument();
+    const list = within(screen.getByRole('list'));
+    expect(list.getByText('Memory Match')).toBeInTheDocument();
+    expect(list.getByText('Word Builder')).toBeInTheDocument();
     const links = screen.getAllByRole('link');
     expect(links[0]).toHaveAttribute('href', '/memory-match?duel=d1');
     expect(links[1]).toHaveAttribute('href', '/word-builder/duel/d2');
@@ -94,9 +98,54 @@ describe('the "All duels" page', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Your duels couldn’t be loaded.');
   });
 
+  it('filters by game, keeps both filters in the address, and goes back to the first page', async () => {
+    signIn();
+    const rpc = renderAt(({ p_offset, p_game }) => ({
+      won: 0,
+      lost: 0,
+      drawn: 0,
+      your_move: 0,
+      total: p_game ? 1 : 25,
+      items: p_game ? [{ ...item(1), game: p_game }] : Array.from({ length: p_offset === 0 ? 20 : 5 }, (_, index) => item(p_offset + index + 1)),
+    }));
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'All games' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Word Dice' }));
+    expect(screen.getByRole('button', { name: 'Word Dice' })).toHaveAttribute('aria-pressed', 'true');
+    expect(rpc).toHaveBeenLastCalledWith('my_duels', { p_filter: 'all', p_limit: 20, p_offset: 0, p_game: 'word-dice' });
+    expect(await screen.findAllByRole('listitem')).toHaveLength(1);
+    expect(screen.getByTestId('address')).toHaveTextContent('?game=word-dice');
+    fireEvent.click(screen.getByRole('button', { name: 'Finished' }));
+    expect(rpc).toHaveBeenLastCalledWith('my_duels', { p_filter: 'finished', p_limit: 20, p_offset: 0, p_game: 'word-dice' });
+    expect(screen.getByTestId('address')).toHaveTextContent('?filter=finished&game=word-dice');
+    fireEvent.click(screen.getByRole('button', { name: 'All games' }));
+    expect(rpc).toHaveBeenLastCalledWith('my_duels', { p_filter: 'finished', p_limit: 20, p_offset: 0 });
+    expect(screen.getByTestId('address')).toHaveTextContent('?filter=finished');
+  });
+
+  it('opens on the game in the address, and ignores an unknown one', async () => {
+    signIn();
+    const empty = { won: 0, lost: 0, drawn: 0, your_move: 0, total: 0, items: [] };
+    const rpc = renderAt(() => empty, '/duels?game=swipe-cards');
+    expect(await screen.findByText('No duels here.')).toBeInTheDocument();
+    expect(rpc).toHaveBeenCalledWith('my_duels', { p_filter: 'all', p_limit: 20, p_offset: 0, p_game: 'swipe-cards' });
+    expect(screen.getByRole('button', { name: 'Swipe Cards' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('shows every game for an unknown game in the address', async () => {
+    signIn();
+    const rpc = renderAt(() => ({ won: 0, lost: 0, drawn: 0, your_move: 0, total: 0, items: [] }), '/duels?game=chess');
+    expect(await screen.findByText('No duels here.')).toBeInTheDocument();
+    expect(rpc).toHaveBeenCalledWith('my_duels', { p_filter: 'all', p_limit: 20, p_offset: 0 });
+    expect(screen.getByRole('button', { name: 'All games' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('asks a visitor to sign in', () => {
     renderAt(() => null);
     expect(screen.getByText('Sign in to see your duels.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'All' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'All games' })).not.toBeInTheDocument();
   });
 });
