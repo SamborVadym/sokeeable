@@ -65,13 +65,13 @@ export const useMemoryBoard = () => {
     dispatch({ type: 'reset' });
   }, []);
 
-  /** Leaves the board (End game): the server closes the run, and an answer still on its way changes nothing. */
-  const end = useCallback(() => {
+  /** Leaves the board (End game): the server closes the run (done when it has), and an answer still on its way changes nothing. */
+  const end = useCallback(async () => {
     const current = source.current;
-    if (current?.kind === 'server') void endRun(current.client, current.run);
     request.current += 1;
     source.current = null;
     dispatch({ type: 'end', now: Date.now() });
+    if (current?.kind === 'server') await endRun(current.client, current.run);
   }, []);
 
   const flip = useCallback(

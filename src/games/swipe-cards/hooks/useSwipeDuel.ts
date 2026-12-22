@@ -9,8 +9,6 @@ import { definitions } from '../utils/deck';
 import { duelLink } from '../utils/duel';
 import { useSwipeRound } from './useSwipeRound';
 
-type Shared = 'copied' | 'failed' | null;
-
 /**
  * A swipe duel's page: the duel as the server shows it (read again on sign-in and after the viewer's turn), joining it
  * when a signed-in player (or guest) who isn't its creator opens an open duel, the viewer's turn on the duel's deck,
@@ -23,12 +21,10 @@ export const useSwipeDuel = (id: string) => {
   const signedIn = authStatus === 'signedIn' || authStatus === 'guest';
   const round = useSwipeRound();
   const { loading, begin, reset, end: endRound } = round;
-  // Ending a turn closes it on the server (it keeps its score) and goes to the home page (leaving the page closes it too).
-  const end = useEndGame(endRound, true);
   const [duel, setDuel] = useState<SwipeDuel | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing'>(client ? 'loading' : 'missing');
   const [turnFailed, setTurnFailed] = useState(false);
-  const [shared, setShared] = useState<Shared>(null);
+  const [closing, setClosing] = useState(false);
   const [reload, setReload] = useState(0);
 
   // Read again on sign-in or out, after the viewer's turn (the duel then shows their score, and the winner if the
@@ -41,6 +37,7 @@ export const useSwipeDuel = (id: string) => {
       if (!current) return;
       setDuel(next);
       setStatus(next ? 'ready' : 'missing');
+      setClosing(false);
     });
     return () => {
       current = false;
@@ -48,6 +45,15 @@ export const useSwipeDuel = (id: string) => {
     // `reload` and `turnDone` are only triggers: the duel changed on the server.
     // oxlint-disable-next-line react/exhaustive-effect-dependencies
   }, [authStatus, client, id, reload, signedIn, turnDone]);
+
+  // Ending a turn (End game, or leaving the page) closes it on the server, where it keeps its score; the duel page
+  // then shows the duel read again, with the result when the other side has played (Vadym: the invited player saw none).
+  const closeTurn = useCallback(async () => {
+    setClosing(true);
+    await endRound();
+    setReload((count) => count + 1);
+  }, [endRound]);
+  const end = useEndGame(() => void closeTurn());
 
   const play = useCallback(async () => {
     if (!client) return;
@@ -65,19 +71,11 @@ export const useSwipeDuel = (id: string) => {
 
   const link = duelLink(window.location.href, id);
 
-  const copy = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setShared('copied');
-    } catch {
-      setShared('failed');
-    }
-  }, [link]);
-
   const phase = round.state.phase;
   return {
     duel,
-    status,
+    /** Loading also while an ended turn is being closed, so a stale "Continue" never shows. */
+    status: closing ? 'loading' : status,
     round,
     /** The cards are on the page (being loaded, played, or lost). */
     playing: phase === 'loading' || phase === 'playing' || phase === 'finishing' || phase === 'failed',
@@ -87,9 +85,9 @@ export const useSwipeDuel = (id: string) => {
     end,
     turnFailed,
     link,
-    shared,
     play: () => void play(),
-    copy: () => void copy(),
+    /** Reads the duel again (while waiting for the other player, as in Word Builder). */
+    refresh: () => setReload((count) => count + 1),
     signIn: () => openDialog('signIn'),
   };
 };

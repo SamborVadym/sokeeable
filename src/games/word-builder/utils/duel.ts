@@ -1,6 +1,5 @@
 import type { Translate } from '../types/i18n';
 import type { DuelColumn, DuelPerson, DuelSide, DuelStatus, DuelView } from '../types/duel';
-import type { ShareLink } from '../types/share';
 import { defaultTranslate } from './i18n';
 import { SHARE_URL } from './share';
 
@@ -119,17 +118,6 @@ export const duelStage = (duel: DuelView, signedIn: boolean): DuelStage => {
 /** The invitation: who sends it, without the word. */
 export const duelInvite = (sender: string | null, t: Translate = defaultTranslate): string =>
   sender ? t('duel.inviteText', { name: sender }) : t('duel.inviteTextAnonymous');
-
-/** Links that open a chat app with the invitation and the duel's link. */
-export const duelShareLinks = (url: string, message: string): ShareLink[] => {
-  const link = encodeURIComponent(url);
-  const full = encodeURIComponent(`${message}\n${url}`);
-  return [
-    { id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${link}&text=${encodeURIComponent(message)}`, newTab: true },
-    { id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/?text=${full}`, newTab: true },
-    { id: 'viber', label: 'Viber', href: `viber://forward?text=${full}`, newTab: false },
-  ];
-};
 
 /** What the creator reads after playing, while the duel waits: for the invited player, or for anyone who opens the link. */
 export const waitingKey = (stage: DuelStage, invited: DuelPerson | null): 'duel.waitingJoin' | 'duel.waitingInvited' | 'duel.waitingTurn' => {

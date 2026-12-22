@@ -8,8 +8,6 @@ import { useMemoryBoard } from './useMemoryBoard';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { useCardBacks } from './useCardBacks';
 
-type Shared = 'copied' | 'failed' | null;
-
 /**
  * A memory duel's page: the duel as the server shows it (read again on sign-in and after the viewer's turn), joining it
  * when a signed-in player who isn't its creator opens an open duel, the viewer's turn on the duel's board, and its link
@@ -23,12 +21,10 @@ export const useMemoryDuel = (id: string) => {
   const board = useMemoryBoard();
   const { back } = useCardBacks(board.state.finish);
   const { loading, begin, reset, end: endBoard } = board;
-  // Ending a turn closes it on the server and goes to the home page (leaving the page closes it too).
-  const end = useEndGame(endBoard, true);
   const [duel, setDuel] = useState<MemoryDuel | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing'>(client ? 'loading' : 'missing');
   const [turnFailed, setTurnFailed] = useState(false);
-  const [shared, setShared] = useState<Shared>(null);
+  const [closing, setClosing] = useState(false);
 
   const [reload, setReload] = useState(0);
 
@@ -42,6 +38,7 @@ export const useMemoryDuel = (id: string) => {
       if (!current) return;
       setDuel(next);
       setStatus(next ? 'ready' : 'missing');
+      setClosing(false);
     });
     return () => {
       current = false;
@@ -49,6 +46,15 @@ export const useMemoryDuel = (id: string) => {
     // `reload` and `turnDone` are only triggers: the duel changed on the server.
     // oxlint-disable-next-line react/exhaustive-effect-dependencies
   }, [authStatus, client, id, reload, signedIn, turnDone]);
+
+  // Ending a turn (End game, or leaving the page) closes it on the server, where it keeps its score; the duel page
+  // then shows the duel read again, with the result when the other side has played (Vadym: the invited player saw none).
+  const closeTurn = useCallback(async () => {
+    setClosing(true);
+    await endBoard();
+    setReload((count) => count + 1);
+  }, [endBoard]);
+  const end = useEndGame(() => void closeTurn());
 
   const play = useCallback(async () => {
     if (!client) return;
@@ -66,19 +72,11 @@ export const useMemoryDuel = (id: string) => {
 
   const link = duelLink(window.location.href, id);
 
-  const copy = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setShared('copied');
-    } catch {
-      setShared('failed');
-    }
-  }, [link]);
-
   const phase = board.state.phase;
   return {
     duel,
-    status,
+    /** Loading also while an ended turn is being closed, so a stale "Continue" never shows. */
+    status: closing ? 'loading' : status,
     board,
     back,
     /** The board is on the page (being loaded, played, or lost). */
@@ -89,9 +87,9 @@ export const useMemoryDuel = (id: string) => {
     end,
     turnFailed,
     link,
-    shared,
     play: () => void play(),
-    copy: () => void copy(),
+    /** Reads the duel again (while waiting for the other player, as in Word Builder). */
+    refresh: () => setReload((count) => count + 1),
     signIn: () => openDialog('signIn'),
   };
 };

@@ -87,7 +87,10 @@ describe('a dice duel', () => {
     await renderDuel(client);
 
     expect(screen.getByText('Waiting for a friend')).toBeInTheDocument();
-    expect(screen.getByTestId('duel-link')).toHaveTextContent(`?duel=${ID}`);
+    expect(screen.getByTestId('duel-link')).toHaveValue(`http://localhost/?duel=${ID}`);
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining('Olena%20challenges%20you'));
+    expect(screen.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: 'Viber' })).not.toHaveAttribute('target');
     await click('Copy link');
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining(`?duel=${ID}`));
     expect(screen.getByText('Link copied.')).toBeInTheDocument();
@@ -102,21 +105,40 @@ describe('a dice duel', () => {
     });
     await act(async () => {});
     expect(screen.getByTestId('duel-waiting')).toBeInTheDocument();
+    const reads = rpc.mock.calls.length;
+    await click('Refresh');
+    expect(rpc.mock.calls.length).toBeGreaterThan(reads);
     expect(screen.getByText('1 point · 1 word')).toBeInTheDocument();
     expect(screen.getByTestId('dice-word-list')).toHaveTextContent('cat');
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
 
-  it('ends a turn after asking: the server closes it, and the player goes home', async () => {
+  it('ends a turn after asking: the server closes it, and the invited player sees the result on the duel page', async () => {
     as('signedIn');
-    const { client, rpc } = server(() => ({ id: ID, status: 'open', me: 'creator', creator: olena, opponent: null, mine: ready, theirs: { turn: 'none' } }));
+    let ended = false;
+    const { client, rpc } = server(
+      () =>
+        ended
+          ? { id: ID, status: 'done', me: 'opponent', creator: olena, opponent: petro, mine: done(4, 3), theirs: done(9, 6), winner: 'them' }
+          : { id: ID, status: 'ready', me: 'opponent', creator: olena, opponent: petro, mine: ready, theirs: { turn: 'done' } },
+      {
+        end_dice_run: () => {
+          ended = true;
+          return true;
+        },
+      },
+    );
     await renderDuel(client);
     await click('Play your turn');
     await click('End game');
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('Your turn ends now');
     await click('End it');
+    await act(async () => {});
     expect(rpc).toHaveBeenCalledWith('end_dice_run', { p_run: 'turn-1' });
-    expect(screen.getByText('Home page')).toBeInTheDocument();
+    expect(screen.getByTestId('duel-winner')).toHaveTextContent('You lost this one.');
+    expect(screen.getByText('9 points · 6 words')).toBeInTheDocument();
+    expect(screen.queryByText('Home page')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
 
   it('says when copying the link fails', async () => {

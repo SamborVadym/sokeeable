@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createDuel, openDuel, startDuelTurn } from '../../../../src/games/word-builder/lib/duels';
-import { inviteTools, duelColumns, duelIdFrom, duelInvite, duelPath, duelShareLinks, duelStage, duelUrl, otherPlayer, parseDuel, personName, waitingKey, winnerPerson } from '../../../../src/games/word-builder/utils/duel';
+import { inviteTools, duelColumns, duelIdFrom, duelInvite, duelPath, duelStage, duelUrl, otherPlayer, parseDuel, personName, waitingKey, winnerPerson } from '../../../../src/games/word-builder/utils/duel';
 import type { DuelView } from '../../../../src/games/word-builder/types/duel';
 
 const START_TURN = { session: 's', big_word: 'trouble', possible: 3, minutes: 3, min_length: 3, seconds_left: 180 };
@@ -79,9 +79,6 @@ describe('duels', () => {
   it('writes the invitation without the word', () => {
     expect(duelInvite('Ann_A')).toBe('Ann_A challenges you to a Word Builder duel! 🧩');
     expect(duelInvite(null)).toBe('You are challenged to a Word Builder duel! 🧩');
-    const links = duelShareLinks('https://x.test/d', 'Hi');
-    expect(links.map((link) => link.id)).toEqual(['telegram', 'whatsapp', 'viber']);
-    expect(links[1]?.href).toBe('https://wa.me/?text=Hi%0Ahttps%3A%2F%2Fx.test%2Fd');
   });
 
   it('calls the database functions, softly failing', async () => {
