@@ -3,9 +3,10 @@ import type { Message } from '../../types/i18n';
 /** All text of Word Dice's interface. The keys here are the reference: every other language has exactly the same ones. The words themselves stay English. */
 export const wordDice = {
   'intro.text': 'Roll 16 letter dice and make as many English words as you can in 3 minutes. Tap the letters in any order (each tile once per word), then press Enter. You can type on a keyboard too.',
-  'intro.rules': 'Words of 3 to 7 letters from our word list. No names or abbreviations.',
+  'intro.rules': 'Words of 3 to 10 letters from our word list. No names or abbreviations.',
   'intro.scoring': 'Longer words score more',
   'intro.letters': { one: '{count} letter', other: '{count} letters' },
+  'intro.lettersOrMore': '{count}+ letters',
   'intro.counts': 'Your score counts on the leaderboard, and every word is a point in your weekly league.',
   'intro.signIn': 'Sign in to get your score on the leaderboard and to challenge friends.',
   'intro.start': 'Roll the dice',
@@ -32,7 +33,7 @@ export const wordDice = {
 
   'reason.path': 'Pick the letters again.',
   'reason.short': 'At least 3 letters.',
-  'reason.long': 'At most 7 letters.',
+  'reason.long': 'At most 10 letters.',
   'reason.found': 'You already have it.',
   'reason.unknown': 'Not in our word list.',
   'reason.fast': 'Too fast. Take a breath!',

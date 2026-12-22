@@ -5,7 +5,7 @@
 // The words follow Word Builder's rules exactly (scripts/word-builder/build-words.mjs: common English words only, its
 // short-words.txt and exclude.txt, no word that is just another word plus "s" or "ed"), but without Word Builder's
 // limit to words that fit inside one of its big words. A word with a "q" not followed by "u" is left out, because the
-// grid's only q is the "Qu" tile, and so is any word longer than 7 letters (Vadym: words of 3 to 7 letters).
+// grid's only q is the "Qu" tile, and so is any word longer than 10 letters (Vadym: words of 3 to 10 letters).
 
 import fs from 'node:fs';
 import wordListPath from 'word-list';
@@ -101,7 +101,7 @@ const dictionary = [...common].filter(
 );
 
 
-const MAX_WORD = 7; // Vadym: words of 3 to 7 letters
+const MAX_WORD = 10; // Vadym: words of 3 to 10 letters (they were 3 to 7 until 2026-12-22)
 const words = dictionary
   .filter((w) => w.length <= MAX_WORD && !/q(?!u)/.test(w))
   .sort();

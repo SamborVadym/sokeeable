@@ -10,10 +10,12 @@ describe('picking tiles', () => {
     expect(pickTile(TILES, [0], 99)).toEqual([0]);
   });
 
-  it('stops at 7 letters (the Qu tile is two)', () => {
-    expect(pickTile(TILES, [0, 1, 2, 3, 5, 6, 7], 8)).toEqual([0, 1, 2, 3, 5, 6, 7]);
-    expect(pickTile(TILES, [0, 1, 2, 3, 5, 6], 4)).toEqual([0, 1, 2, 3, 5, 6]);
-    expect(pickTile(TILES, [0, 1, 2, 3, 5], 4)).toEqual([0, 1, 2, 3, 5, 4]);
+  it('stops at 10 letters (the Qu tile is two)', () => {
+    const ten = [0, 1, 2, 3, 5, 6, 7, 8, 9, 10];
+    expect(pickTile(TILES, ten.slice(0, 9), 10)).toEqual(ten);
+    expect(pickTile(TILES, ten, 11)).toEqual(ten);
+    expect(pickTile(TILES, ten.slice(0, 9), 4)).toEqual(ten.slice(0, 9));
+    expect(pickTile(TILES, ten.slice(0, 8), 4)).toEqual([...ten.slice(0, 8), 4]);
   });
 
   it('types letters onto free tiles; the u after Qu is part of it', () => {

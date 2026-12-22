@@ -30,9 +30,9 @@ export const DiceIntro = ({ signedIn, challenge, onStart }: Props) => {
       <div className="flex flex-col gap-2">
         <p className="text-sm font-semibold tracking-wide text-teal-300 uppercase">{t('intro.scoring')}</p>
         <ul className="flex flex-wrap gap-2">
-          {POINT_ROWS.map(({ letters, points }) => (
+          {POINT_ROWS.map(({ letters, points, orMore }) => (
             <li key={letters} className={`${cardClass('stat')} flex min-w-24 flex-col items-center px-3`}>
-              <span className="text-xs text-slate-400">{t('intro.letters', { count: letters })}</span>
+              <span className="text-xs text-slate-400">{orMore ? t('intro.lettersOrMore', { count: letters }) : t('intro.letters', { count: letters })}</span>
               <span className="text-lg font-bold text-teal-300">{t('board.points', { count: points })}</span>
             </li>
           ))}

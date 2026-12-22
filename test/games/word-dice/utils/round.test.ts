@@ -63,14 +63,15 @@ describe('a round', () => {
 });
 
 describe('a round in the browser', () => {
-  const local = { tiles: ROUND.tiles, dictionary: new Set(['cat', 'cats', 'quit', 'scattered']) };
+  const local = { tiles: ROUND.tiles, dictionary: new Set(['cat', 'cats', 'quit', 'scattered', 'catsiearn']) };
 
   it('checks words like the database', () => {
     expect(localReply(local, [], 0, [0, 1, 2])).toEqual({ ok: true, word: 'cat', points: 1, score: 1 });
     expect(localReply(local, [], 0, [4, 5, 2])).toEqual({ ok: true, word: 'quit', points: 2, score: 2 });
     expect(localReply(local, ['cat'], 1, [0, 1, 2])).toEqual({ ok: false, word: 'cat', reason: 'found' });
     expect(localReply(local, [], 0, [0, 1])).toEqual({ ok: false, word: 'ca', reason: 'short' });
-    expect(localReply(local, [], 0, [0, 1, 2, 3, 5, 6, 7, 8])).toEqual({ ok: false, word: 'catsiear', reason: 'long' });
+    expect(localReply(local, [], 0, [0, 1, 2, 3, 5, 6, 7, 8, 9])).toEqual({ ok: true, word: 'catsiearn', points: 5, score: 5 });
+    expect(localReply(local, [], 0, [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11])).toEqual({ ok: false, word: 'catsiearnod', reason: 'long' });
     expect(localReply(local, [], 0, [2, 1, 0])).toEqual({ ok: false, word: 'tac', reason: 'unknown' });
     expect(localReply(local, [], 0, [0, 0])).toEqual({ ok: false, word: '', reason: 'path' });
   });
