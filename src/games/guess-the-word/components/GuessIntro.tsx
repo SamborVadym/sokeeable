@@ -36,13 +36,27 @@ export const GuessIntro = ({ signedIn, playedToday, onDaily, onPractice }: Props
       </div>
       <p className="max-w-xl text-sm text-slate-400">{t('intro.modes')}</p>
       <p className="max-w-xl text-sm text-slate-400">{signedIn ? t('intro.counts') : t('intro.signIn')}</p>
+      {/* Once today's word is played, practice comes first and the word of the day only shows its result again. */}
       <div className="flex flex-wrap gap-3">
-        <Button type="button" onClick={onDaily}>
-          {playedToday ? t('intro.dailyDone') : t('intro.daily')}
-        </Button>
-        <Button type="button" variant="secondary" onClick={onPractice}>
-          {t('intro.practice')}
-        </Button>
+        {playedToday ? (
+          <>
+            <Button type="button" onClick={onPractice}>
+              {t('intro.practice')}
+            </Button>
+            <Button type="button" variant="secondary" onClick={onDaily}>
+              {t('intro.dailyDone')}
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button type="button" onClick={onDaily}>
+              {t('intro.daily')}
+            </Button>
+            <Button type="button" variant="secondary" onClick={onPractice}>
+              {t('intro.practice')}
+            </Button>
+          </>
+        )}
       </div>
     </section>
   );

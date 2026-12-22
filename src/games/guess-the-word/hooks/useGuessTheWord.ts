@@ -43,6 +43,7 @@ export const useGuessTheWord = (title: string) => {
       setCopied('idle');
       setStats(null);
       const day = kyivDay(new Date());
+      // A visitor sees the tab's result again; an account asks the server, which keeps it.
       const kept = daily && !member ? readDailyResult(day) : null;
       if (kept) {
         show(kept);
@@ -68,7 +69,7 @@ export const useGuessTheWord = (title: string) => {
   useEffect(() => {
     if (!finish) return;
     rememberRecent(RECENT_KEY, [finish.word]);
-    if (!member) writeDailyResult(finish);
+    writeDailyResult(finish);
     if (!client || !member || !finish.counted) return;
     let live = true;
     void fetchStats(client).then((next) => {
@@ -94,8 +95,8 @@ export const useGuessTheWord = (title: string) => {
     round,
     signedIn: member,
     translationFirst,
-    /** Whether this tab already played today's word (a visitor; an account's round comes back from the server). */
-    playedToday: !member && readDailyResult(today) !== null,
+    /** Whether this tab already played today's word (an account that played it elsewhere gets its result from the server). */
+    playedToday: readDailyResult(today) !== null,
     stats: member && finish?.counted ? stats : null,
     canSave: member && client !== null,
     saved,
