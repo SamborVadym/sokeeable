@@ -1,5 +1,5 @@
 import type { GuessFinish } from '../../../../src/games/guess-the-word/types/guess';
-import { barWidths, headingKey, resultNoteKey, tileState } from '../../../../src/games/guess-the-word/utils/format';
+import { barWidths, focusOf, headingKey, resultNoteKey, tileState } from '../../../../src/games/guess-the-word/utils/format';
 
 const finish = (over: Partial<GuessFinish> = {}): GuessFinish => ({
   word: 'plant', meaning: 'A living thing.', uk: 'рослина', solved: true, guesses: [], daily: null, number: null, ended: false, counted: true, points: 10, ...over,
@@ -29,5 +29,15 @@ describe('the end screen', () => {
     expect(tileState('', null)).toBe('empty');
     expect(tileState('a', null)).toBe('typed');
     expect(tileState('a', 'near')).toBe('near');
+    expect(tileState('', null, 'next')).toBe('next');
+    expect(tileState('', null, 'row')).toBe('row');
+    expect(tileState('a', null, 'next')).toBe('typed');
+  });
+
+  it('puts the focus on the next empty cell of the row being typed, only while a round is on', () => {
+    expect(focusOf({ current: true, active: true, slot: 2, typed: 2 })).toBe('next');
+    expect(focusOf({ current: true, active: true, slot: 3, typed: 2 })).toBe('row');
+    expect(focusOf({ current: true, active: false, slot: 2, typed: 2 })).toBeNull();
+    expect(focusOf({ current: false, active: true, slot: 0, typed: 0 })).toBeNull();
   });
 });

@@ -43,7 +43,8 @@ describe('the Statistics page', () => {
       </MemoryRouter>,
     );
     await userEvent.click(screen.getByRole('link', { name: 'Statistics' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Statistics' })).toBeInTheDocument();
+    // react-router renders a navigation as a transition, so the new page can come a moment after the click.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Statistics' })).toBeInTheDocument();
     expect(screen.getByText('Leaderboards are not available right now.')).toBeInTheDocument();
   });
 

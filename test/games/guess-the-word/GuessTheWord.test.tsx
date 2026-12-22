@@ -88,6 +88,10 @@ describe('Guess the Word without a server', () => {
     await click('Practice');
     expect(await screen.findByText('Try 1 of 6')).toBeInTheDocument();
     expect(screen.getByText('Practice')).toBeInTheDocument();
+    // The first cell of the first row has the focus; later rows don't.
+    const marks = (n: number) => [...row(n).querySelectorAll('[data-mark]')].map((tile) => tile.getAttribute('data-mark'));
+    expect(marks(0)).toEqual(['next', 'row', 'row', 'row', 'row']);
+    expect(marks(1)).toEqual(['empty', 'empty', 'empty', 'empty', 'empty']);
 
     // Too short, not a word: turned down without using a try.
     await type('pla');
@@ -105,6 +109,7 @@ describe('Guess the Word without a server', () => {
     for (const letter of first) await click(letter.toUpperCase());
     await click('Enter');
     expect(screen.getByText('Try 2 of 6')).toBeInTheDocument();
+    expect(marks(1)[0]).toBe('next');
     await type(first);
     expect(screen.getByTestId('guess-feedback')).toHaveTextContent('You’ve tried this word.');
     await clearRow();

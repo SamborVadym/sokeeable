@@ -12,7 +12,8 @@ describe('privacy', () => {
       </MemoryRouter>,
     );
     await userEvent.click(screen.getByRole('link', { name: 'Конфіденційність' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Конфіденційність' })).toBeInTheDocument();
+    // react-router renders a navigation as a transition, so the new page can come a moment after the click.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Конфіденційність' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Що ніколи не показується' })).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(6);
   });

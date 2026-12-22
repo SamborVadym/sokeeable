@@ -39,7 +39,7 @@ export const GuessBoard = ({ round, end, onRetry }: Props) => {
         </div>
       )}
       <div className="relative">
-        <GuessGrid guesses={state.guesses} typed={playing ? state.typed : ''} shake={feedback?.id ?? null} reveal />
+        <GuessGrid guesses={state.guesses} typed={playing ? state.typed : ''} shake={feedback?.id ?? null} reveal active={playing} />
         <output data-testid="guess-feedback" aria-live="polite" className="pointer-events-none absolute inset-x-0 -top-11 z-10 flex justify-center sm:-top-12">
           {feedback && (
             <span key={feedback.id} className="dice-pop rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-900 shadow-lg">
