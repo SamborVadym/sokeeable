@@ -3,9 +3,11 @@ import type { Path, Tile } from '../types/dice';
 /** The grid is 4 × 4. */
 const SIZE = 4;
 export const TILES = SIZE * SIZE;
-/** Words have 3 to 7 letters (Vadym). */
+/** Words have 3 to 10 letters (Vadym; up to 7 until 2026-12-22). */
 export const MIN_LETTERS = 3;
-export const MAX_LETTERS = 7;
+export const MAX_LETTERS = 10;
+/** Letters that still add points: a longer word scores like a 7-letter one (Vadym: longer words allowed, not worth more). */
+export const MAX_SCORED_LETTERS = 7;
 
 /**
  * Word Dice's own 16 dice, six faces each ("Q" is the "Qu" face). Vowels sit on several dice so a board always has
@@ -27,8 +29,9 @@ export const isPath = (path: Path): boolean => path.length > 0 && path.every(isT
 /** The word the tiles spell, in the order they were picked. */
 export const wordOf = (tiles: readonly Tile[], path: Path): string => path.map((i) => tiles[i] ?? '').join('');
 
-/** Points for a word: one for each letter after the second (3 letters 1, 4 letters 2 ... 7 letters 5). */
-export const pointsFor = (word: string): number => (word.length >= MIN_LETTERS && word.length <= MAX_LETTERS ? word.length - 2 : 0);
+/** Points for a word: one for each letter after the second, at most 5 (3 letters 1, 4 letters 2 ... 7 to 10 letters 5). */
+export const pointsFor = (word: string): number =>
+  word.length >= MIN_LETTERS && word.length <= MAX_LETTERS ? Math.min(word.length, MAX_SCORED_LETTERS) - 2 : 0;
 
 /** A random board: the dice in a random order, each showing a random face. `random` returns [0, 1), like Math.random. */
 export const rollBoard = (random: () => number): Tile[] => {

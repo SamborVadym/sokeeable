@@ -97,7 +97,7 @@ describe('Word Dice without a server', () => {
   it('shows the rules and points, rolls the dice in the browser, and checks words with the bundled list', async () => {
     renderGame();
     expect(screen.getByText(/Sign in to get your score/)).toBeInTheDocument();
-    expect(screen.getByText('7 letters')).toBeInTheDocument();
+    expect(screen.getByText('7+ letters')).toBeInTheDocument();
     expect(screen.getByText('+5 points')).toBeInTheDocument();
     await click('Roll the dice');
     expect(await screen.findByTestId('dice-0')).toHaveAccessibleName('Letter A');

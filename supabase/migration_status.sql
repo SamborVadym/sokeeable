@@ -65,7 +65,9 @@ with files (version, name) as (
     ('20261221100000', '20261221100000_bug_reports'),
     ('20261221120000', '20261221120000_fresh_big_words'),
     ('20261221130000', '20261221130000_fresh_cards'),
-    ('20261222100000', '20261222100000_duels_game_filter')
+    ('20261222100000', '20261222100000_duels_game_filter'),
+    ('20261222120000', '20261222120000_word_dice_longer_words'),
+    ('20261222120100', '20261222120100_word_dice_long_words')
 )
 select
   coalesce(f.version, a.version) as version,

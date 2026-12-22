@@ -11,13 +11,13 @@ describe('formatting', () => {
     expect(hurry(15)).toBe(true);
   });
 
-  it('lists the points for 3 to 7 letters', () => {
+  it('lists the points for 3 to 6 letters, then 7 or more', () => {
     expect(POINT_ROWS).toEqual([
-      { letters: 3, points: 1 },
-      { letters: 4, points: 2 },
-      { letters: 5, points: 3 },
-      { letters: 6, points: 4 },
-      { letters: 7, points: 5 },
+      { letters: 3, points: 1, orMore: false },
+      { letters: 4, points: 2, orMore: false },
+      { letters: 5, points: 3, orMore: false },
+      { letters: 6, points: 4, orMore: false },
+      { letters: 7, points: 5, orMore: true },
     ]);
   });
 

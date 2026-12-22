@@ -1,14 +1,16 @@
 -- Cases for the Word Dice migration, run by `npm run test:sql` (see scripts/test-sql.mjs).
 -- The helper boards use these tiles (row by row): c a t s / qu i e a / r n o d / l p m b.
 
--- case: the word list has only plain words of 3 to 7 letters, and a roll is 16 tiles from the dice
-select count(*) > 5000 as many, bool_and(word ~ '^[a-z]{3,7}$') as plain,
+-- case: the word list has only plain words of 3 to 10 letters, and a roll is 16 tiles from the dice
+select count(*) > 5000 as many, bool_and(word ~ '^[a-z]{3,10}$') as plain,
   bool_and(public.dice_tiles_ok(public.dice_roll())) as roll_ok
 from public.dice_words
 
--- case: points are one for each letter after the second
+-- case: points are one for each letter after the second, at most 5 (words of 8 to 10 letters score like 7)
 select public.dice_points('cat') = 1 and public.dice_points('seat') = 2 and public.dice_points('carton') = 4
-  and public.dice_points('example') = 5 and public.dice_points('at') = 0 and public.dice_points('sardines') = 0 as ok
+  and public.dice_points('example') = 5 and public.dice_points('at') = 0 and public.dice_points('sardines') = 5
+  and public.dice_points('animation') = 5 and public.dice_points('classrooms') = 5 and public.dice_points('accelerated') = 0
+  and exists (select 1 from public.dice_words where word = 'animation') as ok
 
 -- case: a signed-out visitor plays a round: every word is checked, and the reasons say why one doesn't count
 set local role anon;
@@ -42,9 +44,17 @@ begin
   if (reply ->> 'points')::int <> 4 or (reply ->> 'score')::int <> 7 then
     raise exception 'carton: %', reply;
   end if;
+  -- cardinal: c a r d i n a l, eight letters, five points like a 7-letter word.
+  reply := public.submit_dice_word(run, array[0, 1, 8, 11, 5, 9, 7, 12]);
+  if reply ->> 'word' <> 'cardinal' or (reply ->> 'points')::int <> 5 or (reply ->> 'score')::int <> 12 then
+    raise exception 'cardinal: %', reply;
+  end if;
   if public.submit_dice_word(run, array[0, 1, 2]) ->> 'reason' <> 'found' then raise exception 'found again'; end if;
   if public.submit_dice_word(run, array[0, 1]) ->> 'reason' <> 'short' then raise exception 'short'; end if;
-  if public.submit_dice_word(run, array[0, 1, 2, 3, 4, 5, 6]) ->> 'reason' <> 'long' then raise exception 'long'; end if;
+  -- c a t s qu i e a r n: eleven letters (Qu is two), over the 10-letter limit.
+  if public.submit_dice_word(run, array[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) ->> 'reason' <> 'long' then raise exception 'long'; end if;
+  -- c a t s i e a r n o: ten letters is allowed, so it is only not a word.
+  if public.submit_dice_word(run, array[0, 1, 2, 3, 5, 6, 7, 8, 9, 10]) ->> 'reason' <> 'unknown' then raise exception 'ten letters'; end if;
   if public.submit_dice_word(run, array[2, 2, 1]) ->> 'reason' <> 'path' then raise exception 'a tile twice'; end if;
   if public.submit_dice_word(run, array[0, 16, 1]) ->> 'reason' <> 'path' then raise exception 'off the board'; end if;
   if public.submit_dice_word(run, array[]::int[]) ->> 'reason' <> 'path' then raise exception 'no tiles'; end if;

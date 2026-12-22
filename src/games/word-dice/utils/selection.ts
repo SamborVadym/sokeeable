@@ -2,7 +2,7 @@ import type { Path, Tile } from '../types/dice';
 import { MAX_LETTERS, tileForLetter, wordOf } from './grid';
 
 /**
- * A tap on a tile: a free tile adds its letter (while the word has room: 7 letters at most), the last picked tile is
+ * A tap on a tile: a free tile adds its letter (while the word has room: 10 letters at most), the last picked tile is
  * taken back, and any other picked tile does nothing (Clear and ⌫ undo the rest).
  */
 export const pickTile = (tiles: readonly Tile[], path: Path, tile: number): number[] => {

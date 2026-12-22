@@ -51,12 +51,14 @@ describe('words on the board', () => {
     expect(wordOf(TILES_OF, [4, 5, 2])).toBe('quit');
   });
 
-  it('score a point for each letter after the second, 3 to 7 letters', () => {
+  it('score a point for each letter after the second, at most 5, for 3 to 10 letters', () => {
     expect(pointsFor('at')).toBe(0);
     expect(pointsFor('cat')).toBe(1);
     expect(pointsFor('cats')).toBe(2);
     expect(pointsFor('player')).toBe(4);
     expect(pointsFor('playing')).toBe(5);
+    expect(pointsFor('animation')).toBe(5);
+    expect(pointsFor('a'.repeat(MAX_LETTERS))).toBe(5);
     expect(pointsFor('a'.repeat(MAX_LETTERS + 1))).toBe(0);
   });
 
