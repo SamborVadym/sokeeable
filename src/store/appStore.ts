@@ -6,9 +6,11 @@ import type { Language } from '../types/i18n';
 import type { EnglishLevel } from '../types/learner';
 import type { Identity, Preferences } from '../types/profile';
 import type { TypingTestRecord, WordBuilderRound } from '../types/results';
+import type { GameId } from '../types/game';
 import type { Role } from '../types/role';
 import type { Settings } from '../types/settings';
 import { loadFrame } from '../utils/achievements';
+import { loadPinnedGames } from '../utils/pinnedGames';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from '../utils/settings';
 
 /** How the last write of the settings to the profile went. */
@@ -58,6 +60,8 @@ export type AppState = {
   achievementsVersion: number;
   /** The avatar frame the person picked (shown only while their badges unlock it). */
   avatarFrame: AvatarFrameId;
+  /** The games the person pinned (registry order): they come first on the home page and the Games page. */
+  pinnedGames: readonly GameId[];
 
   toggleTheme: () => void;
   setLanguage: (language: Language) => void;
@@ -95,6 +99,7 @@ export type AppState = {
   /** Read the achievement counts again. */
   refreshAchievements: () => void;
   setAvatarFrame: (frame: AvatarFrameId) => void;
+  setPinnedGames: (pinned: readonly GameId[]) => void;
 };
 
 export const NO_IDENTITY: Identity = { firstName: null, lastName: null, nickname: null };
@@ -134,6 +139,7 @@ export const useAppStore = create<AppState>()(
       achievements: null,
       achievementsVersion: 0,
       avatarFrame: loadFrame(),
+      pinnedGames: loadPinnedGames(),
 
       toggleTheme: () =>
         set(({ settings }) => ({ settings: { ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' } })),
@@ -188,6 +194,7 @@ export const useAppStore = create<AppState>()(
       setAchievements: (userId, progress) => set({ achievements: { userId, progress } }),
       refreshAchievements: () => set(({ achievementsVersion }) => ({ achievementsVersion: achievementsVersion + 1 })),
       setAvatarFrame: (avatarFrame) => set({ avatarFrame }),
+      setPinnedGames: (pinnedGames) => set({ pinnedGames }),
     }),
     { name: 'sokeeable:settings', storage: settingsStorage, partialize: ({ settings }) => ({ settings }) },
   ),

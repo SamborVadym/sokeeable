@@ -135,20 +135,24 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
   transition: none;
 }
 
-/* Game cards on the home page. */
+/* Game cards (home and Games page): the card lifts as one, its link gets the focus ring and the lighter background. */
 @layer components {
   .card-link {
-    @apply focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60;
     transition:
       transform 160ms ease-out,
-      box-shadow 160ms ease-out,
-      background-color 160ms ease-out;
+      box-shadow 160ms ease-out;
+  }
+  .card-main {
+    @apply focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60;
+    transition: background-color 160ms ease-out;
   }
   @media (hover: hover) {
     .card-link:hover {
-      @apply bg-slate-700;
       transform: translateY(-4px);
       box-shadow: 0 12px 28px rgb(0 0 0 / 0.25);
+    }
+    .card-link:hover .card-main {
+      @apply bg-slate-700;
     }
   }
 }
