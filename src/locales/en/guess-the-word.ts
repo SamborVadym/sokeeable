@@ -56,6 +56,7 @@ export const guessTheWord = {
   'results.ended': 'You left the round, so it doesn’t count.',
   'results.offline': 'Played offline, so this round doesn’t count.',
   'results.signIn': 'Sign in to get league points for the words you find.',
+  'results.kept': 'You’ve already played today’s word. A new one comes tomorrow; until then, try practice words.',
   'results.again': 'New word',
 
   'share.title': 'Guess the Word',

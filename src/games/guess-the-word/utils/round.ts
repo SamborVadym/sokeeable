@@ -15,6 +15,8 @@ export type GuessState = {
   checking: boolean;
   feedback: Feedback | null;
   finish: GuessFinish | null;
+  /** The word of the day was played before (in this tab or on the account), so its result shows again, not a round. */
+  kept: boolean;
 };
 
 export type GuessAction =
@@ -40,6 +42,7 @@ export const initialGuessState: GuessState = {
   checking: false,
   feedback: null,
   finish: null,
+  kept: false,
 };
 
 let feedbackId = 0;
@@ -61,6 +64,7 @@ export const reduceGuess = (state: GuessState, action: GuessAction): GuessState 
         daily: action.round.daily,
         number: action.round.number,
         guesses: action.round.guesses,
+        kept: action.round.over,
       };
     case 'type':
       if (!editable(state) || state.typed.length >= WORD_LENGTH || !/^[a-z]$/.test(action.letter)) return state;
@@ -84,7 +88,7 @@ export const reduceGuess = (state: GuessState, action: GuessAction): GuessState 
       return action.finish ? { ...state, phase: 'done', finish: action.finish, guesses: action.finish.guesses } : { ...state, phase: 'failed' };
     case 'shown':
       // A result kept from before (the word of the day this tab played already).
-      return { ...initialGuessState, phase: 'done', daily: action.finish.daily, number: action.finish.number, guesses: action.finish.guesses, finish: action.finish };
+      return { ...initialGuessState, phase: 'done', daily: action.finish.daily, number: action.finish.number, guesses: action.finish.guesses, finish: action.finish, kept: true };
     case 'end':
       return state.phase === 'playing' || state.phase === 'failed' ? { ...state, phase: 'finishing', typed: '', checking: false } : state;
     case 'failed':

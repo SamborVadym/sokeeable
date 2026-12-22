@@ -24,6 +24,7 @@ export const SoloGame = () => {
     return (
       <GuessResults
         finish={finish}
+        kept={game.round.state.kept}
         online={game.round.online}
         signedIn={game.signedIn}
         translationFirst={game.translationFirst}

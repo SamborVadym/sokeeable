@@ -12,6 +12,8 @@ type Save = { can: boolean; state: 'idle' | 'busy' | 'done' | 'failed'; onSave: 
 
 type Props = {
   finish: GuessFinish;
+  /** The word of the day was played before, so this is its result again, not a new round. */
+  kept: boolean;
   online: boolean;
   signedIn: boolean;
   /** At pre-intermediate and below the Ukrainian translation comes first, else the English meaning. */
@@ -23,7 +25,7 @@ type Props = {
 };
 
 /** The end of a round: the word with its meaning or translation, the tries, points, sharing, the player's numbers, and what's next. */
-export const GuessResults = ({ finish, online, signedIn, translationFirst, stats, save, share, onAgain }: Props) => {
+export const GuessResults = ({ finish, kept, online, signedIn, translationFirst, stats, save, share, onAgain }: Props) => {
   const { t } = useI18n();
   const tries = finish.guesses.length;
   const note = resultNoteKey({ finish, online, signedIn });
@@ -31,6 +33,11 @@ export const GuessResults = ({ finish, online, signedIn, translationFirst, stats
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
         <p className="text-sm font-semibold text-cyan-300">{finish.number === null ? t('board.practice') : t('board.daily', { number: finish.number })}</p>
+        {kept && (
+          <p data-testid="guess-kept" className="text-sm text-slate-300">
+            {t('results.kept')}
+          </p>
+        )}
         <h2 data-testid="guess-heading" className={`dice-pop text-2xl font-black sm:text-3xl ${finish.solved ? 'text-emerald-400' : 'text-slate-100'}`}>
           {t(headingKey(finish), { count: tries })}
         </h2>

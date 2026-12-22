@@ -43,7 +43,7 @@ describe('a round’s state', () => {
 
   it('starts a round that is over at its end, shows a kept result, fails and resets', () => {
     expect(reduceGuess(initialGuessState, { type: 'loaded', round: { ...round, over: true } }).phase).toBe('finishing');
-    expect(reduceGuess(playing, { type: 'shown', finish })).toEqual(expect.objectContaining({ phase: 'done', finish }));
+    expect(reduceGuess(playing, { type: 'shown', finish })).toEqual(expect.objectContaining({ phase: 'done', finish, kept: true }));
     expect(reduceGuess(playing, { type: 'failed' }).phase).toBe('failed');
     expect(reduceGuess(playing, { type: 'loading' }).phase).toBe('loading');
     expect(reduceGuess(playing, { type: 'reset' })).toBe(initialGuessState);

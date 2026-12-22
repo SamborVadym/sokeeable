@@ -172,9 +172,13 @@ describe('Guess the Word without a server', () => {
       JSON.stringify({ word: dailyWord, meaning: 'Something.', uk: 'щось', solved: true, guesses: [{ word: dailyWord, marks: ['right', 'right', 'right', 'right', 'right'] }], daily: today, number: 3, ended: false, counted: false, points: 0 }),
     );
     renderGame();
+    // Practice comes first once today's word is played.
+    const buttons = screen.getAllByRole('button').map((button) => button.textContent);
+    expect(buttons.indexOf('Practice')).toBeLessThan(buttons.indexOf('See today’s word'));
     await click('See today’s word');
     expect(screen.getByTestId('guess-heading')).toHaveTextContent('Found on the first try!');
     expect(screen.getByText('Word of the day #3')).toBeInTheDocument();
+    expect(screen.getByTestId('guess-kept')).toHaveTextContent('You’ve already played today’s word');
   });
 
   it('starts a practice word from the address (the Play buttons elsewhere)', async () => {
@@ -254,6 +258,7 @@ describe('Guess the Word on the server', () => {
     await type('plant');
 
     expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Found in 2 tries!');
+    expect(screen.queryByTestId('guess-kept')).toBeNull();
     expect(screen.getByTestId('guess-note')).toHaveTextContent('+10 points in your weekly league');
     expect(await screen.findByText('Your numbers')).toBeInTheDocument();
     expect(screen.getByText('75%')).toBeInTheDocument();
@@ -286,6 +291,7 @@ describe('Guess the Word on the server', () => {
     renderGame(client);
     await click('Word of the day');
     expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Found on the first try!');
+    expect(screen.getByTestId('guess-kept')).toBeInTheDocument();
   });
 
   it('ends a round on the server first, then shows the word', async () => {
