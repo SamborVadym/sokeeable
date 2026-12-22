@@ -181,9 +181,24 @@ describe('the daily goal', () => {
 });
 
 describe('settings that follow the account', () => {
-  it('fills the theme, daily goal and avatar frame in one go, without one write undoing another', async () => {
+  it('fills the theme, daily goal, avatar frame and pinned games in one go, without one write undoing another', async () => {
     const fake = fakeSupabase({ session: { user }, profile: { english_level: 'beginner', ui_language: 'uk', nickname: 'olena', preferences: {} } });
     renderApp(fake);
-    await waitFor(() => expect(fake.updates.at(-1)).toEqual({ preferences: { theme: 'dark', dailyGoal: 10, avatarFrame: 'none' } }));
+    await waitFor(() =>
+      expect(fake.updates.at(-1)).toEqual({ preferences: { theme: 'dark', dailyGoal: 10, avatarFrame: 'none', pinnedGames: [] } }),
+    );
+  });
+
+  it('puts the games pinned on the account first, and saves a new pin there', async () => {
+    const fake = fakeSupabase({
+      session: { user },
+      profile: { english_level: 'beginner', ui_language: 'uk', nickname: 'olena', preferences: { pinnedGames: ['word-dice'] } },
+    });
+    renderApp(fake);
+    await waitFor(() => expect(screen.getAllByRole('link', { name: /Грати/ })[0]).toHaveAttribute('href', '/word-dice'));
+    await userEvent.click(screen.getByRole('button', { name: 'Закріпити Word Builder' }));
+    await waitFor(() =>
+      expect(fake.updates).toContainEqual({ preferences: expect.objectContaining({ pinnedGames: ['word-builder', 'word-dice'] }) }),
+    );
   });
 });

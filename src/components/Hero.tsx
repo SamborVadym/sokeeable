@@ -1,5 +1,5 @@
 import { useI18n } from '../hooks/useI18n';
-import { buttonClass } from '../utils/buttonClass';
+import { ButtonLink } from './Button';
 
 const POINTS = ['hero.point1', 'hero.point2', 'hero.point3'] as const;
 
@@ -22,12 +22,9 @@ export const Hero = () => {
           </li>
         ))}
       </ul>
-      <a
-        href="#games"
-        className={buttonClass({ size: 'lg' })}
-      >
+      <ButtonLink to="/games" size="lg">
         {t('hero.cta')}
-      </a>
+      </ButtonLink>
     </section>
   );
 };

@@ -86,6 +86,42 @@ describe('the Games page', () => {
   });
 });
 
+describe('pinned games', () => {
+  const hrefs = () => screen.getAllByRole('link', { name: /Грати/ }).map((link) => link.getAttribute('href'));
+
+  it('"Choose a game" opens the Games page', async () => {
+    renderAt();
+    await userEvent.click(screen.getByRole('link', { name: 'Обрати гру' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
+  });
+
+  it('come first on the Games page and the home page, and stay for the tab', async () => {
+    renderAt('/games');
+    const pin = screen.getByRole('button', { name: 'Закріпити Word Dice' });
+    expect(pin).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(pin);
+    expect(screen.getByRole('button', { name: 'Відкріпити Word Dice' })).toHaveAttribute('aria-pressed', 'true');
+    expect(hrefs()[0]).toBe('/word-dice');
+    expect(JSON.parse(sessionStorage.getItem('sokeeable:pinned-games') ?? 'null')).toEqual(['word-dice']);
+    await userEvent.click(screen.getByRole('button', { name: '← Назад' }));
+    expect(hrefs()).toEqual(['/word-dice', '/word-builder', '/typing-speed-test']);
+  });
+
+  it('are all shown on the home page when more than three are pinned', () => {
+    useAppStore.getState().setPinnedGames(['grammar-quiz', 'english-traps', 'memory-match', 'word-dice']);
+    renderAt();
+    expect(hrefs()).toEqual(['/grammar-quiz', '/english-traps', '/memory-match', '/word-dice']);
+  });
+
+  it('can be unpinned', async () => {
+    useAppStore.getState().setPinnedGames(['swipe-cards']);
+    renderAt();
+    expect(hrefs()[0]).toBe('/swipe-cards');
+    await userEvent.click(screen.getByRole('button', { name: 'Відкріпити Swipe Cards' }));
+    expect(hrefs()).toEqual(['/word-builder', '/typing-speed-test', '/grammar-quiz']);
+  });
+});
+
 describe('routing', () => {
   it('opens a game from its card and goes back home from the game page', async () => {
     renderAt();
