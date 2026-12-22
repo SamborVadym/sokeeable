@@ -25,7 +25,7 @@ export const parseSettings = (raw: unknown): Settings => {
   return { theme, language: parseLanguage(value['language']), level: parseLevel(value['level']), dailyGoal };
 };
 
-/** Browser storage is sessionStorage only (it is gone when the tab closes). */
+/** Browser storage is sessionStorage only (it is gone when the tab closes); only the sign-in is kept in localStorage. */
 export const loadSettings = (storage: Storage = sessionStorage): Settings => {
   try {
     return parseSettings(JSON.parse(storage.getItem(storageKey('settings', storage)) ?? 'null'));

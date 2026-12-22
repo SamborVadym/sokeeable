@@ -11,7 +11,7 @@ This file holds only what you can't learn from the code. Read `package.json` and
 - Tests use Jest (with `@swc/jest`), not Vitest. They live in the top-level `test/` folder, mirroring `src/`, never next to the code. Coverage must stay at 95% or more.
 - Shared UI (Vadym: the platform must look like one product): buttons are `Button`/`ButtonLink` (variant + size props; one height per size), fields `TextInput`/`Select`, filters `Chip`, errors `Alert`, boxes `cardClass(tone)`, modals `Dialog` + `useDialog`. Don't write a new button, field, card or modal style at a call site; add a variant or tone to the shared piece instead.
 - **Same height side by side (Vadym, firm rule):** buttons, links that look like buttons and fields in one row must be the same height. Give every button in a row the same `size` (`sm` 36px, `md` 44px, `lg` 56px; `TextInput`/`Select` are 44px like `md`), including shared ones (`HomeButton size`, `EndGameButton size`, `ChallengeButton`). Never put a `lg` next to a `md`.
-- Browser storage: `sessionStorage` only, never `localStorage` (oxlint blocks it).
+- Browser storage: `sessionStorage` only, never `localStorage` (oxlint blocks it). The one exception (Vadym, 2026-12-22: phones kept signing him out) is the Supabase sign-in session (`src/utils/authStorage.ts`).
 - Don't add a dependency without saying why. Never commit secrets.
 
 ## Product decisions
@@ -42,7 +42,7 @@ This file holds only what you can't learn from the code. Read `package.json` and
 - Only the publishable key goes into the app (the `VITE_SUPABASE_*` env vars). The secret / service_role key never goes into the repo, the app or a chat.
 - The app must keep working without Supabase (no env vars) and for signed-out visitors, exactly as before. Signing in adds syncing on top.
 - Only `src/lib/supabase.ts` creates the client (it reads `import.meta.env` and is the one file left out of coverage). Components get it from `useSupabase()` (set by `App`), libs take it as an argument; tests use `test/mocks/fakeSupabase.ts`.
-- The sign-in session is kept in sessionStorage like everything else, so it ends when the tab closes.
+- The sign-in session is kept in localStorage (the one exception, `authStorage`), so the player stays signed in until they sign out; signing in or out in one tab does it in every tab.
 - Signing out (from any page, or the session ending) goes to the home page (`useHomeOnSignOut`); `/profile` sends signed-out visitors home.
 
 ## Results and statistics

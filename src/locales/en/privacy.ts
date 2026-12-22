@@ -14,7 +14,7 @@ export const privacy = {
   'privacy.control.title': 'Your control',
   'privacy.control.text': 'On your profile page you can change or remove your details, hide yourself from leaderboards, download all your data, delete your results (duels you played stay), or delete your account with everything in it.',
   'privacy.guest.title': 'Without an account',
-  'privacy.guest.text': 'Signed out, everything stays in this browser tab and is gone when you close it. If you sign in, results from this tab are added to your account, but don’t count on leaderboards.',
+  'privacy.guest.text': 'Signed out, everything stays in this browser tab and is gone when you close it. If you sign in, results from this tab are added to your account, but don’t count on leaderboards. Once you sign in, this browser remembers it until you sign out.',
   'privacy.reports.title': 'Bug reports',
   'privacy.reports.text': 'If you report a bug, we keep what you write, the email you give for a reply (if any), your screenshots, the page, your browser, the window size, the language and the theme, and your account if you are signed in. Only the Sokeeable team reads reports, and we delete them when they are no longer needed. If you delete your account, your reports stay so we can still fix the bug, but without your account or email.',
 } as const;

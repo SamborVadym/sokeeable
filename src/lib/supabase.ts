@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { AuthLanding } from '../types/auth';
 import { readAuthLanding } from '../utils/authLanding';
+import { authStorage } from '../utils/authStorage';
 import { authRedirectUrl, readSupabaseConfig } from '../utils/supabaseConfig';
 
 /** Not covered by tests (it reads `import.meta.env`): keep it this small. Everything else takes the client as an argument. */
@@ -16,14 +17,15 @@ if (authLanding === 'linkExpired' || authLanding === 'linkFailed') {
 
 /**
  * The one Supabase client, or null when the env vars are missing (the site then works without accounts).
- * The sign-in session is kept in sessionStorage like everything else, so it ends when the tab closes.
+ * The sign-in session is the one thing kept in localStorage (`authStorage`), so it lasts until the player signs out.
  * Implicit flow, not PKCE: the confirmation link usually opens in a new tab, which has no PKCE verifier in its
- * sessionStorage, so PKCE would fail there; with the implicit flow the link signs the visitor in in any tab.
+ * sessionStorage (where it would be kept), so PKCE would fail there; with the implicit flow the link signs the visitor in in any tab.
  */
 export const supabase: SupabaseClient | null = config
   ? createClient(config.url, config.key, {
       auth: {
-        storage: window.sessionStorage,
+        // oxlint-disable-next-line no-restricted-properties -- the sign-in is the one exception (see authStorage)
+        storage: authStorage(window.localStorage, window.sessionStorage),
         flowType: 'implicit',
         persistSession: true,
         autoRefreshToken: true,
