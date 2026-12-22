@@ -2,16 +2,15 @@ import { BackButton } from '../components/BackButton';
 import { DuelList } from '../components/DuelList';
 import { useDuelsPage } from '../hooks/useDuelsPage';
 import { useI18n } from '../hooks/useI18n';
-import { useStartFilter } from '../hooks/useStartFilter';
-import { DUEL_FILTERS } from '../utils/duelRecord';
+import { DUEL_FILTERS, DUEL_GAME_EMOJI, DUEL_GAME_FILTERS } from '../utils/duelRecord';
 import { Button } from '../components/Button';
 import { Alert } from '../components/Alert';
 import { Chip } from '../components/Chip';
 
-/** "All duels": every duel of the player, filtered, a page at a time. */
+/** "All duels": every duel of the player, filtered by state and by game, a page at a time. */
 export const DuelsPage = () => {
   const { t } = useI18n();
-  const duels = useDuelsPage(useStartFilter());
+  const duels = useDuelsPage();
   const { record } = duels;
   return (
     <article className="flex flex-col gap-6 py-8">
@@ -26,6 +25,23 @@ export const DuelsPage = () => {
           {DUEL_FILTERS.map((filter) => (
             <Chip key={filter} active={duels.filter === filter} onClick={() => duels.choose(filter)}>
               {t(`duelsPage.filter.${filter}`)}
+            </Chip>
+          ))}
+        </fieldset>
+      )}
+      {duels.available && (
+        <fieldset className="flex flex-wrap gap-2">
+          <legend className="sr-only">{t('duelsPage.games')}</legend>
+          {DUEL_GAME_FILTERS.map((game) => (
+            <Chip key={game} active={duels.game === game} onClick={() => duels.chooseGame(game)}>
+              {game === 'all' ? (
+                t('duelsPage.game.all')
+              ) : (
+                <>
+                  <span aria-hidden="true">{DUEL_GAME_EMOJI[game]} </span>
+                  {t(`game.${game}.title`)}
+                </>
+              )}
             </Chip>
           ))}
         </fieldset>

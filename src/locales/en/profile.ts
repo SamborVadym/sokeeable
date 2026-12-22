@@ -102,6 +102,8 @@ export const profile = {
   'duelsPage.filter.all': 'All',
   'duelsPage.filter.waiting': 'Waiting',
   'duelsPage.filter.finished': 'Finished',
+  'duelsPage.games': 'Game',
+  'duelsPage.game.all': 'All games',
   'duelsPage.loading': 'Loading your duels…',
   'duelsPage.failed': 'Your duels couldn’t be loaded. Try again later.',
   'duelsPage.empty': 'No duels here.',

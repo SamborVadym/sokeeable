@@ -5,23 +5,23 @@ import { useAppStore } from '../store/appStore';
 import type { DuelQuery, DuelRecord } from '../types/duelRecord';
 import { useSupabase } from './useSupabase';
 
-/** One page of the signed-in player's duels with their totals; null until it is read, or when it can't be. */
-export const useDuelRecord = ({ filter, limit, offset }: DuelQuery) => {
+/** One page of the signed-in player's duels (of one game, or every game's) with their totals; null until it is read, or when it can't be. */
+export const useDuelRecord = ({ filter, limit, offset, game = 'all' }: DuelQuery) => {
   const client = useSupabase();
   const userId = useAppStore((state) => state.auth.account?.id ?? null);
-  const key = `${userId}:${filter}:${limit}:${offset}`;
+  const key = `${userId}:${filter}:${game}:${limit}:${offset}`;
   const [loaded, setLoaded] = useState<{ key: string; record: DuelRecord | null } | null>(null);
 
   useEffect(() => {
     if (!client || !userId) return undefined;
     let current = true;
-    void fetchMyDuels(client, { filter, limit, offset }).then((record) => {
+    void fetchMyDuels(client, { filter, limit, offset, game }).then((record) => {
       if (current) setLoaded({ key, record });
     });
     return () => {
       current = false;
     };
-  }, [client, userId, filter, limit, offset, key]);
+  }, [client, userId, filter, limit, offset, game, key]);
 
   const fresh = loaded?.key === key;
   return {

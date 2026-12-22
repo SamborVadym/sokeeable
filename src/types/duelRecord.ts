@@ -29,4 +29,8 @@ export type DuelFilter = 'all' | 'waiting' | 'finished';
 /** One page of the player's duels (`my_duels`): the totals, how many wait for their move, and the page's duels. */
 export type DuelRecord = { won: number; lost: number; drawn: number; yourMove: number; total: number; items: DuelRecordItem[] };
 
-export type DuelQuery = { filter: DuelFilter; limit: number; offset: number };
+/** Which game's duels a list shows: every game's, or one game's. */
+export type DuelGameFilter = 'all' | DuelGame;
+
+/** A page of duels to read; without `game` (or with `all`) every game's. */
+export type DuelQuery = { filter: DuelFilter; limit: number; offset: number; game?: DuelGameFilter };
