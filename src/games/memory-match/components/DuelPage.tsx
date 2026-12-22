@@ -74,7 +74,14 @@ export const DuelPage = ({ id }: Props) => {
           </div>
         )}
         {page.turnFailed && <Alert>{t('duel.turnFailed')}</Alert>}
-        {waiting && <p data-testid="duel-waiting" className="text-slate-300">{t('duel.waiting')}</p>}
+        {waiting && (
+          <div className="flex flex-col items-start gap-3">
+            <p data-testid="duel-waiting" className="text-slate-300">{t('duel.waiting')}</p>
+            <Button type="button" variant="secondary" onClick={page.refresh}>
+              {t('duel.refresh')}
+            </Button>
+          </div>
+        )}
         {page.guest && mine === 'done' && (
           <div className="flex flex-col items-start gap-3">
             <p className="text-slate-300">{tShell('guest.keep')}</p>
@@ -83,7 +90,7 @@ export const DuelPage = ({ id }: Props) => {
             </Button>
           </div>
         )}
-        {duel.me === 'creator' && duel.status === 'open' && <DuelInvite link={page.link} shared={page.shared} onCopy={page.copy} />}
+        {duel.me === 'creator' && duel.status === 'open' && <DuelInvite link={page.link} sender={duel.creator?.name ?? null} />}
       </div>
       {finish && <PairList pairs={finish.pairs} />}
       {footer}
