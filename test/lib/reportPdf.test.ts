@@ -52,6 +52,7 @@ const EMPTY: DataReport = {
   pictures: { rounds: 0, perfect: 0 },
   dice: { rounds: 0, best: 0, words: 0 },
   swipe: { rounds: 0, best: 0, correct: 0 },
+  guess: { rounds: 0, solved: 0, daily: 0 },
   recentTests: [],
   recentRounds: [],
   leagueWeeks: [],
@@ -64,6 +65,7 @@ const FULL: DataReport = {
   pictures: { rounds: 6, perfect: 2 },
   dice: { rounds: 9, best: 37, words: 120 },
   swipe: { rounds: 5, best: 31, correct: 140 },
+  guess: { rounds: 8, solved: 6, daily: 3 },
   profile: {
     email: 'olena@example.com',
     firstName: 'Olena',
@@ -77,7 +79,7 @@ const FULL: DataReport = {
   },
   records: { rounds: 30, tests: 40, wordsFound: 120, bestWords: [{ minutes: 3, words: 14 }], bestWpm: [{ seconds: 60, wpm: 72 }], games: [], memoryFastestMs: null, diceBest: null },
   accuracy: 96,
-  recentTests: Array.from({ length: 20 }, (_, index) => ({
+  recentTests: Array.from({ length: 30 }, (_, index) => ({
     clientId: `t${index}`,
     playedAt: '2026-12-18T10:00:00Z',
     durationS: 60,
@@ -88,7 +90,7 @@ const FULL: DataReport = {
     accuracy: 97,
     mistakes: 2,
   })),
-  recentRounds: Array.from({ length: 20 }, (_, index) => ({
+  recentRounds: Array.from({ length: 30 }, (_, index) => ({
     clientId: `r${index}`,
     playedAt: '2026-12-18T10:00:00Z',
     durationMinutes: 3,
@@ -128,7 +130,7 @@ describe('the PDF report', () => {
     await makeReportPdf(FULL, translator('uk'), 'uk');
     expect(mockPages.added).toBeGreaterThan(0);
     expect(mockTexts).toEqual(
-      expect.arrayContaining(['Звіт про твої дані', 'Olena', 'Хочу навчатися', 'Середній (B1)', 'Українська', 'Так', 'GARDEN', 'Срібло', 'Підвищення', 'apple, garden', '96%', 'Memory Match', '31.3 с', 'Picture Match', 'Раундів з усіма десятьма зірками', 'Word Dice', 'Знайдено слів', '37']),
+      expect.arrayContaining(['Звіт про твої дані', 'Olena', 'Хочу навчатися', 'Середній (B1)', 'Українська', 'Так', 'GARDEN', 'Срібло', 'Підвищення', 'apple, garden', '96%', 'Memory Match', '31.3 с', 'Picture Match', 'Раундів з усіма десятьма зірками', 'Word Dice', 'Знайдено слів', '37', 'Guess the Word', 'Знайдено слів дня']),
     );
     expect(mockTexts.filter((text) => text === 'Дата').length).toBeGreaterThan(2);
     expect(mockTexts.at(-1)).toMatch(/^Sokeeable · сторінка \d з \d$/);

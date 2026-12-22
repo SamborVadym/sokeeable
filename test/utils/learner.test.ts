@@ -1,4 +1,4 @@
-import { DEFAULT_LEVEL, isLevel, LEVELS, parseLevel } from '../../src/utils/learner';
+import { DEFAULT_LEVEL, isLevel, LEVELS, parseLevel, wantsTranslation } from '../../src/utils/learner';
 
 describe('English levels', () => {
   it('lists six levels, lowest first', () => {
@@ -12,5 +12,9 @@ describe('English levels', () => {
     expect(isLevel('expert')).toBe(false);
     expect(parseLevel('elementary')).toBe('elementary');
     expect(parseLevel(42)).toBe(DEFAULT_LEVEL);
+  });
+
+  it('puts the Ukrainian translation first up to pre-intermediate', () => {
+    expect(LEVELS.filter(wantsTranslation)).toEqual(['beginner', 'elementary', 'pre-intermediate']);
   });
 });

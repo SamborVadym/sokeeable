@@ -29,6 +29,10 @@ export type AchievementProgress = {
   swipeRounds: number;
   swipeBest: number;
   swipeClean: number;
+  guessSolved: number;
+  guessSharp: number;
+  /** The longest streak of days with the Guess the Word word of the day found. */
+  guessStreak: number;
 };
 
 type AchievementMetric = keyof AchievementProgress;
@@ -59,7 +63,10 @@ type AchievementId =
   | 'diceLong'
   | 'swipeRounds'
   | 'swipeScore'
-  | 'swipeClean';
+  | 'swipeClean'
+  | 'guessSolved'
+  | 'guessSharp'
+  | 'guessStreak';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
 export type AchievementGroup = 'platform' | GameId;

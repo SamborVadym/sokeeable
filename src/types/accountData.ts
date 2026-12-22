@@ -45,6 +45,8 @@ export type DataExport = {
   swipeRuns: unknown[];
   /** Swipe Cards duels the person played (the scores stay on the duel's page). */
   swipeDuels: unknown[];
+  /** Guess the Word rounds: the day of a word of the day, the tries, when, whether the word was found, left early or counted. */
+  guessRuns: unknown[];
   /** Bug reports sent while signed in: the text, the email for a reply, the page and browser (the screenshots stay private). */
   bugReports: unknown[];
 };
@@ -66,6 +68,9 @@ export type DiceTotals = { rounds: number; best: number; words: number };
 
 /** Swipe Cards: rounds played, the most right answers in a solo round played to the end, and right answers in all. */
 export type SwipeTotals = { rounds: number; best: number; correct: number };
+
+/** Guess the Word: rounds finished, words found, and words of the day found. */
+export type GuessTotals = { rounds: number; solved: number; daily: number };
 
 /** The profile as the report shows it; null = not set. */
 export type ReportProfile = {
@@ -97,6 +102,7 @@ export type DataReport = {
   pictures: PictureTotals;
   dice: DiceTotals;
   swipe: SwipeTotals;
+  guess: GuessTotals;
   /** The latest tests and rounds, newest first. */
   recentTests: TypingTestRecord[];
   recentRounds: WordBuilderRound[];
