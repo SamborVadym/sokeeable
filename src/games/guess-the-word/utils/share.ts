@@ -4,7 +4,7 @@ import { MAX_TRIES } from './marks';
 /** Where a shared result points. */
 export const SHARE_URL = 'https://samborvadym.github.io/sokeeable/guess-the-word';
 
-const SQUARES: Readonly<Record<Mark, string>> = { right: '🟩', near: '🟨', absent: '⬛' };
+const SQUARES: Readonly<Record<Mark, string>> = { right: '🟩', near: '🟨', absent: '🟥' };
 
 /**
  * A result to share without giving the word away: the title (with the word of the day's number), the tries ("4/6", or

@@ -365,10 +365,28 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
   .guess-typed {
     animation: guess-typed 100ms ease-out;
   }
+  /* The cell the next letter goes into: an amber frame with a blinking caret, so it's clear where typing goes. */
+  .guess-caret {
+    position: relative;
+  }
+  .guess-caret::after {
+    content: '';
+    width: 3px;
+    height: 45%;
+    border-radius: 2px;
+    background: var(--color-amber-400);
+    animation: guess-blink 1s steps(1) infinite;
+  }
+}
+@keyframes guess-blink {
+  50% {
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .guess-mark,
-  .guess-typed {
+  .guess-typed,
+  .guess-caret::after {
     animation: none;
   }
 }

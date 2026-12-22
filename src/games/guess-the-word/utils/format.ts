@@ -22,10 +22,23 @@ export const barWidths = (tries: readonly number[]): number[] => {
   return tries.map((count) => Math.max(8, Math.round((count / most) * 100)));
 };
 
-/** What a tile of the grid shows: nothing yet, a letter being typed, or a marked letter. */
-export const tileState = (letter: string, mark: Mark | null): Mark | 'typed' | 'empty' => {
+/** Where a tile is while a round is on: the cell the next letter goes into, another cell of the row being typed, or neither. */
+export type TileFocus = 'next' | 'row' | null;
+
+/**
+ * What a tile of the grid shows: a marked letter, a letter being typed, the cell the next letter goes into, an empty
+ * cell of the row being typed, or an empty cell of a later row.
+ */
+export const tileState = (letter: string, mark: Mark | null, focus: TileFocus = null): Mark | 'typed' | 'next' | 'row' | 'empty' => {
   if (mark) return mark;
-  return letter ? 'typed' : 'empty';
+  if (letter) return 'typed';
+  return focus ?? 'empty';
+};
+
+/** Which cell of a row has the focus: the next letter's cell of the row being typed, the rest of that row, or none. */
+export const focusOf = ({ current, active, slot, typed }: { current: boolean; active: boolean; slot: number; typed: number }): TileFocus => {
+  if (!current || !active) return null;
+  return slot === typed ? 'next' : 'row';
 };
 
 /** The end screen's heading: left early, found (in how many tries), or not found. */

@@ -14,7 +14,7 @@ const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 const KEY_LOOK: Readonly<Record<Mark, string>> = {
   right: 'bg-emerald-600 text-white',
   near: 'bg-amber-500 text-slate-950',
-  absent: 'bg-slate-800 text-slate-500',
+  absent: 'bg-rose-700 text-rose-100',
 };
 
 const KEY = 'guess-key flex items-center justify-center rounded-lg font-bold uppercase disabled:cursor-not-allowed';

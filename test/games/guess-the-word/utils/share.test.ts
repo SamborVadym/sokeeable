@@ -22,7 +22,7 @@ const finish = (over: Partial<GuessFinish> = {}): GuessFinish => ({
 describe('the shared result', () => {
   it('shows the squares, the number and the tries, never the word', () => {
     const text = shareText(finish(), 'Guess the Word');
-    expect(text).toBe(['Guess the Word #1 2/6', '', '🟩🟩🟩🟨⬛', '🟩🟩🟩🟩🟩', '', SHARE_URL].join('\n'));
+    expect(text).toBe(['Guess the Word #1 2/6', '', '🟩🟩🟩🟨🟥', '🟩🟩🟩🟩🟩', '', SHARE_URL].join('\n'));
     expect(text).not.toMatch(/plant/i);
   });
 
