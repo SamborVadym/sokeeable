@@ -34,6 +34,8 @@ html[data-theme='light'] {
   --color-teal-400: #115e59;
   --color-orange-300: #9a3412;
   --color-orange-400: #c2410c;
+  --color-cyan-300: #155e75;
+  --color-cyan-400: #155e75;
 }
 
 /* Typing Speed Test was designed with its own light shades (oklch); they apply inside the game only. */
@@ -322,5 +324,51 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
   .swipe-out-right,
   .swipe-out-left {
     opacity: 0;
+  }
+}
+
+/* Guess the Word: the tiles get smaller on short screens, so on a phone the six rows and the keyboard fit above
+   Safari's bottom bar (svh). A marked letter pops into its colour (one tile after another), a typed letter grows in. */
+@keyframes guess-mark {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes guess-typed {
+  0% {
+    transform: scale(0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@layer components {
+  .guess-tile {
+    width: clamp(2.5rem, calc((100svh - 26rem) / 6), 3.75rem);
+    height: clamp(2.5rem, calc((100svh - 26rem) / 6), 3.75rem);
+  }
+  .guess-key {
+    height: clamp(2.5rem, calc((100svh - 26rem) / 7), 3.25rem);
+  }
+  .guess-mark {
+    animation: guess-mark 320ms ease-out both;
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.15);
+  }
+  .guess-typed {
+    animation: guess-typed 100ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guess-mark,
+  .guess-typed {
+    animation: none;
   }
 }

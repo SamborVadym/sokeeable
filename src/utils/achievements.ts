@@ -33,6 +33,9 @@ const FIELDS: Readonly<Record<Exclude<keyof AchievementProgress, 'memoryFastestM
   swipeRounds: 'swipe_rounds',
   swipeBest: 'swipe_best',
   swipeClean: 'swipe_clean',
+  guessSolved: 'guess_solved',
+  guessSharp: 'guess_sharp',
+  guessStreak: 'guess_streak',
 };
 
 /** The counts from `my_achievements`, or null when anything is missing or not a whole count. */

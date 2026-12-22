@@ -220,6 +220,12 @@ const statsSection = (w: Writer, report: DataReport, t: Translate) => {
     [t('report.swipeBest'), String(report.swipe.best)],
     [t('report.swipeCorrect'), String(report.swipe.correct)],
   ]);
+  w.subheading(t('game.guess-the-word.title'));
+  w.pairs([
+    [t('report.guessRounds'), String(report.guess.rounds)],
+    [t('report.guessSolved'), String(report.guess.solved)],
+    [t('report.guessDaily'), String(report.guess.daily)],
+  ]);
 };
 
 const tablesSection = (w: Writer, report: DataReport, t: Translate, language: Language) => {

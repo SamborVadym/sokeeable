@@ -35,6 +35,9 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   { id: 'swipeRounds', group: 'swipe-cards', emoji: '👆', metric: 'swipeRounds', levels: [10, 50, 150, 400, 1000] },
   { id: 'swipeScore', group: 'swipe-cards', emoji: '⚡', metric: 'swipeBest', levels: [15, 25, 35, 45, 55] },
   { id: 'swipeClean', group: 'swipe-cards', emoji: '🎯', metric: 'swipeClean', levels: [1, 10, 50, 150] },
+  { id: 'guessSolved', group: 'guess-the-word', emoji: '🔠', metric: 'guessSolved', levels: [10, 50, 150, 400, 1000] },
+  { id: 'guessSharp', group: 'guess-the-word', emoji: '🎯', metric: 'guessSharp', levels: [1, 10, 50, 150, 400] },
+  { id: 'guessStreak', group: 'guess-the-word', emoji: '📆', metric: 'guessStreak', levels: [3, 7, 30, 100, 365] },
 ];
 
 /** Every badge level there is: earning them all unlocks the gold frame. */

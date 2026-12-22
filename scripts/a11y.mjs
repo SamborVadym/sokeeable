@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 
 const PORT = 4173;
 const BASE = `http://localhost:${PORT}/sokeeable`;
-const ROUTES = ['/', '/games', '/word-builder', '/typing-speed-test', '/grammar-quiz', '/english-traps', '/sentence-builder', '/memory-match', '/picture-match', '/word-dice', '/swipe-cards', '/stats', '/duels', '/privacy', '/profile', '/does-not-exist'];
+const ROUTES = ['/', '/games', '/word-builder', '/typing-speed-test', '/grammar-quiz', '/english-traps', '/sentence-builder', '/memory-match', '/picture-match', '/word-dice', '/swipe-cards', '/guess-the-word', '/stats', '/duels', '/privacy', '/profile', '/does-not-exist'];
 const VARIANTS = [
   { theme: 'dark', language: 'uk' },
   { theme: 'light', language: 'en' },

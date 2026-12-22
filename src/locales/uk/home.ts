@@ -50,6 +50,9 @@ export const home = {
   'game.swipe-cards.title': 'Swipe Cards',
   'game.swipe-cards.description':
     'Чи підходить визначення до слова? Свайпай вправо чи вліво якомога більше карток за 60 секунд. Помилка коштує 3 секунди. Грай сам або виклич друга на ті самі картки.',
+  'game.guess-the-word.title': 'Guess the Word',
+  'game.guess-the-word.description':
+    'Знайди загадане англійське слово з 5 літер за 6 спроб: кольори підкажуть, які літери правильні. Одне слово дня для всіх і слова для тренування.',
   'homeStats.title': 'Sokeeable у цифрах',
   'homeStats.more': 'Уся статистика й рейтинги →',
   'daily.streak': 'Днів поспіль: {count}',

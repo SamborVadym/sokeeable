@@ -1,0 +1,471 @@
+# Guess the Word's hidden words, written for Sokeeable (never copied from a dictionary or another game).
+# One word a line: word | English meaning (short and plain, for learners) | Ukrainian translation.
+# Common everyday words of 5 letters, base forms only (no plurals or past tenses), no names.
+# After a change run: npm run build:guess-words -- <new migration name>
+about | On the subject of something; also, a little more or less than a number. | про; приблизно
+above | Higher than something else. | над; вище
+actor | A person who plays a part in a film or a play. | актор
+admit | To agree that something bad is true, often about yourself. | визнавати
+adult | A person who is fully grown. | дорослий
+after | Later than something. | після
+again | One more time. | знову
+agree | To have the same opinion as someone else. | погоджуватися
+ahead | In front, or in the future. | попереду
+alarm | A loud sound that warns people or wakes them up. | тривога; будильник
+album | A collection of songs, or a book for photos. | альбом
+alive | Living, not dead. | живий
+allow | To let someone do something. | дозволяти
+alone | Without other people. | сам; самотній
+along | From one part of something to another, for example a road. | уздовж
+angry | Feeling strong anger, very cross. | сердитий
+ankle | The joint between your foot and your leg. | щиколотка
+apple | A round fruit with red, green or yellow skin. | яблуко
+apron | A piece of cloth you wear over your clothes when you cook. | фартух
+argue | To speak angrily with someone because you disagree. | сперечатися
+arrow | A thin stick with a point that you shoot from a bow; also a sign that shows a direction. | стріла
+aside | To one side, out of the way. | убік
+avoid | To stay away from something or someone. | уникати
+awake | Not sleeping. | не спить; прокинутий
+award | A prize for doing something well. | нагорода
+aware | Knowing that something exists or is happening. | обізнаний; усвідомлює
+awful | Very bad. | жахливий
+basic | Simple, the most important part from which everything starts. | основний; базовий
+beach | An area of sand or small stones next to the sea. | пляж
+begin | To start. | починати
+being | A living thing, such as a person. | істота
+below | Lower than something else. | нижче; під
+bench | A long seat for several people. | лава
+berry | A small soft fruit, such as a strawberry. | ягода
+birth | The moment when a baby is born. | народження
+black | The darkest colour, like the night sky. | чорний
+blame | To say that someone is responsible for something bad. | звинувачувати
+blank | Empty, with nothing written on it. | порожній; чистий
+blind | Not able to see. | сліпий
+block | A large solid piece of something; also, to stop something from passing. | брусок; блокувати
+blood | The red liquid that moves around your body. | кров
+board | A flat piece of wood or another hard material. | дошка
+boost | To help something grow or become better. | підсилювати
+brain | The part inside your head that thinks and feels. | мозок
+brave | Not afraid to do something dangerous or difficult. | хоробрий
+bread | A common food made from flour and water and baked. | хліб
+break | To make something fall into pieces; also, a short rest. | ламати; перерва
+brick | A small hard block of baked clay used for building walls. | цеглина
+bride | A woman on the day of her wedding. | наречена
+brief | Short, lasting only a little time. | короткий
+bring | To take something or someone with you to a place. | приносити
+broad | Wide. | широкий
+brown | The colour of chocolate or wood. | коричневий
+brush | A tool with hairs or wires for cleaning, painting or tidying hair. | щітка; пензель
+build | To make something by putting parts together. | будувати
+bunch | A group of things of the same kind held together, such as flowers. | пучок; гроно
+buyer | A person who buys something. | покупець
+cabin | A small wooden house; also, a small room on a ship or plane. | хатинка; каюта
+cable | A thick wire that carries electricity or signals. | кабель
+camel | A large desert animal with one or two humps on its back. | верблюд
+candy | A sweet food made from sugar. | цукерка
+carry | To hold something and take it with you. | нести
+catch | To take hold of something that is moving through the air. | ловити
+cause | The reason why something happens. | причина
+chain | A line of metal rings joined together. | ланцюг
+chair | A seat for one person, with a back. | стілець
+chalk | A soft white stone used for writing on a board. | крейда
+charm | A quality that makes people like you. | чарівність
+chart | A drawing that shows information with lines or bars. | діаграма
+cheap | Not costing much money. | дешевий
+check | To look at something to see if it is right. | перевіряти
+cheek | The soft part of your face under each eye. | щока
+cheer | To shout to show you are happy or to support someone. | підбадьорювати; вітати вигуками
+chess | A game for two people on a board with 64 black and white squares. | шахи
+chest | The front part of your body between your neck and your stomach; also, a large box. | груди; скриня
+chick | A baby bird, especially a young chicken. | курча
+chief | The leader of a group. | керівник; головний
+child | A young person who is not an adult yet. | дитина
+chill | A feeling of cold. | холодок
+civil | Of the people of a country, not of the army or the church. | громадянський
+claim | To say that something is true. | стверджувати
+class | A group of students who learn together. | клас
+clean | Not dirty. | чистий
+clear | Easy to see through or to understand. | ясний; прозорий
+clerk | A person who keeps records or serves people in an office. | клерк; службовець
+click | A short sharp sound; also, to press a mouse button. | клацання; клацати
+cliff | A high, steep wall of rock, often by the sea. | скеля; урвище
+climb | To go up something using your hands and feet. | підійматися; лізти
+clock | A thing that shows what time it is. | годинник
+close | Near; also, to shut. | близький; закривати
+cloth | Material made from cotton, wool or other threads. | тканина
+cloud | A white or grey mass in the sky made of tiny drops of water. | хмара
+clown | A performer with a funny face and clothes who makes people laugh. | клоун
+coach | A person who trains a sports team; also, a long-distance bus. | тренер; автобус
+coast | The land next to the sea. | узбережжя
+couch | A long soft seat for two or more people. | диван
+count | To say numbers in order, or to find how many there are. | рахувати
+court | A place where a judge decides legal cases; also, a place for some sports. | суд; корт
+cover | To put something over something else. | накривати
+crack | A thin line where something has broken. | тріщина
+craft | A skill of making things with your hands. | ремесло
+crash | An accident in which a car or plane hits something. | аварія
+crazy | Very strange or silly. | божевільний
+cream | The thick fatty part of milk. | вершки; крем
+crime | Something that is against the law. | злочин
+crowd | A large group of people in one place. | натовп
+crown | A ring of gold or jewels that a king or queen wears on the head. | корона
+cruel | Wanting to hurt people or animals. | жорстокий
+curve | A line that bends smoothly. | крива; вигин
+cycle | To ride a bicycle; also, events that happen again and again in the same order. | їздити на велосипеді; цикл
+daily | Happening every day. | щоденний
+dance | To move your body to music. | танцювати
+death | The end of life. | смерть
+delay | A time when you have to wait longer than planned. | затримка
+depth | How deep something is. | глибина
+diary | A book in which you write what happens each day. | щоденник
+dirty | Not clean. | брудний
+doubt | A feeling of not being sure. | сумнів
+dozen | Twelve. | дюжина
+draft | A first version of a piece of writing. | чернетка
+drama | A play for the theatre, TV or radio; also, exciting events. | драма
+dream | Pictures and stories in your mind while you sleep; also, a wish. | сон; мрія
+dress | A piece of clothing for women and girls that covers the body and part of the legs. | сукня
+drink | To take liquid into your mouth and swallow it. | пити
+drive | To control a car or other vehicle. | керувати автомобілем
+eager | Wanting very much to do something. | охочий; нетерплячий
+eagle | A large strong bird that hunts small animals. | орел
+early | Before the usual or expected time. | рано; ранній
+earth | The planet we live on; also, soil. | Земля; ґрунт
+eight | The number 8. | вісім
+elbow | The joint in the middle of your arm. | лікоть
+empty | With nothing inside. | порожній
+enemy | A person who hates you or fights against you. | ворог
+enjoy | To like doing something. | отримувати задоволення
+enter | To come or go into a place. | входити
+entry | The act of going into a place, or a way in. | вхід
+equal | The same in size, number or value. | рівний
+error | A mistake. | помилка
+event | Something that happens, especially something important. | подія
+every | All of a group, one by one. | кожен
+exact | Completely correct. | точний
+exist | To be real, to be there. | існувати
+extra | More than usual. | додатковий
+faith | Strong trust in someone or something. | віра
+false | Not true. | хибний; неправдивий
+fancy | Expensive and decorated, not simple. | вишуканий
+fault | A mistake, or responsibility for something bad. | провина; вада
+feast | A large special meal for many people. | бенкет
+fence | A wall of wood or wire around a garden or field. | паркан
+fever | A body temperature that is higher than normal because you are ill. | гарячка; жар
+field | An area of land with grass or crops. | поле
+fifth | Number 5 in a series. | п'ятий
+fifty | The number 50. | п'ятдесят
+fight | To use force against someone. | битися
+final | Last. | останній; фінальний
+first | Coming before all the others. | перший
+flame | The hot bright light that comes from a fire. | полум'я
+flash | A sudden bright light. | спалах
+fleet | A group of ships or vehicles. | флот
+flock | A group of birds or sheep. | зграя; отара
+floor | The surface you walk on inside a building; also, a level of a building. | підлога; поверх
+flour | A powder made from grain, used for bread and cakes. | борошно
+fluid | A liquid. | рідина
+focus | To give all your attention to one thing. | зосереджуватися
+force | Power or strength. | сила
+forty | The number 40. | сорок
+frame | The border around a picture or a window. | рамка
+fresh | New, or recently made or picked. | свіжий
+front | The part that faces forward. | перед; передній
+frost | A thin white layer of ice on surfaces when it is very cold. | іній; мороз
+fruit | The sweet part of a plant that you can eat, such as an apple. | фрукт; плід
+funny | Making you laugh. | смішний
+ghost | The spirit of a dead person that some people believe they can see. | привид
+giant | Very big; also, a very big person in stories. | велетенський; велетень
+glass | A hard material you can see through; also, a cup without a handle. | скло; склянка
+globe | A ball with a map of the world on it. | глобус
+glove | A piece of clothing for your hand, with a part for each finger. | рукавичка
+goose | A large bird like a duck with a long neck. | гуска
+grade | A mark for school work; also, a year at school. | оцінка; клас
+grain | Seeds of plants like wheat or rice. | зерно
+grand | Large and impressive. | величний
+grape | A small round fruit that grows in bunches and is used to make wine. | виноград
+grass | A green plant that covers fields and gardens. | трава
+great | Very good, or very big. | чудовий; великий
+green | The colour of grass. | зелений
+greet | To say hello to someone. | вітатися
+grief | Deep sadness, especially after someone dies. | горе
+group | A number of people or things together. | група
+guard | A person who protects a place or people. | охоронець
+guess | To give an answer without knowing for sure. | вгадувати
+guest | A person you invite to your home or an event. | гість
+guide | A person who shows the way or tells visitors about a place. | гід; провідник
+habit | Something you do often, usually without thinking. | звичка
+happy | Feeling good and pleased. | щасливий
+harsh | Very strict, rough or unkind. | суворий; різкий
+heart | The organ in your chest that pumps blood. | серце
+heavy | Weighing a lot. | важкий
+hello | A word you say when you meet someone. | привіт
+hobby | Something you like doing in your free time. | хобі
+honey | A sweet thick food that bees make. | мед
+horse | A large animal with a long tail that people ride. | кінь
+hotel | A building where you pay to sleep and eat when travelling. | готель
+house | A building where people live. | будинок
+human | A person. | людина; людський
+hurry | To move or do something quickly. | поспішати
+ideal | Perfect, the best possible. | ідеальний
+image | A picture, or a picture in your mind. | зображення; образ
+index | A list of names or subjects in alphabetical order at the end of a book. | покажчик; індекс
+inner | Inside, near the centre. | внутрішній
+input | Information or help you put into something. | внесок; введення
+issue | An important subject or problem. | питання; проблема
+jelly | A soft sweet food that shakes when you move it. | желе
+jewel | A precious stone. | коштовність
+joint | A place where two bones meet; also, shared by two or more people. | суглоб; спільний
+judge | A person who decides cases in a court. | суддя
+juice | The liquid from fruit or vegetables. | сік
+knife | A tool with a sharp edge for cutting. | ніж
+knock | To hit a door with your hand so that people inside hear. | стукати
+label | A small piece of paper on something that gives information about it. | етикетка
+large | Big in size or amount. | великий
+laser | A strong narrow beam of light. | лазер
+later | After some time. | пізніше
+laugh | To make sounds that show you think something is funny. | сміятися
+layer | A flat part that lies over or under another one. | шар
+learn | To get knowledge or a skill. | вчитися; вивчати
+least | Smallest in amount. | найменший
+leave | To go away from a place. | залишати; йти
+legal | Allowed by law. | законний
+lemon | A sour yellow fruit. | лимон
+level | How high something is; also, flat. | рівень; рівний
+light | What lets us see, from the sun or a lamp; also, not heavy. | світло; легкий
+limit | The greatest amount allowed. | межа
+local | Of the place where you live. | місцевий
+lucky | Having good things happen by chance. | щасливий; везучий
+lunch | A meal in the middle of the day. | обід
+magic | Special powers that make strange things happen in stories. | магія; чари
+major | Very important or big. | головний; значний
+maker | A person or company that makes something. | виробник
+march | To walk with regular steps like a soldier. | марширувати
+match | A sports game; also, a small stick that makes fire. | матч; сірник
+maybe | Perhaps. | можливо
+mayor | The leader of a town or city. | мер
+medal | A small metal disc given as a prize. | медаль
+metal | A hard material such as iron, gold or steel. | метал
+minor | Small and not very important. | незначний
+model | A small copy of something; also, a person who wears clothes for photos. | модель
+money | Coins and paper notes used to buy things. | гроші
+month | One of the twelve parts of a year. | місяць
+moral | About what is right and wrong. | моральний
+motor | The part of a machine that makes it move. | мотор
+mouse | A small animal with a long tail; also, a thing you move to control a computer. | миша
+mouth | The part of your face you eat and speak with. | рот
+movie | A film. | фільм
+music | Sounds made by singing or playing instruments. | музика
+nerve | A thin part of your body that carries messages to the brain; also, courage. | нерв; сміливість
+never | At no time. | ніколи
+night | The time when it is dark and people sleep. | ніч
+noise | A sound, especially a loud or unpleasant one. | шум
+north | The direction to your left when you face the rising sun. | північ
+novel | A long story in a book. | роман
+nurse | A person who cares for people who are ill. | медсестра
+ocean | A very large area of salt water. | океан
+offer | To ask if someone would like something. | пропонувати
+often | Many times. | часто
+olive | A small green or black fruit used for oil. | оливка
+onion | A round vegetable with a strong smell that makes you cry when you cut it. | цибуля
+opera | A play in which the words are sung. | опера
+order | To ask for food or goods; also, the way things follow each other. | замовляти; порядок
+other | Different, not this one. | інший
+owner | A person who owns something. | власник
+paint | A coloured liquid you put on walls or pictures. | фарба
+panic | A sudden strong fear that stops you thinking clearly. | паніка
+paper | Thin material for writing on or wrapping things. | папір
+party | An event where people meet to have fun. | вечірка
+pasta | Italian food made from flour and water, such as spaghetti. | макарони; паста
+peace | A time with no war or fighting. | мир; спокій
+peach | A soft round fruit with a large stone inside. | персик
+pearl | A small white ball that grows inside a shell and is used in jewellery. | перлина
+phone | A device you use to talk to people who are far away. | телефон
+photo | A picture made with a camera. | фото
+piano | A large instrument with black and white keys. | піаніно
+piece | A part of something. | шматок
+pilot | A person who flies a plane. | пілот
+pitch | A field for sports such as football. | поле
+pizza | A flat round bread with tomato and cheese baked on top. | піца
+place | A particular area or position. | місце
+plain | Simple, without decoration. | простий
+plane | A vehicle with wings that flies. | літак
+plant | A living thing that grows in the ground, such as a tree or flower. | рослина
+plate | A flat dish for food. | тарілка
+point | The sharp end of something; also, a mark in a game. | вістря; очко
+power | Strength, or control over people. | сила; влада
+press | To push something firmly. | натискати
+price | How much money something costs. | ціна
+pride | A good feeling about what you or people close to you have done. | гордість
+prize | Something you win in a competition. | приз
+proof | Facts that show something is true. | доказ
+proud | Pleased with what you or someone close to you has done. | гордий
+prove | To show that something is true. | доводити
+queen | A woman who rules a country, or the wife of a king. | королева
+quick | Fast. | швидкий
+quiet | Making little or no noise. | тихий
+quite | Fairly, but not very. | досить
+radio | A device for listening to programmes that are sent through the air. | радіо
+raise | To lift something up. | піднімати
+range | All the different things of one kind. | діапазон; асортимент
+rapid | Very quick. | стрімкий
+ready | Prepared for something. | готовий
+reach | To arrive at a place, or to stretch out your arm to touch something. | досягати; дотягуватися
+react | To act in a particular way because of something that happened. | реагувати
+relax | To rest and become calm. | відпочивати; розслаблятися
+reply | To answer. | відповідати
+right | Correct; also, the side opposite left. | правильний; правий
+river | Water that flows across land to the sea. | річка
+roast | To cook meat or vegetables in an oven. | запікати
+robot | A machine that can do work by itself. | робот
+rough | Not smooth. | шорсткий; грубий
+round | Shaped like a circle or a ball. | круглий
+route | The way from one place to another. | маршрут
+royal | Of a king or queen. | королівський
+rural | Of the countryside, not of towns. | сільський
+salad | Cold vegetables mixed together, often eaten raw. | салат
+sauce | A thick liquid served with food to add flavour. | соус
+scale | A device for weighing things; also, the size of something. | ваги; масштаб
+scare | To make someone afraid. | лякати
+scarf | A long piece of cloth you wear around your neck. | шарф
+scene | A part of a play or film; also, a view. | сцена; краєвид
+score | The number of points in a game. | рахунок
+sense | One of the five natural powers: sight, hearing, smell, taste and touch. | чуття; сенс
+serve | To give food or drinks to people; also, to work for someone. | подавати; служити
+seven | The number 7. | сім
+shade | An area out of the sun. | тінь
+shake | To move quickly from side to side or up and down. | трясти
+shape | The form of something, such as a circle or a square. | форма
+share | To use or have something together with other people. | ділитися
+shark | A large sea fish with sharp teeth. | акула
+sharp | Having an edge that cuts easily. | гострий
+sheep | A farm animal kept for its wool and meat. | вівця
+sheet | A large piece of cloth on a bed; also, one piece of paper. | простирадло; аркуш
+shelf | A flat board on a wall or in a cupboard for putting things on. | полиця
+shell | The hard outer cover of an egg, a nut or some animals. | шкаралупа; мушля
+shine | To give out bright light. | сяяти
+shirt | A piece of clothing with buttons and a collar for the top of your body. | сорочка
+shock | A sudden bad surprise. | шок
+shoot | To fire a gun; also, to kick a ball at the goal. | стріляти; бити по воротах
+short | Not long, or not tall. | короткий; низький
+shout | To say something very loudly. | кричати
+sight | The ability to see. | зір
+silly | Not sensible, a bit stupid. | дурнуватий
+since | From a time in the past until now. | відтоді; з
+sixty | The number 60. | шістдесят
+skill | The ability to do something well. | навичка
+skirt | A piece of clothing for women and girls that hangs from the waist. | спідниця
+sleep | To rest with your eyes closed, not awake. | спати
+slice | A thin flat piece cut from something, such as bread. | скибка
+slide | To move smoothly over a surface. | ковзати
+small | Little, not big. | маленький
+smart | Clever. | розумний
+smell | What you notice with your nose. | запах
+smile | To make your mouth curve up because you are happy. | усміхатися
+smoke | The grey cloud that rises from something burning. | дим
+snake | A long animal with no legs. | змія
+solid | Hard and firm, not a liquid or a gas. | твердий
+solve | To find the answer to a problem. | розв'язувати
+sorry | Feeling sad about something you did. | вибачте; шкодувати
+sound | Something you hear. | звук
+south | The direction to your right when you face the rising sun. | південь
+space | An empty area; also, everything outside the Earth's air. | простір; космос
+spare | Extra, kept in case you need it. | запасний
+speak | To say words. | говорити
+speed | How fast something moves. | швидкість
+spend | To use money to buy things; also, to use time. | витрачати; проводити
+spicy | Having a strong hot taste. | гострий; пряний
+spoon | A tool with a small bowl at the end, used for eating soup. | ложка
+sport | A game or activity, such as football, that you do for exercise or fun. | спорт
+staff | The people who work for a company. | персонал
+stage | The raised area in a theatre where actors perform; also, a step in a process. | сцена; етап
+stair | One of the steps in a set of steps inside a building. | сходинка
+stamp | A small piece of paper you stick on a letter before you post it. | марка
+stand | To be on your feet. | стояти
+start | To begin. | починати
+state | A condition; also, a country or a part of a country. | стан; держава
+steak | A thick slice of meat. | стейк
+steal | To take something that is not yours. | красти
+steam | The hot gas that water becomes when it boils. | пара
+steel | A strong metal made from iron. | сталь
+steep | Rising or falling sharply. | крутий
+stick | A thin piece of wood. | палиця
+still | Not moving; also, until now. | нерухомий; досі
+stone | A small piece of rock. | камінь
+store | A shop. | магазин
+storm | Very bad weather with strong wind and rain. | буря; гроза
+story | A description of events, real or not, told for fun. | історія; оповідання
+stove | A device for cooking or heating a room. | плита; піч
+straw | A thin tube for drinking; also, dry stems of grain. | соломинка; солома
+study | To learn about a subject. | вивчати; навчатися
+style | A way of doing or looking. | стиль
+sugar | A sweet white or brown food added to drinks and cakes. | цукор
+sunny | Full of sunshine. | сонячний
+super | Very good. | чудовий
+sweet | Tasting of sugar. | солодкий
+swing | To move backwards and forwards; also, a seat on ropes that children play on. | гойдатися; гойдалка
+table | A piece of furniture with a flat top and legs. | стіл
+taste | What you notice when food is in your mouth. | смак
+teach | To help someone learn something. | навчати
+thank | To tell someone you are pleased with what they did. | дякувати
+theme | The main subject of a talk, a book or an event. | тема
+thick | Wide from one side to the other, not thin. | товстий; густий
+thief | A person who steals. | злодій
+thing | An object, or anything you can't or don't want to name. | річ
+think | To use your mind. | думати
+third | Number 3 in a series. | третій
+three | The number 3. | три
+throw | To send something through the air with your hand. | кидати
+thumb | The short thick finger on the side of your hand. | великий палець
+tiger | A large wild cat with orange fur and black stripes. | тигр
+tight | Fitting very closely. | тісний; тугий
+tired | Needing rest or sleep. | втомлений
+title | The name of a book, film or song. | назва
+toast | Bread made brown and crisp by heat. | тост
+today | On this day. | сьогодні
+tooth | One of the hard white things in your mouth. | зуб
+topic | A subject that people talk or write about. | тема
+total | The whole amount. | загальна сума
+touch | To put your hand on something. | торкатися
+tough | Strong and hard to break; also, difficult. | міцний; складний
+tower | A tall narrow building, or a tall part of a building. | вежа
+towel | A piece of cloth for drying yourself. | рушник
+toxic | Poisonous. | отруйний
+track | A path or a road; also, one song on an album. | доріжка; трек
+trade | Buying and selling goods. | торгівля
+train | A line of carriages that runs on rails. | поїзд
+treat | To behave towards someone in a certain way; also, a small special present. | поводитися; частування
+trend | A general change or a new fashion. | тенденція
+trial | A test; also, a case in a court. | випробування; суд
+trick | Something done to fool someone; also, a clever skill. | трюк; хитрість
+truck | A large vehicle for carrying goods. | вантажівка
+truly | Really, honestly. | справді
+trust | To believe that someone is honest and good. | довіряти
+truth | What is true. | правда
+twice | Two times. | двічі
+uncle | The brother of your mother or father. | дядько
+under | Below something. | під
+until | Up to a certain time. | до; доки
+upper | Higher. | верхній
+upset | Unhappy or worried. | засмучений
+usual | Normal, happening most of the time. | звичайний
+value | How much something is worth. | цінність; вартість
+video | A recording of moving pictures. | відео
+visit | To go to see a person or a place. | відвідувати
+voice | The sound you make when you speak or sing. | голос
+waste | To use more of something than you need; also, rubbish. | марнувати; відходи
+watch | To look at something for some time; also, a small clock you wear. | дивитися; наручний годинник
+water | The clear liquid in rain, rivers and seas. | вода
+wheel | A round part under a car or bicycle that turns. | колесо
+where | In or to what place. | де; куди
+white | The colour of snow or milk. | білий
+whole | All of something. | цілий
+woman | An adult female person. | жінка
+world | The Earth and all the people and places on it. | світ
+worry | To keep thinking about problems and feel nervous. | хвилюватися
+worth | Having a certain value. | вартий
+write | To make letters or words on paper or a screen. | писати
+wrong | Not correct. | неправильний
+young | Not old. | молодий
+youth | The time of life when someone is young. | молодість
+zebra | An African animal like a horse with black and white stripes. | зебра

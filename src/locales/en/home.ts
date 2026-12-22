@@ -48,6 +48,9 @@ export const home = {
   'game.swipe-cards.title': 'Swipe Cards',
   'game.swipe-cards.description':
     'Does the definition match the word? Swipe right or left, as many cards as you can in 60 seconds. A wrong answer costs 3 seconds. Play solo or challenge a friend to the same cards.',
+  'game.guess-the-word.title': 'Guess the Word',
+  'game.guess-the-word.description':
+    'Find the hidden 5-letter English word in 6 tries: the colours show which letters are right. One word of the day for everyone, plus practice words.',
   'homeStats.title': 'Sokeeable in numbers',
   'homeStats.more': 'All statistics and leaderboards →',
   'daily.streak': 'Days in a row: {count}',
