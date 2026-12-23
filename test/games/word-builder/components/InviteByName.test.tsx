@@ -72,7 +72,7 @@ describe('inviting a player to a duel by nickname', () => {
     expect(screen.queryByTestId('duel-invite')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Refresh' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('button', { name: 'Cancel duel' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete' })).toBeInTheDocument();
   });
 
   it('says when nobody matches, the searches are limited or the search fails', async () => {

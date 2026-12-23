@@ -171,25 +171,41 @@ describe('duels in Word Builder', () => {
     }
   });
 
-  it('lets the maker cancel a duel nobody joined, after asking once more', async () => {
+  it('lets the maker delete a duel nobody joined, after asking once more', async () => {
     signIn();
     const user = userEvent.setup();
-    let cancelled: unknown = new Error('joined');
+    let deleted: unknown = new Error('joined');
     const { client, rpc } = clientWith({
       join_duel: () => ({ ...DUEL, me: 'creator', status: 'open', opponent: null, mine: { turn: 'done', score: 2 }, theirs: { turn: 'none' } }),
-      cancel_duel: () => cancelled,
+      delete_duel: () => deleted,
     });
     renderAt(`/word-builder/duel/${ID}`, client);
-    await user.click(await screen.findByRole('button', { name: 'Cancel duel' }));
-    await user.click(screen.getByRole('button', { name: 'No, keep it' }));
-    await user.click(screen.getByRole('button', { name: 'Cancel duel' }));
-    expect(screen.getByText(/Cancel this duel\?/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Yes, cancel it' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('The duel couldn’t be cancelled.');
-    cancelled = null;
-    await user.click(screen.getByRole('button', { name: 'Yes, cancel it' }));
+    await user.click(await screen.findByRole('button', { name: 'Delete' }));
+    await user.click(screen.getByRole('button', { name: 'Keep it' }));
+    await user.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(screen.getByRole('dialog', { name: 'Delete this duel?' })).toHaveTextContent('Nobody has joined it yet');
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('The duel couldn’t be deleted.');
+    deleted = null;
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }));
     await waitFor(() => expect(screen.getByTestId('where')).toHaveTextContent(/^\/word-builder$/));
-    expect(rpc).toHaveBeenCalledWith('cancel_duel', { p_duel: ID });
+    expect(rpc).toHaveBeenCalledWith('delete_duel', { p_game: 'word-builder', p_duel: ID });
+  });
+
+  it('lets a player take a joined duel out of their list, and offers nothing once it is over', async () => {
+    signIn();
+    const { client } = clientWith({
+      join_duel: () => ({ ...DUEL, me: 'opponent', status: 'ready', mine: { turn: 'ready' }, theirs: { turn: 'done' } }),
+    });
+    const user = userEvent.setup();
+    const view = renderAt(`/word-builder/duel/${ID}`, client);
+    await user.click(await screen.findByRole('button', { name: 'Delete' }));
+    expect(screen.getByRole('dialog')).toHaveTextContent('The duel leaves your list');
+    view.unmount();
+    const done = clientWith({ join_duel: () => ({ ...DUEL, status: 'done', winner: 'me', mine: { turn: 'done', score: 2 }, theirs: { turn: 'done', score: 1 } }) });
+    renderAt(`/word-builder/duel/${ID}`, done.client);
+    expect(await screen.findByText('You won!')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
   });
 
   it('lets a visitor play as a guest under their name', async () => {

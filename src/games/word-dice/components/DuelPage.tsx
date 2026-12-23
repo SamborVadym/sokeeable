@@ -11,6 +11,8 @@ import { DuelInvite } from './DuelInvite';
 import { DuelScores } from './DuelScores';
 import { WordList } from './WordList';
 import { useGameStart } from '../../../hooks/useGameStart';
+import { DeleteDuelButton } from '../../../components/DeleteDuelButton';
+import { duelDeleteKind } from '../../../utils/duelRecord';
 
 type Props = { id: string };
 
@@ -46,6 +48,7 @@ export const DuelPage = ({ id }: Props) => {
   const mine = duel.mine?.turn;
   const canPlay = (duel.status === 'open' || duel.status === 'ready') && (mine === 'ready' || mine === 'playing');
   const waiting = mine === 'done' && duel.status !== 'done' && duel.status !== 'expired';
+  const deleteKind = page.signedIn ? duelDeleteKind(duel.status, duel.status === 'done', duel.me !== null) : null;
   const finish = page.round.state.finish;
 
   return (
@@ -91,6 +94,11 @@ export const DuelPage = ({ id }: Props) => {
           </div>
         )}
         {duel.me === 'creator' && duel.status === 'open' && <DuelInvite link={page.link} sender={duel.creator?.name ?? null} />}
+        {deleteKind && (
+          <div className="flex">
+            <DeleteDuelButton game="word-dice" id={duel.id} kind={deleteKind} />
+          </div>
+        )}
       </div>
       {finish && <WordList words={finish.words} />}
       {footer}
