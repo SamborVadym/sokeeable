@@ -4,6 +4,7 @@ import { ListenIntro } from './components/ListenIntro';
 import { ListenResults } from './components/ListenResults';
 import { ListenRound } from './components/ListenRound';
 import { useListenAndType } from './hooks/useListenAndType';
+import { GameTitle } from '../../components/GameTitle';
 
 /** Listen & Type: hear an English word or sentence, type it, and see what you got right. */
 export const ListenAndType = () => {
@@ -13,7 +14,7 @@ export const ListenAndType = () => {
   useGameStart(atStart);
   return (
     <div data-game="listen-and-type" className="flex flex-col gap-3 sm:gap-6">
-      <h1 className="text-2xl font-extrabold text-slate-100 sm:text-3xl">Listen &amp; Type</h1>
+      <GameTitle>Listen &amp; Type</GameTitle>
       <PlayFromAddress onStart={game.start} />
       {atStart && <ListenIntro game={game} />}
       {(phase === 'playing' || phase === 'failed') && game.state.item && <ListenRound game={game} item={game.state.item} />}
