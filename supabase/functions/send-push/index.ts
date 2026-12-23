@@ -1,9 +1,11 @@
 // Sends Sokeeable's waiting push notifications (see supabase/migrations/20261223180000_push_notifications.sql).
-// pg_cron calls this every minute while something waits. It takes no input and only sends what the database queued,
-// so it is deployed without JWT checks (a call can only make waiting notifications go out sooner).
+// pg_cron calls this every minute while something waits. It is deployed without JWT checks (the database has no JWT to
+// send); instead every call must carry the `x-push-key` header the database sends, equal to the PUSH_TRIGGER_KEY secret.
+// Any other call, or any call while a secret is missing, is refused before anything is read or sent.
 //
-// Secrets (Supabase → Edge Functions → Secrets, set by Vadym, never in the repo): VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY
-// and VAPID_SUBJECT (a mailto: or https: address push services can contact). SUPABASE_URL and the secret key are given
+// Secrets (Supabase → Edge Functions → Secrets, set by Vadym, never in the repo): PUSH_TRIGGER_KEY (copied from
+// `select trigger_key from private.push_settings;`), VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY and VAPID_SUBJECT (a mailto: or
+// https: address push services can contact). SUPABASE_URL and the secret key are given
 // to every Edge Function by Supabase.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
@@ -26,7 +28,22 @@ const secretKey = (): string => {
   return first;
 };
 
-Deno.serve(async () => {
+/** The same text, compared in constant time. */
+const sameKey = (given: string, expected: string): boolean => {
+  const a = new TextEncoder().encode(given);
+  const b = new TextEncoder().encode(expected);
+  let diff = a.length ^ b.length;
+  for (let index = 0; index < b.length; index += 1) diff |= (a[index] ?? 0) ^ (b[index] ?? 0);
+  return diff === 0;
+};
+
+const refuse = (status: number, error: string) => new Response(JSON.stringify({ error }), { status, headers: { 'Content-Type': 'application/json' } });
+
+Deno.serve(async (request) => {
+  const expected = Deno.env.get('PUSH_TRIGGER_KEY') ?? '';
+  if (expected.length < 32) return refuse(503, 'not set up');
+  if (!sameKey(request.headers.get('x-push-key') ?? '', expected)) return refuse(401, 'not allowed');
+  if (!Deno.env.get('VAPID_PUBLIC_KEY') || !Deno.env.get('VAPID_PRIVATE_KEY') || !Deno.env.get('VAPID_SUBJECT')) return refuse(503, 'not set up');
   webpush.setVapidDetails(env('VAPID_SUBJECT'), env('VAPID_PUBLIC_KEY'), env('VAPID_PRIVATE_KEY'));
   const db = createClient(env('SUPABASE_URL'), secretKey(), { auth: { persistSession: false } });
   let sent = 0;

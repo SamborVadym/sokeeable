@@ -5,7 +5,7 @@
 -- How it works: a player who switches notifications on gives this browser's push subscription to
 -- save_push_subscription. Events put a row in push_outbox (only for players with a subscription who want that kind).
 -- Every minute pg_cron asks the `send-push` Edge Function (supabase/functions/send-push) to send what is waiting, through
--- pg_net; the function takes the rows with claim_push_batch (service role only) and sends them with the VAPID key it
+-- pg_net, with a key only the database and the function know; the function takes the rows with claim_push_batch (service role only) and sends them with the VAPID key it
 -- keeps as a secret. Texts are not in the database: a row carries the kind, the player's language and a few values, and
 -- the service worker (src/sw) writes the notification from src/locales.
 --
@@ -50,10 +50,13 @@ create unique index push_outbox_one_streak_a_day on public.push_outbox (user_id,
 alter table public.push_outbox enable row level security;
 revoke all on public.push_outbox from anon, authenticated;
 
--- Where pg_cron reaches the sender. The URL is public (the project's address); nothing secret is kept here.
+-- Where pg_cron reaches the sender, and the key it shows the sender, so nobody else can make it run. The key is made
+-- here (two random UUIDs) and never leaves the database except to the Edge Function's secret PUSH_TRIGGER_KEY, which Vadym
+-- copies from `select trigger_key from private.push_settings;` (the private schema is not served by the API).
 create table private.push_settings (
   id boolean primary key default true check (id),
-  function_url text not null
+  function_url text not null,
+  trigger_key text not null default replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '')
 );
 insert into private.push_settings (function_url) values ('https://ieqekxogbvwfxpphauct.supabase.co/functions/v1/send-push');
 
@@ -283,8 +286,8 @@ as $$
 begin
   if exists (select 1 from public.push_outbox where sent_at is null)
     and exists (select 1 from pg_catalog.pg_extension where extname = 'pg_net') then
-    execute 'select net.http_post(url := $1, body := ''{}''::jsonb, headers := ''{"Content-Type": "application/json"}''::jsonb)'
-      using (select function_url from private.push_settings);
+    execute 'select net.http_post(url := $1, body := ''{}''::jsonb, headers := jsonb_build_object(''Content-Type'', ''application/json'', ''x-push-key'', $2::text))'
+      using (select function_url from private.push_settings), (select trigger_key from private.push_settings);
   end if;
 end;
 $$;

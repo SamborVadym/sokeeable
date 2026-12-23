@@ -99,3 +99,16 @@ set local role service_role;
 select public.forget_push_endpoints(array['https://push.example.com/one']);
 reset role;
 select count(*) as left from public.push_subscriptions
+
+-- case: the database makes its own key for the sender
+do $$
+begin
+  if (select trigger_key from private.push_settings) !~ '^[0-9a-f]{64}$' then
+    raise exception 'no usable key';
+  end if;
+end $$;
+
+-- case: FAIL players can't read the sender's key
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
+select trigger_key from private.push_settings

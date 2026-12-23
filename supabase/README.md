@@ -102,13 +102,15 @@ The notification's text is written by the service worker (`src/sw.ts`) from `src
 Setting it up (once; the keys are Vadym's to handle, never in the repo or a chat):
 
 1. On your computer: `npx web-push generate-vapid-keys`. It prints a public key and a private key.
-2. Supabase → Edge Functions → Secrets: add `VAPID_PUBLIC_KEY` (the public key), `VAPID_PRIVATE_KEY` (the private key)
-   and `VAPID_SUBJECT` (`mailto:` and an address the push services can write to).
+2. Supabase → Edge Functions → Secrets: add `VAPID_PUBLIC_KEY` (the public key), `VAPID_PRIVATE_KEY` (the private key),
+   `VAPID_SUBJECT` (`mailto:` and an address the push services can write to) and `PUSH_TRIGGER_KEY`: run
+   `select trigger_key from private.push_settings;` in the SQL Editor and paste the result (the key the database shows
+   the function on every call; the function refuses any call without it, and any call while a secret is missing).
 3. GitHub → the repo's Settings → Secrets and variables → Actions → **Variables**: `VITE_VAPID_PUBLIC_KEY` = the public
    key. Then run the Deploy workflow again, so the site offers notifications.
 4. Supabase → Edge Functions → Deploy a new function → Via editor: name `send-push`, paste `functions/send-push/index.ts`,
-   deploy, and switch **Enforce JWT verification** off in its settings (pg_cron calls it without a key; the function
-   takes no input and only sends what the database queued). With the Supabase CLI instead:
+   deploy, and switch **Enforce JWT verification** off in its settings (the database has no JWT to send; the function
+   checks `PUSH_TRIGGER_KEY` instead). With the Supabase CLI instead:
    `supabase functions deploy send-push --no-verify-jwt`.
 
 A new key pair later means every device has to turn notifications on again. To check it works: Integrations → Cron
