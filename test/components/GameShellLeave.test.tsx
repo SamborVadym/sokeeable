@@ -82,7 +82,7 @@ describe('Leaving a round', () => {
     expect(onEnd).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '← Home' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '← Back' })).toBeInTheDocument();
   });
 
   it('asks before a menu link, with the game’s own text, and goes there on Yes', () => {

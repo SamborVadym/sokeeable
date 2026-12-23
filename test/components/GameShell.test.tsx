@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { MemoryRouter } from 'react-router';
 import { GameShell } from '../../src/components/GameShell';
 import { useGameStart } from '../../src/hooks/useGameStart';
+import { useAppStore } from '../../src/store/appStore';
 
 /** A tiny game: a start screen with a Play button, then a round. */
 const FakeGame = () => {
@@ -31,9 +32,21 @@ describe('GameShell', () => {
     expect(stage).not.toHaveAttribute('data-at-start');
   });
 
-  it('links home from the start screen', () => {
+  it('links back to the page the game was opened from', () => {
+    useAppStore.setState({ pageTrail: ['/', '/stats?tab=week', '/fake?play=round', '/fake'] });
     renderShell();
-    expect(screen.getByRole('link', { name: '← Home' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: '← Back' })).toHaveAttribute('href', '/stats?tab=week');
+  });
+
+  it('skips the bug report form on the way back', () => {
+    useAppStore.setState({ pageTrail: ['/games', '/fake', '/report-bug'] });
+    renderShell();
+    expect(screen.getByRole('link', { name: '← Back' })).toHaveAttribute('href', '/games');
+  });
+
+  it('links to the Games page when the game was opened from nowhere on the site (a shared link)', () => {
+    renderShell();
+    expect(screen.getByRole('link', { name: '← Back' })).toHaveAttribute('href', '/games');
   });
 
   it('links back to the game, and opens it on its start screen again', async () => {
@@ -44,12 +57,12 @@ describe('GameShell', () => {
     await userEvent.click(back);
     expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
     expect(screen.queryByText('Round on')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '← Home' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '← Back' })).toBeInTheDocument();
   });
 
   it('links home when the game does not say where it is', () => {
     renderShell(<p>Some game</p>);
-    expect(screen.getByRole('link', { name: '← Home' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '← Back' })).toBeInTheDocument();
   });
 });
 

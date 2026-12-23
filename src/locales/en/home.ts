@@ -50,7 +50,6 @@ export const home = {
   'games.group.kids': 'For kids',
   'games.more': 'More games and tools are on the way.',
   'game.loading': 'Loading the game…',
-  'game.backHome': '← Home',
   'game.backToGame': '← {game}',
   'game.home': 'Home',
   'game.play': 'Play',

@@ -30,5 +30,6 @@ export const bugReport = {
   'bugReport.sent.text': 'Your report has been sent. It helps make Sokeeable better.',
   'bugReport.sent.partial': 'Your report has been sent, but a screenshot couldn’t be uploaded. The description is enough to start with.',
   'bugReport.sent.another': 'Send another',
+  'bugReport.sent.back': 'Back to the page',
   'bugReport.sent.home': 'Home',
 } as const;

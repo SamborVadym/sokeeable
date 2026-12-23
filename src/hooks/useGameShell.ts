@@ -1,17 +1,19 @@
 import { useCallback, useState, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useLeaveGuard } from './useLeaveGuard';
+import { useCameFrom } from './usePageTrail';
 
 /**
- * The state of a game page's back link: is the game on its start screen, and a key that remounts the game to start it
+ * The state of a game page's back link: is the game on its start screen, where the player came from, and a key that remounts the game to start it
  * over. While a round is on, leaving it (the back link, the menu, Back) asks first (`useLeaveGuard`).
  */
 export const useGameShell = (path: string) => {
-  // A game that never reports is treated as being on its start screen, so the link goes home.
+  // A game that never reports is treated as being on its start screen, so the link goes back.
   const [atStart, setAtStart] = useState(true);
   const [visit, setVisit] = useState(0);
   const navigate = useNavigate();
   const leave = useLeaveGuard();
+  const from = useCameFrom(path);
   const report = useCallback((value: boolean) => setAtStart(value), []);
   const restart = useCallback(() => {
     setAtStart(true);
@@ -31,5 +33,5 @@ export const useGameShell = (path: string) => {
     });
   };
 
-  return { atStart, report, visit, backToGame, leave };
+  return { atStart, report, visit, backToGame, leave, from };
 };

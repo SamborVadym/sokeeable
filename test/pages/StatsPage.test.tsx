@@ -61,7 +61,8 @@ describe('the Statistics page', () => {
       </MemoryRouter>,
     );
     await userEvent.click(screen.getByRole('button', { name: '← Back' }));
-    expect(await screen.findByRole('link', { name: '← Home' })).toBeInTheDocument();
+    // The game page opened from the stats leads back to them.
+    expect(await screen.findByRole('link', { name: '← Back' })).toHaveAttribute('href', '/stats');
   });
 
   it('shows each game’s board, with tabs and filters, and asks a visitor to sign in', async () => {

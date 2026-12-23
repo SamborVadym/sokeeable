@@ -64,6 +64,8 @@ describe('the bug report page', () => {
       expect.objectContaining({ p_description: 'The timer froze at 0:12.', p_email: 'ann@example.com', p_page: '/privacy', p_screenshots: 2, p_language: 'uk', p_theme: 'dark' }),
     );
     expect(fake.bucket.upload).toHaveBeenCalledTimes(2);
+    // Back to the page the report was about.
+    expect(screen.getByRole('link', { name: 'Повернутися на сторінку' })).toHaveAttribute('href', '/privacy');
     // "Send another" gives an empty form again.
     await u.click(screen.getByRole('button', { name: 'Надіслати ще' }));
     expect(description()).toHaveValue('');
@@ -88,6 +90,9 @@ describe('the bug report page', () => {
     await u.click(send());
     expect(await screen.findByText(/один зі скриншотів не завантажився/)).toBeInTheDocument();
     expect(fake.rpc).toHaveBeenCalledWith('submit_bug_report', expect.objectContaining({ p_page: '/', p_email: 'olena@example.com' }));
+    // Opened directly, there is no page to go back to: home.
+    expect(screen.queryByRole('link', { name: 'Повернутися на сторінку' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Головна' }).at(-1)).toHaveAttribute('href', '/');
   });
 
   it('checks the fields before sending and points at the first one to fix', async () => {
