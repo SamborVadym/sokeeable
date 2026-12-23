@@ -9,4 +9,6 @@ export type NavItem = {
   inBar: boolean;
   /** Sent along with the link (the bug report form is told which page the player was on). */
   state?: unknown;
+  /** How many things on that page wait for the player (duels: invitations and their turn); shown as a number. */
+  count?: number;
 };

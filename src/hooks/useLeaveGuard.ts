@@ -1,5 +1,6 @@
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { NavigationType, UNSAFE_DataRouterContext, type BlockerFunction } from 'react-router';
+import { useAppStore } from '../store/appStore';
 import type { LeaveGuard, LeaveGuardHold, PendingLeave } from '../types/endGame';
 
 /** Set by `GameShell`; outside a game page holding a round does nothing. */
@@ -76,6 +77,7 @@ export const useLeaveGuard = () => {
 /** A round that is on (its "End game" button shows): the game page asks before the player leaves it. */
 export const useHoldLeave = (text: string, onLeave: () => void) => {
   const { hold, release } = use(LeaveGuardContext);
+  const setRoundOn = useAppStore((state) => state.setRoundOn);
   // The latest values, without holding the round again on every render.
   const latest = useRef<LeaveGuard>({ text, onLeave });
   useEffect(() => {
@@ -88,6 +90,11 @@ export const useHoldLeave = (text: string, onLeave: () => void) => {
       },
       onLeave: () => latest.current.onLeave(),
     });
-    return release;
-  }, [hold, release]);
+    // Anywhere on the site: a duel notice waits until the round is over.
+    setRoundOn(true);
+    return () => {
+      release();
+      setRoundOn(false);
+    };
+  }, [hold, release, setRoundOn]);
 };
