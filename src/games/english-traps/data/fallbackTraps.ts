@@ -17,7 +17,7 @@ export const FALLBACK_TRAPS: readonly Trap[] = [
     explanationUk: 'Artist — це насамперед художник. Актор — actor.',
     explanationEn: 'Someone who plays roles in films is an actor. An artist usually paints or draws.',
     example: 'The artist painted a portrait of the actor.' },
-  { id: 'fb-04', topic: 'false-friend', level: 'B1', prompt: 'My new colleague is very ___: she always helps everyone.', options: ['nice', 'sympathetic', 'symphatic', 'simpatico'], correctIndex: 0,
+  { id: 'fb-04', topic: 'false-friend', level: 'B1', prompt: 'My new colleague is very ___: she\'s always smiling and fun to talk to.', options: ['nice', 'sympathetic', 'symphatic', 'sympathy'], correctIndex: 0,
     explanationUk: 'Sympathetic означає «співчутливий», а не «симпатичний». Симпатична людина — nice, pleasant або attractive.',
     explanationEn: 'Sympathetic means "showing that you understand someone\'s troubles", not "pleasant". For a pleasant person, say nice, friendly or kind.',
     example: 'He was sympathetic when I lost my job, and he\'s a really nice guy.' },
