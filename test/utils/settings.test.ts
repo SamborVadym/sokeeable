@@ -3,7 +3,7 @@ import { applySettings, DEFAULT_SETTINGS, isTheme, loadSettings, parseSettings, 
 describe('settings', () => {
   it('falls back to defaults for invalid values', () => {
     expect(parseSettings(null)).toEqual(DEFAULT_SETTINGS);
-    expect(parseSettings({ theme: 'pink', language: 'fr' })).toEqual({ theme: 'dark', language: 'uk', level: 'intermediate', dailyGoal: 10 });
+    expect(parseSettings({ theme: 'pink', language: 'fr' })).toEqual({ theme: 'dark', language: 'en', level: 'intermediate', dailyGoal: 10 });
     expect(parseSettings({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 10 })).toEqual({ theme: 'light', language: 'en', level: 'intermediate', dailyGoal: 10 });
   });
 

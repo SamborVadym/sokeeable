@@ -1,9 +1,10 @@
 import { DEFAULT_LANGUAGE, defaultTranslate, fill, parseLanguage, translate, translator } from '../../src/utils/i18n';
 
 describe('i18n', () => {
-  it('is Ukrainian by default', () => {
-    expect(DEFAULT_LANGUAGE).toBe('uk');
-    expect(parseLanguage('xx')).toBe('uk');
+  it('is English by default', () => {
+    expect(DEFAULT_LANGUAGE).toBe('en');
+    expect(parseLanguage('xx')).toBe('en');
+    expect(parseLanguage('uk')).toBe('uk');
     expect(parseLanguage('en')).toBe('en');
   });
 
