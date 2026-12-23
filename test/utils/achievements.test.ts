@@ -25,6 +25,9 @@ const RAW = {
   words: 450,
   long_word: 7,
   daily: 3,
+  typing_tests: 14,
+  traps_runs: 2,
+  grammar_runs: 0,
   typing_wpm: 52,
   typing_perfect: 0,
   traps_best: 12,
@@ -86,8 +89,8 @@ describe('badge levels', () => {
   });
 
   it('adds up the levels earned', () => {
-    expect(levelsEarned(achievementStates(progress))).toBe(22);
-    expect(ALL_LEVELS).toBe(127);
+    expect(levelsEarned(achievementStates(progress))).toBe(23);
+    expect(ALL_LEVELS).toBe(145);
   });
 
   it('fills the bar from the last level reached to the next', () => {

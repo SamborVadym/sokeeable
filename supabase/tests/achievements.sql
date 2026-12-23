@@ -10,7 +10,7 @@ declare
   a jsonb := public.my_achievements();
 begin
   if a <> jsonb_build_object('results', 0, 'games', 0, 'streak', 0, 'early', 0, 'night', 0, 'photo', 0, 'duel_wins', 0,
-    'words', 0, 'long_word', 0, 'daily', 0, 'typing_wpm', 0, 'typing_perfect', 0, 'traps_best', 0, 'grammar_best', 0,
+    'words', 0, 'long_word', 0, 'daily', 0, 'typing_tests', 0, 'traps_runs', 0, 'grammar_runs', 0, 'typing_wpm', 0, 'typing_perfect', 0, 'traps_best', 0, 'grammar_best', 0,
     'sentences', 0, 'memory_boards', 0, 'memory_clean', 0, 'memory_fastest_ms', null, 'picture_rounds', 0, 'picture_perfect', 0, 'dice_rounds', 0, 'dice_best', 0, 'dice_long', 0, 'swipe_rounds', 0, 'swipe_best', 0, 'swipe_clean', 0,
     'guess_solved', 0, 'guess_sharp', 0, 'guess_streak', 0) then
     raise exception 'wrong counts: %', a;
@@ -32,6 +32,8 @@ insert into public.word_builder_rounds (user_id, client_id, played_at, duration_
   ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-10 03:30+00', 3, 3, 'trouble', '{rot,tub,blue}', true, '2026-12-10'),
   ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-11 12:00+00', 3, 3, 'trouble', '{rot,trouble}', true, null),
   ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-15 12:00+00', 3, 3, 'trouble', '{lob}', false, null),
+  -- The daily word of the 10th played again and sent later: still one day.
+  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-10 03:40+00', 3, 3, 'trouble', '{}', true, '2026-12-10'),
   ('22222222-2222-2222-2222-222222222222', gen_random_uuid(), '2026-12-15 12:00+00', 3, 3, 'trouble', '{rot,tub,blue,bolt}', true, null);
 insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, deferred) values
   ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-12 21:10+00', 30, 'paragraphs', true, 52.7, 53, 100, false),
@@ -50,7 +52,7 @@ do $$
 declare
   a jsonb := public.my_achievements();
 begin
-  if (a ->> 'results')::int <> 8 or (a ->> 'games')::int <> 4 or (a ->> 'streak')::int <> 3 or (a ->> 'early')::int <> 1
+  if (a ->> 'results')::int <> 9 or (a ->> 'games')::int <> 4 or (a ->> 'streak')::int <> 3 or (a ->> 'early')::int <> 2
     or (a ->> 'night')::int <> 1 or (a ->> 'photo')::int <> 1 then
     raise exception 'wrong platform counts: %', a;
   end if;
@@ -61,6 +63,10 @@ begin
   -- The 200 wpm test was sent later, so it doesn't count for speed.
   if (a ->> 'typing_wpm')::int <> 52 or (a ->> 'typing_perfect')::int <> 1 then
     raise exception 'wrong typing counts: %', a;
+  end if;
+  -- Games played: every typing test (sent later too) and every Traps and Grammar run with an answer.
+  if (a ->> 'typing_tests')::int <> 3 or (a ->> 'traps_runs')::int <> 1 or (a ->> 'grammar_runs')::int <> 1 then
+    raise exception 'wrong games played counts: %', a;
   end if;
   if (a ->> 'traps_best')::int <> 12 or (a ->> 'grammar_best')::int <> 18 then
     raise exception 'wrong streak counts: %', a;
