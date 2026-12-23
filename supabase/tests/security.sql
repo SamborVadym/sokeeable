@@ -1,15 +1,7 @@
 -- Cases for the security migration, run by `npm run test:sql` (see scripts/test-sql.mjs).
 
--- case: people who hide themselves from leaderboards are not listed, and a first name is shown only if allowed
-insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222'), ('33333333-3333-3333-3333-333333333333'), ('44444444-4444-4444-4444-444444444444');
-update public.profiles set nickname = 'Olena_K', first_name = 'Olena' where id = '11111111-1111-1111-1111-111111111111';
-update public.profiles set nickname = 'Hidden_One', show_on_leaderboards = false where id = '22222222-2222-2222-2222-222222222222';
-update public.profiles set first_name = 'Taras' where id = '33333333-3333-3333-3333-333333333333';
-update public.profiles set first_name = 'Ira', preferences = '{"publicFirstName": true}' where id = '44444444-4444-4444-4444-444444444444';
-set local role authenticated; select set_config('request.jwt.claim.sub','33333333-3333-3333-3333-333333333333', true);
-select id, public_name from public.public_profiles order by id
--- case: FAIL a signed-out visitor reads public profiles
-set local role anon;
+-- case: FAIL the public_profiles view is gone, so nobody can list players through it
+set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
 select * from public.public_profiles
 -- case: you count only your own photo files
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
