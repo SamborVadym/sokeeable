@@ -1,5 +1,6 @@
 import { useI18n } from '../hooks/useI18n';
 import type { PresentedTrap } from '../types/traps';
+import { TrapExplanation } from './TrapExplanation';
 import { Alert } from '../../../components/Alert';
 import { NextButton } from '../../../components/NextButton';
 import { AnswerMark } from '../../../components/AnswerMark';
@@ -14,6 +15,8 @@ type Props = {
   streak: number;
   best: number;
   isLast: boolean;
+  /** Explain in English rather than Ukrainian. */
+  inEnglish: boolean;
   onPick: (index: number) => void;
   onNext: () => void;
 };
@@ -28,7 +31,7 @@ const optionClass = (index: number, picked: number | null, correct: number | nul
 };
 
 /** One trap: the sentence, four options, then the explanation and an example. */
-export const TrapView = ({ presented, step, total, picked, checking, failed, streak, best, isLast, onPick, onNext }: Props) => {
+export const TrapView = ({ presented, step, total, picked, checking, failed, streak, best, isLast, inEnglish, onPick, onNext }: Props) => {
   const { t } = useI18n();
   const { options, correct, trap, reveal } = presented;
   const answered = picked !== null;
@@ -70,9 +73,7 @@ export const TrapView = ({ presented, step, total, picked, checking, failed, str
           <p className={picked === correct ? 'font-semibold text-emerald-400' : 'font-semibold text-rose-400'}>
             {picked === correct ? t('trap.correct') : t('trap.wrong', { answer: options[correct] ?? '' })}
           </p>
-          <p lang="uk" className="text-slate-300">
-            {reveal.explanationUk}
-          </p>
+          <TrapExplanation reveal={reveal} inEnglish={inEnglish} />
           <p className="text-slate-400">
             <span className="font-semibold text-slate-200">{t('trap.example')}: </span>
             <q lang="en">{reveal.example}</q>

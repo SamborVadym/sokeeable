@@ -3,6 +3,9 @@ import { useI18n } from '../hooks/useI18n';
 import type { NavItem } from '../types/siteMenu';
 import { ButtonLink } from './Button';
 
+/** The amber count on a menu link (and the dot on the menu button): the colours of the primary button. */
+const BADGE = 'inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1.5 text-xs font-bold text-slate-900';
+
 /** A menu link and whether it points at the open page. */
 type Item = NavItem & { active: boolean };
 
@@ -20,6 +23,14 @@ const MenuLink = ({ item, onClick, fullWidth = false }: { item: Item; onClick?: 
       onClick={onClick}
     >
       {t(`menu.${item.id}`)}
+      {item.count !== undefined && (
+        <>
+          <span aria-hidden="true" className={BADGE}>
+            {item.count}
+          </span>
+          <span className="sr-only">{t('menu.duelsWaiting', { count: item.count })}</span>
+        </>
+      )}
     </ButtonLink>
   );
 };
@@ -38,12 +49,14 @@ export const SiteMenuBar = ({ items }: { items: readonly Item[] }) => {
   );
 };
 
-type ButtonProps = { open: boolean; onToggle: () => void; buttonRef: Ref<HTMLButtonElement> };
+type ButtonProps = { open: boolean; onToggle: () => void; buttonRef: Ref<HTMLButtonElement>; waiting?: number };
 
-/** The ☰ button on narrow screens; it turns into ✕ while the menu is open. */
-export const SiteMenuButton = ({ open, onToggle, buttonRef }: ButtonProps) => {
+/** The ☰ button on narrow screens; it turns into ✕ while the menu is open. With duels waiting, ☰ carries their count. */
+export const SiteMenuButton = ({ open, onToggle, buttonRef, waiting = 0 }: ButtonProps) => {
   const { t } = useI18n();
-  const label = open ? t('menu.close') : t('menu.open');
+  const flagged = !open && waiting > 0;
+  const closedLabel = flagged ? t('menu.openWaiting', { count: waiting }) : t('menu.open');
+  const label = open ? t('menu.close') : closedLabel;
   return (
     <button
       ref={buttonRef}
@@ -53,8 +66,9 @@ export const SiteMenuButton = ({ open, onToggle, buttonRef }: ButtonProps) => {
       title={label}
       aria-expanded={open}
       aria-controls="site-menu"
-      className="btn btn-icon size-11 bg-slate-800 text-slate-100 lg:hidden"
+      className="btn btn-icon relative size-11 bg-slate-800 text-slate-100 lg:hidden"
     >
+      {flagged && <span aria-hidden="true" className={`${BADGE} absolute -top-1 -right-1`}>{waiting}</span>}
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"

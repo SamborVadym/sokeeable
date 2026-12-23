@@ -1,0 +1,23 @@
+/** The quick English level test, in the sign-up form and on the profile. */
+export const levelTest = {
+  'levelTest.openSignUp': 'Not sure? Take a quick level test',
+  'levelTest.openProfile': 'Take the level test',
+  'levelTest.title': 'Find your English level',
+  'levelTest.introTitle': 'A quick level test',
+  'levelTest.intro': '{count} short questions, easy ones first. Pick the word or words that fit the gap in each sentence. It takes about two minutes.',
+  'levelTest.introDontKnow': 'If you don’t know an answer, press “I don’t know” instead of guessing: the result will be closer to your real level.',
+  'levelTest.start': 'Start the test',
+  'levelTest.back': 'Back',
+  'levelTest.progress': 'Question {current} of {total}',
+  'levelTest.options': 'Answers',
+  'levelTest.gap': 'gap',
+  'levelTest.dontKnow': 'I don’t know',
+  'levelTest.result': 'We suggest: {level}',
+  'levelTest.score': 'Right answers: {count} of {total}.',
+  'levelTest.stoppedEarly': 'The test stopped early because the questions got hard. That’s fine: start here and move up when the games feel easy.',
+  'levelTest.note': 'This is a quick guess from a few questions. You can change your level any time on your profile.',
+  'levelTest.same': 'That’s the level you have already.',
+  'levelTest.accept': 'Use this level',
+  'levelTest.keep': 'Keep it',
+  'levelTest.decline': 'Pick it myself',
+} as const;

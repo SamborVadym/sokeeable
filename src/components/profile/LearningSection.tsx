@@ -1,5 +1,6 @@
 import { useI18n } from '../../hooks/useI18n';
 import { useSettings } from '../../hooks/useSettings';
+import { useLevelTestStep } from '../../hooks/useLevelTestStep';
 import { useAppStore } from '../../store/appStore';
 import { LANGUAGES, parseLanguage } from '../../utils/i18n';
 import { LEVELS, parseLevel } from '../../utils/learner';
@@ -7,12 +8,15 @@ import { DAILY_GOALS, parseDailyGoal } from '../../utils/settings';
 import { ProfileSection } from './ProfileSection';
 import { Alert } from '../Alert';
 import { Select } from '../Field';
+import { Button } from '../Button';
+import { LevelTestDialog } from '../level-test/LevelTestDialog';
 
 /** English level, interface language and daily goal: they apply at once and are saved to the account. */
 export const LearningSection = () => {
   const { t } = useI18n();
   const { settings, setLevel, setLanguage, setDailyGoal } = useSettings();
   const saved = useAppStore((state) => state.profile.saved);
+  const levelTest = useLevelTestStep();
   return (
     <ProfileSection title={t('profile.learning')}>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -28,6 +32,9 @@ export const LearningSection = () => {
           </Select>
         </label>
         <span className="text-sm text-slate-400">{t('account.levelHint')}</span>
+        <Button variant="link" size="sm" onClick={levelTest.show} className="-ml-2 self-start">
+          {t('levelTest.openProfile')}
+        </Button>
         </div>
         <label className="flex flex-col gap-1 font-bold">
           {t('profile.language')}
@@ -57,6 +64,7 @@ export const LearningSection = () => {
         </Alert>
       )}
       {saved === null && <p className="mt-3 text-sm text-slate-400">{t('account.synced')}</p>}
+      {levelTest.open && <LevelTestDialog current={settings.level} onAccept={setLevel} onClose={levelTest.hide} />}
     </ProfileSection>
   );
 };

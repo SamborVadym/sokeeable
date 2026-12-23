@@ -29,6 +29,7 @@ import { auth as authArea } from '../../src/locales/en/auth';
 import { bugReport as bugReportArea } from '../../src/locales/en/bug-report';
 import { common as commonArea } from '../../src/locales/en/common';
 import { home as homeArea } from '../../src/locales/en/home';
+import { levelTest as levelTestArea } from '../../src/locales/en/level-test';
 import { privacy as privacyArea } from '../../src/locales/en/privacy';
 import { profile as profileArea } from '../../src/locales/en/profile';
 import { stats as statsArea } from '../../src/locales/en/stats';
@@ -82,7 +83,7 @@ describe.each(CATALOGS)('the %s texts', (_name, english, ukrainian) => {
 describe('the shell areas', () => {
   // They are merged into one catalog, where a key used in two areas would silently lose one of its texts.
   it('never use the same key twice', () => {
-    const areas = [commonArea, homeArea, authArea, profileArea, privacyArea, statsArea, achievementsArea, bugReportArea];
+    const areas = [commonArea, homeArea, authArea, profileArea, privacyArea, statsArea, achievementsArea, bugReportArea, levelTestArea];
     const keys = areas.flatMap((area) => Object.keys(area));
     expect(keys.filter((key, index) => keys.indexOf(key) !== index)).toEqual([]);
     expect(Object.keys(shellEn)).toHaveLength(keys.length);

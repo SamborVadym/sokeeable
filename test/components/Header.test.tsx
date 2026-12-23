@@ -109,3 +109,43 @@ describe('the site menu', () => {
     ).toEqual([true, true]);
   });
 });
+
+describe('the duels count in the site menu', () => {
+  const waiting = (count: number) =>
+    act(() => {
+      useAppStore.getState().setAuth('signedIn', { id: 'u1', email: 'a@b.c' });
+      useAppStore.getState().setDuelAlerts({
+        userId: 'u1',
+        incoming: Array.from({ length: count }, (_, i) => ({
+          id: `d${i}`,
+          game: 'word-builder' as const,
+          at: '2026-12-16T10:00:00Z',
+          opponent: null,
+          status: 'invited' as const,
+          invited: null,
+          outcome: null,
+          myTurn: 'ready' as const,
+          mine: null,
+          theirs: null,
+        })),
+        finished: [],
+      });
+    });
+
+  it('counts duels waiting for the player on Duels and on the closed menu button', async () => {
+    waiting(2);
+    renderAt('/');
+    expect(within(bar()).getByRole('link', { name: 'Дуелі (чекають на тебе: 2)' })).toBeInTheDocument();
+    const button = screen.getByRole('button', { name: 'Відкрити меню (дуелей чекають на тебе: 2)' });
+    expect(button).toHaveTextContent('2');
+    await userEvent.click(button);
+    expect(screen.getByRole('button', { name: 'Закрити меню' })).not.toHaveTextContent('2');
+  });
+
+  it('shows no count with nothing waiting', () => {
+    waiting(0);
+    renderAt('/');
+    expect(within(bar()).getByRole('link', { name: 'Дуелі' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Відкрити меню' })).toBeInTheDocument();
+  });
+});

@@ -5,6 +5,8 @@ import { PasswordHint } from './PasswordHint';
 import { useDialog } from '../hooks/useDialog';
 import { useI18n } from '../hooks/useI18n';
 import { useSignIn } from '../hooks/useSignIn';
+import { useLevelTestStep } from '../hooks/useLevelTestStep';
+import { LevelTest } from './level-test/LevelTest';
 import { CheckEmail } from './CheckEmail';
 import { Dialog } from './Dialog';
 import { SignUpFields } from './SignUpFields';
@@ -21,11 +23,23 @@ export const SignInDialog = ({ client, google, onClose }: Props) => {
   const { t } = useI18n();
   const { dialogRef, focusRef, handleCancel } = useDialog<HTMLInputElement>(onClose);
   const form = useSignIn(client, onClose);
+  const levelTest = useLevelTestStep<HTMLSelectElement>();
   const signingUp = form.mode === 'signUp';
-  const title = t(signInTitleKey(Boolean(form.sentTo), signingUp));
+  const testing = signingUp && levelTest.open;
+  const title = testing ? t('levelTest.title') : t(signInTitleKey(Boolean(form.sentTo), signingUp));
   return (
     <Dialog title={title} titleId="sign-in-title" dialogRef={dialogRef} onCancel={handleCancel} onClose={onClose}>
-      {form.sentTo ? (
+      {testing && (
+        <LevelTest
+          current={form.details.level}
+          onAccept={(level) => {
+            form.changeDetail('level', level);
+            levelTest.hide();
+          }}
+          onBack={levelTest.hide}
+        />
+      )}
+      {!testing && form.sentTo && (
         <CheckEmail
           email={form.sentTo}
           busy={form.busy}
@@ -34,7 +48,8 @@ export const SignInDialog = ({ client, google, onClose }: Props) => {
           onResend={() => void form.resend()}
           onBack={form.backToSignIn}
         />
-      ) : (
+      )}
+      {!testing && !form.sentTo && (
         <>
           <p className="mb-5 text-slate-300">{t('auth.intro')}</p>
           {google && (
@@ -92,6 +107,8 @@ export const SignInDialog = ({ client, google, onClose }: Props) => {
                 errorField={form.errorField}
                 errorId={ERROR_ID}
                 disabled={form.busy}
+                onTakeTest={levelTest.show}
+                levelRef={levelTest.returnRef}
               />
             )}
             {form.error && (

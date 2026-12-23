@@ -28,7 +28,7 @@ const server = (overrides: Partial<Record<string, (args: Args) => unknown>> = {}
       const answer = trap.options[trap.correctIndex];
       streak = p_answer === answer ? streak + 1 : 0;
       best = Math.max(best, streak);
-      return { correct: p_answer === answer, answer, explanation_uk: trap.explanationUk, example_en: trap.example, streak, best };
+      return { correct: p_answer === answer, answer, explanation_uk: trap.explanationUk, explanation_en: trap.explanationEn, example_en: trap.example, streak, best };
     },
     end_traps_run: () => null,
     ...overrides,
@@ -80,7 +80,7 @@ describe('English Traps checked on the server', () => {
       await jest.advanceTimersByTimeAsync(1200);
     });
     expect(screen.getByText('Correct!')).toBeInTheDocument();
-    expect(screen.getByText(trap.explanationUk)).toBeInTheDocument();
+    expect(screen.getByText(trap.explanationEn)).toBeInTheDocument();
     expect(screen.getByTestId('traps-streak')).toHaveTextContent('Streak: 1 · best: 1');
     fireEvent.click(screen.getByRole('button', { name: 'Next trap' }));
     for (let step = 2; step <= 10; step += 1) {
@@ -108,7 +108,7 @@ describe('English Traps checked on the server', () => {
           return new Error('offline');
         }
         const trap = FALLBACK_TRAPS.find(({ id }) => id === p_trap) as (typeof FALLBACK_TRAPS)[number];
-        return { correct: true, answer: trap.options[trap.correctIndex], explanation_uk: trap.explanationUk, example_en: trap.example, streak: 1, best: 1 };
+        return { correct: true, answer: trap.options[trap.correctIndex], explanation_uk: trap.explanationUk, explanation_en: trap.explanationEn, example_en: trap.example, streak: 1, best: 1 };
       },
     });
     renderGame(client);

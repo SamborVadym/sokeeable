@@ -89,6 +89,35 @@ describe('sign-up asks for the profile', () => {
     );
   });
 
+  it('offers the quick level test in place of the form, keeping what was typed', async () => {
+    const fake = fakeSupabase();
+    await openSignUp(fake);
+    await userEvent.type(screen.getByLabelText('Нікнейм'), 'olena');
+    await userEvent.click(screen.getByRole('button', { name: 'Не знаєш свого рівня? Пройди короткий тест' }));
+    expect(screen.getByRole('dialog', { name: 'Дізнайся свій рівень англійської' })).toBeInTheDocument();
+    expect(screen.queryByLabelText('Email')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Назад' }));
+    expect(screen.getByLabelText('Твій рівень англійської')).toHaveFocus();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Не знаєш свого рівня? Пройди короткий тест' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Почати тест' }));
+    for (let step = 0; step < 3; step += 1) await userEvent.click(screen.getByRole('button', { name: 'Не знаю' }));
+    expect(screen.getByRole('heading', { name: 'Радимо: Початковий (A1)' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Обрати цей рівень' }));
+
+    const level = screen.getByLabelText('Твій рівень англійської');
+    expect(level).toHaveValue('beginner');
+    expect(level).toHaveFocus();
+    expect(screen.getByLabelText('Email')).toHaveValue('new@example.com');
+    expect(screen.getByLabelText('Нікнейм')).toHaveValue('olena');
+    await submit();
+    await waitFor(() =>
+      expect(fake.auth.signUp).toHaveBeenCalledWith(
+        expect.objectContaining({ options: expect.objectContaining({ data: expect.objectContaining({ english_level: 'beginner' }) }) }),
+      ),
+    );
+  });
+
   it('stops at a nickname someone already has, and goes on when it cannot be checked', async () => {
     const fake = fakeSupabase();
     await openSignUp(fake);
