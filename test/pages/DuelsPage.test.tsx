@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { SupabaseContext } from '../../src/hooks/useSupabase';
 import { DuelsPage } from '../../src/pages/DuelsPage';
@@ -147,5 +147,96 @@ describe('the "All duels" page', () => {
     expect(screen.getByText('Sign in to see your duels.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'All' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'All games' })).not.toBeInTheDocument();
+  });
+
+  describe('deleting waiting duels', () => {
+    type Listed = Omit<ReturnType<typeof item>, 'opponent' | 'outcome' | 'mine' | 'theirs'> & {
+      game?: string;
+      opponent: { name: string; avatar: null } | null;
+      outcome: string | null;
+      mine: number | null;
+      theirs: number | null;
+    };
+    const record = (items: Listed[]) => ({ won: 0, lost: 0, drawn: 0, your_move: items.length, total: items.length, items });
+    const waiting: Listed[] = [
+      { ...item(1), status: 'open', opponent: null, my_turn: 'done' },
+      { ...item(2), game: 'word-dice', status: 'invited' },
+      { ...item(3), game: 'swipe-cards' },
+      { ...item(4), status: 'done', outcome: 'won', my_turn: 'done', mine: 3, theirs: 1 },
+      { ...item(5), game: 'memory-match', status: 'expired' },
+    ];
+
+    it('deletes one waiting duel after asking, and offers nothing on decided or expired ones', async () => {
+      signIn();
+      let items = waiting;
+      let fail = true;
+      const rpc = renderAt((args) => {
+        if ('p_duel' in args) {
+          if (fail) return new Error('gone');
+          items = items.filter((duel) => duel.id !== (args as unknown as { p_duel: string }).p_duel);
+          return null;
+        }
+        return record(items);
+      });
+      expect(await screen.findByRole('button', { name: 'Delete: vs Player_2, Word Dice' })).toBeInTheDocument();
+      expect(screen.getAllByRole('button', { name: /^Delete: / })).toHaveLength(3);
+      expect(screen.queryByRole('button', { name: 'Delete all waiting' })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Delete: vs Player_2, Word Dice' }));
+      expect(screen.getByRole('dialog', { name: 'Delete this duel?' })).toHaveTextContent('You decline the invitation');
+      fireEvent.click(screen.getByRole('button', { name: 'Keep it' }));
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Delete: vs Player_3, Swipe Cards' }));
+      expect(screen.getByRole('dialog')).toHaveTextContent('The duel leaves your list');
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }));
+      expect(await screen.findByRole('alert')).toHaveTextContent('The duel couldn’t be deleted.');
+      fail = false;
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }));
+      expect(await screen.findByText('The duel was deleted.')).toBeInTheDocument();
+      await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(4));
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(rpc).toHaveBeenCalledWith('delete_duel', { p_game: 'swipe-cards', p_duel: 'd3' });
+      fireEvent.click(screen.getByRole('button', { name: /^Delete: Your duel/ }));
+      expect(screen.getByRole('dialog')).toHaveTextContent('Nobody has joined it yet');
+    });
+
+    it('deletes all waiting duels of the chosen game, after asking', async () => {
+      signIn();
+      let items = waiting.slice(0, 3);
+      let fail = true;
+      const rpc = renderAt((args) => {
+        if (!('p_filter' in args)) {
+          if (fail) return new Error('offline');
+          const count = items.length;
+          items = [];
+          return count;
+        }
+        return record(items);
+      }, '/duels?filter=waiting&game=word-dice');
+      fireEvent.click(await screen.findByRole('button', { name: 'Delete all waiting' }));
+      expect(screen.getByRole('dialog', { name: 'Delete all waiting duels?' })).toHaveTextContent('Only the duels of Word Dice.');
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }));
+      expect(await screen.findByRole('alert')).toHaveTextContent('The duels couldn’t be deleted.');
+      fireEvent.click(screen.getByRole('button', { name: 'Keep it' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Delete all waiting' }));
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      fail = false;
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }));
+      expect(await screen.findByText('Duels deleted: 3.')).toBeInTheDocument();
+      expect(rpc).toHaveBeenCalledWith('delete_waiting_duels', { p_game: 'word-dice' });
+      expect(await screen.findByText('No duels here.')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Delete all waiting' })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'All games' }));
+      expect(screen.queryByText('Duels deleted: 3.')).not.toBeInTheDocument();
+    });
+
+    it('deletes the waiting duels of every game when no game is chosen', async () => {
+      signIn();
+      const rpc = renderAt((args) => ('p_filter' in args ? record(waiting.slice(0, 2)) : 2), '/duels?filter=waiting');
+      fireEvent.click(await screen.findByRole('button', { name: 'Delete all waiting' }));
+      expect(screen.getByRole('dialog')).not.toHaveTextContent('Only the duels of');
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }));
+      expect(await screen.findByText('Duels deleted: 2.')).toBeInTheDocument();
+      expect(rpc).toHaveBeenCalledWith('delete_waiting_duels', {});
+    });
   });
 });

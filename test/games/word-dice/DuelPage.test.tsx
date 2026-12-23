@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { WordDice } from '../../../src/games/word-dice/WordDice';
 import { LanguageContext } from '../../../src/hooks/useI18n';
@@ -277,5 +277,29 @@ describe('a dice duel', () => {
   it('has nothing to show without a server', async () => {
     await renderDuel(null);
     expect(screen.getByText('This duel doesn’t exist.')).toBeInTheDocument();
+  });
+
+  it('lets a player delete a waiting duel after asking, and offers nothing once it is decided', async () => {
+    as('signedIn');
+    let status = 'ready';
+    const { client, rpc } = server(
+      () => ({ id: ID, status, me: 'opponent', creator: olena, opponent: petro, mine: ready, theirs: { turn: 'ready' } }),
+      { delete_duel: () => null },
+    );
+    await renderDuel(client);
+    expect(screen.getByRole('heading', { name: /duel$/ })).toBeInTheDocument();
+    await click('Delete');
+    expect(screen.getByRole('dialog', { name: 'Delete this duel?' })).toHaveTextContent('The duel leaves your list');
+    await act(async () => {
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }));
+    });
+    expect(rpc).toHaveBeenCalledWith('delete_duel', { p_game: 'word-dice', p_duel: ID });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /duel$/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
+    cleanup();
+    status = 'expired';
+    await renderDuel(client);
+    expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
   });
 });
