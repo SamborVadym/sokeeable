@@ -9,14 +9,14 @@ import { GuessResults } from './GuessResults';
 /** The start screen, a round, then the word and what's next. */
 export const SoloGame = () => {
   const { t } = useI18n();
-  const game = useGuessTheWord(t('share.title'));
+  const game = useGuessTheWord(t('share.title'), t('share.invite'));
   const { phase, finish } = game.round.state;
   useGameStart(phase === 'intro');
   if (phase === 'intro') {
     return (
       <>
         <PlayFromAddress onStart={game.startPractice} />
-        <GuessIntro signedIn={game.signedIn} playedToday={game.playedToday} onDaily={game.startDaily} onPractice={game.startPractice} />
+        <GuessIntro fromFriend={game.fromFriend} signedIn={game.signedIn} playedToday={game.playedToday} onDaily={game.startDaily} onPractice={game.startPractice} />
       </>
     );
   }
@@ -30,7 +30,7 @@ export const SoloGame = () => {
         translationFirst={game.translationFirst}
         stats={game.stats}
         save={{ can: game.canSave, state: game.saved, onSave: game.save }}
-        share={{ state: game.copied, onCopy: game.share, title: t('share.title') }}
+        share={{ state: game.copied, onCopy: game.share, title: t('share.title'), invite: t('share.invite') }}
         onAgain={game.startPractice}
       />
     );

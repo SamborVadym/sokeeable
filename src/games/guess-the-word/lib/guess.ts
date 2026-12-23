@@ -92,9 +92,12 @@ const call = async (client: SupabaseClient, name: string, args?: Record<string, 
   }
 };
 
-/** Starts a round (the word of the day, or a practice word the tab hasn't had lately); null when the server can't. */
-export const startRun = async (client: SupabaseClient, daily: boolean, recent: readonly string[]): Promise<GuessRound | null> =>
-  parseRound(await call(client, 'start_guess_run', { p_daily: daily, p_recent: recent }));
+/**
+ * Starts a round (the word of the day, or a practice word the tab hasn't had lately; never a word of the group `skip`,
+ * from a friend's shared result); null when the server can't.
+ */
+export const startRun = async (client: SupabaseClient, daily: boolean, recent: readonly string[], skip: number | null = null): Promise<GuessRound | null> =>
+  parseRound(await call(client, 'start_guess_run', { p_daily: daily, p_recent: recent, ...(skip === null ? {} : { p_skip: skip }) }));
 
 /** Sends a try; null when the server didn't answer. */
 export const sendGuess = async (client: SupabaseClient, run: string, word: string): Promise<GuessReply | null> =>

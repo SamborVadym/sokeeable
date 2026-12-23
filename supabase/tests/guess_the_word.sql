@@ -193,3 +193,42 @@ do $$
 begin
   if exists (select 1 from public.guess_runs where user_id is not null) then raise exception 'a guest''s run kept its user'; end if;
 end $$;
+
+-- case: a friend's link (a shared result) skips a group of words: the same groups as the app's wordGroup, and a
+-- practice round from it never deals a word of that group, signed out or signed in
+do $$
+begin
+  if public.guess_word_group('plant') <> 13 or public.guess_word_group('apple') <> 3 or public.guess_word_group('house') <> 23 then
+    raise exception 'the groups differ from the app''s';
+  end if;
+  if (select count(distinct public.guess_word_group(w.word)) from public.guess_words w) <> 32 then
+    raise exception 'some groups are empty';
+  end if;
+end $$;
+set local role anon;
+select public.start_guess_run(false, '{}', 13) from generate_series(1, 40);
+reset role;
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+select public.start_guess_run(false, '{}', 13) from generate_series(1, 40);
+do $$
+begin
+  if (select count(*) from public.guess_runs) <> 80 then raise exception 'runs: %', (select count(*) from public.guess_runs); end if;
+  if exists (select 1 from public.guess_runs r where public.guess_word_group(r.word) = 13) then
+    raise exception 'a word of the skipped group came';
+  end if;
+end $$;
+
+-- case: the word of the day from a friend's link that skips its group is a practice word, never the day's word
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+do $$
+declare
+  r jsonb := public.start_guess_run(true, '{}', public.guess_word_group(public.guess_daily_word(public.guess_today())));
+begin
+  if r -> 'daily' <> 'null'::jsonb or (select r2.word from public.guess_runs r2) = public.guess_daily_word(public.guess_today()) then
+    raise exception 'the skipped word of the day came: %', r;
+  end if;
+  r := public.start_guess_run(true, '{}', (public.guess_word_group(public.guess_daily_word(public.guess_today())) + 1) % 32);
+  if r ->> 'daily' is null then raise exception 'another group should still give the word of the day: %', r; end if;
+end $$;

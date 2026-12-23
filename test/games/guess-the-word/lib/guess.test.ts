@@ -62,6 +62,8 @@ describe('calling the server', () => {
     const { client, rpc } = withRpc((name) => ({ start_guess_run: ROUND, guess_word: { ok: false, reason: 'repeat' }, finish_guess_run: FINISH, end_guess_run: null, my_guess_stats: STATS })[name]);
     await expect(startRun(client, true, ['apple'])).resolves.toEqual(expect.objectContaining({ run: 'r1' }));
     expect(rpc).toHaveBeenCalledWith('start_guess_run', { p_daily: true, p_recent: ['apple'] });
+    await startRun(client, false, [], 7);
+    expect(rpc).toHaveBeenCalledWith('start_guess_run', { p_daily: false, p_recent: [], p_skip: 7 });
     await expect(sendGuess(client, 'r1', 'plate')).resolves.toEqual({ ok: false, word: '', reason: 'repeat' });
     expect(rpc).toHaveBeenCalledWith('guess_word', { p_run: 'r1', p_word: 'plate' });
     await expect(finishRun(client, 'r1')).resolves.toEqual(expect.objectContaining({ word: 'plant' }));

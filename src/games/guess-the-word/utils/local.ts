@@ -2,18 +2,20 @@ import { pickFresh } from '../../../utils/recentPicks';
 import type { Guess, GuessFinish, GuessReply, HiddenWord, WordBank } from '../types/guess';
 import { dailyIndex, dayNumber } from './daily';
 import { isSolved, markGuess, MAX_TRIES, WORD_LENGTH } from './marks';
+import { wordGroup } from './share';
 
 /** A round played in the browser (no database): the hidden word and, for the word of the day, its day. It counts nowhere. */
 export type LocalRound = { hidden: HiddenWord; daily: string | null };
 
 /**
  * The word for a round in the browser: the day's word (the same as the database's), or a practice word the tab hasn't
- * had lately, never the day's word while there are others.
+ * had lately, never the day's word while there are others. Never a word of the group `skip` (a friend's shared result):
+ * when the day's word is in it, a practice word comes instead.
  */
-export const localRound = (bank: WordBank, daily: boolean, today: string, recent: readonly string[], random: () => number): LocalRound => {
+export const localRound = (bank: WordBank, daily: boolean, today: string, recent: readonly string[], random: () => number, skip: number | null = null): LocalRound => {
   const todays = bank.answers[dailyIndex(today, bank.answers.length)] as HiddenWord;
-  if (daily) return { hidden: todays, daily: today };
-  const others = bank.answers.map(({ word }) => word).filter((word) => word !== todays.word);
+  if (daily && wordGroup(todays.word) !== skip) return { hidden: todays, daily: today };
+  const others = bank.answers.map(({ word }) => word).filter((word) => word !== todays.word && wordGroup(word) !== skip);
   const word = pickFresh(others.length > 0 ? others : [todays.word], recent, random);
   return { hidden: bank.answers.find((answer) => answer.word === word) as HiddenWord, daily: null };
 };

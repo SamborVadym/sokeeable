@@ -1,6 +1,7 @@
 import type { WordBank } from '../../../../src/games/guess-the-word/types/guess';
 import { localFinish, localReply, localRound } from '../../../../src/games/guess-the-word/utils/local';
 import { markGuess } from '../../../../src/games/guess-the-word/utils/marks';
+import { wordGroup } from '../../../../src/games/guess-the-word/utils/share';
 
 const answers: { word: string; meaning: string; uk: string }[] = [
   { word: 'plant', meaning: 'A living thing that grows.', uk: 'рослина' },
@@ -17,6 +18,17 @@ describe('a round in the browser', () => {
     const practice = localRound(bank, false, '2026-12-23', ['plant'], () => 0);
     expect(practice).toEqual({ hidden: house, daily: null });
     expect(localRound({ ...bank, answers: [plant] }, false, '2026-12-23', [], () => 0).hidden.word).toBe('plant');
+  });
+
+  it('never deals a word of the group a shared link skips', () => {
+    const skip = wordGroup('plant');
+    const picks = answers.filter(({ word }) => word !== 'apple' && wordGroup(word) !== skip).map(({ word }) => word);
+    expect(picks.length).toBeGreaterThan(0);
+    expect(picks).toContain(localRound(bank, false, '2026-12-23', [], () => 0, skip).hidden.word);
+    // The day's word (apple) in the skipped group: a practice word comes instead.
+    const daily = localRound(bank, true, '2026-12-23', [], () => 0, wordGroup('apple'));
+    expect(daily.daily).toBeNull();
+    expect(daily.hidden.word).not.toBe('apple');
   });
 
   it('checks a try as the database does', () => {
