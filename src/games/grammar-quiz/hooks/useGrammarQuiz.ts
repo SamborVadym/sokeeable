@@ -1,8 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useEndGame } from '../../../hooks/useEndGame';
+import { usePlayLevel, useSignedOut } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
-import { useAppStore } from '../../../store/appStore';
 import { toSeed } from '../../../utils/seededRandom';
 import { answerQuestion, endRun, localQuestions, nextQuestions, startRun } from '../lib/questions';
 import type { Question, QuizLevel, QuizQuestion } from '../types/quiz';
@@ -25,7 +25,8 @@ type Source = { kind: 'server'; client: SupabaseClient; run: string } | { kind: 
  */
 export const useGrammarQuiz = () => {
   const client = useSupabase();
-  const profileLevel = useAppStore((state) => state.settings.level);
+  const profileLevel = usePlayLevel();
+  const ownLevel = !useSignedOut();
   const level = quizLevelFor(profileLevel);
   const [state, dispatch] = useReducer(reduceQuiz, initialQuizState);
   const source = useRef<Source | null>(null);
@@ -107,6 +108,7 @@ export const useGrammarQuiz = () => {
   return {
     phase: state.phase,
     level,
+    ownLevel,
     explainIn: explanationLanguage(level),
     step: state.step,
     total: state.questions.length || QUESTION_COUNT,

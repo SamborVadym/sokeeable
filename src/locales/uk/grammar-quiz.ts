@@ -4,7 +4,9 @@ import type { grammarQuiz as en } from '../en/grammar-quiz';
 export const grammarQuiz = {
   'end.text': 'Гра зупиниться тут, і ти перейдеш на головну сторінку.',
   'intro.level': 'Твій рівень: {level}',
+  'intro.levelSignedOut': 'Рівень: {level}',
   'intro.text': '{count} запитань з англійської граматики, підібраних за твоїм рівнем. Обери правильну відповідь, а після кожної побачиш правило.',
+  'intro.textSignedOut': '{count} запитань з англійської граматики. Обери правильну відповідь, а після кожної побачиш правило.',
   'intro.start': 'Почати тест',
   'intro.loading': 'Завантажуємо запитання…',
 

@@ -119,3 +119,16 @@ describe('GrammarQuiz (bundled questions, checked in the browser)', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
+
+describe('GrammarQuiz signed out', () => {
+  it('plays at B2 with the rules in English, not calling it their level, even after an account left its level in the tab', async () => {
+    setLevel('beginner');
+    act(() => useAppStore.getState().setAuth('signedOut', null));
+    renderQuiz();
+    expect(screen.getByText('Level: B2')).toBeInTheDocument();
+    expect(screen.queryByText(/your level/i)).not.toBeInTheDocument();
+    await start();
+    answerWrong();
+    expect(screen.getByRole('status')).toHaveTextContent(question().explanationEn);
+  });
+});

@@ -185,3 +185,16 @@ describe('Sentence Builder (bundled sentences, checked in the browser)', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
+
+describe('Sentence Builder signed out', () => {
+  it('plays at B2 with the translation closed, also when the page opened before sign-in was known', async () => {
+    setLevel('beginner');
+    renderGame();
+    expect(screen.getByText('Your level: A1')).toBeInTheDocument();
+    act(() => useAppStore.getState().setAuth('signedOut', null));
+    expect(screen.getByText('Level: B2')).toBeInTheDocument();
+    await start();
+    expect(screen.queryByText(current().translationUk)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show the translation' })).toBeInTheDocument();
+  });
+});

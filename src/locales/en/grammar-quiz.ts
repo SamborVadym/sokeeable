@@ -4,7 +4,9 @@ import type { Message } from '../../types/i18n';
 export const grammarQuiz = {
   'end.text': 'This run stops here and you go to the home page.',
   'intro.level': 'Your level: {level}',
+  'intro.levelSignedOut': 'Level: {level}',
   'intro.text': '{count} questions on English grammar, picked for your level. Choose the right answer; after each one you see the rule.',
+  'intro.textSignedOut': '{count} questions on English grammar. Choose the right answer; after each one you see the rule.',
   'intro.start': 'Start the quiz',
   'intro.loading': 'Loading questions…',
 

@@ -4,6 +4,7 @@ import type { sentenceBuilder as en } from '../en/sentence-builder';
 export const sentenceBuilder = {
   'end.text': 'Гра зупиниться тут, і ти перейдеш на головну сторінку.',
   'intro.level': 'Твій рівень: {level}',
+  'intro.levelSignedOut': 'Рівень: {level}',
   'intro.text': '{count} речень із переплутаними словами. Натискай слова в правильному порядку (або перетягуй їх) і перевіряй. На кожне речення є дві спроби.',
   'intro.start': 'Почати',
   'intro.loading': 'Завантажуємо речення…',

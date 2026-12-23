@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useEndGame } from '../../../hooks/useEndGame';
+import { usePlayLevel, useSignedOut } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { checkOrder, endRun, localSentences, nextSentences, startRun } from '../lib/sentences';
@@ -34,11 +35,13 @@ const ignoredTarget = (target: EventTarget | null, key: string): boolean => {
 export const useSentenceBuilder = () => {
   const client = useSupabase();
   const signedIn = useAppStore((state) => state.auth.account !== null);
-  const profileLevel = useAppStore((state) => state.settings.level);
+  const profileLevel = usePlayLevel();
+  const ownLevel = !useSignedOut();
   const level = sentenceLevelFor(profileLevel);
   const [searchParams] = useSearchParams();
   const [state, dispatch] = useReducer(reduceBuilder, initialBuilderState);
-  const [translationOpen, setTranslationOpen] = useState(() => translationOpenAt(level));
+  // The player's own choice, else the level's (which can arrive after the page: the session or profile loads).
+  const [openChoice, setOpenChoice] = useState<boolean | null>(null);
   const [online, setOnline] = useState(false);
   const source = useRef<Source | null>(null);
   const touched = useRef(0);
@@ -197,6 +200,7 @@ export const useSentenceBuilder = () => {
   return {
     phase: state.phase,
     level,
+    ownLevel,
     puzzle,
     step: state.step,
     total: state.puzzles.length || SET_SIZE,
@@ -215,8 +219,8 @@ export const useSentenceBuilder = () => {
     isLast: state.step === state.puzzles.length - 1,
     summary,
     canPractice: signedIn && online,
-    translationOpen,
-    toggleTranslation: () => setTranslationOpen((open) => !open),
+    translationOpen: openChoice ?? translationOpenAt(level),
+    toggleTranslation: () => setOpenChoice((choice) => !(choice ?? translationOpenAt(level))),
     /** "End game": asks, then goes to the home page (leaving ends the run). */
     end: useEndGame(),
     start: () => void start(false),
