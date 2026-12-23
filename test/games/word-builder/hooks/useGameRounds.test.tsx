@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { act, renderHook, screen, waitFor } from '@testing-library/react';
+import { render } from '../../../mocks/renderInRouter';
 import userEvent from '@testing-library/user-event';
 import type { ChangeEvent, FormEvent } from 'react';
 import { WordBuilder } from '../../../../src/games/word-builder/WordBuilder';

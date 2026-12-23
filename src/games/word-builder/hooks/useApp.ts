@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { usePlayLevel } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import type { Settings } from '../types/settings';
@@ -12,6 +13,8 @@ import { useSettings } from './useSettings';
 
 /** With the database, rounds come one at a time: the whole bundled dictionary is loaded only if the database fails. */
 const NO_DICTIONARY = (): Promise<ReadonlySet<string>> => Promise.resolve(new Set<string>());
+
+export type AppPage = 'game' | 'settings' | 'words' | 'review';
 
 /** Top-level state: dictionary, settings (the level comes from Sokeeable), saved words, and which page is open. */
 export const useApp = () => {
@@ -29,8 +32,22 @@ export const useApp = () => {
   };
   const savedWords = useSavedWordsStore();
   const collection = useCollectionStore();
-  const [chosenPage, setPage] = useState<'game' | 'settings' | 'words'>('game');
+  const [params, setParams] = useSearchParams();
+  // `?play=review` (the home page's "Review" button) opens the word review at once.
+  const [chosenPage, setPage] = useState<AppPage>(() => (params.get('play') === 'review' ? 'review' : 'game'));
   const [playing, setPlaying] = useState(false);
+  const askedReview = params.get('play') === 'review';
+  useEffect(() => {
+    // Dropped once opened, so going back or reloading doesn't open it again.
+    if (!askedReview) return;
+    setParams(
+      (current) => {
+        current.delete('play');
+        return current;
+      },
+      { replace: true },
+    );
+  }, [askedReview, setParams]);
   // A duel has fixed rules (3 minutes, words from 3 letters), so its pages (inviting, waiting, the turn, the result)
   // have no settings (Vadym): the gear is hidden and settings left open elsewhere give way to the duel.
   const inDuel = useDuelId() !== null;
@@ -48,6 +65,16 @@ export const useApp = () => {
     showSettings: !inDuel,
     onPlayingChange: setPlaying,
     closePage: () => setPage('game'),
+    /** The word review of the saved words (from My words, or `?play=review`). */
+    openReview: () => setPage('review'),
+    /** Leaves the review for a Word Builder round, started at once (the review's end screen). */
+    playRound: () => {
+      setPage('game');
+      setParams((current) => {
+        current.set('play', 'round');
+        return current;
+      });
+    },
     /** The bookmark opens "My words", and closes it when it is open. */
     toggleWords: () => setPage((current) => (current === 'words' ? 'game' : 'words')),
     /** The gear opens settings, and closes them when they are open. */

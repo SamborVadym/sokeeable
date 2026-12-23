@@ -23,6 +23,11 @@ export const useLaunch = (ready: boolean, { start, startDaily, startWith, startD
     latest.current = launch;
   });
 
+  // Once the address has dropped the request, a later one on the same page (the word review's "Play a round") starts too.
+  useEffect(() => {
+    if (!wanted) started.current = false;
+  }, [wanted]);
+
   useEffect(() => {
     const request = latest.current;
     if (!wanted || !ready || started.current || !request) return;

@@ -1,6 +1,7 @@
 import { Game } from './components/Game';
 import { MyWordsButton } from './components/MyWordsButton';
 import { MyWordsScreen } from './components/MyWordsScreen';
+import { ReviewScreen } from './components/ReviewScreen';
 import { SettingsButton } from './components/SettingsButton';
 import { SettingsScreen } from './components/SettingsScreen';
 import { useI18n } from './hooks/useI18n';
@@ -31,7 +32,8 @@ export const WordBuilder = () => {
       {app.page === 'settings' && (
         <SettingsScreen settings={settings} onChange={app.updateSettings} onBack={app.closePage} />
       )}
-      {app.page === 'words' && <MyWordsScreen onBack={app.closePage} />}
+      {app.page === 'words' && <MyWordsScreen onBack={app.closePage} onReview={app.openReview} />}
+      {app.page === 'review' && <ReviewScreen onBack={app.closePage} onPlayRound={app.playRound} onPlayingChange={app.onPlayingChange} />}
       {app.page === 'game' && dictionary.status === 'loading' && <p className="text-slate-400">{t('app.loading')}</p>}
       {app.page === 'game' && dictionary.status === 'error' && (
         <Alert>
@@ -39,8 +41,8 @@ export const WordBuilder = () => {
         </Alert>
       )}
       {dictionary.status === 'ready' && (
-        // Stays mounted behind "My words", so the results you were looking at are still there when you come back.
-        <div className={app.page === 'words' ? 'hidden' : 'contents'}>
+        // Stays mounted behind "My words" and the review, so the results you were looking at are still there when you come back.
+        <div className={app.page === 'words' || app.page === 'review' ? 'hidden' : 'contents'}>
           {app.page !== 'settings' && (
             <Game
               dictionary={dictionary.words}
