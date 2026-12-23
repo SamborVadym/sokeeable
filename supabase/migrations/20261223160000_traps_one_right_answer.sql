@@ -41,7 +41,7 @@ from (values
    'A person who looks after patients is a nurse, not a "medical sister". A nursery is a place for babies or small children.',
    'The nurse took her baby to the nursery.'),
   ('She ___ the bus to work every day.', 'She ___ the bus to work every day.',
-   array['takes', 'goes by the', 'goes with the', 'travels by the'],
+   array['takes', 'goes by', 'goes with', 'travels by'],
    'Їздити автобусом — take the bus або go by bus. Після by тут немає артикля.',
    'To travel by bus, you take the bus or go by bus. There is no "the" after by here.',
    'I usually take the metro.'),
