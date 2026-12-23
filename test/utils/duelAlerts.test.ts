@@ -1,5 +1,5 @@
 import type { DuelRecordItem } from '../../src/types/duelRecord';
-import { addSeen, duelAlertKey, duelAlertKind, duelAlertList, firstSeen, loadSeenAlerts, saveSeenAlerts, unseenAlerts } from '../../src/utils/duelAlerts';
+import { acceptedDuels, addSeen, duelAlertKey, duelAlertKind, duelAlertList, firstSeen, loadSeenAlerts, saveSeenAlerts, unseenAlerts } from '../../src/utils/duelAlerts';
 
 const item = (id: string, values: Partial<DuelRecordItem> = {}): DuelRecordItem => ({
   id,
@@ -12,6 +12,8 @@ const item = (id: string, values: Partial<DuelRecordItem> = {}): DuelRecordItem 
   myTurn: 'ready',
   mine: null,
   theirs: null,
+  role: null,
+  joinedAt: null,
   ...values,
 });
 
@@ -29,16 +31,38 @@ describe('duel alerts', () => {
     const list = duelAlertList({
       userId: 'u',
       incoming: [item('a', { status: 'invited' }), item('n', { myTurn: 'done' })],
+      accepted: [item('j', { myTurn: 'done', role: 'creator', joinedAt: '2026-12-23T10:00:00Z' })],
       finished: [item('c', { status: 'done', outcome: 'lost' })],
     });
-    expect(list.map(({ key }) => key)).toEqual(['word-dice:a:invited', 'word-dice:c:finished']);
-    expect(unseenAlerts(list, ['word-dice:a:invited']).map(({ key }) => key)).toEqual(['word-dice:c:finished']);
+    expect(list.map(({ key }) => key)).toEqual(['word-dice:a:invited', 'word-dice:j:accepted', 'word-dice:c:finished']);
+    expect(unseenAlerts(list, ['word-dice:a:invited']).map(({ key }) => key)).toEqual(['word-dice:j:accepted', 'word-dice:c:finished']);
   });
 
-  it('counts only decided duels as seen on a tab’s first check', () => {
-    expect(firstSeen({ userId: 'u', incoming: [item('a', { status: 'invited' })], finished: [item('c', { status: 'done', outcome: 'draw' })] })).toEqual([
-      'word-dice:c:finished',
-    ]);
+  it('counts decided duels and duels accepted over a day ago as seen on a tab’s first check', () => {
+    const accepted = (id: string, joinedAt: string) => item(id, { myTurn: 'done', role: 'creator', joinedAt });
+    const now = Date.parse('2026-12-23T12:00:00Z');
+    expect(
+      firstSeen(
+        {
+          userId: 'u',
+          incoming: [item('a', { status: 'invited' })],
+          accepted: [accepted('new', '2026-12-23T09:00:00Z'), accepted('old', '2026-12-21T09:00:00Z')],
+          finished: [item('c', { status: 'done', outcome: 'draw' })],
+        },
+        now,
+      ),
+    ).toEqual(['word-dice:old:accepted', 'word-dice:c:finished']);
+  });
+
+  it('tells the creator their duel was accepted only while the other player has their turn', () => {
+    const own = { myTurn: 'done' as const, role: 'creator' as const, joinedAt: '2026-12-23T10:00:00Z' };
+    expect(duelAlertKind(item('a', own))).toBe('accepted');
+    // The creator hasn't played yet: it is their turn.
+    expect(duelAlertKind(item('b', { ...own, myTurn: 'ready' }))).toBe('yourTurn');
+    // A duel the player joined, or one nobody has joined.
+    expect(duelAlertKind(item('c', { ...own, role: 'opponent' }))).toBeNull();
+    expect(duelAlertKind(item('d', { ...own, joinedAt: null }))).toBeNull();
+    expect(acceptedDuels([item('a', own), item('c', { ...own, role: 'opponent' })]).map(({ id }) => id)).toEqual(['a']);
   });
 
   it('remembers each key once, newest last, at most 200', () => {

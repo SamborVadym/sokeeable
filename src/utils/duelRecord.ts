@@ -22,6 +22,7 @@ const text = (value: unknown): string | null => (typeof value === 'string' && va
 
 const STATUSES: readonly DuelRecordItem['status'][] = ['open', 'ready', 'done', 'expired', 'invited'];
 const OUTCOMES: readonly NonNullable<DuelRecordItem['outcome']>[] = ['won', 'lost', 'draw'];
+const ROLES: readonly NonNullable<DuelRecordItem['role']>[] = ['creator', 'opponent'];
 const TURNS: readonly NonNullable<DuelRecordItem['myTurn']>[] = ['ready', 'playing', 'done'];
 
 const parseItem = (raw: unknown): DuelRecordItem | null => {
@@ -44,6 +45,8 @@ const parseItem = (raw: unknown): DuelRecordItem | null => {
     myTurn: TURNS.find((value) => value === raw['my_turn']) ?? null,
     mine: count(raw['mine']),
     theirs: count(raw['theirs']),
+    role: ROLES.find((value) => value === raw['role']) ?? null,
+    joinedAt: text(raw['joined_at']),
   };
 };
 

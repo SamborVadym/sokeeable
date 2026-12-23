@@ -73,6 +73,8 @@ export const common = {
   'duelNotice.invited': '{name} invited you to a duel in {game}.',
   'duelNotice.yourTurn': 'Your turn in a duel in {game}. {name} is waiting.',
   'duelNotice.finished': 'Your duel in {game} is over (opponent: {name}). {result}.',
+  'duelNotice.accepted': '{name} accepted your duel in {game} and is playing their turn. You’ll see the result when they finish.',
+  'duelNotice.open.accepted': 'See the duel',
   'duelNotice.open.invited': 'Open',
   'duelNotice.open.yourTurn': 'Play',
   'duelNotice.open.finished': 'See the result',

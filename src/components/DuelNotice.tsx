@@ -8,8 +8,8 @@ import { ButtonLink } from './Button';
 import { DeleteDuelButton } from './DeleteDuelButton';
 
 /**
- * The notice that pops up at the bottom of any page when a duel wants the player: an invitation, their turn, or a duel
- * that just ended, with a link to it ("Delete" declines an invitation). It never takes the focus and waits while a round
+ * The notice that pops up at the bottom of any page when a duel wants the player: an invitation, their turn, their duel
+ * accepted, or a duel that just ended, with a link to it ("Delete" declines an invitation). It never takes the focus and waits while a round
  * is on. The message sits in a live region that is always there, so screen readers hear it when it appears.
  */
 export const DuelNotice = () => {

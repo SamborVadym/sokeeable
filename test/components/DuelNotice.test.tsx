@@ -114,6 +114,29 @@ describe('the duel notice', () => {
     }
   });
 
+  it('tells the creator when someone accepts their duel, in any game', async () => {
+    jest.useFakeTimers();
+    try {
+      signIn();
+      const mine = { game: 'swipe-cards', role: 'creator', opponent: null };
+      const lists: DuelLists = { waiting: [duelRow('s1', 'open', 'done', mine)], finished: [] };
+      setup(lists);
+      await settle();
+      expect(notice()).not.toBeInTheDocument();
+      lists.waiting = [duelRow('s1', 'ready', 'done', { ...mine, opponent: { name: 'Bo_B', avatar: null }, joined_at: new Date().toISOString() })];
+      act(() => jest.advanceTimersByTime(30_000));
+      await settle();
+      const box = screen.getByRole('region', { name: 'Duel news' });
+      expect(within(box).getByRole('status')).toHaveTextContent('Bo_B accepted your duel in Swipe Cards and is playing their turn.');
+      expect(within(box).getByRole('link', { name: 'See the duel' })).toHaveAttribute('href', '/swipe-cards?duel=s1');
+      expect(within(box).queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
+      // Not a duel waiting for the player: the menu doesn't count it.
+      expect(useAppStore.getState().duelAlerts?.incoming).toEqual([]);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('waits while a round is on, and skips the duel whose page is open', async () => {
     signIn();
     act(() => useAppStore.getState().setRoundOn(true));

@@ -75,6 +75,8 @@ export const common = {
   'duelNotice.invited': '{name} запрошує тебе на дуель у грі {game}.',
   'duelNotice.yourTurn': 'Твій хід у дуелі в грі {game}. {name} чекає.',
   'duelNotice.finished': 'Дуель у грі {game} завершено (суперник: {name}). {result}.',
+  'duelNotice.accepted': 'Дуель у грі {game} прийнято: {name} грає свій хід. Результат з’явиться, щойно суперник закінчить.',
+  'duelNotice.open.accepted': 'До дуелі',
   'duelNotice.open.invited': 'Відкрити',
   'duelNotice.open.yourTurn': 'Грати',
   'duelNotice.open.finished': 'Подивитися результат',

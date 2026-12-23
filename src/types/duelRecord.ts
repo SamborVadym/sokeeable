@@ -18,6 +18,10 @@ export type DuelRecordItem = {
   /** Both scores, once the duel is decided. */
   mine: number | null;
   theirs: number | null;
+  /** Whether the viewer created this duel or joined it (null: an older list that doesn't say). */
+  role: 'creator' | 'opponent' | null;
+  /** When the other side joined (ISO time); null while nobody has. */
+  joinedAt: string | null;
 };
 
 /** What a duel in the list says: its result, or what happens next. */
