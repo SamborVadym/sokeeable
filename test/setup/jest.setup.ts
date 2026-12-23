@@ -23,6 +23,14 @@ if (typeof globalThis.Request === 'undefined') {
 // jsdom only logs "not implemented" for this; a new page scrolls to the top with it (usePageTop).
 window.scrollTo = () => undefined;
 
+// The interface opens in English, but most page tests were written against the Ukrainian texts: they start in
+// Ukrainian, as a player who picked it. A test of the default resets the store to its initial state first.
+beforeEach(() => {
+  useAppStore.setState(({ settings }) => ({ settings: { ...settings, language: 'uk' } }));
+  // Setting it saves it; a test still starts with nothing in the tab.
+  sessionStorage.clear();
+});
+
 afterEach(() => {
   // Unmount first, so resetting the store doesn't re-render a finished test outside act().
   cleanup();

@@ -8,8 +8,8 @@ export const LANGUAGES: readonly { value: Language; label: string; short: string
   { value: 'en', label: 'English', short: 'EN' },
 ];
 
-/** The interface is Ukrainian by default for now (the copy itself does not target a language group). */
-export const DEFAULT_LANGUAGE: Language = 'uk';
+/** A first visit opens in English (Vadym, 2026-12-23); the browser's language is not checked. A choice saved in the tab or the profile wins. */
+export const DEFAULT_LANGUAGE: Language = 'en';
 
 const CATALOGS: Readonly<Record<Language, Readonly<Record<MessageKey, string>>>> = { en, uk };
 

@@ -13,7 +13,15 @@ const renderAt = (path = '/') =>
   );
 
 describe('the home page', () => {
-  it('shows the Ukrainian intro and cards linking to the game routes by default', () => {
+  it('opens in English on a first visit', () => {
+    useAppStore.setState(useAppStore.getInitialState(), true);
+    renderAt();
+    expect(screen.getByRole('heading', { level: 1, name: 'Learn English by playing' })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'English' })).toBeChecked();
+    expect(document.documentElement.lang).toBe('en');
+  });
+
+  it('shows the Ukrainian intro and cards linking to the game routes', () => {
     renderAt();
     expect(screen.getByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
     const links = screen.getAllByRole('link', { name: /Грати/ });
