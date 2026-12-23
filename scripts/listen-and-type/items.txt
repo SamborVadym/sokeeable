@@ -1,0 +1,315 @@
+# Listen & Type's bank: what the game reads aloud. Written for Sokeeable (never copied from a book, a course or a site).
+# Words:     W | tier | word | meaning (English, ends with a full stop) | Ukrainian | other spellings it accepts (/-separated, optional)
+# Sentences: S | tier | sentence
+# Tiers: 1 beginner and elementary, 2 pre-intermediate and intermediate, 3 upper-intermediate and advanced.
+# Rules (the build script checks them): no word that sounds like another word on its own (right/write, weather/whether),
+# no numbers and no letters outside a-z in sentences (a player can't know whether to type "ten" or "10", or "café"),
+# and no British/American spelling in sentences (only words list the other spelling). Add lines at the end of a tier;
+# a change needs a new migration (npm run build:listen-items -- <migration name>).
+
+W | 1 | apple | A round fruit with red, green or yellow skin. | яблуко
+W | 1 | banana | A long yellow fruit that you peel. | банан
+W | 1 | bottle | A glass or plastic container for drinks. | пляшка
+W | 1 | chicken | A farm bird, or its meat. | курка
+W | 1 | window | The glass in a wall that lets light in. | вікно
+W | 1 | kitchen | The room where you cook. | кухня
+W | 1 | orange | A round fruit, or the colour between red and yellow. | апельсин
+W | 1 | yellow | The colour of a lemon or the sun. | жовтий
+W | 1 | purple | A colour made of red and blue. | фіолетовий
+W | 1 | friend | Someone you know well and like. | друг
+W | 1 | family | Parents, children, brothers and sisters. | сім'я
+W | 1 | school | The place where children learn. | школа
+W | 1 | teacher | A person whose job is to help people learn. | вчитель
+W | 1 | pillow | A soft thing you put your head on in bed. | подушка
+W | 1 | evening | The part of the day before night. | вечір
+W | 1 | sister | A girl or woman with the same parents as you. | сестра
+W | 1 | brother | A boy or man with the same parents as you. | брат
+W | 1 | mother | Your female parent. | мама
+W | 1 | garden | Land next to a house with grass or flowers. | сад
+W | 1 | pencil | A thin wooden thing for writing or drawing. | олівець
+W | 1 | rabbit | A small animal with long ears. | кролик
+W | 1 | monkey | A clever animal that climbs trees. | мавпа
+W | 1 | button | A small round thing that closes a shirt, or that you press. | ґудзик, кнопка
+W | 1 | letter | A sign like A or B, or a message on paper. | літера, лист
+W | 1 | summer | The warmest season of the year. | літо
+W | 1 | winter | The coldest season of the year. | зима
+W | 1 | birthday | The day of the year when you were born. | день народження
+W | 1 | picture | A drawing, a painting or a photo. | малюнок
+W | 1 | people | Men, women and children. | люди
+W | 1 | money | What you pay with. | гроші
+W | 1 | happy | Feeling good and pleased. | щасливий
+W | 1 | funny | Making you laugh. | смішний
+W | 1 | juice | A drink made from fruit. | сік
+W | 1 | cheese | Food made from milk, often yellow. | сир
+W | 1 | pizza | A flat round bread baked with cheese and tomato on top. | піца
+W | 1 | coffee | A hot brown drink that helps you wake up. | кава
+W | 1 | sugar | Something sweet you put in tea or cakes. | цукор
+W | 1 | butter | Soft yellow food made from milk that you put on bread. | масло
+W | 1 | breakfast | The first meal of the day. | сніданок
+W | 1 | jacket | A short coat. | куртка
+W | 1 | doctor | A person who helps sick people get better. | лікар
+W | 1 | animal | A living thing like a dog, a fish or a bird. | тварина
+W | 1 | number | A word or sign like one, two or 3. | число
+W | 1 | colour | Red, blue and green are each one of these. | колір | color
+W | 1 | listen | To pay attention to a sound. | слухати
+W | 1 | cousin | A child of your aunt or uncle. | двоюрідний брат, двоюрідна сестра
+W | 1 | uncle | The brother of your mother or father. | дядько
+W | 1 | holiday | Time off school or work, often spent travelling. | відпустка, канікули
+W | 1 | mountain | A very high hill. | гора
+W | 1 | umbrella | You hold it over your head when it rains. | парасолька
+W | 1 | sandwich | Two pieces of bread with food between them. | сендвіч
+W | 1 | tomato | A soft red fruit used in salads. | помідор
+W | 1 | elephant | A very big grey animal with a long nose. | слон
+
+W | 2 | because | For the reason that. | тому що
+W | 2 | beautiful | Very nice to look at. | гарний
+W | 2 | different | Not the same. | різний, інший
+W | 2 | important | Mattering a lot. | важливий
+W | 2 | interesting | Making you want to know more. | цікавий
+W | 2 | comfortable | Pleasant to sit in, wear or be in. | зручний
+W | 2 | vegetable | A plant you eat, like a carrot or a potato. | овоч
+W | 2 | restaurant | A place where you pay to eat a meal. | ресторан
+W | 2 | library | A place where you can borrow books. | бібліотека
+W | 2 | Wednesday | The day after Tuesday. | середа
+W | 2 | February | The second month of the year. | лютий
+W | 2 | island | Land with water all around it. | острів
+W | 2 | castle | A large old building with thick walls and towers. | замок
+W | 2 | knife | A tool with a sharp edge for cutting. | ніж
+W | 2 | answer | What you say or write back to a question. | відповідь
+W | 2 | believe | To think that something is true. | вірити
+W | 2 | business | Buying and selling, or a company. | бізнес
+W | 2 | chocolate | A sweet brown food made from cocoa. | шоколад
+W | 2 | dangerous | Likely to hurt you. | небезпечний
+W | 2 | delicious | Tasting very good. | смачний
+W | 2 | exercise | Moving your body to stay fit, or a task for practice. | вправа
+W | 2 | favourite | Liked more than any other. | улюблений | favorite
+W | 2 | foreign | From another country. | іноземний
+W | 2 | height | How tall something is. | висота, зріст
+W | 2 | journey | Travelling from one place to another. | подорож
+W | 2 | language | The words people use to speak and write. | мова
+W | 2 | medicine | Something you take when you are ill. | ліки
+W | 2 | neighbour | A person who lives next to you. | сусід | neighbor
+W | 2 | quiet | Making very little noise. | тихий
+W | 2 | receive | To get something that someone gives or sends you. | отримувати
+W | 2 | science | Studying the world through tests and facts. | наука
+W | 2 | surprise | Something you didn't expect. | сюрприз, несподіванка
+W | 2 | temperature | How hot or cold something is. | температура
+W | 2 | thought | An idea in your mind. | думка
+W | 2 | tomorrow | The day after today. | завтра
+W | 2 | tongue | The soft part in your mouth that you taste with. | язик
+W | 2 | usually | Most of the time. | зазвичай
+W | 2 | women | More than one woman. | жінки
+W | 2 | climb | To go up something using your hands and feet. | лізти, підніматися
+W | 2 | daughter | Someone's female child. | донька
+W | 2 | enough | As much as you need. | достатньо
+W | 2 | cough | To push air out of your throat with a sudden noise. | кашель, кашляти
+W | 2 | laugh | To make the sound people make when something is funny. | сміятися
+W | 2 | honest | Telling the truth. | чесний
+W | 2 | ghost | The spirit of a dead person in stories. | привид
+W | 2 | biscuit | A small, flat, dry sweet cake. | печиво
+W | 2 | building | A house, an office or a school. | будівля
+W | 2 | cupboard | A piece of furniture with doors where you keep things. | шафа
+W | 2 | probably | Very likely. | мабуть
+W | 2 | actually | In fact. | насправді
+W | 2 | address | Where someone lives, written on a letter. | адреса
+W | 2 | beginning | The first part of something. | початок
+W | 2 | knowledge | What you know. | знання
+W | 2 | scissors | A tool with two blades for cutting paper. | ножиці
+W | 2 | shoulder | Where your arm joins your body. | плече
+W | 2 | stomach | The part of your body where food goes. | шлунок
+W | 2 | theatre | A building where you watch plays. | театр | theater
+W | 2 | together | With each other. | разом
+
+W | 3 | accommodation | A place to live or stay. | житло
+W | 3 | achievement | Something good that you did with effort. | досягнення
+W | 3 | acknowledge | To accept that something is true. | визнавати
+W | 3 | apparently | It seems, from what people say. | мабуть, як виявляється
+W | 3 | argument | An angry talk between people who disagree. | суперечка
+W | 3 | awkward | Making people feel uncomfortable. | незграбний, ніяковий
+W | 3 | bureaucracy | Too many official rules and forms. | бюрократія
+W | 3 | colleague | A person you work with. | колега
+W | 3 | committee | A group of people chosen to decide things. | комітет
+W | 3 | conscience | The feeling that tells you what is right or wrong. | совість
+W | 3 | conscious | Awake and knowing what is happening. | свідомий
+W | 3 | definitely | Without any doubt. | безперечно
+W | 3 | embarrassed | Feeling silly in front of other people. | збентежений
+W | 3 | environment | The air, water and land around us. | довкілля
+W | 3 | exaggerate | To make something sound bigger than it is. | перебільшувати
+W | 3 | fascinating | Extremely interesting. | захопливий
+W | 3 | government | The people who run a country. | уряд
+W | 3 | guarantee | A promise that something will happen or work. | гарантія
+W | 3 | immediately | Now, without waiting. | негайно
+W | 3 | independent | Not needing help from others. | незалежний
+W | 3 | leisure | Free time when you are not working. | дозвілля
+W | 3 | maintenance | Keeping something in good condition. | обслуговування
+W | 3 | mischievous | Liking to cause small trouble for fun. | пустотливий
+W | 3 | necessary | Needed. | необхідний
+W | 3 | noticeable | Easy to see or notice. | помітний
+W | 3 | occasion | A special time or event. | нагода, подія
+W | 3 | parliament | The group of people who make a country's laws. | парламент
+W | 3 | pharmacy | A shop where you buy medicine. | аптека
+W | 3 | possession | Something that you own. | володіння, власність
+W | 3 | privilege | A special right that only some people have. | привілей
+W | 3 | pronunciation | How a word is said. | вимова
+W | 3 | psychology | The study of the mind. | психологія
+W | 3 | questionnaire | A list of questions people answer to give information. | анкета
+W | 3 | recommend | To say that something is good. | рекомендувати
+W | 3 | rhythm | A regular pattern of sounds in music. | ритм
+W | 3 | schedule | A plan of when things will happen. | розклад
+W | 3 | sincerely | Meaning what you say. | щиро
+W | 3 | souvenir | Something you buy to remember a place. | сувенір
+W | 3 | successful | Getting the result you wanted. | успішний
+W | 3 | thorough | Careful about every detail. | ретельний
+W | 3 | unnecessary | Not needed. | непотрібний
+W | 3 | vacuum | Space with no air in it. | вакуум
+W | 3 | yacht | A large boat for sailing or for pleasure. | яхта
+W | 3 | column | A tall stone post, or a line of text down a page. | колона, стовпчик
+W | 3 | doubt | A feeling of not being sure. | сумнів
+W | 3 | receipt | A piece of paper that shows you paid. | чек, квитанція
+W | 3 | subtle | Small and not easy to notice. | тонкий, ледь помітний
+W | 3 | choir | A group of people who sing together. | хор
+W | 3 | genre | A type of film, music or book. | жанр
+W | 3 | ancient | Very old, from long ago. | стародавній
+W | 3 | anxious | Worried and nervous. | стривожений
+W | 3 | behaviour | The way someone acts. | поведінка | behavior
+W | 3 | analyse | To look at something closely to understand it. | аналізувати | analyze
+W | 3 | jewellery | Rings, necklaces and other things worn for decoration. | прикраси | jewelry
+W | 3 | entrepreneur | A person who starts a business. | підприємець
+W | 3 | silhouette | The dark shape of someone against a light. | силует
+
+S | 1 | I like green apples.
+S | 1 | My sister is very tall.
+S | 1 | The cat is under the table.
+S | 1 | We go to school by bus.
+S | 1 | He has a big black dog.
+S | 1 | Can you open the window, please?
+S | 1 | It is very cold today.
+S | 1 | I drink milk every morning.
+S | 1 | Where is my blue pencil?
+S | 1 | They play football after school.
+S | 1 | She has long brown hair.
+S | 1 | The shop opens early.
+S | 1 | My father works in a hospital.
+S | 1 | Do you want some cake?
+S | 1 | The sun is hot in summer.
+S | 1 | I can swim very well.
+S | 1 | Our house has a red door.
+S | 1 | Please close the door.
+S | 1 | I have a little brother.
+S | 1 | What is your name?
+S | 1 | The baby is sleeping now.
+S | 1 | We eat dinner together.
+S | 1 | This bag is too heavy.
+S | 1 | I am hungry, let's eat.
+S | 1 | He reads a book every night.
+S | 1 | The bird is singing in the tree.
+S | 1 | I like to draw pictures.
+S | 1 | My friend lives next door.
+S | 1 | It is raining again.
+S | 1 | Where do you live?
+S | 1 | The bus is late today.
+S | 1 | She is wearing a yellow dress.
+S | 1 | I want a glass of water.
+S | 1 | We are going to the park.
+S | 1 | My phone is on the bed.
+S | 1 | Can I have an ice cream?
+S | 1 | The children are happy.
+S | 1 | He gets up very early.
+S | 1 | Look at that big plane!
+S | 1 | I don't like cold soup.
+S | 1 | That is my best friend.
+S | 1 | Their dog is very friendly.
+S | 1 | There are some eggs in the box.
+S | 1 | Let's go home now.
+S | 1 | Turn off the light, please.
+
+S | 2 | I usually walk to work when the weather is nice.
+S | 2 | Could you tell me where the station is?
+S | 2 | We have lived in this town for a long time.
+S | 2 | She forgot to bring her umbrella yesterday.
+S | 2 | If it rains tomorrow, we will stay at home.
+S | 2 | My brother is much taller than me.
+S | 2 | I have never been to another country before.
+S | 2 | The film was so boring that I fell asleep.
+S | 2 | Have you finished your homework yet?
+S | 2 | He was cooking dinner when the phone rang.
+S | 2 | We need to buy some bread and cheese.
+S | 2 | I'm afraid I can't come to your party.
+S | 2 | The museum is closed on Mondays.
+S | 2 | How long does it take to get there?
+S | 2 | Their new flat is bigger than ours.
+S | 2 | You should drink more water every day.
+S | 2 | I'd like to book a table, please.
+S | 2 | She speaks several languages quite well.
+S | 2 | It was the best holiday I have ever had.
+S | 2 | Please turn the music down a little.
+S | 2 | They're going to visit their grandparents next week.
+S | 2 | I didn't know the answer to the last question.
+S | 2 | The train was late because of the snow.
+S | 2 | Do you mind if I open the window?
+S | 2 | My keys must be somewhere in the kitchen.
+S | 2 | We walked along the river until it got dark.
+S | 2 | What time does the meeting start?
+S | 2 | He has been learning to play the guitar.
+S | 2 | I can't hear you very well, can you speak louder?
+S | 2 | Don't forget to take your passport.
+S | 2 | The doctor told me to stay in bed.
+S | 2 | Whose jacket is this on the chair?
+S | 2 | I'm looking forward to seeing you again.
+S | 2 | It's too late to change our plans now.
+S | 2 | She was born in a small village in the mountains.
+S | 2 | Could you help me carry these bags?
+S | 2 | We usually have breakfast in the kitchen.
+S | 2 | Everyone was surprised by the news.
+S | 2 | The people next door have a beautiful garden.
+S | 2 | I've lost my wallet, and I can't find it anywhere.
+S | 2 | Which way is the nearest bank?
+S | 2 | The water in the lake was too cold to swim in.
+S | 2 | I usually read the news on my phone.
+S | 2 | He said sorry for being late.
+S | 2 | Wait a minute, I'm almost ready.
+
+S | 3 | Although it was raining heavily, they decided to go for a walk.
+S | 3 | If I had known about the problem, I would have helped you.
+S | 3 | The meeting has been put off until further notice.
+S | 3 | She's been working here for many years without a break.
+S | 3 | Not only did he arrive late, but he also forgot the documents.
+S | 3 | I'd rather stay at home than go out in this weather.
+S | 3 | The government announced new measures to reduce air pollution.
+S | 3 | Hardly had we sat down when the lights went out.
+S | 3 | Whether we like it or not, technology is changing the way we live.
+S | 3 | It's high time we made a decision about the project.
+S | 3 | Despite the difficulties, the team managed to finish on schedule.
+S | 3 | He couldn't have taken the train, because there wasn't one that evening.
+S | 3 | The more you read, the easier it becomes.
+S | 3 | I wish I had paid more attention in my chemistry lessons.
+S | 3 | Their argument was so loud that everyone in the building complained.
+S | 3 | The results of the experiment were surprisingly consistent.
+S | 3 | You'd better leave now if you want to catch the last bus.
+S | 3 | By the time we arrived, the concert had already started.
+S | 3 | She accused him of taking her umbrella without asking.
+S | 3 | Unless the weather improves, the match will be called off.
+S | 3 | The company is looking for someone with plenty of experience.
+S | 3 | It's not worth arguing about something so unimportant.
+S | 3 | He's used to getting up early, so it doesn't bother him.
+S | 3 | I'm absolutely exhausted after such a long journey.
+S | 3 | There's no point in complaining if nobody is going to listen.
+S | 3 | The museum's collection includes paintings from many different countries.
+S | 3 | Could you possibly lend me your laptop for an hour?
+S | 3 | Scientists believe the discovery could change our understanding of the universe.
+S | 3 | The restaurant was recommended to us by a colleague.
+S | 3 | I'm afraid there has been a misunderstanding about the price.
+S | 3 | No sooner had I left the house than it started to snow.
+S | 3 | Fewer people are buying newspapers than ever before.
+S | 3 | She suggested that we should meet at the entrance of the station.
+S | 3 | The instructions were so complicated that nobody could follow them.
+S | 3 | We were made to wait for over an hour at the border.
+S | 3 | He admitted that he had made a serious mistake.
+S | 3 | Being honest is not always the easiest choice.
+S | 3 | I'd appreciate it if you could reply as soon as possible.
+S | 3 | They've been married for a very long time.
+S | 3 | If you hadn't reminded me, I would have completely forgotten.
+S | 3 | The longer we waited, the more anxious we became.
+S | 3 | Unfortunately, the tickets had sold out by the time we called.
+S | 3 | It took me a while to get used to the noise of the city.
+S | 3 | She's one of the most generous people I've ever met.

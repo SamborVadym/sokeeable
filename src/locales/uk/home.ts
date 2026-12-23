@@ -53,6 +53,9 @@ export const home = {
   'game.guess-the-word.title': 'Guess the Word',
   'game.guess-the-word.description':
     'Знайди загадане англійське слово з 5 літер за 6 спроб: кольори підкажуть, які літери правильні. Одне слово дня для всіх і слова для тренування.',
+  'game.listen-and-type.title': 'Listen & Type',
+  'game.listen-and-type.description':
+    'Послухай англійське слово чи речення й напиши його. Тренуй слух і правопис на своєму рівні, з підказками, коли слухати не виходить.',
   'homeStats.title': 'Sokeeable у цифрах',
   'homeStats.more': 'Уся статистика й рейтинги →',
   'daily.streak': 'Днів поспіль: {count}',

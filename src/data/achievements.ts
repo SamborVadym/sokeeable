@@ -10,6 +10,9 @@ import type { Achievement, AvatarFrame } from '../types/achievements';
  */
 export const ACHIEVEMENTS: readonly Achievement[] = [
   { id: 'streak', group: 'platform', emoji: '🔥', metric: 'streak', levels: [3, 7, 30, 100, 365] },
+  { id: 'listenRounds', group: 'listen-and-type', emoji: '🎧', metric: 'listenRounds', levels: [5, 25, 100, 300, 750] },
+  { id: 'listenPerfect', group: 'listen-and-type', emoji: '👂', metric: 'listenPerfect', levels: [1, 10, 50, 150, 400] },
+  { id: 'listenSentences', group: 'listen-and-type', emoji: '✍️', metric: 'listenSentences', levels: [10, 100, 500, 1500, 4000] },
   { id: 'regular', group: 'platform', emoji: '🎯', metric: 'results', levels: [25, 100, 500, 1500, 5000] },
   { id: 'explorer', group: 'platform', emoji: '🧭', metric: 'games', levels: [2, 4, 6, 8, 10] },
   { id: 'duelist', group: 'platform', emoji: '⚔️', metric: 'duelWins', levels: [3, 15, 50, 150, 300] },

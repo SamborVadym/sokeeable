@@ -53,6 +53,7 @@ const EMPTY: DataReport = {
   dice: { rounds: 0, best: 0, words: 0 },
   swipe: { rounds: 0, best: 0, correct: 0 },
   guess: { rounds: 0, solved: 0, daily: 0 },
+  listen: { rounds: 0, right: 0 },
   recentTests: [],
   recentRounds: [],
   leagueWeeks: [],
@@ -66,6 +67,7 @@ const FULL: DataReport = {
   dice: { rounds: 9, best: 37, words: 120 },
   swipe: { rounds: 5, best: 31, correct: 140 },
   guess: { rounds: 8, solved: 6, daily: 3 },
+  listen: { rounds: 4, right: 31 },
   profile: {
     email: 'olena@example.com',
     firstName: 'Olena',

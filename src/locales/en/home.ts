@@ -51,6 +51,9 @@ export const home = {
   'game.guess-the-word.title': 'Guess the Word',
   'game.guess-the-word.description':
     'Find the hidden 5-letter English word in 6 tries: the colours show which letters are right. One word of the day for everyone, plus practice words.',
+  'game.listen-and-type.title': 'Listen & Type',
+  'game.listen-and-type.description':
+    'Hear an English word or sentence and type it. Train your ears and your spelling at your level, with clues when you can’t listen.',
   'homeStats.title': 'Sokeeable in numbers',
   'homeStats.more': 'All statistics and leaderboards →',
   'daily.streak': 'Days in a row: {count}',

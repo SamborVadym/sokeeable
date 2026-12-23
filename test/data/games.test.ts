@@ -11,7 +11,7 @@ describe('the game registry', () => {
   });
 
   it('lists Word Builder, Typing Speed Test, Grammar Quiz, English Traps, Sentence Builder, Memory Match, Picture Match, Word Dice, Swipe Cards and Guess the Word', () => {
-    expect(GAMES.map(({ id }) => id)).toEqual(['word-builder', 'typing-speed-test', 'grammar-quiz', 'english-traps', 'sentence-builder', 'memory-match', 'picture-match', 'word-dice', 'swipe-cards', 'guess-the-word']);
+    expect(GAMES.map(({ id }) => id)).toEqual(['word-builder', 'typing-speed-test', 'grammar-quiz', 'english-traps', 'sentence-builder', 'memory-match', 'picture-match', 'word-dice', 'swipe-cards', 'guess-the-word', 'listen-and-type']);
   });
 
   it.each(GAMES)('has texts in every language and an accent for $id', ({ id, accent }) => {

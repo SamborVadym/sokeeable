@@ -193,6 +193,8 @@ export const profile = {
   'report.guessRounds': 'Rounds played',
   'report.guessSolved': 'Words found',
   'report.guessDaily': 'Words of the day found',
+  'report.listenRounds': 'Rounds played',
+  'report.listenRight': 'Typed right',
   'report.averageAccuracy': 'Average accuracy',
   'report.percent': '{value}%',
   'report.recentTests': 'Latest typing tests ({count})',

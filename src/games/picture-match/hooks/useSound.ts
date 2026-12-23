@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { browserSpeech, playCue, sayWord, type Cue, type Speech } from '../utils/sound';
+import { browserSpeech, type Speech } from '../../../utils/speech';
+import { playCue, sayWord, type Cue } from '../utils/sound';
 
 type Options = {
   on: boolean;
