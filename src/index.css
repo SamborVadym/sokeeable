@@ -133,13 +133,24 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
 html[data-theme='light'] {
   --press-veil: rgb(0 0 0 / 0.16);
 }
+/* A tap on a phone is shorter than the eye, so the veil comes at once and fades out over 0.4 s after the finger lifts. The
+   list keeps the other changes buttons animate (the press scale, hover colours). */
 button,
 a.btn {
   -webkit-tap-highlight-color: transparent;
+  transition:
+    box-shadow 400ms ease-out,
+    transform 120ms ease-out,
+    filter 120ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out,
+    opacity 150ms ease-out !important;
 }
 button:not(:disabled):active,
 a.btn:active {
   box-shadow: inset 0 0 0 100vmax var(--press-veil) !important;
+  transition-duration: 0s !important;
 }
 
 /* No movement for players who asked for less motion, in the system or with the Animations switch. */
