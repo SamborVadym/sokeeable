@@ -4,6 +4,7 @@ import { isActivePath, navItems } from '../utils/siteMenu';
 import { useAccount } from './useAuth';
 import { useWaitingDuels } from './useDuelAlerts';
 import { useReportLink } from './useReportLink';
+import { useSiteOwner } from './useSiteOwner';
 import { useSupabase } from './useSupabase';
 
 /**
@@ -17,6 +18,7 @@ export const useSiteMenu = () => {
   const report = useReportLink();
   const canReport = useSupabase() !== null;
   const waiting = useWaitingDuels().length;
+  const owner = useSiteOwner();
   const [open, setOpen] = useState(false);
   const [openedOn, setOpenedOn] = useState(pathname);
   const headerRef = useRef<HTMLElement>(null);
@@ -49,7 +51,7 @@ export const useSiteMenu = () => {
     };
   }, [open]);
 
-  const items = navItems(status === 'signedIn', canReport).map((item) => ({
+  const items = navItems(status === 'signedIn', canReport, owner).map((item) => ({
     ...item,
     ...(item.id === 'report' ? { state: report.state } : {}),
     ...(item.id === 'duels' && waiting > 0 ? { count: waiting } : {}),

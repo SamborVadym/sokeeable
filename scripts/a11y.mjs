@@ -12,7 +12,7 @@ const PORT = 4173;
 const BASE = `http://localhost:${PORT}/sokeeable`;
 const GAMES = ['/word-builder', '/typing-speed-test', '/grammar-quiz', '/english-traps', '/sentence-builder', '/memory-match', '/picture-match', '/word-dice', '/swipe-cards', '/guess-the-word', '/listen-and-type'];
 // Each page as it opens, and each game in a round (`?play=round` starts one at once, as the leaderboard buttons do).
-const ROUTES = ['/', '/games', ...GAMES, ...GAMES.map((game) => `${game}?play=round`), '/stats', '/duels', '/privacy', '/report-bug', '/profile', '/does-not-exist'];
+const ROUTES = ['/', '/games', ...GAMES, ...GAMES.map((game) => `${game}?play=round`), '/stats', '/duels', '/privacy', '/report-bug', '/profile', '/visits', '/does-not-exist'];
 const VARIANTS = [
   { name: 'dark', theme: 'dark', language: 'uk', viewport: { width: 1280, height: 900 } },
   { name: 'light', theme: 'light', language: 'en', viewport: { width: 1280, height: 900 } },

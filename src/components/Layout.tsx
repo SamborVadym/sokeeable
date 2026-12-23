@@ -3,6 +3,7 @@ import { Suspense, useRef, type ReactNode } from 'react';
 import { Outlet } from 'react-router';
 import { useI18n } from '../hooks/useI18n';
 import { usePageTop } from '../hooks/usePageTop';
+import { useVisitTracking } from '../hooks/useVisitTracking';
 import type { Language } from '../types/i18n';
 import type { Theme } from '../types/settings';
 import { DuelNotice } from './DuelNotice';
@@ -23,6 +24,7 @@ export const Layout = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
   const { t } = useI18n();
   const mainRef = useRef<HTMLElement>(null);
   usePageTop(mainRef);
+  useVisitTracking();
   return (
   <div className="flex min-h-dvh flex-col bg-slate-900 text-slate-100">
     {/* The first Tab stop: keyboard users jump over the header and menu straight to the page (WCAG 2.4.1). */}

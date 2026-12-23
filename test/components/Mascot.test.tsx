@@ -1,7 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { Mascot } from '../../src/components/Mascot';
 import { MascotCheer } from '../../src/components/MascotCheer';
 import { MascotLoading } from '../../src/components/MascotLoading';
+import { SupabaseContext } from '../../src/hooks/useSupabase';
 import type { MascotMood } from '../../src/types/mascot';
 
 const MOODS: MascotMood[] = ['neutral', 'happy', 'encourage', 'thinking'];
@@ -23,14 +26,34 @@ describe('Mascot', () => {
 
 describe('MascotCheer', () => {
   it('says a happy line after a good round', () => {
-    render(<MascotCheer mood="happy" seed={0} />);
+    render(<MascotCheer mood="happy" seed={0} />, { wrapper: MemoryRouter });
     expect(screen.getByText('Brilliant! Keep it going.')).toBeInTheDocument();
     expect(screen.getByTestId('mascot-cheer').querySelector('svg')).toHaveAttribute('data-mood', 'happy');
   });
 
   it('says a kind line after a weak round', () => {
-    render(<MascotCheer mood="encourage" seed={1} />);
+    render(<MascotCheer mood="encourage" seed={1} />, { wrapper: MemoryRouter });
     expect(screen.getByText('So close! Have another go.')).toBeInTheDocument();
+  });
+
+  it('counts the finished round of the open game once, for the visit statistics', async () => {
+    const rpc = jest.fn(async (_name: string, _args?: unknown) => ({ data: null, error: null }));
+    const { rerender } = render(
+      <SupabaseContext.Provider value={{ rpc } as unknown as SupabaseClient}>
+        <MemoryRouter initialEntries={['/word-dice']}>
+          <MascotCheer mood="happy" seed={0} />
+        </MemoryRouter>
+      </SupabaseContext.Provider>,
+    );
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith('record_visit', expect.objectContaining({ p_kind: 'round', p_target: 'word-dice' })));
+    rerender(
+      <SupabaseContext.Provider value={{ rpc } as unknown as SupabaseClient}>
+        <MemoryRouter initialEntries={['/word-dice']}>
+          <MascotCheer mood="happy" seed={2} />
+        </MemoryRouter>
+      </SupabaseContext.Provider>,
+    );
+    expect(rpc.mock.calls.filter(([name]) => name === 'record_visit')).toHaveLength(1);
   });
 });
 

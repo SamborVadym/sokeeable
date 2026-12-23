@@ -9,6 +9,7 @@ export const PrivacyPage = lazy(() => import('../pages/PrivacyPage').then((m) =>
 export const StatsPage = lazy(() => import('../pages/StatsPage').then((m) => ({ default: m.StatsPage })));
 export const DuelsPage = lazy(() => import('../pages/DuelsPage').then((m) => ({ default: m.DuelsPage })));
 export const BugReportPage = lazy(() => import('../pages/BugReportPage').then((m) => ({ default: m.BugReportPage })));
+export const VisitsPage = lazy(() => import('../pages/VisitsPage').then((m) => ({ default: m.VisitsPage })));
 export const NotFoundPage = lazy(() => import('../pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 export const SignInDialog = lazy(() => import('./SignInDialog').then((m) => ({ default: m.SignInDialog })));
 export const AuthLandingDialog = lazy(() =>

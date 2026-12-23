@@ -1,4 +1,5 @@
 import type { NavItem } from '../types/siteMenu';
+import { VISITS_PATH } from './visits';
 
 const PAGES: readonly NavItem[] = [
   { id: 'home', to: '/', inBar: true },
@@ -12,16 +13,20 @@ const ACCOUNT_PAGES: readonly NavItem[] = [
   { id: 'profile', to: '/profile', inBar: false },
 ];
 
+/** The owner's Visits page: only in the menu panel, and only for the site's owner. */
+const VISITS: NavItem = { id: 'visits', to: VISITS_PATH, inBar: false };
+
 /** The address of the bug report page. */
 export const REPORT_PATH = '/report-bug';
 
 /** "Report a bug": last, only in the menu panel (wide screens have it in the footer), and only where reports can be sent. */
 const REPORT: NavItem = { id: 'report', to: REPORT_PATH, inBar: false };
 
-/** The links of the site menu, in order: duels and the profile only when someone is signed in, then "Report a bug". */
-export const navItems = (signedIn: boolean, canReport = false): readonly NavItem[] => [
+/** The links of the site menu, in order: duels and the profile only when someone is signed in, Visits for the owner, then "Report a bug". */
+export const navItems = (signedIn: boolean, canReport = false, owner = false): readonly NavItem[] => [
   ...PAGES,
   ...(signedIn ? ACCOUNT_PAGES : []),
+  ...(signedIn && owner ? [VISITS] : []),
   ...(canReport ? [REPORT] : []),
 ];
 
