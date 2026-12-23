@@ -33,9 +33,11 @@ duels. Compare the finished game with them: a feature that several games have mu
 
 - `src/types/game.ts`: the `GameId`, and a new `Accent` if it needs one, with its classes in `src/utils/games.ts`
   and a light value in the `html[data-theme='light']` block of `src/index.css`.
-- `src/data/games.ts`: the entry (id, path, load, component, emoji, accent). The home/games redesign may add more
-  fields here (a group, a short line): follow whatever the other entries have.
-- Texts: `game.<id>.title` and `game.<id>.description` in `src/locales/{en,uk}/home.ts`; the game's texts in
+- `src/data/games.ts`: the entry (id, path, load, component, emoji, accent), like the other entries.
+- `src/data/gameGroups.ts`: the id on exactly one shelf (Words, Grammar, Typing and listening, For kids); a test fails
+  if a game is on none or on two.
+- Texts: `game.<id>.title` and `game.<id>.description` in `src/locales/{en,uk}/home.ts` (the description is one short
+  line for the compact card, about 30 characters, not a paragraph); the game's texts in
   `src/locales/{en,uk}/<id>.ts`; the catalog in `test/locales/locales.test.ts`; a `noHardcodedText` test like the other games.
 - `src/utils/totals.ts` `GAME_IDS` (profile's games played per game).
 - Badges: `src/data/achievements.ts`, `src/types/achievements.ts`, `FIELDS` in `src/utils/achievements.ts`, the group in
