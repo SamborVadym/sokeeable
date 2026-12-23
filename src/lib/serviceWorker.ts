@@ -43,7 +43,10 @@ export const startServiceWorker = (scope: WorkerScope): void => {
     if (!payload) return;
     const notice = pushNotice(payload);
     const url = new URL(notice.path, scope.registration.scope).href;
-    event.waitUntil(scope.registration.showNotification(notice.title, { body: notice.body, icon, badge: icon, tag: notice.tag, lang: payload.lang, data: { url } }));
+    // renotify: a new push with the tag of one still in Notification Center (yesterday's streak reminder) alerts
+    // again instead of quietly replacing it. TypeScript's NotificationOptions doesn't list it yet.
+    const options: NotificationOptions & { renotify: boolean } = { body: notice.body, icon, badge: icon, tag: notice.tag, renotify: true, lang: payload.lang, data: { url } };
+    event.waitUntil(scope.registration.showNotification(notice.title, options));
   });
 
   scope.addEventListener('notificationclick', (event: NotificationClickEvent) => {
