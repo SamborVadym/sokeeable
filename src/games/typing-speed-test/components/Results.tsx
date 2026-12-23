@@ -1,3 +1,5 @@
+import { ResultShare } from '../../../components/ResultShare';
+import { gameShareUrl } from '../../../utils/resultShare';
 import { MascotCheer } from '../../../components/MascotCheer';
 import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood } from '../../../utils/mascot';
@@ -16,9 +18,11 @@ interface ResultsProps {
   chart: ChartLayout | null;
   /** A new text, its countdown starting at once. */
   onPlayAgain: () => void;
+  /** A real test (not a practice text of your mistakes): its result can be shared. */
+  shareable: boolean;
 }
 
-export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain }: ResultsProps) => {
+export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain, shareable }: ResultsProps) => {
   const { t } = useI18n();
   const shownWpm = useCountUp(stats.wpm);
   const shownAccuracy = useCountUp(stats.accuracy);
@@ -67,6 +71,7 @@ export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain }: Re
         </Button>
         <HomeButton />
       </div>
+      {shareable && <ResultShare lines={[t('share.title'), t('share.line', { wpm: stats.wpm, accuracy: stats.accuracy, seconds: Math.round(stats.elapsedMs / 1000) })]} url={gameShareUrl('/typing-speed-test')} />}
     </section>
   );
 };

@@ -31,6 +31,7 @@ export const swipeCards = {
   'end.duelText': 'Your turn ends now with the score you have, and you go to the home page.',
   'end.duelLeaveText': 'If you leave now, your turn ends with the score you have.',
 
+  'share.title': 'Swipe Cards 👆',
   'results.title': 'Results',
   'results.right': { one: '{count} right', other: '{count} right' },
   'results.wrong': { one: '{count} wrong', other: '{count} wrong' },

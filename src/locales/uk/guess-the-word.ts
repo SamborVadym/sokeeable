@@ -65,11 +65,7 @@ export const guessTheWord = {
   'results.again': 'Нове слово',
 
   'share.title': 'Guess the Word',
-  'share.heading': 'Поділися результатом',
   'share.invite': 'Спробуй і ти, тобі випаде інше слово:',
-  'share.copy': 'Копіювати результат',
-  'share.copied': 'Скопійовано. Встав у чат або допис.',
-  'share.copyFailed': 'Не вдалося скопіювати. Виділи квадратики й скопіюй їх.',
 
   'stats.title': 'Твої цифри',
   'stats.played': 'Зіграно',

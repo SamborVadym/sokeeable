@@ -43,6 +43,7 @@ export const wordDice = {
   'end.duelText': 'Your turn ends now with the score you have, and you go to the home page.',
   'end.duelLeaveText': 'If you leave now, your turn ends with the score you have.',
 
+  'share.title': 'Word Dice 🎲',
   'results.title': 'Results',
   'results.score': { one: '{count} point', other: '{count} points' },
   'results.wordCount': { one: '{count} word', other: '{count} words' },

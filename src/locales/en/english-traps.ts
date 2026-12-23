@@ -27,6 +27,7 @@ export const englishTraps = {
   'topic.confused-pair': 'Mixed-up words',
   'topic.grammar': 'Grammar slips',
 
+  'share.title': 'English Traps 🪤',
   'results.title': 'Results',
   'results.score': '{score} of {total} right',
   'results.perfect': 'No trap caught you. Great work!',

@@ -51,6 +51,7 @@ export const listenAndType = {
 
   'end.text': 'The round stops now and doesn’t count. You’ll see the answers you gave so far.',
 
+  'share.title': 'Listen & Type 🎧',
   'results.title': 'Round finished',
   'results.ended': 'You ended this round early, so it doesn’t count.',
   'results.score': '{right} of {total} right',

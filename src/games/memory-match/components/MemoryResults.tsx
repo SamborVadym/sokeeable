@@ -1,3 +1,5 @@
+import { ResultShare } from '../../../components/ResultShare';
+import { gameShareUrl } from '../../../utils/resultShare';
 import { MascotCheer } from '../../../components/MascotCheer';
 import { HomeButton } from '../../../components/HomeButton';
 import { Button } from '../../../components/Button';
@@ -40,6 +42,7 @@ export const MemoryResults = ({ finish, wrong, flips, online, signedIn, challeng
         <ChallengeButton challenge={challenge} />
         <HomeButton />
       </div>
+      <ResultShare lines={[t('share.title'), t('board.seconds', { seconds: formatSeconds(finish.ms, language) }), t('results.wrong', { count: wrong })]} url={gameShareUrl('/memory-match')} />
     </section>
   );
 };

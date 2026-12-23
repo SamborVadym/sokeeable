@@ -52,6 +52,7 @@ export const TypingSpeedTest = () => {
             showRawWpm={!test.settings.stopOnError}
             chart={test.chart}
             onPlayAgain={test.playAgain}
+            shareable={test.lastResult !== null}
           />
           <MistakesBreakdown
             missedWords={test.missedWords}

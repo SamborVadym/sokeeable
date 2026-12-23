@@ -121,8 +121,8 @@ describe('Guess the Word without a server', () => {
     expect(screen.getByTestId('guess-help')).toHaveTextContent(hiddenOf(practiceWord)?.meaning ?? 'missing');
     expect(screen.getByTestId('guess-note')).toHaveTextContent('Played offline');
     expect(screen.getByText(/Sign in to save words/)).toBeInTheDocument();
-    expect(screen.getByTestId('guess-share')).toHaveTextContent('Guess the Word 2/6');
-    expect(screen.getByTestId('guess-share')).not.toHaveTextContent(practiceWord);
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Guess the Word 2/6');
+    expect(screen.getByTestId('result-share')).not.toHaveTextContent(practiceWord);
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining('t.me'));
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
 
@@ -163,7 +163,7 @@ describe('Guess the Word without a server', () => {
     expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Round over');
     expect(screen.getByTestId('guess-word')).toHaveTextContent(dailyWord);
     expect(screen.getByTestId('guess-note')).toHaveTextContent('You left the round');
-    expect(screen.queryByTestId('guess-share')).toBeNull();
+    expect(screen.queryByTestId('result-share')).toBeNull();
     expect(screen.queryByText('Home page')).toBeNull();
   });
 
@@ -198,8 +198,8 @@ describe('Guess the Word without a server', () => {
     await screen.findByText('Try 1 of 6');
     await type(other);
     expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Found on the first try!');
-    expect(screen.getByTestId('guess-share')).toHaveTextContent('Try it too, you’ll get a different word:');
-    expect(screen.getByTestId('guess-share')).toHaveTextContent(`guess-the-word?skip=${wordGroup(other)}`);
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Try it too, you’ll get a different word:');
+    expect(screen.getByTestId('result-share')).toHaveTextContent(`guess-the-word?skip=${wordGroup(other)}`);
   });
 
   it('gives a practice word instead of the word of the day when a friend’s link skips its group', async () => {
@@ -306,7 +306,7 @@ describe('Guess the Word on the server', () => {
     expect(await screen.findByText('Your numbers')).toBeInTheDocument();
     expect(screen.getByText('75%')).toBeInTheDocument();
     // The word of the day isn't shared: it is the same for everyone.
-    expect(screen.queryByTestId('guess-share')).toBeNull();
+    expect(screen.queryByTestId('result-share')).toBeNull();
 
     await click('Save to My words');
     expect(upsert).toHaveBeenCalledWith([{ word: 'plant' }], expect.anything());

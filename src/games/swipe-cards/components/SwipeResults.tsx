@@ -1,3 +1,5 @@
+import { ResultShare } from '../../../components/ResultShare';
+import { gameShareUrl } from '../../../utils/resultShare';
 import { MascotCheer } from '../../../components/MascotCheer';
 import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood, goodShare } from '../../../utils/mascot';
@@ -38,6 +40,7 @@ export const SwipeResults = ({ finish, correct, wrong, ended, online, signedIn, 
         <ChallengeButton challenge={challenge} />
         <HomeButton />
       </div>
+      {!ended && <ResultShare lines={[t('share.title'), t('results.right', { count: correct }), t('results.wrong', { count: wrong })]} url={gameShareUrl('/swipe-cards')} />}
     </section>
   );
 };

@@ -31,6 +31,7 @@ export const memoryMatch = {
   'ended.title': 'Гру завершено',
   'ended.text': 'Знайдено пар: {found} з {total}.',
 
+  'share.title': 'Memory Match 🃏',
   'results.title': 'Результати',
   'results.wrong': { one: '{count} хибна пара', few: '{count} хибні пари', many: '{count} хибних пар', other: '{count} хибної пари' },
   'results.flips': { one: '{count} перевернута картка', few: '{count} перевернуті картки', many: '{count} перевернутих карток', other: '{count} перевернутої картки' },

@@ -1,3 +1,5 @@
+import { ResultShare } from '../../../components/ResultShare';
+import { gameShareUrl } from '../../../utils/resultShare';
 import { MascotCheer } from '../../../components/MascotCheer';
 import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood, goodShare } from '../../../utils/mascot';
@@ -72,6 +74,7 @@ export const BuilderResults = ({ summary, canPractice, onAgain, onPractise }: Pr
         )}
         <HomeButton />
       </div>
+      {!summary.practice && <ResultShare lines={[t('share.title'), t('results.solved', { solved: summary.solved, total: summary.total }), t('results.firstTry', { count: summary.firstTry })]} url={gameShareUrl('/sentence-builder')} />}
     </section>
   );
 };

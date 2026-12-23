@@ -43,6 +43,7 @@ export const wordDice = {
   'end.duelText': 'Твій хід закінчиться зараз з тим рахунком, що є, і ти перейдеш на головну.',
   'end.duelLeaveText': 'Якщо ти вийдеш зараз, твій хід закінчиться з тим рахунком, що є.',
 
+  'share.title': 'Word Dice 🎲',
   'results.title': 'Результати',
   'results.score': { one: '{count} бал', few: '{count} бали', many: '{count} балів', other: '{count} бала' },
   'results.wordCount': { one: '{count} слово', few: '{count} слова', many: '{count} слів', other: '{count} слова' },

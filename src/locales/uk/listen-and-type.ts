@@ -52,6 +52,7 @@ export const listenAndType = {
 
   'end.text': 'Раунд зупиниться й не зарахується. Ти побачиш відповіді, що вже є.',
 
+  'share.title': 'Listen & Type 🎧',
   'results.title': 'Раунд завершено',
   'results.ended': 'Раунд завершено раніше, тож він не зараховується.',
   'results.score': 'Правильно: {right} з {total}',
