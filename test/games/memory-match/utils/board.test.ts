@@ -2,6 +2,7 @@ import { FALLBACK_PAIRS } from '../../../../src/games/memory-match/data/fallback
 import type { FlipReply, MemoryState } from '../../../../src/games/memory-match/types/memory';
 import {
   canFlip,
+  openWords,
   CARDS,
   elapsedMs,
   formatSeconds,
@@ -156,5 +157,13 @@ describe('the clock', () => {
     expect(formatSeconds(42_380, 'en')).toBe('42.3');
     expect(formatSeconds(42_380, 'uk')).toBe('42,3');
     expect(formatSeconds(0, 'en')).toBe('0.0');
+  });
+});
+
+describe('openWords', () => {
+  it('lists the words face up now, skipping a card not answered yet', () => {
+    const faces = [{ text: 'cat', lang: 'en' as const }, null, { text: 'кіт', lang: 'uk' as const }];
+    expect(openWords({ open: [0, 2], faces })).toEqual(['cat', 'кіт']);
+    expect(openWords({ open: [1], faces })).toEqual([]);
   });
 });

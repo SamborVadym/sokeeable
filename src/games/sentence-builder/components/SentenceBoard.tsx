@@ -4,6 +4,7 @@ import type { Puzzle } from '../types/sentences';
 import { sentenceText } from '../utils/builder';
 import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
+import { NextButton } from '../../../components/NextButton';
 
 type Props = { game: SentenceBuilderApi; puzzle: Puzzle };
 
@@ -30,12 +31,13 @@ const Feedback = ({ game, puzzle }: Props) => {
       <p lang="uk" className="text-slate-300">
         {puzzle.translationUk}
       </p>
-      <Button type="button" onClick={game.next} className="self-start">
+      <NextButton onClick={game.next} className="self-start">
         {game.isLast ? t('board.finish') : t('board.next')}
-      </Button>
+      </NextButton>
     </output>
   );
 };
+
 
 /** One sentence: the translation hint, the sentence being built, the words left, and the check. */
 export const SentenceBoard = ({ game, puzzle }: Props) => {
@@ -101,6 +103,7 @@ export const SentenceBoard = ({ game, puzzle }: Props) => {
             draggable={!locked}
             onClick={() => game.place(tile)}
             onDragStart={() => game.dragStart(tile)}
+            data-focus-first
             className={`${TILE} border-slate-600 bg-slate-800 text-slate-100`}
           >
             {puzzle.tiles[tile]}
@@ -109,7 +112,7 @@ export const SentenceBoard = ({ game, puzzle }: Props) => {
       </fieldset>
       {!game.reveal && (
         <div className="flex flex-wrap gap-3">
-          <Button type="button" disabled={!game.complete || game.checking} onClick={game.check}>
+          <Button type="button" disabled={!game.complete || game.checking} onClick={game.check} data-focus-first>
             {t('board.check')}
           </Button>
           <Button type="button" disabled={game.placed.length === 0 || game.checking} onClick={game.clear} variant="secondary">

@@ -3,6 +3,7 @@ import { Button, ButtonLink } from '../components/Button';
 import { TextArea, TextInput } from '../components/Field';
 import { ScreenshotThumb } from '../components/report/ScreenshotThumb';
 import { useBugReport } from '../hooks/useBugReport';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, MAX_SCREENSHOTS, SCREENSHOT_INPUT_TYPES } from '../utils/bugReport';
 import { cardClass } from '../utils/cardClass';
@@ -21,6 +22,7 @@ const describedBy = (...ids: Array<string | false>) => ids.filter(Boolean).join(
 /** "Report a bug": what went wrong, an email for a reply and up to three screenshots; the page and browser go along. */
 export const BugReportPage = () => {
   const { t } = useI18n();
+  useDocumentTitle(t('bugReport.title'));
   const report = useBugReport();
 
   if (report.outcome) {

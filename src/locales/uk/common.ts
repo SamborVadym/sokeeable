@@ -23,6 +23,7 @@ export const common = {
   'pageError.crashTitle': 'Щось пішло не так',
   'pageError.crashText': 'Ця сторінка перестала працювати. Перезавантаж її і спробуй ще раз.',
   'pageError.reload': 'Перезавантажити сторінку',
+  'a11y.skipToContent': 'Перейти до вмісту',
   'dialog.close': 'Закрити',
   'guest.label': 'Твоє ім’я',
   'guest.play': 'Грати як гість',

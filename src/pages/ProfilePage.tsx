@@ -14,6 +14,7 @@ import { GrammarSection } from '../components/profile/GrammarSection';
 import { SentenceSection } from '../components/profile/SentenceSection';
 import { TrapsSection } from '../components/profile/TrapsSection';
 import { useAccount } from '../hooks/useAuth';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
 import { useSupabase } from '../hooks/useSupabase';
 import { useAppStore } from '../store/appStore';
@@ -21,6 +22,7 @@ import { useAppStore } from '../store/appStore';
 /** Everything about the signed-in person in one place, one section per topic. */
 export const ProfilePage = () => {
   const { t } = useI18n();
+  useDocumentTitle(t('profile.title'));
   const client = useSupabase();
   const { status, account } = useAccount();
   const profileLoaded = useAppStore((state) => state.profile.loaded);

@@ -21,6 +21,7 @@ export const common = {
   'pageError.crashTitle': 'Something went wrong',
   'pageError.crashText': 'This page stopped working. Reload it and try again.',
   'pageError.reload': 'Reload the page',
+  'a11y.skipToContent': 'Skip to content',
   'dialog.close': 'Close',
   'guest.label': 'Your name',
   'guest.play': 'Play as a guest',

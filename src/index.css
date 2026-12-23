@@ -390,3 +390,39 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
     animation: none;
   }
 }
+
+/* Accessibility (see "Accessibility" in CLAUDE.md). */
+/* The header is sticky: keep whatever Tab or a #link moves to below it, never hidden behind it (WCAG 2.4.11). */
+html {
+  scroll-padding-top: calc(5.5rem + env(safe-area-inset-top));
+}
+/* "Skip to content": out of sight until Tab reaches it, then on top of the header's top left corner. */
+.skip-link {
+  position: absolute;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  left: 1rem;
+  z-index: 50;
+  transform: translateY(-200%);
+  @apply rounded-xl bg-amber-400 px-4 py-2 font-bold text-slate-950 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60;
+}
+.skip-link:focus {
+  transform: none;
+}
+/* Less motion, for everything at once (each animation above also stops on its own): what moves or blinks still ends in
+   its last frame, so nothing is lost, it just gets there at once (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* A heading or section that got focus from the page (useFocusRescue, useFocusOnMount, usePageTop) is not a control, so no ring. */
+:is(h1, h2, h3, section, main)[tabindex='-1']:focus {
+  outline: none;
+}

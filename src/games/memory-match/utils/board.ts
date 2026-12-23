@@ -139,3 +139,10 @@ export const formatSeconds = (ms: number, language: string): string =>
 
 /** Pairs found so far. */
 export const pairsFound = (state: Pick<MemoryState, 'matched'>): number => state.matched.filter(Boolean).length / 2;
+
+/** The words face up now, for screen readers: a card that turns over has no other way to be heard. */
+export const openWords = (state: Pick<MemoryState, 'open' | 'faces'>): string[] =>
+  state.open.flatMap((card) => {
+    const face = state.faces[card];
+    return face ? [face.text] : [];
+  });

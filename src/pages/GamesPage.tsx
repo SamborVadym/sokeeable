@@ -1,12 +1,14 @@
 import { BackButton } from '../components/BackButton';
 import { GameList } from '../components/GameList';
 import { GAMES } from '../data/games';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
 import { usePinnedFirst } from '../hooks/usePinnedGames';
 
 /** The Games page: every game of the platform. */
 export const GamesPage = () => {
   const { t } = useI18n();
+  useDocumentTitle(t('games.page.title'));
   const games = usePinnedFirst(GAMES);
   return (
     <article className="flex flex-col gap-6 py-8">

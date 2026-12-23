@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
 import type { MessageKey } from '../types/i18n';
 
@@ -13,6 +14,7 @@ const SECTIONS: ReadonlyArray<{ title: MessageKey; text: MessageKey }> = [
 /** What Sokeeable keeps about players, in plain words. */
 export const PrivacyPage = () => {
   const { t } = useI18n();
+  useDocumentTitle(t('privacy.title'));
   return (
     <article className="flex max-w-2xl flex-col gap-6 py-8">
       <h1 className="text-3xl font-extrabold text-slate-100">{t('privacy.title')}</h1>

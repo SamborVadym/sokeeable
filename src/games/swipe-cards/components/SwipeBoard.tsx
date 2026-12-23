@@ -81,6 +81,12 @@ export const SwipeBoard = ({ round, onRetry, retryLabel, end, endText, leaveText
             {last.right ? t('board.rightAnswer') : t('board.wrongAnswer')}
           </span>
         )}
+        {/* The ✗ and ✓ buttons keep the focus, so screen readers hear the next card here. */}
+        {state.phase === 'playing' && last && card && (
+          <span key={`next-${state.index}`} lang="en" className="sr-only">
+            {` ${card.word}: ${card.definition}`}
+          </span>
+        )}
       </output>
       <div className="grid grid-cols-2 gap-3">
         <Button type="button" size="lg" variant="danger" disabled={!active} onClick={() => round.answer(false)}>

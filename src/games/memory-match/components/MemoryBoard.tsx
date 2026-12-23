@@ -2,7 +2,7 @@ import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import { useI18n } from '../hooks/useI18n';
 import type { MemoryBoardApi } from '../hooks/useMemoryBoard';
-import { formatSeconds, openSameLanguage, PAIRS, pairsFound } from '../utils/board';
+import { formatSeconds, openSameLanguage, openWords, PAIRS, pairsFound } from '../utils/board';
 import { MemoryCard } from './MemoryCard';
 import { EndGameButton } from '../../../components/EndGameButton';
 import type { EndGame } from '../../../types/endGame';
@@ -17,6 +17,7 @@ export const MemoryBoard = ({ board, onRetry, retryLabel, end, endText, leaveTex
   const { t, language } = useI18n();
   const { state } = board;
   const sameLanguage = openSameLanguage(state);
+  const wrongPair = !sameLanguage && state.open.length === 2;
   if (state.phase === 'loading') return <output className="text-slate-400">{t('board.loading')}</output>;
   return (
     <section aria-label={t('board.label')} className="mx-auto flex w-full max-w-2xl flex-col gap-4">
@@ -57,7 +58,7 @@ export const MemoryBoard = ({ board, onRetry, retryLabel, end, endText, leaveTex
             index={index}
             face={face}
             matched={state.matched[index] === true}
-            wrong={!sameLanguage && state.open.length === 2 && state.open.includes(index)}
+            wrong={wrongPair && state.open.includes(index)}
             pending={state.pending === index}
             back={back}
             onFlip={board.flip}
@@ -67,6 +68,12 @@ export const MemoryBoard = ({ board, onRetry, retryLabel, end, endText, leaveTex
       <output className="block min-h-5 text-center text-sm text-slate-400">
         {sameLanguage && t('board.sameLanguage')}
         {!sameLanguage && state.startedAt === null && state.phase === 'playing' && t('board.hint')}
+        {/* Screen readers hear each card that turns over, a pair that doesn't match and the pairs found. */}
+        <span className="sr-only">
+          {openWords(state).join(', ')}
+          {wrongPair && ` · ${t('board.notPair')}`}
+          {state.startedAt !== null && ` · ${t('board.pairs')}: ${pairsFound(state)}/${PAIRS}`}
+        </span>
       </output>
       {(state.phase === 'playing' || state.phase === 'failed') && (
         <div className="flex justify-center">

@@ -1,6 +1,7 @@
 import { useI18n } from '../hooks/useI18n';
 import type { Mark } from '../types/guess';
 import { type TileFocus, tileState } from '../utils/format';
+import { MARK_SIGN } from '../utils/marks';
 
 type Props = {
   letter: string;
@@ -27,13 +28,19 @@ export const LetterTile = ({ letter, mark, delay, small = false, focus = null }:
   const { t } = useI18n();
   const state = tileState(letter, mark, focus);
   const size = small ? 'size-7 rounded-md text-sm' : 'guess-tile rounded-xl text-2xl sm:text-3xl';
+  const sign = small ? 'top-0 right-0.5 text-[0.6rem]' : 'top-0.5 right-1 text-xs sm:text-sm';
   return (
     <span
       data-mark={state}
       style={delay === undefined ? undefined : { animationDelay: `${delay}ms` }}
-      className={`${size} ${LOOK[state]} flex items-center justify-center font-black uppercase`}
+      className={`${size} ${LOOK[state]} relative flex items-center justify-center font-black uppercase`}
     >
       <span aria-hidden="true">{letter}</span>
+      {mark !== null && (
+        <span aria-hidden="true" data-testid="mark-sign" className={`absolute leading-none font-bold ${sign}`}>
+          {MARK_SIGN[mark]}
+        </span>
+      )}
       {state === 'empty' || state === 'typed' || state === 'next' || state === 'row' ? null : <span className="sr-only">{t(`tile.${state}`, { letter: letter.toUpperCase() })}</span>}
     </span>
   );

@@ -52,6 +52,12 @@ export const MemoryCard = ({ index, face, matched, wrong, pending, back, onFlip 
         <span
           className={`absolute inset-0 overflow-hidden rounded-2xl bg-slate-800 ring-2 rotate-y-180 backface-hidden ${ring} ${matched ? 'opacity-70' : ''}`}
         >
+          {/* A sign besides the green or red ring (WCAG 1.4.1); screen readers hear the pair from the board's message. */}
+          {(matched || wrong) && (
+            <span aria-hidden="true" className={`absolute top-1 right-1.5 text-sm font-black ${matched ? 'text-emerald-400' : 'text-rose-400'}`}>
+              {matched ? '✓' : '✗'}
+            </span>
+          )}
           {face && style && (
             <span className={`flex size-full flex-col items-center justify-center gap-1 p-1.5 ${style.face}`}>
               <span className={`rounded-full px-2 py-0.5 text-[0.65rem] font-black tracking-wider sm:text-xs ${style.tag}`}>

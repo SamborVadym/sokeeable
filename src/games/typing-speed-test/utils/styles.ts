@@ -4,7 +4,8 @@ import type { CharState } from '../types/typing';
 const CHAR_CLASSES: Record<CharState, string> = {
   correct: 'text-slate-100',
   corrected: 'text-emerald-400 underline decoration-emerald-400/50 underline-offset-4',
-  incorrect: 'text-rose-400 bg-rose-500/20',
+  // A wavy underline too, so a wrong letter never rests on red alone (WCAG 1.4.1).
+  incorrect: 'text-rose-400 bg-rose-500/20 underline decoration-wavy decoration-rose-400 underline-offset-4',
   pending: 'text-slate-500',
 };
 
