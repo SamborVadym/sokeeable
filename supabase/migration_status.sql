@@ -86,7 +86,8 @@ with files (version, name) as (
     ('20261223235000', '20261223235000_picture_words_02'),
     ('20261224000000', '20261224000000_guess_share_link'),
     ('20261224001000', '20261224001000_word_builder_share_link'),
-    ('20261224010000', '20261224010000_drop_public_profiles')
+    ('20261224010000', '20261224010000_drop_public_profiles'),
+    ('20261224020000', '20261224020000_rls_select_auth_uid')
 )
 select
   coalesce(f.version, a.version) as version,
