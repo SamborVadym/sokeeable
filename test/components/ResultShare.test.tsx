@@ -16,8 +16,8 @@ describe('ResultShare', () => {
     renderShare();
     expect(screen.getByRole('heading', { name: 'Share your result' })).toBeInTheDocument();
     expect(screen.getByTestId('result-share')).toHaveTextContent(`Word Dice 🎲 12 points Try it too: ${URL}`);
-    const message = encodeURIComponent('Word Dice 🎲\n12 points\n\nTry it too:');
-    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', `https://t.me/share/url?url=${encodeURIComponent(URL)}&text=${message}`);
+    const message = encodeURIComponent(`Word Dice 🎲\n12 points\n\nTry it too:\n${URL}`);
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', `https://t.me/share/url?url=${message}`);
     expect(screen.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('link', { name: 'Viber' })).not.toHaveAttribute('target');
   });

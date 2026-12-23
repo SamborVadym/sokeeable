@@ -112,7 +112,7 @@ describe('shareMessage and shareLinks', () => {
     const links = Object.fromEntries(shareLinks({ ...content, dailyStreak: 2 }).map((link) => [link.id, link]));
     expect(Object.keys(links)).toEqual(['telegram', 'whatsapp', 'viber', 'x', 'facebook', 'reddit']);
     const url = encodeURIComponent(`${SHARE_URL}?skip=trouble&from=share`);
-    expect(links['telegram']?.href).toBe(`https://t.me/share/url?url=${url}&text=${encodeURIComponent(shareMessage({ ...content, dailyStreak: 2 }))}`);
+    expect(links['telegram']?.href).toBe(`https://t.me/share/url?url=${encodeURIComponent(shareText({ ...content, dailyStreak: 2 }))}`);
     expect(links['whatsapp']?.href).toBe(`https://wa.me/?text=${encodeURIComponent(shareText({ ...content, dailyStreak: 2 }))}`);
     expect(links['viber']?.href).toMatch(/^viber:\/\/forward\?text=/);
     expect(links['x']?.href).toContain(`https://x.com/intent/post?text=`);

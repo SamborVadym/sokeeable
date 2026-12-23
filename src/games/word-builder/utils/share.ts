@@ -62,7 +62,8 @@ export const shareText = (content: ShareContent, t: Translate = defaultTranslate
 
 /**
  * Direct share links for the networks that have a public share page (Instagram and TikTok have none, so only the phone's
- * share sheet covers them). The text is the whole message where the network has no separate link field.
+ * share sheet covers them). The text is the whole message where the network has no separate link field, and on Telegram,
+ * which shows its link field above the text, so the message reads in order.
  */
 export const shareLinks = (content: ShareContent, t: Translate = defaultTranslate): ShareLink[] => {
   const message = encodeURIComponent(shareMessage(content, t));
@@ -70,7 +71,7 @@ export const shareLinks = (content: ShareContent, t: Translate = defaultTranslat
   const url = encodeURIComponent(shareUrl(content.bigWord));
   const title = encodeURIComponent(t('share.redditTitle', { found: content.found, total: content.total }));
   return [
-    { id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${url}&text=${message}`, newTab: true },
+    { id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${full}`, newTab: true },
     { id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/?text=${full}`, newTab: true },
     { id: 'viber', label: 'Viber', href: `viber://forward?text=${full}`, newTab: false },
     { id: 'x', label: 'X', href: `https://x.com/intent/post?text=${message}&url=${url}`, newTab: true },
