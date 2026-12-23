@@ -18,6 +18,10 @@ describe('rounds from the database', () => {
     expect(rpc).toHaveBeenLastCalledWith('random_round', { p_known: ['kitchen'], p_recent: [] });
     await fetchRound(db, [], undefined, ['quarter', 'kitchen']);
     expect(rpc).toHaveBeenLastCalledWith('random_round', { p_known: [], p_recent: ['quarter', 'kitchen'] });
+    await fetchRound(db, [], undefined, [], 'kitchen');
+    expect(rpc).toHaveBeenLastCalledWith('random_round', { p_known: [], p_recent: [], p_skip: 'kitchen' });
+    await loadRound(db, undefined, 'quarter');
+    expect(rpc).toHaveBeenLastCalledWith('random_round', { p_known: [], p_recent: [], p_skip: 'quarter' });
     await fetchRound(db, [], '2026-12-15');
     expect(rpc).toHaveBeenLastCalledWith('daily_round', { p_day: '2026-12-15', p_known: [] });
   });

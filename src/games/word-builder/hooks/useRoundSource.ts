@@ -8,7 +8,7 @@ import type { RoundSource } from '../types/round';
 export const useRoundSource = (): RoundSource | undefined => {
   const client = useSupabase();
   return useMemo(
-    () => (client ? { load: (day?: string) => loadRound(client, day), fallback: loadDictionary } : undefined),
+    () => (client ? { load: (day?: string, skip?: string | null) => loadRound(client, day, skip ?? null), fallback: loadDictionary } : undefined),
     [client],
   );
 };

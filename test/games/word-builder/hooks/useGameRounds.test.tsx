@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { act, renderHook, screen, waitFor } from '@testing-library/react';
 import { render } from '../../../mocks/renderInRouter';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
 import type { ChangeEvent, FormEvent } from 'react';
 import { WordBuilder } from '../../../../src/games/word-builder/WordBuilder';
 import { StartScreen } from '../../../../src/games/word-builder/components/StartScreen';
@@ -41,6 +42,30 @@ describe('useGame with database rounds', () => {
     act(() => result.current.handleChange(change('rot')));
     act(() => result.current.handleSubmit(submit));
     expect(result.current.words).toEqual(['rot']);
+  });
+
+  it('keeps the first round off a friend’s shared big word, on the server and with the bundled words', async () => {
+    const used = jest.fn();
+    const rounds = source(ROUND);
+    const { result } = renderHook(() =>
+      useGame({ dictionary: new Set(), bigWords: ['teacher'], durationSeconds: 60, rounds, skip: 'kitchen', onSkipUsed: used }),
+    );
+    act(() => result.current.start());
+    await waitFor(() => expect(result.current.phase).toBe('playing'));
+    expect(rounds.load).toHaveBeenCalledWith(undefined, 'kitchen');
+    expect(used).toHaveBeenCalledTimes(1);
+
+    const offline = source(null);
+    const fallback = renderHook(() =>
+      useGame({ dictionary: new Set(), bigWords: ['teacher', 'kitchen'], random: () => 0, durationSeconds: 60, rounds: offline, skip: 'teacher' }),
+    );
+    act(() => fallback.result.current.start());
+    await waitFor(() => expect(fallback.result.current.phase).toBe('playing'));
+    expect(fallback.result.current.bigWord).toBe('kitchen');
+
+    const local = renderHook(() => useGame({ dictionary: new Set(), bigWords: ['teacher', 'kitchen'], random: () => 0, durationSeconds: 60, skip: 'teacher' }));
+    act(() => local.result.current.start());
+    expect(local.result.current.bigWord).toBe('kitchen');
   });
 
   it('applies the minimum word length to the round', async () => {
@@ -93,6 +118,20 @@ describe('Word Builder with Supabase', () => {
     act(() => answer({ data: { big_word: 'trouble', known: false, answers: [{ word: 'rot', uk: 'гниль' }] }, error: null }));
     expect(await screen.findByRole('list', { name: 'Word: trouble' })).toBeInTheDocument();
     expect(screen.getByText(/^Words:/)).toHaveTextContent('Words: 0 of 1 possible');
+  });
+
+  it('says on the start page that a friend’s link gives a different big word, and drops it once a round starts', async () => {
+    const rpc = jest.fn(async () => ({ data: { big_word: 'trouble', known: false, answers: [{ word: 'rot', uk: 'гниль' }] }, error: null }));
+    render(
+      <SupabaseContext value={{ rpc } as unknown as SupabaseClient}>
+        <WordBuilder />
+      </SupabaseContext>,
+      { wrapper: ({ children }) => <MemoryRouter initialEntries={['/word-builder?skip=kitchen']}>{children}</MemoryRouter> },
+    );
+    expect(await screen.findByTestId('from-friend')).toHaveTextContent('you’ll get a different big word');
+    await userEvent.click(screen.getByRole('button', { name: 'Start' }));
+    expect(await screen.findByRole('list', { name: 'Word: trouble' })).toBeInTheDocument();
+    expect(rpc).toHaveBeenCalledWith('random_round', expect.objectContaining({ p_skip: 'kitchen' }));
   });
 
   it('shows an error when no word can be had', () => {

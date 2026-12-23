@@ -5,6 +5,7 @@ import { useCheckedSource } from '../hooks/useCheckedSource';
 import { roundFromChecked } from '../utils/checked';
 import { useDailyStreak } from '../hooks/useDailyStreak';
 import { useFeedback } from '../hooks/useFeedback';
+import { useFriendSkip } from '../hooks/useFriendSkip';
 import { useGame } from '../hooks/useGame';
 import { useRecordRound } from '../hooks/useRecordRound';
 import { useNewWords } from '../hooks/useNewWords';
@@ -36,7 +37,8 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
   const lookup = useOnlineCheck();
   const duelId = useDuelId();
   const checked = useCheckedSource();
-  const game = useGame({ dictionary, durationSeconds, minLength, onFeedback: feedback.play, rounds, lookup, checked });
+  const friend = useFriendSkip();
+  const game = useGame({ dictionary, durationSeconds, minLength, onFeedback: feedback.play, rounds, lookup, checked, skip: friend.skip, onSkipUsed: friend.drop });
   const stored = useMemo(
     () =>
       game.checkedRound ? roundFromChecked(game.checkedRound, { bigWord: game.bigWord, minutes: game.minutes, minLength: game.minLength }) : null,
@@ -131,6 +133,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
       starting={game.starting}
       startFailed={game.startFailed}
       stats={stats}
+      fromFriend={friend.skip !== null}
     />
     <ChallengeFriend />
     <DuelsCard />

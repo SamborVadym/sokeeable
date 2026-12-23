@@ -13,6 +13,7 @@ import { checkedError } from '../utils/checked';
 import { roundDictionary } from '../utils/round';
 import { possibleWords, totalWords } from '../utils/possible';
 import { pickFresh, readRecent, rememberRecent } from '../../../utils/recentPicks';
+import { withoutSkipped } from '../utils/share';
 import { validateWord } from '../utils/validation';
 import { useCountdown } from './useCountdown';
 
@@ -32,6 +33,10 @@ type Options = {
   rounds?: RoundSource | undefined;
   /** Server-checked rounds (signed in): the daily challenge is played on them. */
   checked?: CheckedSource | undefined;
+  /** The big word of a friend's shared result: the next plain round is never that word. */
+  skip?: string | null;
+  /** Called when a round has used `skip`, so the address can drop it. */
+  onSkipUsed?: () => void;
 };
 
 type Entry = { input: string; picked: number[] };
@@ -54,6 +59,8 @@ export const useGame = ({
   onFeedback,
   rounds,
   checked,
+  skip = null,
+  onSkipUsed,
 }: Options) => {
   const [state, dispatch] = useReducer(gameReducer, initialGameState);
   const previousState = useRef(state);
@@ -170,11 +177,11 @@ export const useGame = ({
   const rulesFor = (date: string | null, custom: RoundRules | null): RoundRules =>
     date === null ? (custom ?? { minLength, seconds: null }) : { minLength: DAILY_MIN_LENGTH, seconds: null };
 
-  const startFromDatabase = async (source: RoundSource, date: string | null, custom: RoundRules | null = null) => {
+  const startFromDatabase = async (source: RoundSource, date: string | null, custom: RoundRules | null = null, avoid: string | null = null) => {
     if (starting) return;
     setStarting(true);
     setStartFailed(false);
-    const round = await source.load(date ?? undefined);
+    const round = await (avoid === null ? source.load(date ?? undefined) : source.load(undefined, avoid));
     if (round) {
       setStarting(false);
       const rules = rulesFor(date, custom);
@@ -188,7 +195,7 @@ export const useGame = ({
       return;
     }
     const rules = rulesFor(date, custom);
-    begin(date ? dailyWord(date, bigWords) : pickFresh(bigWords, readRecent(RECENT_WORDS_KEY), random), date, fallback, rules);
+    begin(date ? dailyWord(date, bigWords) : pickFresh(withoutSkipped(bigWords, avoid), readRecent(RECENT_WORDS_KEY), random), date, fallback, rules);
   };
 
   /** A normal round, by the player's settings or, for this round only, by `custom` rules (a leaderboard's button). */
@@ -197,8 +204,11 @@ export const useGame = ({
     setDuelTurn(false);
     // A finished daily round's result must not be shown on the next (plain) one.
     setCheckedResult(null);
-    if (rounds) void startFromDatabase(rounds, null, custom);
-    else begin(pickFresh(bigWords, readRecent(RECENT_WORDS_KEY), random), null, null, rulesFor(null, custom));
+    // A friend's shared result keeps only this round off the sharer's big word.
+    const avoid = skip;
+    if (avoid !== null) onSkipUsed?.();
+    if (rounds) void startFromDatabase(rounds, null, custom, avoid);
+    else begin(pickFresh(withoutSkipped(bigWords, avoid), readRecent(RECENT_WORDS_KEY), random), null, null, rulesFor(null, custom));
   };
 
   /**

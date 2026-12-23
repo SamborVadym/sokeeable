@@ -15,6 +15,7 @@ export type RoundRules = { minLength: number; seconds: number | null };
 
 /** Where a game gets its rounds when the database is there: a round (null = none), else the bundled dictionary. */
 export type RoundSource = {
-  load: (day?: string) => Promise<Round | null>;
+  /** `skip`: the big word of a friend's shared result, which a random round never deals. */
+  load: (day?: string, skip?: string | null) => Promise<Round | null>;
   fallback: () => Promise<ReadonlySet<string>>;
 };
