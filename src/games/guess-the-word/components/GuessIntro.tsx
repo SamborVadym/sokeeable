@@ -6,7 +6,7 @@ import { markGuess } from '../utils/marks';
 import { LetterTile } from './LetterTile';
 import { NextWord } from './NextWord';
 
-type Props = { signedIn: boolean; playedToday: boolean; onDaily: () => void; onPractice: () => void };
+type Props = { fromFriend: boolean; signedIn: boolean; playedToday: boolean; onDaily: () => void; onPractice: () => void };
 
 /** The example on the start screen: the hidden word PLANT and the try PLATE. */
 const EXAMPLE = { word: 'plate', marks: markGuess('plate', 'plant') };
@@ -14,10 +14,15 @@ const LEGEND: readonly Mark[] = ['right', 'near', 'absent'];
 const SAMPLE_LETTER: Readonly<Record<Mark, string>> = { right: 'p', near: 't', absent: 'e' };
 
 /** The start screen: how it works with an example, what the colours mean, and the two ways to play. */
-export const GuessIntro = ({ signedIn, playedToday, onDaily, onPractice }: Props) => {
+export const GuessIntro = ({ fromFriend, signedIn, playedToday, onDaily, onPractice }: Props) => {
   const { t } = useI18n();
   return (
     <section className="flex flex-col items-start gap-5">
+      {fromFriend && (
+        <p className={`${cardClass('note')} max-w-xl text-slate-200`} data-testid="guess-from-friend">
+          {t('intro.fromFriend')}
+        </p>
+      )}
       <p className="max-w-xl text-slate-300">{t('intro.text')}</p>
       <div className={`${cardClass('note')} flex max-w-xl flex-col gap-3`}>
         <p className="text-sm text-slate-300">{t('intro.example')}</p>

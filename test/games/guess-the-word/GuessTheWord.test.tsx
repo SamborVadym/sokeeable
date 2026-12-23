@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import answers from '../../../src/games/guess-the-word/data/answers.json';
 import { GuessTheWord } from '../../../src/games/guess-the-word/GuessTheWord';
 import { dailyIndex, kyivDay } from '../../../src/games/guess-the-word/utils/daily';
+import { wordGroup } from '../../../src/games/guess-the-word/utils/share';
 import { LanguageContext } from '../../../src/hooks/useI18n';
 import { SupabaseContext } from '../../../src/hooks/useSupabase';
 import { useAppStore } from '../../../src/store/appStore';
@@ -188,6 +189,36 @@ describe('Guess the Word without a server', () => {
     expect(await screen.findByText('Try 1 of 6')).toBeInTheDocument();
   });
 
+  it('opens a friend’s shared link on the start page, and the first practice word is of another group than the sharer’s', async () => {
+    const skip = wordGroup(practiceWord);
+    const other = answers.find(({ word }) => word !== dailyWord && wordGroup(word) !== skip)?.word ?? '';
+    renderGame(null, `/guess-the-word?skip=${skip}`);
+    expect(screen.getByTestId('guess-from-friend')).toHaveTextContent('Someone shared their result with you.');
+    await click('Practice');
+    await screen.findByText('Try 1 of 6');
+    await type(other);
+    expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Found on the first try!');
+    expect(screen.getByTestId('guess-share')).toHaveTextContent('Try it too, you’ll get a different word:');
+    expect(screen.getByTestId('guess-share')).toHaveTextContent(`guess-the-word?skip=${wordGroup(other)}`);
+  });
+
+  it('gives a practice word instead of the word of the day when a friend’s link skips its group', async () => {
+    const skip = wordGroup(dailyWord);
+    const other = answers.find(({ word }) => word !== dailyWord && wordGroup(word) !== skip)?.word ?? '';
+    renderGame(null, `/guess-the-word?skip=${skip}`);
+    await click('Word of the day');
+    await screen.findByText('Try 1 of 6');
+    expect(screen.queryByText(/Word of the day #/)).toBeNull();
+    await type(other);
+    expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Found on the first try!');
+    expect(screen.getByTestId('guess-word')).not.toHaveTextContent(dailyWord);
+  });
+
+  it('has no friend’s note for a link that names no real group', () => {
+    renderGame(null, '/guess-the-word?skip=99');
+    expect(screen.queryByTestId('guess-from-friend')).toBeNull();
+  });
+
   it('shows the Ukrainian translation first at a low level, in Ukrainian', async () => {
     act(() => useAppStore.getState().setLevel('elementary'));
     renderGame(null, '/guess-the-word', 'uk');
@@ -243,6 +274,15 @@ const server = (overrides: Handlers = {}, word = 'plant') => {
 };
 
 describe('Guess the Word on the server', () => {
+  it('asks the server to skip the group of a friend’s shared word', async () => {
+    const { client, rpc } = server({ start_guess_run: () => ({ run: 'run-1', daily: null, number: null, guesses: [], over: false, solved: false }) });
+    signIn();
+    renderGame(client, '/guess-the-word?skip=5');
+    await click('Practice');
+    await screen.findByText('Try 1 of 6');
+    expect(rpc).toHaveBeenCalledWith('start_guess_run', { p_daily: false, p_recent: [], p_skip: 5 });
+  });
+
   it('plays the word of the day, then shows the points, the numbers and saves the word', async () => {
     const { client, rpc, upsert } = server();
     signIn();
@@ -265,7 +305,8 @@ describe('Guess the Word on the server', () => {
     expect(screen.queryByTestId('guess-note')).not.toBeInTheDocument();
     expect(await screen.findByText('Your numbers')).toBeInTheDocument();
     expect(screen.getByText('75%')).toBeInTheDocument();
-    expect(screen.getByTestId('guess-share')).toHaveTextContent('Guess the Word #1 2/6');
+    // The word of the day isn't shared: it is the same for everyone.
+    expect(screen.queryByTestId('guess-share')).toBeNull();
 
     await click('Save to My words');
     expect(upsert).toHaveBeenCalledWith([{ word: 'plant' }], expect.anything());
