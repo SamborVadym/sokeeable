@@ -17,6 +17,7 @@ export const wordBuilder = {
   'start.ruleLetters': 'Each letter can be used only as many times as it appears in the big word',
   'start.ruleOnce': 'Every word counts once',
   'start.ruleInput': 'Type the word, or tap the letter tiles',
+  'start.fromFriend': 'Someone shared their result with you. Press Start and you’ll get a different big word from theirs.',
   'start.start': 'Start',
   'start.daily': 'Daily word',
   'start.dailyInfo': 'The daily word is the same for everyone today.',

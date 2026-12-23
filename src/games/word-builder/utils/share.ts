@@ -6,6 +6,24 @@ import type { ShareContent, ShareLink, ShareOutcome, ShareSection, ShareTarget }
 export const SHARE_URL = 'https://samborvadym.github.io/sokeeable/word-builder';
 export const SHARE_TITLE = 'Word Builder';
 
+/** The address parameter of a shared link that names the sharer's big word, so a friend's round gets another one. */
+export const SKIP_PARAM = 'skip';
+
+/**
+ * The link in a shared result: the game's start page, where "Play" gives the friend a different big word than the
+ * sharer's (the shared text names the big word already, so the link gives nothing away).
+ */
+export const shareUrl = (bigWord: string): string => `${SHARE_URL}?${SKIP_PARAM}=${encodeURIComponent(bigWord.toLowerCase())}`;
+
+/** The big word a link asks to skip; null when there is none or it isn't one. */
+export const parseSkip = (value: string | null): string | null => (value !== null && /^[a-z]{1,20}$/.test(value) ? value : null);
+
+/** The big words a friend's round may get: all but the sharer's (`skip`), unless that would leave none. */
+export const withoutSkipped = (bigWords: readonly string[], skip: string | null): readonly string[] => {
+  const others = bigWords.filter((word) => word !== skip);
+  return others.length > 0 ? others : bigWords;
+};
+
 /** The address as shown in a picture, where it can't be tapped: without "https://". */
 export const SHARE_URL_DISPLAY = 'samborvadym.github.io/sokeeable/word-builder';
 
@@ -15,7 +33,7 @@ export const SHARE_URL_DISPLAY = 'samborvadym.github.io/sokeeable/word-builder';
  */
 export const shareSections = (
   { bigWord, found, total, dailyStreak = null, challenge = null }: ShareContent,
-  url = SHARE_URL,
+  url = shareUrl(bigWord),
   t: Translate = defaultTranslate,
 ): ShareSection[] => [
   { kind: 'title', text: challenge ? t('share.lineChallenge', { number: challenge.number }) : t('share.lineTitle') },
@@ -30,14 +48,14 @@ export const shareSections = (
 
 /** The result without the link: for networks that take the link as a separate part. */
 export const shareMessage = (content: ShareContent, t: Translate = defaultTranslate): string =>
-  shareSections(content, SHARE_URL, t)
+  shareSections(content, shareUrl(content.bigWord), t)
     .filter(({ kind }) => kind !== 'link')
     .map(({ text }) => text)
     .join('\n');
 
 /** The text of a shared result: the big word, the score and the link. */
 export const shareText = (content: ShareContent, t: Translate = defaultTranslate): string =>
-  shareSections(content, SHARE_URL, t)
+  shareSections(content, shareUrl(content.bigWord), t)
     .map(({ text }) => text)
     .join('\n');
 
@@ -48,7 +66,7 @@ export const shareText = (content: ShareContent, t: Translate = defaultTranslate
 export const shareLinks = (content: ShareContent, t: Translate = defaultTranslate): ShareLink[] => {
   const message = encodeURIComponent(shareMessage(content, t));
   const full = encodeURIComponent(shareText(content, t));
-  const url = encodeURIComponent(SHARE_URL);
+  const url = encodeURIComponent(shareUrl(content.bigWord));
   const title = encodeURIComponent(t('share.redditTitle', { found: content.found, total: content.total }));
   return [
     { id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${url}&text=${message}`, newTab: true },

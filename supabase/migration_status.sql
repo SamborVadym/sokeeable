@@ -84,7 +84,8 @@ with files (version, name) as (
     ('20261223220000', '20261223220000_sentences_02'),
     ('20261223230000', '20261223230000_traps_02'),
     ('20261223235000', '20261223235000_picture_words_02'),
-    ('20261224000000', '20261224000000_guess_share_link')
+    ('20261224000000', '20261224000000_guess_share_link'),
+    ('20261224001000', '20261224001000_word_builder_share_link')
 )
 select
   coalesce(f.version, a.version) as version,

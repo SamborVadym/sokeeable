@@ -5,6 +5,7 @@ import { StreakCalendar } from './StreakCalendar';
 import { useI18n } from '../hooks/useI18n';
 import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
+import { cardClass } from '../../../utils/cardClass';
 
 type Props = {
   minutes: number;
@@ -17,13 +18,20 @@ type Props = {
   starting?: boolean;
   /** No round could be loaded (no connection and no bundled words). */
   startFailed?: boolean;
+  /** Opened from a friend's shared result: "Play" gives a different big word. */
+  fromFriend?: boolean;
 };
 
 
-export const StartScreen = ({ minutes, minLength, daily, stats, onStart, onStartDaily, starting = false, startFailed = false }: Props) => {
+export const StartScreen = ({ minutes, minLength, daily, stats, onStart, onStartDaily, starting = false, startFailed = false, fromFriend = false }: Props) => {
   const { t } = useI18n();
   return (
     <section className="flex flex-col items-center gap-6 text-center">
+      {fromFriend && (
+        <p className={`${cardClass('note')} max-w-md text-slate-200`} data-testid="from-friend">
+          {t('start.fromFriend')}
+        </p>
+      )}
       <p className="max-w-md text-lg text-slate-300">
         {t('start.intro', { minutes: t('minutes', { count: minutes }) })}
       </p>

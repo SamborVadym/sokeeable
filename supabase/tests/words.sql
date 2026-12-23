@@ -103,3 +103,16 @@ alter table public.word_builder_rounds enable trigger user;
 set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
 select (public.random_round() ->> 'big_word') = 'kitchen' as never_played,
   (public.random_round('{}', array['kitchen']) ->> 'big_word') = 'trouble' as played_longest_ago
+-- case: a friend's link skips the sharer's big word, even when every other big word was played lately or by the account
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+insert into public.words (word, is_answer, is_big) values
+  ('trouble', false, true), ('kitchen', false, true), ('quarter', false, true), ('rot', true, false);
+select public.rebuild_round_answers();
+alter table public.word_builder_rounds disable trigger user;
+insert into public.word_builder_rounds (user_id, client_id, duration_minutes, min_word_length, big_word, found_words, played_at) values
+  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), 3, 3, 'trouble', '{}', now() - interval '1 day');
+alter table public.word_builder_rounds enable trigger user;
+set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
+select (public.random_round('{}', '{}', 'kitchen') ->> 'big_word') <> 'kitchen' as unplayed_skipped,
+  (public.random_round('{}', array['trouble', 'quarter'], 'KITCHEN') ->> 'big_word') <> 'kitchen' as only_fresh_word_skipped,
+  (public.random_round('{}', '{}', null) ->> 'big_word') = 'kitchen' as no_skip_as_before

@@ -15,10 +15,10 @@ describe('cardLayout', () => {
     expect(CARD_WIDTH / CARD_HEIGHT).toBeCloseTo(9 / 16);
   });
 
-  it('says exactly what the shared text says, line for line (the link without https://)', () => {
+  it('says exactly what the shared text says, line for line (the link without https:// and without the friend’s skip)', () => {
     for (const dailyStreak of [null, 3]) {
       const full = { ...content, dailyStreak };
-      expect(texts(cardLayout(full))).toEqual(shareText(full).replace('https://', '').split('\n'));
+      expect(texts(cardLayout(full))).toEqual(shareText(full).replace('https://', '').replace('?skip=trouble', '').split('\n'));
     }
   });
 

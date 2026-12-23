@@ -1,10 +1,23 @@
-import { challengeShare, copyText, copyThenOpen, prefersShareSheet, SHARE_URL, shareLinks, shareMessage, shareResult, shareText } from '../../../../src/games/word-builder/utils/share';
+import {
+  challengeShare,
+  copyText,
+  copyThenOpen,
+  parseSkip,
+  prefersShareSheet,
+  SHARE_URL,
+  shareLinks,
+  shareMessage,
+  shareResult,
+  shareText,
+  shareUrl,
+  withoutSkipped,
+} from '../../../../src/games/word-builder/utils/share';
 import { translator } from '../../../../src/games/word-builder/utils/i18n';
 
 describe('shareText', () => {
   it('says the word, the score and where to play', () => {
     expect(shareText({ bigWord: 'trouble', found: 9, total: 38 })).toBe(
-      `Word Builder 🧩\nWord: TROUBLE\nI found 9 of 38 words!\nTry it: ${SHARE_URL}`,
+      `Word Builder 🧩\nWord: TROUBLE\nI found 9 of 38 words!\nTry it: ${SHARE_URL}?skip=trouble`,
     );
   });
 
@@ -16,7 +29,7 @@ describe('shareText', () => {
 
   it('numbers a daily challenge and adds the place when it counts', () => {
     expect(shareText({ bigWord: 'trouble', found: 9, total: 38, challenge: { number: 12, place: 3, total: 41 } })).toBe(
-      `Word Builder Daily #12 🧩\nWord: TROUBLE\n#3 of 41 today 🏆\nI found 9 of 38 words!\nTry it: ${SHARE_URL}`,
+      `Word Builder Daily #12 🧩\nWord: TROUBLE\n#3 of 41 today 🏆\nI found 9 of 38 words!\nTry it: ${SHARE_URL}?skip=trouble`,
     );
     expect(shareText({ bigWord: 'trouble', found: 9, total: 38, challenge: { number: 12, place: null, total: null } })).not.toContain('today');
   });
@@ -24,6 +37,26 @@ describe('shareText', () => {
   it('never lists any word the player found or missed, only the big word', () => {
     const text = shareText({ bigWord: 'trouble', found: 1, total: 20 });
     expect(text.split('\n')).toHaveLength(4);
+  });
+});
+
+describe('the friend’s link', () => {
+  it('opens the start page and names the big word to skip', () => {
+    expect(shareUrl('Trouble')).toBe(`${SHARE_URL}?skip=trouble`);
+  });
+
+  it('reads only a plain lowercase word from the address', () => {
+    expect(parseSkip('trouble')).toBe('trouble');
+    expect(parseSkip('TROUBLE')).toBeNull();
+    expect(parseSkip('trou ble')).toBeNull();
+    expect(parseSkip('')).toBeNull();
+    expect(parseSkip(null)).toBeNull();
+  });
+
+  it('leaves the skipped word out of the big words, unless it is the only one', () => {
+    expect(withoutSkipped(['trouble', 'kitchen'], 'trouble')).toEqual(['kitchen']);
+    expect(withoutSkipped(['trouble', 'kitchen'], null)).toEqual(['trouble', 'kitchen']);
+    expect(withoutSkipped(['trouble'], 'trouble')).toEqual(['trouble']);
   });
 });
 
@@ -72,13 +105,13 @@ describe('shareMessage and shareLinks', () => {
 
   it('leaves the link out of the message, for networks that take it separately', () => {
     expect(shareMessage(content)).not.toContain('http');
-    expect(shareText(content)).toBe(`${shareMessage(content)}\nTry it: ${SHARE_URL}`);
+    expect(shareText(content)).toBe(`${shareMessage(content)}\nTry it: ${SHARE_URL}?skip=trouble`);
   });
 
   it('builds a direct link for each network, with the text and the site address encoded', () => {
     const links = Object.fromEntries(shareLinks({ ...content, dailyStreak: 2 }).map((link) => [link.id, link]));
     expect(Object.keys(links)).toEqual(['telegram', 'whatsapp', 'viber', 'x', 'facebook', 'reddit']);
-    const url = encodeURIComponent(SHARE_URL);
+    const url = encodeURIComponent(`${SHARE_URL}?skip=trouble`);
     expect(links['telegram']?.href).toBe(`https://t.me/share/url?url=${url}&text=${encodeURIComponent(shareMessage({ ...content, dailyStreak: 2 }))}`);
     expect(links['whatsapp']?.href).toBe(`https://wa.me/?text=${encodeURIComponent(shareText({ ...content, dailyStreak: 2 }))}`);
     expect(links['viber']?.href).toMatch(/^viber:\/\/forward\?text=/);
