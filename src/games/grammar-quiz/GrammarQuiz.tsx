@@ -7,6 +7,7 @@ import { PlayFromAddress } from '../../components/PlayFromAddress';
 import { EndGameButton } from '../../components/EndGameButton';
 import { ruleText } from './utils/quiz';
 import { useGameStart } from '../../hooks/useGameStart';
+import { GameTitle } from '../../components/GameTitle';
 
 /** English Grammar Quiz: 10 questions for the person's level, the rule after each one. */
 export const GrammarQuiz = () => {
@@ -16,7 +17,7 @@ export const GrammarQuiz = () => {
   useGameStart(quiz.phase !== 'playing');
   return (
     <div data-game="grammar-quiz" className="flex flex-col gap-6">
-      <h1 className="text-3xl font-extrabold text-slate-100">English Grammar Quiz</h1>
+      <GameTitle>English Grammar Quiz</GameTitle>
       <PlayFromAddress onStart={quiz.start} />
       {quiz.phase !== 'playing' && <QuizIntro level={quiz.level} ownLevel={quiz.ownLevel} loading={quiz.phase === 'loading'} onStart={quiz.start} />}
       {presented && (
