@@ -159,19 +159,33 @@ describe('pinned games', () => {
 });
 
 describe('routing', () => {
-  it('opens a game from its card and goes back home from the game page', async () => {
+  it('opens a game from its card and goes back to the page it came from', async () => {
     renderAt();
     await userEvent.click(screen.getAllByRole('link', { name: /Грати/ })[1] as HTMLElement);
     expect(await screen.findByRole('heading', { level: 1, name: 'Typing Speed Test' })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('link', { name: '← На головну' }));
+    await userEvent.click(screen.getByRole('link', { name: '← Назад' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
+  });
+
+  it('steps further back each time, never round in a loop between a game and another page', async () => {
+    renderAt('/games');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
+    await userEvent.click(screen.getAllByRole('link', { name: /Typing Speed Test/ })[0] as HTMLElement);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Typing Speed Test' })).toBeInTheDocument();
+    // On to the stats from the menu, then Back on each page: stats → the game → the Games page.
+    await userEvent.click(screen.getAllByRole('link', { name: 'Статистика' })[0] as HTMLElement);
+    await userEvent.click(await screen.findByRole('button', { name: '← Назад' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Typing Speed Test' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('link', { name: '← Назад' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
   });
 
   it('opens a game that has moved in from its route, with a back link', async () => {
     renderAt('/word-builder');
     expect(screen.getByText('Завантажуємо гру…')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { level: 1, name: 'Word Builder' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '← На головну' })).toBeInTheDocument();
+    // Opened from nowhere on the site (a shared link): back leads to the Games page.
+    expect(screen.getByRole('link', { name: '← Назад' })).toHaveAttribute('href', '/games');
     expect(await screen.findByRole('button', { name: 'Старт' })).toBeInTheDocument();
   });
 
@@ -192,19 +206,18 @@ describe('routing', () => {
     ['/picture-match', 'Picture Match'],
     ['/word-dice', 'Word Dice'],
     ['/swipe-cards', 'Swipe Cards'],
-  ])('leads from a round of %s back to its own start screen, and from there home', async (path, title) => {
+  ])('leads from a round of %s back to its own start screen, and from there to the Games page', async (path, title) => {
     renderAt(`${path}?play=round`);
     expect(await screen.findByRole('button', { name: 'Завершити гру' }, { timeout: 5000 })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: '← На головну' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '← Назад' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('link', { name: `← ${title}` }));
     // Leaving the round asks first, like "End game".
     await userEvent.click(screen.getByRole('button', { name: 'Завершити' }));
     // The game opens afresh on its start screen; the round is gone.
-    expect(await screen.findByRole('link', { name: '← На головну' })).toBeInTheDocument();
+    // Opened straight into a round (a shared link): its start screen leads to the Games page.
+    expect(await screen.findByRole('link', { name: '← Назад' })).toHaveAttribute('href', '/games');
     expect(screen.queryByRole('button', { name: 'Завершити гру' })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('link', { name: '← На головну' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
   });
 
   it.each(['/typing-speed-test', '/grammar-quiz', '/word-dice'])('asks before the logo or Back leaves a round of %s', async (path) => {

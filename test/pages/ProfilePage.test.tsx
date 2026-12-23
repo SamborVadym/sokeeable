@@ -47,13 +47,14 @@ describe('the profile page', () => {
       </MemoryRouter>,
     );
     await userEvent.click(screen.getByRole('button', { name: '← Назад' }));
-    expect(await screen.findByRole('link', { name: '← На головну' })).toBeInTheDocument();
+    // The app never saw what came before the game page (as after a reload), so its back link leads to the Games page.
+    expect(await screen.findByRole('link', { name: '← Назад' })).toHaveAttribute('href', '/games');
   });
 
   it('has the Back button while the session loads', () => {
     renderProfile({ client: fakeSupabase({ session: { user } }).client });
     expect(screen.getByRole('button', { name: '← Назад' })).toBeInTheDocument();
-    // The same look and hover as the "← Home" link (the style is in index.css).
+    // The same look and hover as the game pages’ "← Back" link (the style is in index.css).
     expect(screen.getByRole('button', { name: '← Назад' })).toHaveClass('back-link');
   });
 

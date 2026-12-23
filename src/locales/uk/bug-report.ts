@@ -32,5 +32,6 @@ export const bugReport = {
   'bugReport.sent.text': 'Повідомлення надіслано. Це допомагає зробити Sokeeable кращим.',
   'bugReport.sent.partial': 'Повідомлення надіслано, але один зі скриншотів не завантажився. Опису для початку достатньо.',
   'bugReport.sent.another': 'Надіслати ще',
+  'bugReport.sent.back': 'Повернутися на сторінку',
   'bugReport.sent.home': 'Головна',
 } as const satisfies Record<keyof typeof english, string>;

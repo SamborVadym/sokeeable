@@ -52,7 +52,6 @@ export const home = {
   'games.group.kids': 'Для дітей',
   'games.more': 'Незабаром з’являться нові ігри та інструменти.',
   'game.loading': 'Завантажуємо гру…',
-  'game.backHome': '← На головну',
   'game.backToGame': '← {game}',
   'game.home': 'На головну',
   'game.play': 'Грати',

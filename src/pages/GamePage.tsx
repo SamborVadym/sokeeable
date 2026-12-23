@@ -7,7 +7,7 @@ import { useRememberGame } from '../hooks/useLastGame';
 
 type Props = { game: GameEntry };
 
-/** A game's page: the back link (home, or back to the game's start screen), and the game itself, loaded on demand. Signed in, it is remembered as the last game ("Continue" on the home page). */
+/** A game's page: the back link (to the page the player came from, or back to the game's start screen), and the game itself, loaded on demand. Signed in, it is remembered as the last game ("Continue" on the home page). */
 export const GamePage = ({ game }: Props) => {
   const { t } = useI18n();
   const Game = game.component;
