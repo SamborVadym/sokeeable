@@ -1,21 +1,34 @@
-import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router';
+import { useCallback, useEffect, type MouseEvent } from 'react';
+import { useLocation, useNavigate, useNavigationType } from 'react-router';
 import { useAppStore } from '../store/appStore';
-import { cameFrom, GAMES_PAGE } from '../utils/pageTrail';
-import { REPORT_PATH } from '../utils/siteMenu';
+import { stepsBack } from '../utils/pageTrail';
 
-/** Notes every page the tab opens in the store's trail, so a game page knows where the player came from. Run once by `useApp`. */
+/** Keeps the store's trail of pages in step with the tab's history, so a back link can step back through it. Run once by `useApp`. */
 export const usePageTrailSync = () => {
-  const { pathname, search } = useLocation();
+  const { pathname, search, key } = useLocation();
+  const how = useNavigationType();
   const notePage = useAppStore((state) => state.notePage);
-  useEffect(() => notePage(`${pathname}${search}`), [pathname, search, notePage]);
+  useEffect(() => notePage({ key, page: `${pathname}${search}` }, how), [key, pathname, search, how, notePage]);
 };
 
 /**
- * Where a game's back link leads from its start screen: the page the player opened the game from (Games, Home,
- * Statistics, a duel list…), read once when the game page opens, or the Games page when there was none on the site.
+ * A back link to the nearest earlier page that `wanted` accepts. When that page is in the tab's history, clicking
+ * steps back to it (like the browser's Back), so going back again leads further back, never round in a loop; otherwise
+ * the link opens `fallback`. `to` is the address it leads to, for the link's href.
  */
-export const useCameFrom = (gamePath: string): string => {
-  const [from] = useState(() => cameFrom(useAppStore.getState().pageTrail, gamePath, [REPORT_PATH]) ?? GAMES_PAGE);
-  return from;
+export const useWayBack = (wanted: (page: string) => boolean, fallback: string) => {
+  const navigate = useNavigate();
+  const { key } = useLocation();
+  const trail = useAppStore((state) => state.pageTrail);
+  const found = stepsBack(trail, key, wanted);
+  const onClick = useCallback(
+    (event: MouseEvent) => {
+      const back = stepsBack(useAppStore.getState().pageTrail, key, wanted);
+      if (!back) return;
+      event.preventDefault();
+      void navigate(-back.steps);
+    },
+    [key, navigate, wanted],
+  );
+  return { to: found?.page ?? fallback, onClick };
 };

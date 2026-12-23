@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useCallback, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
 import { sendBugReport } from '../lib/bugReports';
 import { shrinkImage } from '../lib/image';
@@ -17,6 +17,7 @@ import {
   withoutScreenshot,
 } from '../utils/bugReport';
 import { useSupabase } from './useSupabase';
+import { useWayBack } from './usePageTrail';
 
 const SEND_ERRORS: Readonly<Record<'limit' | 'failed', MessageKey>> = {
   limit: 'bugReport.error.limit',
@@ -48,6 +49,8 @@ export const useBugReport = () => {
   const nextId = useRef(1);
   const fileInput = useRef<HTMLInputElement>(null);
   const page = reportPage((state as { from?: unknown } | null)?.from);
+  // After sending: back to the page the report was about (a step back in the history when it is there).
+  const back = useWayBack(useCallback((visited: string) => visited === page, [page]), page);
 
   const setError = (field: BugReportField, error: MessageKey | null) =>
     setErrors((current) => {
@@ -133,6 +136,7 @@ export const useBugReport = () => {
   return {
     available: client !== null,
     page,
+    back,
     description,
     setDescription: (value: string) => {
       setDescription(value);

@@ -13,6 +13,8 @@ const FakeGame = () => {
   return playing ? <p>Round on</p> : <button type="button" onClick={() => setPlaying(true)}>Play</button>;
 };
 
+const trail = (...pages: string[]) => pages.map((page, n) => ({ key: `k${n}`, page }));
+
 const renderShell = (child = <FakeGame />) =>
   render(
     <MemoryRouter initialEntries={['/fake']}>
@@ -33,13 +35,13 @@ describe('GameShell', () => {
   });
 
   it('links back to the page the game was opened from', () => {
-    useAppStore.setState({ pageTrail: ['/', '/stats?tab=week', '/fake?play=round', '/fake'] });
+    useAppStore.setState({ pageTrail: trail('/', '/stats?tab=week', '/fake?play=round', '/fake') });
     renderShell();
     expect(screen.getByRole('link', { name: '← Back' })).toHaveAttribute('href', '/stats?tab=week');
   });
 
   it('skips the bug report form on the way back', () => {
-    useAppStore.setState({ pageTrail: ['/games', '/fake', '/report-bug'] });
+    useAppStore.setState({ pageTrail: trail('/games', '/fake', '/report-bug') });
     renderShell();
     expect(screen.getByRole('link', { name: '← Back' })).toHaveAttribute('href', '/games');
   });

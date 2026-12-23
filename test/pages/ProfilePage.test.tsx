@@ -47,7 +47,8 @@ describe('the profile page', () => {
       </MemoryRouter>,
     );
     await userEvent.click(screen.getByRole('button', { name: '← Назад' }));
-    expect(await screen.findByRole('link', { name: '← Назад' })).toHaveAttribute('href', '/profile');
+    // The app never saw what came before the game page (as after a reload), so its back link leads to the Games page.
+    expect(await screen.findByRole('link', { name: '← Назад' })).toHaveAttribute('href', '/games');
   });
 
   it('has the Back button while the session loads', () => {

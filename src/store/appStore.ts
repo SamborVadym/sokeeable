@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, type PersistStorage } from 'zustand/middleware';
 import type { RoundProgress } from '../types/rewards';
+import type { TrailEntry } from '../types/pageTrail';
 import type { AchievementProgress, AvatarFrameId } from '../types/achievements';
 import type { Account, AuthLanding, AuthStatus } from '../types/auth';
 import type { DuelAlerts, SeenDuelAlerts } from '../types/duelAlerts';
@@ -13,7 +14,7 @@ import type { Role } from '../types/role';
 import type { Settings } from '../types/settings';
 import { loadFrame } from '../utils/achievements';
 import { addSeen, firstSeen, loadSeenAlerts, saveSeenAlerts } from '../utils/duelAlerts';
-import { addToTrail } from '../utils/pageTrail';
+import { moveTrail } from '../utils/pageTrail';
 import { loadPinnedGames } from '../utils/pinnedGames';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from '../utils/settings';
 
@@ -76,8 +77,8 @@ export type AppState = {
   roundOn: boolean;
   /** Where the signed-in player stood when the round began, so its end screen can show what it earned; null = not read. */
   roundStart: RoundProgress | null;
-  /** The last pages this tab opened (path and query, oldest first), so a game's back link can lead where the player came from. */
-  pageTrail: readonly string[];
+  /** The tab's history of pages as far as the app saw it (oldest first), so back links can step back to the page before. */
+  pageTrail: readonly TrailEntry[];
 
   toggleTheme: () => void;
   setLanguage: (language: Language) => void;
@@ -124,8 +125,8 @@ export type AppState = {
   refreshDuelAlerts: () => void;
   setRoundOn: (on: boolean) => void;
   setRoundStart: (progress: RoundProgress | null) => void;
-  /** A page was opened: it goes last in the trail. */
-  notePage: (page: string) => void;
+  /** A page was opened (pushed, replaced, or reached by Back or Forward): the trail follows. */
+  notePage: (entry: TrailEntry, how: string) => void;
 };
 
 export const NO_IDENTITY: Identity = { firstName: null, lastName: null, nickname: null };
@@ -244,7 +245,7 @@ export const useAppStore = create<AppState>()(
       refreshDuelAlerts: () => set(({ duelAlertsVersion }) => ({ duelAlertsVersion: duelAlertsVersion + 1 })),
       setRoundOn: (roundOn) => set({ roundOn }),
       setRoundStart: (roundStart) => set({ roundStart }),
-      notePage: (page) => set(({ pageTrail }) => ({ pageTrail: addToTrail(pageTrail, page) })),
+      notePage: (entry, how) => set(({ pageTrail }) => ({ pageTrail: moveTrail(pageTrail, entry, how) })),
     }),
     { name: 'sokeeable:settings', storage: settingsStorage, partialize: ({ settings }) => ({ settings }) },
   ),

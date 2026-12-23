@@ -16,7 +16,8 @@ type Props = { path: string; title: string; look: GameLook; children: ReactNode 
 
 /**
  * What every game page has around the game: a back link. On the game's start screen it goes back to the page the
- * player came from (the Games page when they came from nowhere on the site, like a shared link);
+ * player came from, stepping back through the history like the browser's Back (the Games page when they came from
+ * nowhere on the site, like a shared link);
  * on any other screen (a round, the results, a duel) it goes back to the game's start screen.
  * While a round is on, leaving it (this link, the menu, the browser's Back) asks "End the game?" first.
  * The game's colour (`look`) glows softly behind its header, a little more on the start screen, and colours its title.
@@ -35,7 +36,7 @@ export const GameShell = ({ path, title, look, children }: Props) => {
       className={`game-stage flex flex-col gap-6 ${ACCENT_CLASSES[look.accent].stage}`}
     >
       {shell.atStart ? (
-        <Link to={shell.from} className="back-link">
+        <Link to={shell.back.to} className="back-link" onClick={shell.back.onClick}>
           {t('profile.back')}
         </Link>
       ) : (

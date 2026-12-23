@@ -35,7 +35,7 @@ export const BugReportPage = () => {
             {t('bugReport.sent.another')}
           </Button>
           {/* Back to the page the report was about, or home when it came from nowhere on the site. */}
-          <ButtonLink to={report.page} variant="secondary" size="md">
+          <ButtonLink to={report.back.to} onClick={report.back.onClick} variant="secondary" size="md">
             {t(report.page === '/' ? 'bugReport.sent.home' : 'bugReport.sent.back')}
           </ButtonLink>
         </div>

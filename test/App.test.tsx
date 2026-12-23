@@ -167,6 +167,19 @@ describe('routing', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Вчи англійську, граючи' })).toBeInTheDocument();
   });
 
+  it('steps further back each time, never round in a loop between a game and another page', async () => {
+    renderAt('/games');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
+    await userEvent.click(screen.getAllByRole('link', { name: /Typing Speed Test/ })[0] as HTMLElement);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Typing Speed Test' })).toBeInTheDocument();
+    // On to the stats from the menu, then Back on each page: stats → the game → the Games page.
+    await userEvent.click(screen.getAllByRole('link', { name: 'Статистика' })[0] as HTMLElement);
+    await userEvent.click(await screen.findByRole('button', { name: '← Назад' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Typing Speed Test' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('link', { name: '← Назад' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
+  });
+
   it('opens a game that has moved in from its route, with a back link', async () => {
     renderAt('/word-builder');
     expect(screen.getByText('Завантажуємо гру…')).toBeInTheDocument();

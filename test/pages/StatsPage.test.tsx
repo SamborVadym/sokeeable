@@ -61,8 +61,8 @@ describe('the Statistics page', () => {
       </MemoryRouter>,
     );
     await userEvent.click(screen.getByRole('button', { name: '← Back' }));
-    // The game page opened from the stats leads back to them.
-    expect(await screen.findByRole('link', { name: '← Back' })).toHaveAttribute('href', '/stats');
+    // The app never saw what came before the game page (as after a reload), so its back link leads to the Games page.
+    expect(await screen.findByRole('link', { name: '← Back' })).toHaveAttribute('href', '/games');
   });
 
   it('shows each game’s board, with tabs and filters, and asks a visitor to sign in', async () => {

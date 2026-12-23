@@ -1,7 +1,9 @@
 import { useCallback, useState, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useLeaveGuard } from './useLeaveGuard';
-import { useCameFrom } from './usePageTrail';
+import { useWayBack } from './usePageTrail';
+import { GAMES_PAGE, isUnder } from '../utils/pageTrail';
+import { REPORT_PATH } from '../utils/siteMenu';
 
 /**
  * The state of a game page's back link: is the game on its start screen, where the player came from, and a key that remounts the game to start it
@@ -13,7 +15,9 @@ export const useGameShell = (path: string) => {
   const [visit, setVisit] = useState(0);
   const navigate = useNavigate();
   const leave = useLeaveGuard();
-  const from = useCameFrom(path);
+  // The page the game was opened from: not the game's own (a round, a duel) and not the bug report form.
+  const wanted = useCallback((page: string) => !isUnder(page, path) && !isUnder(page, REPORT_PATH), [path]);
+  const back = useWayBack(wanted, GAMES_PAGE);
   const report = useCallback((value: boolean) => setAtStart(value), []);
   const restart = useCallback(() => {
     setAtStart(true);
@@ -33,5 +37,5 @@ export const useGameShell = (path: string) => {
     });
   };
 
-  return { atStart, report, visit, backToGame, leave, from };
+  return { atStart, report, visit, backToGame, leave, back };
 };
