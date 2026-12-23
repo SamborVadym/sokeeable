@@ -1,8 +1,9 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { render } from '../../mocks/renderInRouter';
 import { EnglishTraps } from '../../../src/games/english-traps/EnglishTraps';
 import { FALLBACK_TRAPS } from '../../../src/games/english-traps/data/fallbackTraps';
 import type { Trap } from '../../../src/games/english-traps/types/traps';
+import { useAppStore } from '../../../src/store/appStore';
 import { LanguageContext } from '../../../src/hooks/useI18n';
 
 const renderGame = (language: 'en' | 'uk' = 'en') =>
@@ -29,7 +30,7 @@ describe('English Traps', () => {
     const first = current();
     answer(false);
     expect(screen.getByText(`Caught! The right answer is: ${first.options[first.correctIndex]}`)).toBeInTheDocument();
-    expect(screen.getByText(first.explanationUk)).toBeInTheDocument();
+    expect(screen.getByText(first.explanationEn)).toHaveAttribute('lang', 'en');
     expect(screen.getByText(first.example)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Next trap' }));
 
@@ -43,6 +44,7 @@ describe('English Traps', () => {
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
     const review = screen.getByRole('heading', { name: 'Review these' }).parentElement as HTMLElement;
     expect(within(review).getByText(first.prompt)).toBeInTheDocument();
+    expect(within(review).getByText(first.explanationEn)).toBeInTheDocument();
     expect(within(review).getByText(`Right answer: ${first.options[first.correctIndex]}`)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'By kind of trap' })).toBeInTheDocument();
 
@@ -59,6 +61,18 @@ describe('English Traps', () => {
       fireEvent.click(screen.getByRole('button', { name: step === 10 ? 'Подивитися результати' : 'Наступна пастка' }));
     }
     expect(screen.getByText('Жодна пастка тебе не впіймала. Чудово!')).toBeInTheDocument();
+  });
+
+  it('explains in Ukrainian in the Ukrainian interface, but in English to a signed-out visitor', async () => {
+    renderGame('uk');
+    fireEvent.click(screen.getByRole('button', { name: 'Почати' }));
+    await screen.findByRole('heading', { level: 2 });
+    const trap = current();
+    answer(false);
+    expect(screen.getByText(trap.explanationUk)).toHaveAttribute('lang', 'uk');
+    act(() => useAppStore.getState().setAuth('signedOut', null));
+    expect(screen.getByText(trap.explanationEn)).toHaveAttribute('lang', 'en');
+    expect(screen.queryByText(trap.explanationUk)).not.toBeInTheDocument();
   });
 
   it('can be ended at any trap, after a question', async () => {

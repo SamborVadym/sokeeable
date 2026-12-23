@@ -26,11 +26,12 @@ export const parseReveal = (raw: unknown): TrapReveal | null => {
   if (!isRecord(raw)) return null;
   const answer = raw['answer'];
   const explanationUk = raw['explanation_uk'];
+  const explanationEn = isText(raw['explanation_en']) ? raw['explanation_en'] : null;
   const example = raw['example_en'];
   const streak = count(raw['streak']);
   const best = count(raw['best']);
   if (!isText(answer) || !isText(explanationUk) || !isText(example) || streak === null || best === null) return null;
-  return { answer, explanationUk, example, streak, best };
+  return { answer, explanationUk, explanationEn, example, streak, best };
 };
 
 const call = async (client: SupabaseClient, name: string, args?: Record<string, unknown>): Promise<unknown> => {
