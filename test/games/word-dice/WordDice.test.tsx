@@ -78,7 +78,7 @@ const server = (overrides: Handlers = {}) => {
     ...overrides,
   };
   const rpc = jest.fn(async (name: string, args: Record<string, unknown> = {}) => {
-    const data = handlers[name]?.(args);
+    const data = await handlers[name]?.(args);
     return data === undefined ? { data: null, error: { message: 'no' } } : { data, error: null };
   });
   return { client: { rpc } as unknown as SupabaseClient, rpc };
@@ -210,6 +210,28 @@ describe('Word Dice on the server', () => {
     expect(screen.getByTestId('dice-final')).toHaveTextContent('3 points');
     expect(screen.getByTestId('dice-note')).toHaveTextContent('New personal best! Your best was 1.');
     expect(screen.getByText('кіт')).toHaveAttribute('lang', 'uk');
+  });
+
+  it('asks for the end of a round only once a word sent at the last moment is in', async () => {
+    jest.useFakeTimers();
+    let answer = () => {};
+    const { client, rpc } = server({
+      submit_dice_word: () =>
+        new Promise((resolve) => {
+          answer = () => resolve({ ok: true, word: 'cat', points: 1, score: 1 });
+        }),
+    });
+    signIn();
+    renderGame(client);
+    await click('Roll the dice');
+    await type('cat');
+    await press('Enter');
+    await act(async () => {
+      jest.advanceTimersByTime(181_000);
+    });
+    expect(rpc).not.toHaveBeenCalledWith('finish_dice_run', expect.anything());
+    await act(async () => answer());
+    expect(rpc).toHaveBeenCalledWith('finish_dice_run', { p_run: 'run-1' });
   });
 
   it('says when the round couldn’t be checked at the end, and keeps the words found', async () => {

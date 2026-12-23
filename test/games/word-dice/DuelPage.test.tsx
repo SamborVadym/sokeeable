@@ -32,7 +32,7 @@ const server = (duel: () => unknown, overrides: Handlers = {}) => {
     ...overrides,
   };
   const rpc = jest.fn(async (name: string, args: Record<string, unknown> = {}) => {
-    const data = handlers[name]?.(args);
+    const data = await handlers[name]?.(args);
     return data === undefined ? { data: null, error: { message: 'no' } } : { data, error: null };
   });
   return { client: { rpc } as unknown as SupabaseClient, rpc };
@@ -122,7 +122,9 @@ describe('a dice duel', () => {
           ? { id: ID, status: 'done', me: 'opponent', creator: olena, opponent: petro, mine: done(4, 3), theirs: done(9, 6), winner: 'them' }
           : { id: ID, status: 'ready', me: 'opponent', creator: olena, opponent: petro, mine: ready, theirs: { turn: 'done' } },
       {
-        end_dice_run: () => {
+        // The server takes a moment: the duel must not be read again before the turn is closed.
+        end_dice_run: async () => {
+          await new Promise((resolve) => setTimeout(resolve, 20));
           ended = true;
           return true;
         },
@@ -133,7 +135,7 @@ describe('a dice duel', () => {
     await click('End game');
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('Your turn ends now');
     await click('End it');
-    await act(async () => {});
+    await act(() => new Promise((resolve) => setTimeout(resolve, 40)));
     expect(rpc).toHaveBeenCalledWith('end_dice_run', { p_run: 'turn-1' });
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You lost this one.');
     expect(screen.getByText('9 points · 6 words')).toBeInTheDocument();
