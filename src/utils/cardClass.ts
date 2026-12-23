@@ -3,6 +3,7 @@ import type { CardTone } from '../types/card';
 /** One radius, background and padding per kind of card, so the same kind of box looks the same everywhere. */
 const TONES: Record<CardTone, string> = {
   panel: 'rounded-3xl bg-slate-800 p-5 sm:p-6',
+  hero: 'rounded-3xl bg-slate-800 p-5 ring-1 ring-slate-700 sm:p-6',
   board: 'rounded-3xl bg-slate-900/60 p-5 ring-1 ring-slate-800',
   tile: 'rounded-2xl bg-slate-900 p-3',
   soft: 'rounded-2xl bg-slate-900/60 p-4 ring-1 ring-slate-800',

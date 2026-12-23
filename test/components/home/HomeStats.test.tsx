@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { App } from '../../../src/App';
-import { DailyGoal } from '../../../src/components/home/DailyGoal';
+import { TodayCard } from '../../../src/components/home/TodayCard';
 import { StatsSection } from '../../../src/components/profile/StatsSection';
 import { SupabaseContext } from '../../../src/hooks/useSupabase';
 import { useAppStore } from '../../../src/store/appStore';
@@ -53,11 +53,16 @@ describe('statistics on the home page', () => {
     expect(await screen.findByText('Played in the last 24 hours')).toBeInTheDocument();
   });
 
-  it('shows a signed-in player’s streak and daily goal', async () => {
+  it('shows a signed-in player’s streak and daily goal at the top, beside the welcome', async () => {
     renderApp('/', { signedIn: true });
-    expect(await screen.findByText('Days in a row: 1')).toBeInTheDocument();
-    expect(screen.getByText('Games played today: 2 of 10')).toBeInTheDocument();
-    expect(screen.getByRole('progressbar', { name: 'Today’s goal' })).toHaveAttribute('value', '2');
+    const card = await screen.findByRole('region', { name: 'Today' });
+    expect(await within(card).findByText('Days in a row')).toBeInTheDocument();
+    expect(within(card).getByText('Games today')).toBeInTheDocument();
+    expect(within(card).getByText('of 10')).toBeInTheDocument();
+    expect(within(card).getByText('Games left to reach today’s goal: 8')).toBeInTheDocument();
+    expect(within(card).getByRole('progressbar', { name: 'Today’s goal' })).toHaveAttribute('value', '2');
+    expect(within(card).getByRole('link', { name: 'Play the word of the day' })).toHaveAttribute('href', '/guess-the-word');
+    expect(screen.getByRole('heading', { level: 1, name: /^Welcome back/ })).toBeInTheDocument();
   });
 
   it('shows nothing when there are no numbers', async () => {
@@ -81,10 +86,25 @@ describe('statistics on the profile', () => {
 
 describe('the daily goal and empty records', () => {
   it('says when the goal is done, and asks to keep a streak alive', () => {
-    const { rerender } = render(<DailyGoal progress={{ streak: 4, today: 5, goal: 3, playedToday: true }} />);
+    const { rerender } = render(
+      <MemoryRouter>
+        <TodayCard progress={{ streak: 4, today: 5, goal: 3, playedToday: true }} />
+      </MemoryRouter>,
+    );
     expect(screen.getByText('Today’s goal is done. Well played!')).toBeInTheDocument();
-    rerender(<DailyGoal progress={{ streak: 4, today: 0, goal: 3, playedToday: false }} />);
-    expect(screen.getByText('Play today to keep your streak.')).toBeInTheDocument();
+    rerender(
+      <MemoryRouter>
+        <TodayCard progress={{ streak: 4, today: 0, goal: 3, playedToday: false }} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/Play today to keep your streak\./)).toBeInTheDocument();
+    rerender(
+      <MemoryRouter>
+        <TodayCard progress={null} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Play the word of the day' })).toBeInTheDocument();
   });
 
   it('invites a first game when there are no records', () => {

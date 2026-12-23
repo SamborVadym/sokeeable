@@ -17,7 +17,7 @@ export type GameId =
   | 'guess-the-word'
   | 'listen-and-type';
 
-/** One game on the home page. Its texts are `game.<id>.title` and `game.<id>.description` in the locale files. */
+/** One game on the home page. Its texts are `game.<id>.title` and `game.<id>.description` (one short line for its card) in the locale files. */
 export type Game = {
   id: GameId;
   /** The game's route inside Sokeeable. */
@@ -29,3 +29,12 @@ export type Game = {
   emoji: string;
   accent: Accent;
 };
+
+/** A shelf of the Games page (Words, Grammar, …); its title is `games.group.<id>`. */
+export type GameGroupId = 'words' | 'grammar' | 'typing' | 'kids';
+
+/** What the Games page shows: every game, the pinned ones, or one group. */
+export type GameFilter = 'all' | 'pinned' | GameGroupId;
+
+/** One block of the Games page: its title is `games.group.<id>`. */
+export type GameSection<T> = { id: 'pinned' | GameGroupId; games: T[] };

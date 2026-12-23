@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback } from 'react';
 import { useAppStore } from '../store/appStore';
 import type { GameId } from '../types/game';
-import { homeGames, isPinnedGames, pinnedFirst, savePinnedGames, togglePinned } from '../utils/pinnedGames';
+import { homeGames, isPinnedGames, savePinnedGames, togglePinned } from '../utils/pinnedGames';
 import { usePreferenceWith } from './usePreference';
 
 /** Keeps the pinned games in this tab (sessionStorage) and returns the setter. */
@@ -30,9 +30,6 @@ export const usePinnedGame = (id: GameId) => {
   return { isPinned: pinned.includes(id), toggle: () => setPinned(togglePinned(pinned, id)) };
 };
 
-/** The games with the pinned ones first (the Games page). */
-export const usePinnedFirst = <T extends { id: GameId }>(games: readonly T[]): T[] =>
-  pinnedFirst(games, useAppStore((state) => state.pinnedGames));
 
 /** The home page's games: every pinned one, filled up to three with the first others. */
 export const useHomeGames = <T extends { id: GameId }>(games: readonly T[]): T[] =>
