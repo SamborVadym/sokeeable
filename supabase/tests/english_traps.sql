@@ -1,22 +1,29 @@
 -- Cases for English Traps, run by `npm run test:sql` (see scripts/test-sql.mjs).
+-- The rows that migrations load into traps (batch 2) are cleared at the start of each case, so a case sees only what it adds.
 
 -- case: the seed loads, and loading it twice adds nothing
+delete from public.traps;
 \i supabase/seed/english_traps.sql
 \i supabase/seed/english_traps.sql
 select count(*) > 100 as loaded, count(distinct prompt) = count(*) as unique_prompts from public.traps
 -- case: FAIL a signed-in player adds a trap
+delete from public.traps;
 set local role authenticated;
 insert into public.traps (topic, level, prompt, options, correct_index, explanation_uk, example_en) values ('calque', 'A2', 'A new trap ___.', array['a', 'b', 'c', 'd'], 0, 'Пояснення.', 'An example.')
 -- case: FAIL a trap with an unknown topic
+delete from public.traps;
 insert into public.traps (topic, level, prompt, options, correct_index, explanation_uk, example_en) values ('idiom', 'A2', 'A new trap ___.', array['a', 'b', 'c', 'd'], 0, 'Пояснення.', 'An example.')
 
 -- case: FAIL a signed-out visitor reads the answers
+delete from public.traps;
 set local role anon;
 select correct_index from public.traps
 -- case: FAIL a signed-out visitor asks for random traps with their answers
+delete from public.traps;
 set local role anon;
 select * from public.random_traps(10)
 -- case: the seed gives every trap an English explanation, and an answer brings it along
+delete from public.traps;
 \i supabase/seed/english_traps.sql
 do $$
 declare
@@ -33,3 +40,7 @@ begin
     raise exception 'the answer came without its English explanation: %', reply;
   end if;
 end $$;
+-- case: batch 2 adds 69 traps, and with the seed the bank has 197 different ones
+select (select count(*) from public.traps) as batch_2;
+\i supabase/seed/english_traps.sql
+select count(*) as with_seed, count(distinct lower(btrim(prompt))) as different from public.traps
