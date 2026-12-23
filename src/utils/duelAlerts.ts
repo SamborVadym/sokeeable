@@ -12,12 +12,26 @@ export const FINISHED_ALERTS_QUERY = { filter: 'finished', limit: 10, offset: 0 
 /** How many shown alerts a tab remembers; the oldest are forgotten first. */
 const SEEN_LIMIT = 200;
 
+/** On a tab's first check, a duel accepted within this long is still news (older ones are in the duel list). */
+const ACCEPTED_NEWS_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Whether someone accepted the player's own duel, which now waits for the other player's turn. When the creator hasn't
+ * played yet, the duel is their turn instead (`yourTurn` says so).
+ */
+const isAccepted = (item: DuelRecordItem): boolean =>
+  item.role === 'creator' && item.joinedAt !== null && duelItemState(item) === 'waitingTurn';
+
 /** Why a duel wants the player (null: it doesn't). */
 export const duelAlertKind = (item: DuelRecordItem): DuelAlertKind | null => {
   const state = duelItemState(item);
   if (state === 'invited' || state === 'yourTurn') return state;
+  if (isAccepted(item)) return 'accepted';
   return item.outcome ? 'finished' : null;
 };
+
+/** The player's own duels that someone accepted, of a waiting list. */
+export const acceptedDuels = (items: readonly DuelRecordItem[]): DuelRecordItem[] => items.filter(isAccepted);
 
 /** The key of a duel's alert: a new reason (the invitation was accepted, the duel ended) is a new alert. */
 export const duelAlertKey = (item: Pick<DuelRecordItem, 'game' | 'id'>, kind: DuelAlertKind): string => `${item.game}:${item.id}:${kind}`;
@@ -27,9 +41,9 @@ const toAlert = (item: DuelRecordItem): DuelAlert | null => {
   return kind ? { key: duelAlertKey(item, kind), kind, item } : null;
 };
 
-/** Every alert of what was read: invitations and turns first (they wait on the player), then decided duels. */
+/** Every alert of what was read: invitations and turns first (they wait on the player), then accepted and decided duels. */
 export const duelAlertList = (alerts: DuelAlerts): DuelAlert[] =>
-  [...alerts.incoming, ...alerts.finished].map(toAlert).filter((alert): alert is DuelAlert => alert !== null);
+  [...alerts.incoming, ...alerts.accepted, ...alerts.finished].map(toAlert).filter((alert): alert is DuelAlert => alert !== null);
 
 /** The alerts this tab hasn't shown yet. */
 export const unseenAlerts = (alerts: readonly DuelAlert[], seen: readonly string[]): DuelAlert[] =>
@@ -67,7 +81,10 @@ export const saveSeenAlerts = (seen: SeenDuelAlerts, storage: Storage = sessionS
 
 /**
  * What a tab counts as already shown the first time it checks: the duels decided before it opened (their results are in
- * the duel list). Invitations and turns are not: the player hears about those even if they came while the site was closed.
+ * the duel list) and duels accepted more than a day ago. Invitations and turns are not: the player hears about those
+ * even if they came while the site was closed.
  */
-export const firstSeen = (alerts: DuelAlerts): string[] =>
-  duelAlertList({ ...alerts, incoming: [] }).map(({ key }) => key);
+export const firstSeen = (alerts: DuelAlerts, now: number = Date.now()): string[] => {
+  const old = alerts.accepted.filter(({ joinedAt }) => now - Date.parse(joinedAt ?? '') > ACCEPTED_NEWS_MS);
+  return duelAlertList({ ...alerts, incoming: [], accepted: old }).map(({ key }) => key);
+};

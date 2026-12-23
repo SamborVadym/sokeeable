@@ -3,7 +3,7 @@ import { deleteDuel, deleteWaitingDuels, fetchMyDuels } from '../../src/lib/duel
 import { GAMES } from '../../src/data/games';
 import { DUEL_GAME_EMOJI, duelDeleteKind, listDuelDeleteKind, incomingDuels, duelAgainstKey, duelItemState, duelListPerson, duelRecordPath, duelResultKey, duelScores, pageCount, parseDuelRecord } from '../../src/utils/duelRecord';
 
-const ITEM = { id: 'd1', game: 'word-builder' as const, at: '2026-12-16T10:00:00Z', opponent: { name: 'Ann_A', avatar: null, deleted: false }, invited: null, status: 'done', outcome: 'won', myTurn: 'done', mine: 3, theirs: 1 };
+const ITEM = { id: 'd1', game: 'word-builder' as const, at: '2026-12-16T10:00:00Z', opponent: { name: 'Ann_A', avatar: null, deleted: false }, invited: null, status: 'done', outcome: 'won', myTurn: 'done', mine: 3, theirs: 1, role: null, joinedAt: null };
 const EMPTY = { won: 0, lost: 0, drawn: 0, your_move: 0, total: 0, items: [] };
 
 describe('the duel record', () => {
@@ -17,7 +17,7 @@ describe('the duel record', () => {
       total: 3,
       items: [
         { ...ITEM, myTurn: null, invited: null },
-        { id: 'd3', game: 'word-builder', at: ITEM.at, opponent: null, invited: null, status: 'open', outcome: null, myTurn: 'done', mine: null, theirs: null },
+        { id: 'd3', game: 'word-builder', at: ITEM.at, opponent: null, invited: null, status: 'open', outcome: null, myTurn: 'done', mine: null, theirs: null, role: null, joinedAt: null },
       ],
     });
     expect(parseDuelRecord({ ...EMPTY, won: -1 })).toBeNull();
@@ -74,6 +74,14 @@ describe('the duel record', () => {
     expect(duelAgainstKey(mine)).toBe('duels.invitedAgainst');
     expect(duelAgainstKey({ ...mine, invited: null })).toBe('duels.noOpponent');
     expect(duelAgainstKey({ ...mine, opponent: ITEM.opponent })).toBe('duels.against');
+  });
+
+  it('reads who created a duel and when the other player joined', () => {
+    const raw = { ...ITEM, my_turn: 'done', role: 'creator', joined_at: '2026-12-23T10:00:00Z' };
+    expect(parseDuelRecord({ ...EMPTY, items: [raw, { ...raw, role: 'host', joined_at: 5 }] })?.items.map(({ role, joinedAt }) => [role, joinedAt])).toEqual([
+      ['creator', '2026-12-23T10:00:00Z'],
+      [null, null],
+    ]);
   });
 
   it('picks the duels another player waits on: invitations and your turn', () => {

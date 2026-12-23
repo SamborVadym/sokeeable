@@ -127,7 +127,10 @@ describe('the duels count in the site menu', () => {
           myTurn: 'ready' as const,
           mine: null,
           theirs: null,
+          role: null,
+          joinedAt: null,
         })),
+        accepted: [],
         finished: [],
       });
     });

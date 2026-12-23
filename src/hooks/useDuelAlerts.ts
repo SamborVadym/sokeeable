@@ -5,7 +5,7 @@ import { avatarUrl } from '../lib/avatars';
 import { fetchMyDuels } from '../lib/duelRecord';
 import { useAppStore } from '../store/appStore';
 import type { DuelAlert } from '../types/duelAlerts';
-import { DUEL_ALERTS_POLL_MS, FINISHED_ALERTS_QUERY, duelAlertList, unseenAlerts } from '../utils/duelAlerts';
+import { DUEL_ALERTS_POLL_MS, FINISHED_ALERTS_QUERY, acceptedDuels, duelAlertList, unseenAlerts } from '../utils/duelAlerts';
 import { INCOMING_QUERY, duelRecordPath, incomingDuels } from '../utils/duelRecord';
 import { useSupabase } from './useSupabase';
 
@@ -42,7 +42,7 @@ export const useDuelAlertsSync = (client: SupabaseClient | null): void => {
     void Promise.all([fetchMyDuels(client, INCOMING_QUERY), fetchMyDuels(client, FINISHED_ALERTS_QUERY)]).then(([waiting, finished]) => {
       // Offline or not there: what was shown stays as it was.
       if (!current || !waiting || !finished) return;
-      setDuelAlerts({ userId, incoming: incomingDuels(waiting.items), finished: finished.items });
+      setDuelAlerts({ userId, incoming: incomingDuels(waiting.items), accepted: acceptedDuels(waiting.items), finished: finished.items });
     });
     return () => {
       current = false;
