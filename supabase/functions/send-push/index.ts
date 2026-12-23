@@ -12,8 +12,9 @@ import webpush from 'npm:web-push@3.6.7';
 
 type Item = { endpoint: string; p256dh: string; auth: string; payload: unknown };
 
+/** A secret, without the spaces or line break a paste into the dashboard can leave around it. */
 const env = (name: string): string => {
-  const value = Deno.env.get(name);
+  const value = Deno.env.get(name)?.trim();
   if (!value) throw new Error(`missing ${name}`);
   return value;
 };
@@ -40,10 +41,11 @@ const sameKey = (given: string, expected: string): boolean => {
 const refuse = (status: number, error: string) => new Response(JSON.stringify({ error }), { status, headers: { 'Content-Type': 'application/json' } });
 
 Deno.serve(async (request) => {
-  const expected = Deno.env.get('PUSH_TRIGGER_KEY') ?? '';
+  const secret = (name: string) => Deno.env.get(name)?.trim() ?? '';
+  const expected = secret('PUSH_TRIGGER_KEY');
   if (expected.length < 32) return refuse(503, 'not set up');
-  if (!sameKey(request.headers.get('x-push-key') ?? '', expected)) return refuse(401, 'not allowed');
-  if (!Deno.env.get('VAPID_PUBLIC_KEY') || !Deno.env.get('VAPID_PRIVATE_KEY') || !Deno.env.get('VAPID_SUBJECT')) return refuse(503, 'not set up');
+  if (!sameKey(request.headers.get('x-push-key')?.trim() ?? '', expected)) return refuse(401, 'not allowed');
+  if (!secret('VAPID_PUBLIC_KEY') || !secret('VAPID_PRIVATE_KEY') || !secret('VAPID_SUBJECT')) return refuse(503, 'not set up');
   webpush.setVapidDetails(env('VAPID_SUBJECT'), env('VAPID_PUBLIC_KEY'), env('VAPID_PRIVATE_KEY'));
   const db = createClient(env('SUPABASE_URL'), secretKey(), { auth: { persistSession: false } });
   let sent = 0;
