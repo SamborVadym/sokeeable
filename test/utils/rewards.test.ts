@@ -1,7 +1,7 @@
 import type { RoundProgress } from '../../src/types/rewards';
 import { badgeLevels, noRewards, roundRewards } from '../../src/utils/rewards';
 import { NO_COUNTS } from '../mocks/progressRpc';
-import { parseAchievements } from '../../src/utils/achievements';
+import { badgeAnchor, badgeFromHash, parseAchievements } from '../../src/utils/achievements';
 
 const start: RoundProgress = { userId: 'u1', week: '2026-12-21', points: 40, streak: 2, today: 9, levels: { streak: 0, wordHunter: 1 } };
 
@@ -34,5 +34,14 @@ describe('what a round earned', () => {
     const levels = badgeLevels(progress);
     expect(levels.streak).toBe(2);
     expect(levels.typingTests).toBe(0);
+  });
+});
+
+describe('links to a badge', () => {
+  it('names a badge’s place on the profile and reads it back from the address', () => {
+    expect(badgeAnchor('streak')).toBe('badge-streak');
+    expect(badgeFromHash('#badge-streak')).toBe('streak');
+    expect(badgeFromHash('#badge-nope')).toBeNull();
+    expect(badgeFromHash('')).toBeNull();
   });
 });

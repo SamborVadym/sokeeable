@@ -1,10 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect } from 'react';
+import { useLocation } from 'react-router';
 import { ALL_LEVELS, AVATAR_FRAMES } from '../data/achievements';
 import { fetchAchievements } from '../lib/achievements';
 import { useAppStore } from '../store/appStore';
-import type { AvatarFrameId } from '../types/achievements';
-import { achievementStates, frameToShow, isAvatarFrameId, levelsEarned, saveFrame, unlockedFrames } from '../utils/achievements';
+import type { AchievementId, AvatarFrameId } from '../types/achievements';
+import { achievementStates, badgeAnchor, badgeFromHash, frameToShow, isAvatarFrameId, levelsEarned, saveFrame, unlockedFrames } from '../utils/achievements';
 import { usePreferenceWith } from './usePreference';
 
 /** Picks a frame: in the store, and in the tab (the account gets it through the preference). */
@@ -81,4 +82,19 @@ export const useAchievements = () => {
     frame: frameToShow(picked, unlocked).id,
     pick,
   };
+};
+
+/**
+ * The badge the address points at (`/profile#badge-<id>`, the "New badge!" link on an end screen): once the badges are
+ * read, the page scrolls to it and focuses it, so a keyboard or screen reader user lands there too. Null for no badge.
+ */
+export const useBadgeTarget = (loaded: boolean): AchievementId | null => {
+  const target = badgeFromHash(useLocation().hash);
+  useEffect(() => {
+    if (!loaded || target === null) return;
+    const badge = document.getElementById(badgeAnchor(target));
+    badge?.scrollIntoView({ block: 'center' });
+    badge?.focus({ preventScroll: true });
+  }, [loaded, target]);
+  return target;
 };

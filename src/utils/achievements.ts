@@ -1,5 +1,5 @@
 import { ACHIEVEMENTS, AVATAR_FRAMES } from '../data/achievements';
-import type { Achievement, AchievementProgress, AchievementState, AvatarFrame, AvatarFrameId } from '../types/achievements';
+import type { Achievement, AchievementId, AchievementProgress, AchievementState, AvatarFrame, AvatarFrameId } from '../types/achievements';
 import type { Language, MessageKey, MessageParams } from '../types/i18n';
 import { storageKey } from './storageKeys';
 
@@ -127,3 +127,10 @@ export const progressText = ({ achievement, next, value }: AchievementState, lan
   }
   return ['achievements.progress', { value: number(value ?? 0), goal: number(next) }];
 };
+
+/** The id of a badge on the profile, which a link (`/profile#badge-<id>`) opens it at. */
+export const badgeAnchor = (id: AchievementId): string => `badge-${id}`;
+
+/** The badge a profile address points at (`#badge-<id>`); null for any other hash. */
+export const badgeFromHash = (hash: string): AchievementId | null =>
+  ACHIEVEMENTS.find(({ id }) => `#${badgeAnchor(id)}` === hash)?.id ?? null;

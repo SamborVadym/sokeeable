@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+import { badgeAnchor } from '../utils/achievements';
 import { useCountUp } from '../hooks/useCountUp';
 import { useI18n } from '../hooks/useI18n';
 import { useRoundRewards } from '../hooks/useRoundRewards';
@@ -44,10 +46,18 @@ const Pills = ({ rewards }: { rewards: Rewards }) => {
         </span>
       )}
       {badges.map((badge, i) => (
-        <span key={badge.id} className={`${PILL} bg-fuchsia-400/10 text-fuchsia-300 ring-fuchsia-400/40`} style={delay(afterGoal + i)}>
+        <Link
+          key={badge.id}
+          to={`/profile#${badgeAnchor(badge.id)}`}
+          className={`${PILL} bg-fuchsia-400/10 text-fuchsia-300 ring-fuchsia-400/40 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60`}
+          style={delay(afterGoal + i)}
+        >
           <span aria-hidden="true">{badge.emoji}</span>
-          {t('rewards.badge', { name: t(`achievement.${badge.id}.name`), level: badge.level })}
-        </span>
+          {/* The first level is a new badge; a later one, a level up. */}
+          {t(badge.level === 1 ? 'rewards.badge' : 'rewards.badgeUp', { name: t(`achievement.${badge.id}.name`), level: badge.level })}
+          <span className="sr-only">{t('rewards.badgeOpen')}</span>
+          <span aria-hidden="true">→</span>
+        </Link>
       ))}
     </>
   );
