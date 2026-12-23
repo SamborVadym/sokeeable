@@ -74,8 +74,6 @@ const ANON_FUNCTIONS = new Set([
   'kyiv_week',
   'daily_number',
 ]);
-/** Views that run with the owner's rights on purpose: they expose only the public columns of a profile, and only to signed-in users. */
-const OWNER_VIEWS = new Set(['public_profiles']);
 
 const db = await createMigratedDb();
 const rows = async (sql) => (await db.query(sql)).rows;
@@ -112,7 +110,7 @@ for (const { name, definer } of await rows(`select p.proname as name, p.prosecde
 }
 
 for (const { name } of await rows(`select c.relname as name from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'v' and not coalesce((select true from unnest(c.reloptions) o where o like 'security_invoker=%true'), false)`)) {
-  if (!OWNER_VIEWS.has(name)) add('view-without-security-invoker', name);
+  add('view-without-security-invoker', name);
 }
 
 for (const finding of [...new Set(findings)]) console.log(finding);
