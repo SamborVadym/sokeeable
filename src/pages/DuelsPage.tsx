@@ -7,15 +7,19 @@ import { DUEL_FILTERS, DUEL_GAME_EMOJI, DUEL_GAME_FILTERS } from '../utils/duelR
 import { Button } from '../components/Button';
 import { Alert } from '../components/Alert';
 import { Chip } from '../components/Chip';
+import { DeleteQuestion } from '../components/DeleteQuestion';
+import { useFocusRescue } from '../hooks/useFocusRescue';
 
 /** "All duels": every duel of the player, filtered by state and by game, a page at a time. */
 export const DuelsPage = () => {
   const { t } = useI18n();
   useDocumentTitle(t('duelsPage.title'));
   const duels = useDuelsPage();
-  const { record } = duels;
+  const { record, deleteAll } = duels;
+  // Deleting a duel takes its button (and the focus) away: focus goes to the page's heading instead of the top of the page.
+  const boxRef = useFocusRescue<HTMLElement>();
   return (
-    <article className="flex flex-col gap-6 py-8">
+    <article ref={boxRef} className="flex flex-col gap-6 py-8">
       <div className="self-start">
         <BackButton />
       </div>
@@ -48,6 +52,27 @@ export const DuelsPage = () => {
           ))}
         </fieldset>
       )}
+      {duels.canDeleteAll && (
+        <div className="flex">
+          <Button type="button" variant="danger-soft" size="sm" onClick={deleteAll.ask}>
+            {t('duelDelete.all')}
+          </Button>
+        </div>
+      )}
+      {deleteAll.asking && (
+        <DeleteQuestion
+          title={t('duelDelete.allTitle')}
+          text={duels.game === 'all' ? t('duelDelete.allText') : `${t('duelDelete.allText')} ${t('duelDelete.allGame', { game: t(`game.${duels.game}.title`) })}`}
+          busy={deleteAll.busy}
+          error={deleteAll.failed ? t('duelDelete.allFailed') : null}
+          onConfirm={deleteAll.confirm}
+          onCancel={deleteAll.cancel}
+        />
+      )}
+      <output className="text-slate-300 empty:hidden">
+        {duels.deleted?.kind === 'one' && t('duelDelete.done')}
+        {duels.deleted?.kind === 'all' && t('duelDelete.allDone', { count: duels.deleted.count })}
+      </output>
       {duels.loading && <output className="text-slate-400">{t('duelsPage.loading')}</output>}
       {duels.available && !duels.loading && !record && (
         <Alert>
@@ -55,7 +80,7 @@ export const DuelsPage = () => {
         </Alert>
       )}
       {record && record.items.length === 0 && <p className="text-slate-400">{t('duelsPage.empty')}</p>}
-      {record && record.items.length > 0 && <DuelList items={record.items} avatarOf={duels.avatarOf} />}
+      {record && record.items.length > 0 && <DuelList items={record.items} avatarOf={duels.avatarOf} onDeleted={duels.deletedOne} />}
       {record && duels.pages > 1 && (
         <nav aria-label={t('duelsPage.pages')} className="flex items-center gap-4">
           <Button type="button" disabled={duels.page === 1} onClick={duels.previous} variant="secondary">

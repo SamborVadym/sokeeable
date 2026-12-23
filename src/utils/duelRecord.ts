@@ -1,4 +1,4 @@
-import type { DuelFilter, DuelGame, DuelGameFilter, DuelItemState, DuelRecord, DuelRecordItem } from '../types/duelRecord';
+import type { DuelDeleteKind, DuelFilter, DuelGame, DuelGameFilter, DuelItemState, DuelRecord, DuelRecordItem } from '../types/duelRecord';
 
 /** Duels on the "Your duels" card, and on a page of "All duels". */
 export const CARD_DUELS = 5;
@@ -114,3 +114,14 @@ export const incomingDuels = (items: readonly DuelRecordItem[]): DuelRecordItem[
     const state = duelItemState(item);
     return state === 'invited' || state === 'yourTurn';
   });
+
+/** What deleting a duel would do: null for a duel that isn't waiting any more (decided or expired), which stays. */
+export const duelDeleteKind = (status: DuelRecordItem['status'], decided: boolean, mine: boolean): DuelDeleteKind | null => {
+  if (decided || !mine) return null;
+  if (status === 'invited') return 'invited';
+  if (status === 'open') return 'mine';
+  return status === 'ready' ? 'joined' : null;
+};
+
+/** What deleting a duel of the list would do (null: it can't be deleted). */
+export const listDuelDeleteKind = (item: DuelRecordItem): DuelDeleteKind | null => duelDeleteKind(item.status, item.outcome !== null, true);

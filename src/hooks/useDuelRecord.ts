@@ -10,25 +10,30 @@ export const useDuelRecord = ({ filter, limit, offset, game = 'all' }: DuelQuery
   const client = useSupabase();
   const userId = useAppStore((state) => state.auth.account?.id ?? null);
   const key = `${userId}:${filter}:${game}:${limit}:${offset}`;
-  const [loaded, setLoaded] = useState<{ key: string; record: DuelRecord | null } | null>(null);
+  // Bumped by reload(): the same list is read again.
+  const [version, setVersion] = useState(0);
+  const [loaded, setLoaded] = useState<{ key: string; version: number; record: DuelRecord | null } | null>(null);
 
   useEffect(() => {
     if (!client || !userId) return undefined;
     let current = true;
     void fetchMyDuels(client, { filter, limit, offset, game }).then((record) => {
-      if (current) setLoaded({ key, record });
+      if (current) setLoaded({ key, version, record });
     });
     return () => {
       current = false;
     };
-  }, [client, userId, filter, limit, offset, game, key]);
+  }, [client, userId, filter, limit, offset, game, key, version]);
 
-  const fresh = loaded?.key === key;
+  // While a reload is on its way, the list keeps showing what it had (deleting one duel doesn't empty the page).
+  const shown = loaded?.key === key ? loaded : null;
   return {
     /** Signed in with a backend: the list can be read. */
     available: client !== null && userId !== null,
-    loading: client !== null && userId !== null && !fresh,
-    record: fresh ? loaded.record : null,
+    loading: client !== null && userId !== null && shown === null,
+    record: shown?.record ?? null,
+    /** Reads the list again (after duels were deleted). */
+    reload: () => setVersion((current) => current + 1),
     avatarOf: (path: string | null) => (client && path ? avatarUrl(client, path) : null),
   };
 };

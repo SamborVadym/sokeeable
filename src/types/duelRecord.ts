@@ -34,3 +34,9 @@ export type DuelGameFilter = 'all' | DuelGame;
 
 /** A page of duels to read; without `game` (or with `all`) every game's. */
 export type DuelQuery = { filter: DuelFilter; limit: number; offset: number; game?: DuelGameFilter };
+
+/**
+ * What deleting a waiting duel does: `mine` (your duel nobody joined) is removed, `invited` (an invitation) is declined,
+ * `joined` (the other player is in it) leaves only your own list.
+ */
+export type DuelDeleteKind = 'mine' | 'invited' | 'joined';

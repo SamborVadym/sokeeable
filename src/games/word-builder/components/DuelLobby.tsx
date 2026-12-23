@@ -4,7 +4,8 @@ import { useDuel } from '../hooks/useDuel';
 import { useI18n } from '../hooks/useI18n';
 import { useI18n as useShellI18n } from '../../../hooks/useI18n';
 import { inviteTools, otherPlayer, personName, waitingKey, winnerPerson } from '../utils/duel';
-import { CancelDuel } from './CancelDuel';
+import { duelDeleteKind } from '../../../utils/duelRecord';
+import { DeleteDuelButton } from '../../../components/DeleteDuelButton';
 import { HomeButton } from '../../../components/HomeButton';
 import { DuelResult } from './DuelResult';
 import { DuelInvite } from './DuelInvite';
@@ -40,6 +41,7 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
   const other = duel ? otherPlayer(duel) : null;
   const otherName = personName(other, t);
   const tools = duel && stage ? inviteTools(duel, stage) : 'none';
+  const deleteKind = duel ? duelDeleteKind(duel.status, duel.status === 'done', duel.me !== null) : null;
   const waitingText = t(waitingKey(stage ?? 'done', duel?.invited ?? null), { name: duel?.invited ? personName(duel.invited, t) : otherName });
 
   return (
@@ -124,7 +126,7 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
           </div>
         </details>
       )}
-      {duel?.me === 'creator' && duel.status === 'open' && <CancelDuel id={duel.id} />}
+      {duel && deleteKind && <DeleteDuelButton game="word-builder" id={duel.id} kind={deleteKind} size="md" />}
 
       {stage === 'done' && duel && (
         <div className="flex w-full flex-col items-center gap-3" data-testid="duel-outcome">

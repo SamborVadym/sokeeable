@@ -36,9 +36,6 @@ export const startDuelTurn = async (client: SupabaseClient, id: string): Promise
   parseCheckedStart((await call(client, 'start_duel_turn', { p_duel: id })).data);
 
 
-/** Cancels a duel the viewer made that nobody has joined; whether it worked. */
-export const cancelDuel = async (client: SupabaseClient, id: string): Promise<boolean> => (await call(client, 'cancel_duel', { p_duel: id })).ok;
-
 /** A guest's name for their duels (the first-name rule); whether it was saved. */
 /** Players whose nickname starts with the text (a few, name and photo only); null when it can't be read. */
 export const searchPlayers = async (client: SupabaseClient, query: string): Promise<PlayerSearch | null> => {

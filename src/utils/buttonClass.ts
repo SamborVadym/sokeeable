@@ -13,7 +13,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
   quiet: 'bg-slate-700 text-slate-100',
   light: 'bg-slate-100 text-slate-900',
   danger: 'bg-rose-400 text-slate-900',
-  'danger-soft': 'bg-slate-700 text-rose-400',
+  'danger-soft': 'bg-slate-800 text-rose-300',
   success: 'bg-emerald-400 text-slate-900',
   /** A menu link that isn't the open page: no box until hovered. The open page uses `secondary`. */
   nav: 'bg-transparent text-slate-300 hover:bg-slate-800 hover:text-slate-100',
