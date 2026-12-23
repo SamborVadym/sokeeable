@@ -75,6 +75,29 @@ describe('the profile page', () => {
     expect(screen.getByText('Рівень і мова інтерфейсу зберігаються в акаунті.')).toBeInTheDocument();
   });
 
+  it('suggests a level from the quick test and saves the one taken', async () => {
+    const fake = await signedIn({ english_level: 'advanced', ui_language: 'uk' });
+    const open = screen.getByRole('button', { name: 'Пройти тест рівня' });
+    await userEvent.click(open);
+    const dialog = screen.getByRole('dialog', { name: 'Дізнайся свій рівень англійської' });
+    expect(dialog).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Почати тест' }));
+    for (let step = 0; step < 3; step += 1) await userEvent.click(screen.getByRole('button', { name: 'Не знаю' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Обрати цей рівень' }));
+    expect(dialog).not.toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Твій рівень англійської' })).toHaveValue('beginner');
+    await waitFor(() => expect(fake.updates).toContainEqual({ english_level: 'beginner' }));
+    expect(open).toHaveFocus();
+  });
+
+  it('closes the level test without changing the level', async () => {
+    await signedIn({ english_level: 'advanced', ui_language: 'uk' });
+    await userEvent.click(screen.getByRole('button', { name: 'Пройти тест рівня' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Назад' }));
+    expect(screen.queryByRole('dialog', { name: 'Дізнайся свій рівень англійської' })).not.toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Твій рівень англійської' })).toHaveValue('advanced');
+  });
+
   it('changes the interface language from the profile and saves it', async () => {
     const fake = await signedIn();
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Мова інтерфейсу' }), 'en');

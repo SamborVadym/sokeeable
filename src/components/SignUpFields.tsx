@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import type { SignUpField, SignUpFields as Fields } from '../types/auth';
 import { useI18n } from '../hooks/useI18n';
 import { LANGUAGES, parseLanguage } from '../utils/i18n';
@@ -6,6 +7,7 @@ import { LEVELS, parseLevel } from '../utils/learner';
 import { DAILY_GOALS, parseDailyGoal } from '../utils/settings';
 import { RolePicker } from './role/RolePicker';
 import { TextInput, Select } from './Field';
+import { Button } from './Button';
 
 type Props = {
   fields: Fields;
@@ -14,6 +16,10 @@ type Props = {
   errorField: string | null;
   errorId: string;
   disabled: boolean;
+  /** Opens the quick level test in place of the form. */
+  onTakeTest: () => void;
+  /** The level field, which gets the focus back after the test. */
+  levelRef: RefObject<HTMLSelectElement | null>;
 };
 
 const NICKNAME_HINT_ID = 'sign-up-nickname-hint';
@@ -21,7 +27,7 @@ const NICKNAME_HINT_ID = 'sign-up-nickname-hint';
 const LABEL = 'flex flex-col gap-1 font-bold';
 
 /** The profile part of the sign-up form: nickname and names, level, language, daily goal, role and leaderboards. */
-export const SignUpFields = ({ fields, onChange, errorField, errorId, disabled }: Props) => {
+export const SignUpFields = ({ fields, onChange, errorField, errorId, disabled, onTakeTest, levelRef }: Props) => {
   const { t } = useI18n();
   const describedBy = (field: SignUpField, hint?: string) =>
     [hint, errorField === field ? errorId : null].filter(Boolean).join(' ') || undefined;
@@ -56,6 +62,7 @@ export const SignUpFields = ({ fields, onChange, errorField, errorId, disabled }
         <label className={LABEL}>
           {t('account.level')}
           <Select
+            ref={levelRef}
             value={fields.level}
             disabled={disabled}
             onChange={(event) => onChange('level', parseLevel(event.target.value))}
@@ -82,6 +89,9 @@ export const SignUpFields = ({ fields, onChange, errorField, errorId, disabled }
           </Select>
         </label>
       </div>
+      <Button variant="link" size="sm" disabled={disabled} onClick={onTakeTest} className="-mt-1 -ml-2 self-start">
+        {t('levelTest.openSignUp')}
+      </Button>
       <label className={LABEL}>
         {t('dailyGoal.label')}
         <Select
