@@ -37,7 +37,7 @@ export const FALLBACK_TRAPS: readonly Trap[] = [
     explanationUk: 'Виступити з промовою — give/make a speech.',
     explanationEn: 'You give a speech or make a speech. You don\'t say or tell one.',
     example: 'She gave a short speech.' },
-  { id: 'fb-09', topic: 'calque', level: 'B1', prompt: 'Please ___ the light; it\'s dark here.', options: ['turn on', 'open', 'light up the', 'burn'], correctIndex: 0,
+  { id: 'fb-09', topic: 'calque', level: 'B1', prompt: 'Please ___ the light; it\'s dark here.', options: ['turn on', 'open', 'light up', 'burn'], correctIndex: 0,
     explanationUk: 'Увімкнути світло — turn on / switch on the light (не open).',
     explanationEn: 'You turn on or switch on a light. Open is for doors, windows and boxes.',
     example: 'Turn off the TV, please.' },
