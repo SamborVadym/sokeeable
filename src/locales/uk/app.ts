@@ -7,6 +7,7 @@ import { stats } from './stats';
 import { achievements } from './achievements';
 import { bugReport } from './bug-report';
 import { levelTest } from './level-test';
+import { visits } from './visits';
 
 /** Ukrainian shell text: the areas merged. A test checks it has exactly the keys of English. */
 export const uk = {
@@ -19,4 +20,5 @@ export const uk = {
   ...achievements,
   ...bugReport,
   ...levelTest,
+  ...visits,
 } as const;

@@ -1,5 +1,5 @@
 /** The pages of the site menu. Each one's text is `menu.<id>`. */
-type NavId = 'home' | 'games' | 'stats' | 'duels' | 'profile' | 'report';
+type NavId = 'home' | 'games' | 'stats' | 'duels' | 'profile' | 'visits' | 'report';
 
 /** One link of the site menu. */
 export type NavItem = {

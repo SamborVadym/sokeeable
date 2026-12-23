@@ -69,6 +69,8 @@ const ANON_FUNCTIONS = new Set([
   // its screenshots calls bug_screenshot_allowed, which answers only true or false.
   'submit_bug_report',
   'bug_screenshot_allowed',
+  // Visit statistics: anyone sends a visit (capped per hour, nothing about the person kept); reading them is the owner's only.
+  'record_visit',
   // Pure date helpers: nothing to leak.
   'kyiv_today',
   'kyiv_week',

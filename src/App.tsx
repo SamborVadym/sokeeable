@@ -16,9 +16,11 @@ import {
   RoleQuestion,
   SignInDialog,
   StatsPage,
+  VisitsPage,
 } from './components/lazy';
 import { useApp } from './hooks/useApp';
 import { REPORT_PATH } from './utils/siteMenu';
+import { VISITS_PATH } from './utils/visits';
 import { LanguageContext } from './hooks/useI18n';
 import { SupabaseContext } from './hooks/useSupabase';
 import { GamePage } from './pages/GamePage';
@@ -59,6 +61,7 @@ export const App = ({ client = null, google = false, landing = null, push = null
             <Route path="stats" element={<StatsPage />} />
             <Route path="duels" element={<DuelsPage />} />
             <Route path={REPORT_PATH.slice(1)} element={<BugReportPage />} />
+            <Route path={VISITS_PATH.slice(1)} element={<VisitsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

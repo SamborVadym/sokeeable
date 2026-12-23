@@ -14,6 +14,7 @@ export const common = {
   'menu.stats': 'Статистика',
   'menu.duels': 'Дуелі',
   'menu.profile': 'Профіль',
+  'menu.visits': 'Відвідування',
   'menu.report': 'Повідомити про помилку',
   'notFound.title': 'Сторінку не знайдено',
   'notFound.text': 'Такої сторінки немає. Обери гру на головній.',
