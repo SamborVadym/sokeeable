@@ -1,12 +1,13 @@
 import { HomeButton } from '../../../components/HomeButton';
 import { useI18n } from '../hooks/useI18n';
 import type { TrapsSummary } from '../types/traps';
+import { TrapExplanation } from './TrapExplanation';
 import { Button } from '../../../components/Button';
 
-type Props = { summary: TrapsSummary; onAgain: () => void };
+type Props = { summary: TrapsSummary; /** Explain in English rather than Ukrainian. */ inEnglish: boolean; onAgain: () => void };
 
 /** The score, how each kind of trap went, and the traps to review. */
-export const TrapsResults = ({ summary, onAgain }: Props) => {
+export const TrapsResults = ({ summary, inEnglish, onAgain }: Props) => {
   const { t } = useI18n();
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
@@ -34,9 +35,7 @@ export const TrapsResults = ({ summary, onAgain }: Props) => {
                 <p lang="en" className="text-emerald-300">
                   {t('results.rightAnswer', { answer: presented.options[presented.correct ?? -1] ?? '' })}
                 </p>
-                <p lang="uk" className="text-slate-300">
-                  {presented.reveal?.explanationUk}
-                </p>
+                {presented.reveal && <TrapExplanation reveal={presented.reveal} inEnglish={inEnglish} />}
               </li>
             ))}
           </ul>

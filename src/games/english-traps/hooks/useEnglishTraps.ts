@@ -1,10 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useEndGame } from '../../../hooks/useEndGame';
+import { useSignedOut } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { toSeed } from '../../../utils/seededRandom';
 import { answerTrap, endRun, localTraps, nextTraps, startRun } from '../lib/traps';
 import type { Trap, TrapQuestion } from '../types/traps';
+import { useI18n } from './useI18n';
 import { initialTrapsState, isChecking, isFinished, presentTrap, reduceTraps, revealLocally, summarizeTraps, TRAP_COUNT } from '../utils/traps';
 
 /** The server takes an answer only a second after the trap was handed out (or the last answer). */
@@ -23,6 +25,8 @@ type Source = { kind: 'server'; client: SupabaseClient; run: string } | { kind: 
  */
 export const useEnglishTraps = () => {
   const client = useSupabase();
+  const { language } = useI18n();
+  const signedOut = useSignedOut();
   const [state, dispatch] = useReducer(reduceTraps, initialTrapsState);
   const source = useRef<Source | null>(null);
   const touched = useRef(0);
@@ -108,6 +112,8 @@ export const useEnglishTraps = () => {
     streak: state.streak,
     best: state.best,
     summary,
+    /** Explanations follow the interface language; signed out they are always English (Vadym). */
+    inEnglish: signedOut || language === 'en',
     /** "End game": asks, then goes to the home page (leaving ends the run). */
     end: useEndGame(),
     start: () => void start(),

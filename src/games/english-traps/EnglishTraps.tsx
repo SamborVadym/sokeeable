@@ -29,6 +29,7 @@ export const EnglishTraps = () => {
           streak={game.streak}
           best={game.best}
           isLast={game.step === game.total - 1}
+          inEnglish={game.inEnglish}
           onPick={game.pick}
           onNext={game.next}
         />
@@ -38,7 +39,7 @@ export const EnglishTraps = () => {
           <EndGameButton {...game.end} text={t('end.text')} />
         </div>
       )}
-      {summary && <TrapsResults summary={summary} onAgain={game.start} />}
+      {summary && <TrapsResults summary={summary} inEnglish={game.inEnglish} onAgain={game.start} />}
     </div>
   );
 };
