@@ -1,3 +1,4 @@
+import { UkrainianHelp } from '../../../components/UkrainianHelp';
 import { cardClass } from '../../../utils/cardClass';
 import { useI18n } from '../hooks/useI18n';
 import type { FoundWord } from '../types/dice';
@@ -24,9 +25,11 @@ export const WordList = ({ words }: Props) => {
                 <span className="text-xs font-semibold text-teal-300">+{pointsFor(word)}</span>
               </span>
               {uk && (
-                <span lang="uk" className="text-right text-amber-300">
-                  {uk}
-                </span>
+                <UkrainianHelp>
+                  <span lang="uk" className="text-right text-amber-300">
+                    {uk}
+                  </span>
+                </UkrainianHelp>
               )}
             </li>
           ))}

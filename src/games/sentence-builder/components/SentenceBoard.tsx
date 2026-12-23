@@ -2,6 +2,7 @@ import { useI18n } from '../hooks/useI18n';
 import type { SentenceBuilderApi } from '../hooks/useSentenceBuilder';
 import type { Puzzle } from '../types/sentences';
 import { sentenceText } from '../utils/builder';
+import { UkrainianHelp } from '../../../components/UkrainianHelp';
 import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
 import { NextButton } from '../../../components/NextButton';
@@ -28,9 +29,11 @@ const Feedback = ({ game, puzzle }: Props) => {
       <p lang="en" data-testid="right-sentence" className="text-xl font-bold text-slate-100">
         {sentenceText(lastResult.answer, puzzle.ending)}
       </p>
-      <p lang="uk" className="text-slate-300">
-        {puzzle.translationUk}
-      </p>
+      <UkrainianHelp>
+        <p lang="uk" className="text-slate-300">
+          {puzzle.translationUk}
+        </p>
+      </UkrainianHelp>
       <NextButton onClick={game.next} className="self-start">
         {game.isLast ? t('board.finish') : t('board.next')}
       </NextButton>
@@ -52,17 +55,19 @@ export const SentenceBoard = ({ game, puzzle }: Props) => {
       <p data-testid="builder-streak" className="font-semibold text-amber-300">
         {t('streak.now', { count: game.streak })} · {t('streak.best', { count: game.best })}
       </p>
-      <div className="flex flex-col items-start gap-2">
-        <Button type="button" aria-expanded={game.translationOpen} onClick={game.toggleTranslation} variant="secondary" size="sm">
-          {game.translationOpen ? t('board.hideTranslation') : t('board.showTranslation')}
-        </Button>
-        {game.translationOpen && (
-          <p className="text-lg text-slate-300">
-            <span className="sr-only">{t('board.translation')}: </span>
-            <span lang="uk">{puzzle.translationUk}</span>
-          </p>
-        )}
-      </div>
+      <UkrainianHelp>
+        <div className="flex flex-col items-start gap-2">
+          <Button type="button" aria-expanded={game.translationOpen} onClick={game.toggleTranslation} variant="secondary" size="sm">
+            {game.translationOpen ? t('board.hideTranslation') : t('board.showTranslation')}
+          </Button>
+          {game.translationOpen && (
+            <p className="text-lg text-slate-300">
+              <span className="sr-only">{t('board.translation')}: </span>
+              <span lang="uk">{puzzle.translationUk}</span>
+            </p>
+          )}
+        </div>
+      </UkrainianHelp>
       <fieldset
         ref={game.answerRef}
         data-testid="answer"
