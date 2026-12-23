@@ -1,4 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { MascotCheer } from '../../src/components/MascotCheer';
 import { RoundRewards } from '../../src/components/RoundRewards';
@@ -8,7 +9,12 @@ import { useAppStore } from '../../src/store/appStore';
 import { dayKey } from '../../src/utils/activity';
 import { progressClient, type ProgressState } from '../mocks/progressRpc';
 
-const renderWith = (client: SupabaseClient | null, ui = <RoundRewards />) => render(<SupabaseContext value={client}>{ui}</SupabaseContext>);
+const renderWith = (client: SupabaseClient | null, ui = <RoundRewards />) =>
+  render(
+    <MemoryRouter>
+      <SupabaseContext value={client}>{ui}</SupabaseContext>
+    </MemoryRouter>,
+  );
 const today = dayKey(new Date());
 
 describe('RoundRewards', () => {
@@ -41,7 +47,19 @@ describe('RoundRewards', () => {
     expect(region).toHaveTextContent('League points: +12');
     expect(region).toHaveTextContent('Days in a row: 2');
     expect(region).toHaveTextContent('Today’s goal reached!');
-    expect(region).toHaveTextContent('New badge! On fire, level 2');
+    // A later level is a level up, and it links to the badge on the profile.
+    const link = screen.getByRole('link', { name: /Badge level up! On fire, level 2/ });
+    expect(link).toHaveAttribute('href', '/profile#badge-streak');
+    expect(link).toHaveTextContent('(see it on your profile)');
+  });
+
+  it('calls a first level a new badge', async () => {
+    act(() => useAppStore.getState().setRoundStart({ userId: 'u1', week: '2026-12-21', points: 30, streak: 1, today: 4, levels: {} }));
+    renderWith(progressClient({ points: 30, days: [], counts: { streak: 3 } }).client);
+    await act(async () => {
+      jest.advanceTimersByTime(REWARD_CHECKS_MS[1]);
+    });
+    expect(screen.getByRole('link', { name: /New badge! On fire/ })).toHaveAttribute('href', '/profile#badge-streak');
   });
 
   it('leaves the region empty when the round earned nothing', async () => {
@@ -59,10 +77,10 @@ describe('RoundRewards', () => {
 
 describe('RoundRewards lined up', () => {
   it('centres under Kee, or starts on the left where the end screen does', () => {
-    const { unmount } = render(<MascotCheer mood="happy" seed={0} align="start" />);
+    const { unmount } = render(<MemoryRouter><MascotCheer mood="happy" seed={0} align="start" /></MemoryRouter>);
     expect(screen.getByTestId('round-rewards')).toHaveClass('justify-start');
     unmount();
-    render(<MascotCheer mood="happy" seed={0} />);
+    render(<MemoryRouter><MascotCheer mood="happy" seed={0} /></MemoryRouter>);
     expect(screen.getByTestId('round-rewards')).toHaveClass('justify-center');
   });
 });

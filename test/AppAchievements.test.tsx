@@ -89,4 +89,24 @@ describe('achievements on the profile', () => {
     expect(within(section).getByText('Reading your badges…')).toBeInTheDocument();
     expect(within(section).getByTestId('badge-streak')).toHaveAttribute('data-level', '0');
   });
+
+  it('opens at the badge a "New badge!" link points at: scrolled to, focused and marked', async () => {
+    const scroll = jest.fn();
+    Element.prototype.scrollIntoView = scroll;
+    const fake = fakeSupabase({ session: { user }, profile: { english_level: 'beginner', ui_language: 'en', nickname: 'olena' } });
+    fake.rpc.mockImplementation(async (name: string) =>
+      name === 'my_achievements' ? { data: COUNTS, error: null } : { data: null, error: { message: `no function ${name}` } },
+    );
+    render(
+      <MemoryRouter initialEntries={['/profile#badge-streak']}>
+        <App client={fake.client} />
+      </MemoryRouter>,
+    );
+    const badge = await screen.findByTestId('badge-streak');
+    await waitFor(() => expect(badge).toHaveFocus());
+    expect(scroll).toHaveBeenCalledWith({ block: 'center' });
+    expect(badge).toHaveAttribute('data-target', 'true');
+    expect(badge).toHaveAttribute('id', 'badge-streak');
+    expect(screen.getByTestId('badge-wordHunter')).not.toHaveAttribute('data-target');
+  });
 });

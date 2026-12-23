@@ -1,22 +1,32 @@
-import { useAchievements } from '../../hooks/useAchievements';
+import { useAchievements, useBadgeTarget } from '../../hooks/useAchievements';
 import { useAvatarUrl } from '../../hooks/useAvatar';
 import { useI18n } from '../../hooks/useI18n';
 import { useDisplayName } from '../../hooks/useIdentity';
 import type { AchievementGroup, AchievementState } from '../../types/achievements';
-import { levelShare, progressText } from '../../utils/achievements';
+import { badgeAnchor, levelShare, progressText } from '../../utils/achievements';
 import { cardClass } from '../../utils/cardClass';
 import { Avatar } from '../Avatar';
 import { ProfileSection } from './ProfileSection';
 
 const GROUPS: readonly AchievementGroup[] = ['platform', 'word-builder', 'typing-speed-test', 'english-traps', 'grammar-quiz', 'sentence-builder', 'memory-match', 'picture-match', 'word-dice', 'swipe-cards', 'guess-the-word', 'listen-and-type'];
 
-/** One badge: its emoji (grey until the first level), name, goal, levels as dots, and the bar towards the next level. */
-const Badge = ({ state }: { state: AchievementState }) => {
+/**
+ * One badge: its emoji (grey until the first level), name, goal, levels as dots, and the bar towards the next level.
+ * `target`: the address points at it (the end screen's "New badge!" link), so it stands out and takes the focus.
+ */
+const Badge = ({ state, target }: { state: AchievementState; target: boolean }) => {
   const { t, language } = useI18n();
   const { achievement, level } = state;
   const [key, params] = progressText(state, language);
   return (
-    <li data-testid={`badge-${achievement.id}`} data-level={level} className={`${cardClass('tile')} flex items-start gap-3`}>
+    <li
+      id={badgeAnchor(achievement.id)}
+      tabIndex={target ? -1 : undefined}
+      data-testid={`badge-${achievement.id}`}
+      data-level={level}
+      data-target={target || undefined}
+      className={`${cardClass('tile')} flex items-start gap-3 scroll-mt-24 outline-none ${target ? 'reward-pop ring-2 ring-amber-400' : ''}`}
+    >
       <span
         aria-hidden="true"
         className={`flex size-12 shrink-0 items-center justify-center rounded-full text-2xl ${level > 0 ? 'bg-amber-400/20 ring-2 ring-amber-400' : 'bg-slate-800 opacity-50 grayscale'}`}
@@ -44,6 +54,7 @@ const Badge = ({ state }: { state: AchievementState }) => {
 export const AchievementsSection = () => {
   const { t } = useI18n();
   const achievements = useAchievements();
+  const target = useBadgeTarget(achievements.loaded);
   const avatarUrl = useAvatarUrl();
   const name = useDisplayName();
   return (
@@ -62,7 +73,7 @@ export const AchievementsSection = () => {
               {achievements.states
                 .filter(({ achievement }) => achievement.group === group)
                 .map((state) => (
-                  <Badge key={state.achievement.id} state={state} />
+                  <Badge key={state.achievement.id} state={state} target={state.achievement.id === target} />
                 ))}
             </ul>
           </div>
