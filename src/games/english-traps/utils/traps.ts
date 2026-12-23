@@ -45,8 +45,12 @@ export const presentTrap = (trap: TrapQuestion, seed: number, index: number, rev
 export const revealLocally = (trap: Trap, answer: string, streak: number, best: number): TrapReveal => {
   const right = trap.options[trap.correctIndex] as string;
   const next = answer === right ? streak + 1 : 0;
-  return { answer: right, explanationUk: trap.explanationUk, example: trap.example, streak: next, best: Math.max(best, next) };
+  return { answer: right, explanationUk: trap.explanationUk, explanationEn: trap.explanationEn, example: trap.example, streak: next, best: Math.max(best, next) };
 };
+
+/** The explanation to show and its language: the English one when wanted and there is one, else the Ukrainian one. */
+export const explanationOf = ({ explanationUk, explanationEn }: TrapReveal, inEnglish: boolean): { lang: 'en' | 'uk'; text: string } =>
+  inEnglish && explanationEn !== null ? { lang: 'en', text: explanationEn } : { lang: 'uk', text: explanationUk };
 
 /** The score, the topics and the traps answered wrongly, for a finished round. */
 export const summarizeTraps = (state: TrapsState): TrapsSummary => {

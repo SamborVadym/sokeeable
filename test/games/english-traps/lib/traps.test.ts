@@ -3,7 +3,7 @@ import { FALLBACK_TRAPS } from '../../../../src/games/english-traps/data/fallbac
 import { answerTrap, endRun, fromRow, localTraps, nextTraps, parseReveal, startRun } from '../../../../src/games/english-traps/lib/traps';
 
 const ROW = { id: 't1', topic: 'preposition', level: 'A2', prompt: 'It depends ___ the weather.', options: ['on', 'from', 'of', 'by'] };
-const REVEAL = { correct: true, answer: 'on', explanation_uk: 'Залежати від — depend on.', example_en: 'The price depends on the size.', streak: 3, best: 5 };
+const REVEAL = { correct: true, answer: 'on', explanation_uk: 'Залежати від — depend on.', explanation_en: 'Depend takes on.', example_en: 'The price depends on the size.', streak: 3, best: 5 };
 
 const client = (reply: (name: string, args: unknown) => Promise<unknown>) => {
   const rpc = jest.fn(reply);
@@ -22,7 +22,9 @@ describe('traps from the server', () => {
   });
 
   it('reads the reply to an answer', () => {
-    expect(parseReveal(REVEAL)).toEqual({ answer: 'on', explanationUk: 'Залежати від — depend on.', example: 'The price depends on the size.', streak: 3, best: 5 });
+    expect(parseReveal(REVEAL)).toEqual({ answer: 'on', explanationUk: 'Залежати від — depend on.', explanationEn: 'Depend takes on.', example: 'The price depends on the size.', streak: 3, best: 5 });
+    // A trap (or a database) without an English explanation yet still works.
+    expect(parseReveal({ ...REVEAL, explanation_en: null })).toMatchObject({ explanationEn: null });
     expect(parseReveal({ ...REVEAL, streak: -1 })).toBeNull();
     expect(parseReveal({ ...REVEAL, answer: '' })).toBeNull();
     expect(parseReveal('x')).toBeNull();

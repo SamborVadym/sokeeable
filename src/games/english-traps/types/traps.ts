@@ -13,17 +13,26 @@ export type TrapQuestion = {
   options: readonly string[];
 };
 
-/** One trap with its answer (the bundled set). The explanation is Ukrainian. */
+/** One trap with its answer (the bundled set). It is explained in both languages. */
 export type Trap = TrapQuestion & {
   /** Index into `options`. */
   correctIndex: number;
   explanationUk: string;
+  explanationEn: string;
   /** An English sentence that uses the right form. */
   example: string;
 };
 
 /** What answering a trap shows: the right option, why, an example, and the streak of right answers in a row. */
-export type TrapReveal = { answer: string; explanationUk: string; example: string; streak: number; best: number };
+export type TrapReveal = {
+  answer: string;
+  explanationUk: string;
+  /** null when the server has none for this trap: the Ukrainian one is shown instead. */
+  explanationEn: string | null;
+  example: string;
+  streak: number;
+  best: number;
+};
 
 /** A trap as shown: its options in this round's order, and once answered, the right one and the explanation. */
 export type PresentedTrap = { trap: TrapQuestion; options: readonly string[]; correct: number | null; reveal: TrapReveal | null };

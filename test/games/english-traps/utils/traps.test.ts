@@ -1,5 +1,5 @@
 import type { Trap, TrapReveal, TrapsState } from '../../../../src/games/english-traps/types/traps';
-import { initialTrapsState, isChecking, isFinished, presentTrap, reduceTraps, revealLocally, summarizeTraps } from '../../../../src/games/english-traps/utils/traps';
+import { explanationOf, initialTrapsState, isChecking, isFinished, presentTrap, reduceTraps, revealLocally, summarizeTraps } from '../../../../src/games/english-traps/utils/traps';
 
 const trap = (id: string, topic: Trap['topic'] = 'calque'): Trap => ({
   id,
@@ -9,15 +9,22 @@ const trap = (id: string, topic: Trap['topic'] = 'calque'): Trap => ({
   options: ['right', 'wrong a', 'wrong b', 'wrong c'],
   correctIndex: 0,
   explanationUk: 'Пояснення.',
+  explanationEn: 'Why.',
   example: 'An example.',
 });
 
-const reveal = (streak: number, best = streak): TrapReveal => ({ answer: 'right', explanationUk: 'Пояснення.', example: 'An example.', streak, best });
+const reveal = (streak: number, best = streak): TrapReveal => ({ answer: 'right', explanationUk: 'Пояснення.', explanationEn: 'Why.', example: 'An example.', streak, best });
 
 const loaded = (traps: Trap[], from: TrapsState = initialTrapsState): TrapsState =>
   reduceTraps(reduceTraps(from, { type: 'loading' }), { type: 'loaded', traps, seed: 42 });
 
 describe('a round of traps', () => {
+  it('explains in the wanted language, and in Ukrainian when there is no English explanation', () => {
+    expect(explanationOf(reveal(1), true)).toEqual({ lang: 'en', text: 'Why.' });
+    expect(explanationOf(reveal(1), false)).toEqual({ lang: 'uk', text: 'Пояснення.' });
+    expect(explanationOf({ ...reveal(1), explanationEn: null }, true)).toEqual({ lang: 'uk', text: 'Пояснення.' });
+  });
+
   it('shuffles the options the same way for the same seed, and knows the right one once revealed', () => {
     const shown = presentTrap(trap('a'), 42, 0);
     expect(shown).toEqual(presentTrap(trap('a'), 42, 0));
