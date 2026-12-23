@@ -5,6 +5,7 @@ import type { AuthLanding } from '../types/auth';
 import { useAchievementsSync } from './useAchievements';
 import { useAuthSync, useHomeOnSignOut } from './useAuth';
 import { useDuelAlertsSync } from './useDuelAlerts';
+import { useRoundStartSync } from './useRoundRewards';
 import { useProfileSync } from './useProfileSync';
 import { usePreferenceWith } from './usePreference';
 import { usePendingResultsSync } from './useResults';
@@ -28,6 +29,7 @@ export const useApp = (client: SupabaseClient | null, landing: AuthLanding | nul
   useAchievementsSync(client);
   usePinnedGamesSync(client);
   useDuelAlertsSync(client);
+  useRoundStartSync(client);
   const { settings, toggleTheme, setLanguage } = useSettings();
   const adoptSettings = useAppStore((state) => state.adoptSettings);
   // The theme and daily goal follow the account (the level and language have their own profile columns).

@@ -1,4 +1,5 @@
 import { MascotCheer } from '../../../components/MascotCheer';
+import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood, goodShare } from '../../../utils/mascot';
 import { HomeButton } from '../../../components/HomeButton';
 import { useI18n } from '../hooks/useI18n';
@@ -14,12 +15,13 @@ type Props = {
 
 export const QuizResults = ({ summary, explainIn, onNewQuestions }: Props) => {
   const { t } = useI18n();
+  const shownScore = useCountUp(summary.score);
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
       <MascotCheer mood={cheerMood(goodShare(summary.score, summary.total))} seed={summary.score} />
       <div className="flex flex-wrap items-end gap-10">
         <p data-testid="quiz-score" className="text-4xl font-bold text-violet-300">
-          {t('results.score', { score: summary.score, total: summary.total })}
+          {t('results.score', { score: shownScore, total: summary.total })}
         </p>
         <p className="text-slate-400">
           {t('results.time')}: {formatDuration(summary.elapsedMs)}

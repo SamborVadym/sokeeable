@@ -281,6 +281,10 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
   .dice-pop {
     animation: dice-pop 360ms ease-out both;
   }
+  /* What a round earned pops in under Kee, one after another (each gets its own delay). */
+  .reward-pop {
+    animation: dice-pop 420ms ease-out both;
+  }
   .dice-shake {
     animation: dice-shake 360ms ease-in-out;
   }

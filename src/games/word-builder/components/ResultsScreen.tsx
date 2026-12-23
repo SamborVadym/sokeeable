@@ -1,4 +1,5 @@
 import { MascotCheer } from '../../../components/MascotCheer';
+import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood } from '../../../utils/mascot';
 import { useFocusOnMount } from '../../../hooks/useFocusOnMount';
 import { longestWord, sortForResults } from '../utils/game';
@@ -61,6 +62,7 @@ export const ResultsScreen = ({
   newRound = false,
 }: Props) => {
   const { t } = useI18n();
+  const shownScore = useCountUp(words.length);
   const headingRef = useFocusOnMount<HTMLHeadingElement>();
   // Leaving at once with nothing found is not worth sharing.
   const canShare = !(endedEarly && words.length === 0);
@@ -94,7 +96,7 @@ export const ResultsScreen = ({
         <DefinitionHint word={bigWord} large />
       </p>
       <p className="text-5xl font-bold text-emerald-400" data-testid="score">
-        {words.length}
+        {shownScore}
       </p>
       {newWords !== null && newWords > 0 && (
         <p className="font-bold text-fuchsia-300" data-testid="new-words">

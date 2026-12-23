@@ -47,7 +47,7 @@ export type AchievementProgress = {
 
 type AchievementMetric = keyof AchievementProgress;
 
-type AchievementId =
+export type AchievementId =
   | 'streak'
   | 'regular'
   | 'explorer'
