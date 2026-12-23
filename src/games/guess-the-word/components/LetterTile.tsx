@@ -27,8 +27,8 @@ const LOOK: Readonly<Record<Mark | 'typed' | 'next' | 'row' | 'empty', string>> 
 export const LetterTile = ({ letter, mark, delay, small = false, focus = null }: Props) => {
   const { t } = useI18n();
   const state = tileState(letter, mark, focus);
-  const size = small ? 'size-7 rounded-md text-sm' : 'guess-tile rounded-xl text-2xl sm:text-3xl';
-  const sign = small ? 'top-0 right-0.5 text-[0.6rem]' : 'top-0.5 right-1 text-xs sm:text-sm';
+  const size = small ? 'size-7 rounded-md text-sm' : 'guess-tile rounded-lg sm:rounded-xl';
+  const sign = small ? 'top-0 right-0.5 text-[0.6rem]' : 'guess-sign';
   return (
     <span
       data-mark={state}
