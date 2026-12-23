@@ -35,7 +35,10 @@ as $$
 declare
   me uuid := auth.uid();
   d public.duels;
-  other record;
+  o_id uuid;
+  o_creator uuid;
+  o_opponent uuid;
+  o_joined timestamptz;
   status text;
 begin
   if me is null then
@@ -64,24 +67,36 @@ begin
   if p_game is null or p_game not in ('memory-match', 'word-dice', 'swipe-cards') then
     raise exception 'unknown game' using errcode = '22023';
   end if;
-  execute format('select id, creator, opponent, joined_at from public.%I where id = $1 for update',
-    case p_game when 'memory-match' then 'memory_duels' when 'word-dice' then 'dice_duels' else 'swipe_duels' end)
-    into other using p_duel;
-  status := case p_game
-    when 'memory-match' then public.get_memory_duel(p_duel)
-    when 'word-dice' then public.get_dice_duel(p_duel)
-    else public.get_swipe_duel(p_duel)
-  end ->> 'status';
-  if other.id is null or status is null or status not in ('open', 'ready') or me is distinct from other.creator and me is distinct from other.opponent then
+  if p_game = 'memory-match' then
+    select x.id, x.creator, x.opponent, x.joined_at into o_id, o_creator, o_opponent, o_joined from public.memory_duels x where x.id = p_duel for update;
+    status := public.get_memory_duel(p_duel) ->> 'status';
+  elsif p_game = 'word-dice' then
+    select x.id, x.creator, x.opponent, x.joined_at into o_id, o_creator, o_opponent, o_joined from public.dice_duels x where x.id = p_duel for update;
+    status := public.get_dice_duel(p_duel) ->> 'status';
+  else
+    select x.id, x.creator, x.opponent, x.joined_at into o_id, o_creator, o_opponent, o_joined from public.swipe_duels x where x.id = p_duel for update;
+    status := public.get_swipe_duel(p_duel) ->> 'status';
+  end if;
+  if o_id is null or status is null or status not in ('open', 'ready') or (me is distinct from o_creator and me is distinct from o_opponent) then
     raise exception 'cannot delete this duel' using errcode = '22023';
   end if;
-  if other.joined_at is null then
-    execute format('delete from public.%I where id = $1',
-      case p_game when 'memory-match' then 'memory_duels' when 'word-dice' then 'dice_duels' else 'swipe_duels' end) using p_duel;
+  if o_joined is null then
+    if p_game = 'memory-match' then
+      delete from public.memory_duels where id = o_id;
+    elsif p_game = 'word-dice' then
+      delete from public.dice_duels where id = o_id;
+    else
+      delete from public.swipe_duels where id = o_id;
+    end if;
     return 'deleted';
   end if;
-  execute format('update public.%I set creator_hidden = creator_hidden or creator = $2, opponent_hidden = opponent_hidden or opponent = $2 where id = $1',
-    case p_game when 'memory-match' then 'memory_duels' when 'word-dice' then 'dice_duels' else 'swipe_duels' end) using p_duel, me;
+  if p_game = 'memory-match' then
+    update public.memory_duels set creator_hidden = creator_hidden or creator = me, opponent_hidden = opponent_hidden or opponent = me where id = o_id;
+  elsif p_game = 'word-dice' then
+    update public.dice_duels set creator_hidden = creator_hidden or creator = me, opponent_hidden = opponent_hidden or opponent = me where id = o_id;
+  else
+    update public.swipe_duels set creator_hidden = creator_hidden or creator = me, opponent_hidden = opponent_hidden or opponent = me where id = o_id;
+  end if;
   return 'hidden';
 end;
 $$;
