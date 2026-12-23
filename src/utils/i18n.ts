@@ -1,6 +1,9 @@
 import { en } from '../locales/en/app';
 import { uk } from '../locales/uk/app';
 import type { Language, MessageKey, MessageParams, Translate } from '../types/i18n';
+import { fill } from './fill';
+
+export { fill };
 
 /** The languages the interface can be in. To add one: a folder `src/locales/<code>/` with the same files as `en/`, then one line here. */
 export const LANGUAGES: readonly { value: Language; label: string; short: string }[] = [
@@ -15,8 +18,6 @@ const CATALOGS: Readonly<Record<Language, Readonly<Record<MessageKey, string>>>>
 
 export const parseLanguage = (raw: unknown): Language => LANGUAGES.find(({ value }) => value === raw)?.value ?? DEFAULT_LANGUAGE;
 
-export const fill = (text: string, params: MessageParams): string =>
-  text.replace(/\{(\w+)\}/g, (placeholder, name: string) => (name in params ? String(params[name]) : placeholder));
 
 /** The message for a key in a language, with its `{name}` placeholders filled from the params. */
 export const translate = (language: Language, key: MessageKey, params: MessageParams = {}): string =>

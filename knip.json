@@ -10,6 +10,9 @@
     "test/**/*.{ts,tsx}",
     "scripts/**/*.mjs"
   ],
+  "ignore": [
+    "supabase/functions/**"
+  ],
   "ignoreDependencies": [
     "tailwindcss",
     "wordnet-db"

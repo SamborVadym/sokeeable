@@ -12,6 +12,8 @@ import { listenAndType as listenAndTypeEn } from '../../src/locales/en/listen-an
 import { sentenceBuilder as sentenceBuilderEn } from '../../src/locales/en/sentence-builder';
 import { typingSpeedTest as typingSpeedTestEn } from '../../src/locales/en/typing-speed-test';
 import { wordBuilder as wordBuilderEn } from '../../src/locales/en/word-builder';
+import { push as pushEn } from '../../src/locales/en/push';
+import { push as pushUk } from '../../src/locales/uk/push';
 import { uk as shellUk } from '../../src/locales/uk/app';
 import { englishTraps as englishTrapsUk } from '../../src/locales/uk/english-traps';
 import { grammarQuiz as grammarQuizUk } from '../../src/locales/uk/grammar-quiz';
@@ -37,7 +39,7 @@ import { stats as statsArea } from '../../src/locales/en/stats';
 type Message = string | Readonly<Record<string, string>>;
 type Catalog = Readonly<Record<string, Message>>;
 
-/** Every catalog of the project: the shell's and one per game. The only parity test for UK and EN. */
+/** Every catalog of the project: the shell's, one per game, and the push notifications' (the service worker's). The only parity test for UK and EN. */
 const CATALOGS: readonly (readonly [string, Catalog, Catalog])[] = [
   ['shell', shellEn, shellUk],
   ['word-builder', wordBuilderEn, wordBuilderUk],
@@ -51,6 +53,7 @@ const CATALOGS: readonly (readonly [string, Catalog, Catalog])[] = [
   ['swipe-cards', swipeCardsEn, swipeCardsUk],
   ['guess-the-word', guessTheWordEn, guessTheWordUk],
   ['listen-and-type', listenAndTypeEn, listenAndTypeUk],
+  ['push', pushEn, pushUk],
 ];
 
 const texts = (message: Message): string[] => (typeof message === 'string' ? [message] : Object.values(message));

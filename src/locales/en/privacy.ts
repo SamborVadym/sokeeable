@@ -17,4 +17,6 @@ export const privacy = {
   'privacy.guest.text': 'Signed out, everything stays in this browser tab and is gone when you close it. If you sign in, results from this tab are added to your account, but don’t count on leaderboards. Once you sign in, this browser remembers it until you sign out.',
   'privacy.reports.title': 'Bug reports',
   'privacy.reports.text': 'If you report a bug, we keep what you write, the email you give for a reply (if any), your screenshots, the page, your browser, the window size, the language and the theme, and your account if you are signed in. Only the Sokeeable team reads reports, and we delete them when they are no longer needed. If you delete your account, your reports stay so we can still fix the bug, but without your account or email.',
+  'privacy.push.title': 'Notifications',
+  'privacy.push.text': 'Only if you turn notifications on for a device: we keep that browser’s push address and keys (they let us send to it and nothing else) and its time zone (for the evening streak reminder), and briefly what was sent. The notification goes through your browser’s push service (Google, Apple or Mozilla), which sees only that something was sent, never its text. Turn them off on your profile; deleting your account deletes them too.',
 } as const;

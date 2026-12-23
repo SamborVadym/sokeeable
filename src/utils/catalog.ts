@@ -1,4 +1,4 @@
-import { fill } from './i18n';
+import { fill } from './fill';
 import type { Language, Message, MessageParams } from '../types/i18n';
 
 /** A game's message (see `Message`). */
