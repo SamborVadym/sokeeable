@@ -4,6 +4,7 @@ import { useI18n } from '../hooks/useI18n';
 import type { Mark } from '../types/guess';
 import { markGuess } from '../utils/marks';
 import { LetterTile } from './LetterTile';
+import { NextWord } from './NextWord';
 
 type Props = { signedIn: boolean; playedToday: boolean; onDaily: () => void; onPractice: () => void };
 
@@ -37,6 +38,7 @@ export const GuessIntro = ({ signedIn, playedToday, onDaily, onPractice }: Props
       <p className="max-w-xl text-sm text-slate-400">{t('intro.modes')}</p>
       <p className="max-w-xl text-sm text-slate-400">{signedIn ? t('intro.counts') : t('intro.signIn')}</p>
       {/* Once today's word is played, practice comes first and the word of the day only shows its result again. */}
+      {playedToday && <NextWord />}
       <div className="flex flex-wrap gap-3">
         {playedToday ? (
           <>

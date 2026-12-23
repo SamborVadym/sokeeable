@@ -173,12 +173,14 @@ describe('Guess the Word without a server', () => {
     );
     renderGame();
     // Practice comes first once today's word is played.
+    expect(screen.getByTestId('guess-next')).toBeInTheDocument();
     const buttons = screen.getAllByRole('button').map((button) => button.textContent);
     expect(buttons.indexOf('Practice')).toBeLessThan(buttons.indexOf('See today’s word'));
     await click('See today’s word');
     expect(screen.getByTestId('guess-heading')).toHaveTextContent('Found on the first try!');
     expect(screen.getByText('Word of the day #3')).toBeInTheDocument();
     expect(screen.getByTestId('guess-kept')).toHaveTextContent('You’ve already played today’s word');
+    expect(screen.getByTestId('guess-next')).toHaveTextContent(/^Next word of the day in (\d+ h )?\d+ min$/);
   });
 
   it('starts a practice word from the address (the Play buttons elsewhere)', async () => {
