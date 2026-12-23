@@ -1,12 +1,13 @@
+import type { ReviewSummary } from '../../types/review';
 import type { DailyProgress } from '../../types/stats';
 import { useI18n } from '../../hooks/useI18n';
 import { cardClass } from '../../utils/cardClass';
 import { ButtonLink } from '../Button';
 
-type Props = { progress: DailyProgress | null };
+type Props = { progress: DailyProgress | null; review?: ReviewSummary | null };
 
-/** For a signed-in player, beside the welcome: the streak, today's games toward the goal, and the word of the day. */
-export const TodayCard = ({ progress }: Props) => {
+/** For a signed-in player, beside the welcome: the streak, today's games toward the goal, saved words to review and the word of the day. */
+export const TodayCard = ({ progress, review = null }: Props) => {
   const { t } = useI18n();
   const done = progress ? Math.min(progress.today, progress.goal) : 0;
   return (
@@ -41,6 +42,22 @@ export const TodayCard = ({ progress }: Props) => {
             </p>
           </div>
         </>
+      )}
+      {review && (
+        <div className={`${cardClass('tile')} flex flex-wrap items-center gap-3 p-4`}>
+          <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-amber-400/15 text-2xl ring-1 ring-amber-400/30">
+            🔖
+          </span>
+          <div className="flex min-w-40 flex-1 flex-col gap-0.5">
+            <h3 className="font-bold text-slate-100">{t('today.review')}</h3>
+            <p className="text-sm text-slate-300">{review.due > 0 ? t('today.reviewDue', { count: review.due }) : t('today.reviewDone')}</p>
+          </div>
+          {review.due > 0 && (
+            <ButtonLink to="/word-builder?play=review" variant="secondary" size="sm" aria-label={t('today.reviewPlayLabel')}>
+              {t('today.reviewPlay')}
+            </ButtonLink>
+          )}
+        </div>
       )}
       <div className={`${cardClass('tile')} flex flex-wrap items-center gap-3 p-4`}>
         <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-400/15 text-2xl ring-1 ring-cyan-400/30">

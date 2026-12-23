@@ -70,7 +70,7 @@ export const Hero = () => {
   return (
     <section className="grid items-center gap-8 py-6 sm:py-10 lg:grid-cols-2 lg:gap-10">
       {top.signedIn ? <WelcomeBack name={top.name} lastGame={top.lastGame} /> : <Welcome />}
-      {top.signedIn ? <TodayCard progress={top.progress} /> : <TryWordBuilder />}
+      {top.signedIn ? <TodayCard progress={top.progress} review={top.review} /> : <TryWordBuilder />}
     </section>
   );
 };

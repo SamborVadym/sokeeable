@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { render } from '../../mocks/renderInRouter';
 import { WordBuilder } from '../../../src/games/word-builder/WordBuilder';
 
 jest.mock('../../../src/games/word-builder/data/words', () => ({

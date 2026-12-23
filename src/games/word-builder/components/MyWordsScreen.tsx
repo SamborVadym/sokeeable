@@ -7,16 +7,19 @@ import { useMyWordsTab } from '../hooks/useMyWordsTab';
 import type { MyWordsTab } from '../hooks/useMyWordsTab';
 import { CollectionView } from './CollectionView';
 import { Button } from '../../../components/Button';
+import { cardClass } from '../../../utils/cardClass';
+import { useMyWordsReview } from '../hooks/useMyWordsReview';
 
 const TABS: readonly MyWordsTab[] = ['saved', 'collection'];
 
-type Props = { onBack: () => void };
+type Props = { onBack: () => void; onReview?: () => void };
 
-export const MyWordsScreen = ({ onBack }: Props) => {
+export const MyWordsScreen = ({ onBack, onReview }: Props) => {
   const { t } = useI18n();
   const { words, remove } = useSavedWords();
   const translations = useMissedDefinitions(words, useTranslationFirst());
   const { tabs, tab, setTab } = useMyWordsTab();
+  const review = useMyWordsReview(words.length);
   return (
     <section className="flex w-full max-w-md flex-col gap-4 text-left">
       <h2 className="text-2xl font-semibold text-slate-100">{t('myWords.title')}</h2>
@@ -35,6 +38,14 @@ export const MyWordsScreen = ({ onBack }: Props) => {
             </button>
           ))}
         </fieldset>
+      )}
+      {tab === 'saved' && review.show && onReview && (
+        <div className={`${cardClass('note')} flex flex-wrap items-center justify-between gap-3`}>
+          <p className="text-slate-200">{review.due === null ? t('review.pitch') : t('review.due', { count: review.due })}</p>
+          <Button type="button" size="sm" onClick={onReview}>
+            {t('review.open')}
+          </Button>
+        </div>
       )}
       {tab === 'collection' && <CollectionView />}
       {tab !== 'collection' && words.length === 0 && <p className="text-slate-400">{t('myWords.empty')}</p>}
