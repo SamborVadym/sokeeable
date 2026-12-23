@@ -20,11 +20,14 @@ const KEY_LOOK: Readonly<Record<Mark, string>> = {
 
 const KEY = 'guess-key relative flex items-center justify-center rounded-lg font-bold uppercase disabled:cursor-not-allowed';
 
-/** The on-screen keyboard (phones have no other): each letter shows the best mark it got, with Enter and ⌫ on the last row. */
+/**
+ * The on-screen keyboard (phones have no other): each letter shows the best mark it got, with Enter and ⌫ on the last row.
+ * On a phone it takes almost the whole width and its keys are tall (Vadym: keys were too small to hit).
+ */
 export const GuessKeyboard = ({ marks, disabled, onLetter, onBack, onEnter }: Props) => {
   const { t } = useI18n();
   return (
-    <fieldset className="mx-auto flex w-full max-w-lg flex-col gap-1.5">
+    <fieldset className="-mx-4 flex flex-col gap-1.5 sm:mx-auto sm:w-full sm:max-w-lg">
       <legend className="sr-only">{t('board.keyboard')}</legend>
       {ROWS.map((row, index) => (
         <div key={row} className="flex justify-center gap-1 sm:gap-1.5">
@@ -42,7 +45,7 @@ export const GuessKeyboard = ({ marks, disabled, onLetter, onBack, onEnter }: Pr
                 disabled={disabled}
                 aria-label={mark ? t(`tile.${mark}`, { letter: letter.toUpperCase() }) : letter.toUpperCase()}
                 onClick={() => onLetter(letter)}
-                className={`${KEY} flex-1 text-base sm:text-lg ${mark ? KEY_LOOK[mark] : 'bg-slate-700 text-slate-100'}`}
+                className={`${KEY} flex-1 text-lg ${mark ? KEY_LOOK[mark] : 'bg-slate-700 text-slate-100'}`}
               >
                 {letter}
                 {mark && (

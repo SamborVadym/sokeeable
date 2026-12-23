@@ -352,12 +352,29 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
   }
 }
 @layer components {
+  /* The letter and its mark sign scale with the tile, so they never run into each other on a small tile. */
   .guess-tile {
-    width: clamp(2.5rem, calc((100svh - 26rem) / 6), 3.75rem);
-    height: clamp(2.5rem, calc((100svh - 26rem) / 6), 3.75rem);
+    --guess-tile: clamp(2.5rem, calc((100svh - 26rem) / 6), 3.75rem);
+    width: var(--guess-tile);
+    height: var(--guess-tile);
+    font-size: calc(var(--guess-tile) * 0.46);
+  }
+  .guess-sign {
+    top: calc(var(--guess-tile) * 0.06);
+    right: calc(var(--guess-tile) * 0.08);
+    font-size: max(0.55rem, calc(var(--guess-tile) * 0.22));
   }
   .guess-key {
     height: clamp(2.5rem, calc((100svh - 26rem) / 7), 3.25rem);
+  }
+  /* Phones: bigger keys are easier to hit (Vadym), so the letter squares give up the room. */
+  @media (width < 40rem) {
+    .guess-tile {
+      --guess-tile: clamp(1.75rem, calc((100svh - 28.5rem) / 6), 3.25rem);
+    }
+    .guess-key {
+      height: clamp(2.75rem, calc((100svh - 22rem) / 6), 3.5rem);
+    }
   }
   .guess-mark {
     animation: guess-mark 320ms ease-out both;
