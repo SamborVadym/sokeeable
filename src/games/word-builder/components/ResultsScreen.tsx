@@ -1,4 +1,4 @@
-import { useFocusOnMount } from '../hooks/useFocusOnMount';
+import { useFocusOnMount } from '../../../hooks/useFocusOnMount';
 import { longestWord, sortForResults } from '../utils/game';
 import { encouragement } from '../utils/encouragement';
 import { resultWords, totalWords } from '../utils/possible';

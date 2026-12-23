@@ -1,5 +1,6 @@
 import type { Mark } from '../types/guess';
 import { useI18n } from '../hooks/useI18n';
+import { MARK_SIGN } from '../utils/marks';
 
 type Props = {
   marks: ReadonlyMap<string, Mark>;
@@ -17,7 +18,7 @@ const KEY_LOOK: Readonly<Record<Mark, string>> = {
   absent: 'bg-rose-700 text-rose-100',
 };
 
-const KEY = 'guess-key flex items-center justify-center rounded-lg font-bold uppercase disabled:cursor-not-allowed';
+const KEY = 'guess-key relative flex items-center justify-center rounded-lg font-bold uppercase disabled:cursor-not-allowed';
 
 /** The on-screen keyboard (phones have no other): each letter shows the best mark it got, with Enter and ⌫ on the last row. */
 export const GuessKeyboard = ({ marks, disabled, onLetter, onBack, onEnter }: Props) => {
@@ -44,6 +45,11 @@ export const GuessKeyboard = ({ marks, disabled, onLetter, onBack, onEnter }: Pr
                 className={`${KEY} flex-1 text-base sm:text-lg ${mark ? KEY_LOOK[mark] : 'bg-slate-700 text-slate-100'}`}
               >
                 {letter}
+                {mark && (
+                  <span aria-hidden="true" className="absolute top-0.5 right-1 text-[0.7rem] leading-none">
+                    {MARK_SIGN[mark]}
+                  </span>
+                )}
               </button>
             );
           })}

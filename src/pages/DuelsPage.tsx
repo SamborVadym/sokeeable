@@ -1,6 +1,7 @@
 import { BackButton } from '../components/BackButton';
 import { DuelList } from '../components/DuelList';
 import { useDuelsPage } from '../hooks/useDuelsPage';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
 import { DUEL_FILTERS, DUEL_GAME_EMOJI, DUEL_GAME_FILTERS } from '../utils/duelRecord';
 import { Button } from '../components/Button';
@@ -10,6 +11,7 @@ import { Chip } from '../components/Chip';
 /** "All duels": every duel of the player, filtered by state and by game, a page at a time. */
 export const DuelsPage = () => {
   const { t } = useI18n();
+  useDocumentTitle(t('duelsPage.title'));
   const duels = useDuelsPage();
   const { record } = duels;
   return (

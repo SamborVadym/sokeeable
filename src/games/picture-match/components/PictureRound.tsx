@@ -2,6 +2,7 @@ import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import type { ButtonVariant } from '../../../types/button';
 import { cardClass } from '../../../utils/cardClass';
+import { NextButton } from '../../../components/NextButton';
 import { useI18n } from '../hooks/useI18n';
 import type { NamedPicture, Picture } from '../types/picture';
 
@@ -57,7 +58,10 @@ export const PictureRound = ({ picture, step, total, stars, wrong, answer, check
               disabled={checking || wrong.includes(option) || (answer !== null && answer.word !== option)}
               aria-pressed={answer?.word === option}
               onClick={() => onPick(option)}
+              data-focus-first
             >
+              {answer?.word === option && <span aria-hidden="true">✓</span>}
+              {wrong.includes(option) && <span aria-hidden="true">✗</span>}
               {option}
             </Button>
             {canListen && (
@@ -90,9 +94,9 @@ export const PictureRound = ({ picture, step, total, stars, wrong, answer, check
               {answer.uk}
             </span>
           </p>
-          <Button size="lg" onClick={onNext}>
+          <NextButton onClick={onNext} size="lg">
             {isLast ? t('round.finish') : t('round.next')}
-          </Button>
+          </NextButton>
         </div>
       )}
     </section>

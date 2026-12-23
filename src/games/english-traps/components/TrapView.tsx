@@ -1,7 +1,8 @@
 import { useI18n } from '../hooks/useI18n';
 import type { PresentedTrap } from '../types/traps';
-import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
+import { NextButton } from '../../../components/NextButton';
+import { AnswerMark } from '../../../components/AnswerMark';
 
 type Props = {
   presented: PresentedTrap;
@@ -53,6 +54,7 @@ export const TrapView = ({ presented, step, total, picked, checking, failed, str
             onClick={() => onPick(index)}
             className={optionClass(index, picked, correct)}
           >
+            <AnswerMark index={index} picked={picked} correct={correct} />
             {option}
           </button>
         ))}
@@ -75,9 +77,9 @@ export const TrapView = ({ presented, step, total, picked, checking, failed, str
             <span className="font-semibold text-slate-200">{t('trap.example')}: </span>
             <q lang="en">{reveal.example}</q>
           </p>
-          <Button type="button" onClick={onNext} className="self-start">
+          <NextButton onClick={onNext} className="self-start">
             {isLast ? t('trap.finish') : t('trap.next')}
-          </Button>
+          </NextButton>
         </output>
       )}
     </section>

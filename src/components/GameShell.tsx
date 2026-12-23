@@ -1,6 +1,8 @@
 import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { GameStartContext } from '../hooks/useGameStart';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useFocusRescue } from '../hooks/useFocusRescue';
 import { useGameShell } from '../hooks/useGameShell';
 import { useI18n } from '../hooks/useI18n';
 import { LeaveGuardContext } from '../hooks/useLeaveGuard';
@@ -17,9 +19,11 @@ type Props = { path: string; title: string; children: ReactNode };
 export const GameShell = ({ path, title, children }: Props) => {
   const { t } = useI18n();
   const shell = useGameShell(path);
+  useDocumentTitle(title);
+  const boxRef = useFocusRescue<HTMLDivElement>();
   const { leave } = shell;
   return (
-    <div className="flex flex-col gap-6">
+    <div ref={boxRef} className="flex flex-col gap-6">
       {shell.atStart ? (
         <Link to="/" className="back-link">
           {t('game.backHome')}

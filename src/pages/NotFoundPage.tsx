@@ -1,8 +1,10 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
 import { ButtonLink } from '../components/Button';
 
 export const NotFoundPage = () => {
   const { t } = useI18n();
+  useDocumentTitle(t('notFound.title'));
   return (
     <div className="flex flex-col items-start gap-4 py-10">
       <h1 className="text-3xl font-extrabold text-slate-100">{t('notFound.title')}</h1>

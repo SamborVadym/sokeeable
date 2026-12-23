@@ -4,6 +4,7 @@ import { DailyBoardCard } from '../components/stats/DailyBoardCard';
 import { LeaderboardCard } from '../components/stats/LeaderboardCard';
 import { PlatformNumbers } from '../components/stats/PlatformNumbers';
 import { usePlatformSummary } from '../hooks/usePlatformSummary';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
 import { useSupabase } from '../hooks/useSupabase';
 import type { BoardGame } from '../types/leaderboard';
@@ -13,6 +14,7 @@ const GAMES: readonly BoardGame[] = ['word-builder', 'typing-test', 'english-tra
 /** The Statistics page: every game's leaderboard. */
 export const StatsPage = () => {
   const { t } = useI18n();
+  useDocumentTitle(t('stats.title'));
   const available = useSupabase() !== null;
   const summary = usePlatformSummary();
   return (

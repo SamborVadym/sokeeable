@@ -1,7 +1,8 @@
 import { useI18n } from '../hooks/useI18n';
 import type { PresentedQuestion } from '../types/quiz';
-import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
+import { NextButton } from '../../../components/NextButton';
+import { AnswerMark } from '../../../components/AnswerMark';
 
 type Props = {
   presented: PresentedQuestion;
@@ -52,6 +53,7 @@ export const QuestionView = ({ presented, step, total, picked, checking, failed,
             onClick={() => onPick(index)}
             className={optionClass(index, picked, correct)}
           >
+            <AnswerMark index={index} picked={picked} correct={correct} />
             {option}
           </button>
         ))}
@@ -71,9 +73,9 @@ export const QuestionView = ({ presented, step, total, picked, checking, failed,
             <span className="font-semibold text-slate-100">{t('question.rule')}: </span>
             {rule}
           </p>
-          <Button type="button" onClick={onNext} className="self-start">
+          <NextButton onClick={onNext} className="self-start">
             {isLast ? t('question.finish') : t('question.next')}
-          </Button>
+          </NextButton>
         </output>
       )}
     </section>

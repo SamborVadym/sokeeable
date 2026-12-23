@@ -2,7 +2,7 @@ import type { Message } from '../../types/i18n';
 
 /** All text of Guess the Word's interface. The keys here are the reference: every other language has exactly the same ones. The words themselves stay English. */
 export const guessTheWord = {
-  'intro.text': 'Find the hidden 5-letter English word in 6 tries. Each try must be a real word. After each try, the colours show how close you are.',
+  'intro.text': 'Find the hidden 5-letter English word in 6 tries. Each try must be a real word. After each try, the colours and signs (✓ ↔ ✗) show how close you are.',
   'intro.example': 'For example, the hidden word is PLANT and you try PLATE:',
   'intro.right': 'The letter is in the word, in the right place.',
   'intro.near': 'The letter is in the word, but in another place.',

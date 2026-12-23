@@ -23,11 +23,15 @@ export const Layout = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
   usePageTop(mainRef);
   return (
   <div className="flex min-h-dvh flex-col bg-slate-900 text-slate-100">
+    {/* The first Tab stop: keyboard users jump over the header and menu straight to the page (WCAG 2.4.1). */}
+    <a href="#main" className="skip-link">
+      {t('a11y.skipToContent')}
+    </a>
     <Header theme={theme} onToggleTheme={onToggleTheme} onLanguageChange={onLanguageChange} account={account} />
     <div className="flex flex-1 flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
       <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-5 pb-[env(safe-area-inset-bottom)]">
         {/* tabIndex -1: a new page moves focus here (usePageTop); it isn't a tab stop. */}
-        <main ref={mainRef} tabIndex={-1} className="flex flex-1 flex-col gap-10 outline-none">
+        <main id="main" ref={mainRef} tabIndex={-1} className="flex flex-1 flex-col gap-10 outline-none">
           <PageErrorBoundary>
             <Suspense fallback={<p className="text-slate-400">{t('game.loading')}</p>}>
               <Outlet />

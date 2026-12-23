@@ -3,6 +3,9 @@ import type { Guess, Mark } from '../types/guess';
 export const WORD_LENGTH = 5;
 export const MAX_TRIES = 6;
 
+/** A sign on every marked tile and key besides its colour (WCAG 1.4.1: red and green alone fail for colour-blind players). */
+export const MARK_SIGN: Readonly<Record<Mark, string>> = { right: '✓', near: '↔', absent: '✗' };
+
 /**
  * The marks of a try against the hidden word, by the same rule as the database's `guess_marks`: letters in the right
  * place first; then each other letter is "near" while the hidden word still has one of it left, else "absent". So a

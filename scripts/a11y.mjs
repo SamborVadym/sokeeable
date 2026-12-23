@@ -1,5 +1,7 @@
-// Accessibility check with axe-core, driven by Playwright. Not a test suite: it opens each page of the built app
-// (npm run build first) in both themes and both languages and prints every axe violation.
+// Accessibility check with axe-core (WCAG 2.2 A and AA), driven by Playwright. Not a test suite: it opens each page of
+// the built app (npm run build first) in both themes and both languages, on a desktop and a phone screen, plays into a
+// round of every game and opens its "End game?" question, and prints every axe violation.
+// axe finds only part of the problems (see "Accessibility" in CLAUDE.md for what it can't see).
 // Usage: npm run a11y   (CHROMIUM_PATH=/path/to/chrome to use a browser already installed)
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -8,11 +10,15 @@ import { chromium } from 'playwright';
 
 const PORT = 4173;
 const BASE = `http://localhost:${PORT}/sokeeable`;
-const ROUTES = ['/', '/games', '/word-builder', '/typing-speed-test', '/grammar-quiz', '/english-traps', '/sentence-builder', '/memory-match', '/picture-match', '/word-dice', '/swipe-cards', '/guess-the-word', '/stats', '/duels', '/privacy', '/profile', '/does-not-exist'];
+const GAMES = ['/word-builder', '/typing-speed-test', '/grammar-quiz', '/english-traps', '/sentence-builder', '/memory-match', '/picture-match', '/word-dice', '/swipe-cards', '/guess-the-word'];
+// Each page as it opens, and each game in a round (`?play=round` starts one at once, as the leaderboard buttons do).
+const ROUTES = ['/', '/games', ...GAMES, ...GAMES.map((game) => `${game}?play=round`), '/stats', '/duels', '/privacy', '/report-bug', '/profile', '/does-not-exist'];
 const VARIANTS = [
-  { theme: 'dark', language: 'uk' },
-  { theme: 'light', language: 'en' },
+  { name: 'dark', theme: 'dark', language: 'uk', viewport: { width: 1280, height: 900 } },
+  { name: 'light', theme: 'light', language: 'en', viewport: { width: 1280, height: 900 } },
+  { name: 'phone', theme: 'dark', language: 'uk', viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true },
 ];
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 // Findings that exist today (rule|page|theme), so CI fails only on NEW problems. Shrink this list as they are fixed.
 const KNOWN = new Set(JSON.parse(readFileSync(new URL('./a11y-known.json', import.meta.url), 'utf8')));
@@ -39,18 +45,34 @@ await waitForServer();
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const found = new Map();
 
+const scan = async (page, route, variant) => {
+  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  for (const v of violations) {
+    const key = `${v.id}|${route}|${variant.name}`;
+    found.set(key, { id: v.id, impact: v.impact, help: v.help, route, theme: variant.name, count: v.nodes.length, sample: v.nodes[0]?.target.join(' ') });
+  }
+};
+
 for (const variant of VARIANTS) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const { theme, language, viewport, hasTouch = false, isMobile = false } = variant;
+  const device = { viewport, hasTouch, isMobile };
+  const context = await browser.newContext(device);
   await context.addInitScript((settings) => {
     sessionStorage.setItem('sokeeable:settings', JSON.stringify({ ...settings, level: 'intermediate' }));
-  }, variant);
+  }, { theme, language });
   for (const route of ROUTES) {
     const page = await context.newPage();
     await page.goto(`${BASE}${route === '/' ? '/' : route}`, { waitUntil: 'networkidle' });
-    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
-    for (const v of violations) {
-      const key = `${v.id}|${route}|${variant.theme}`;
-      found.set(key, { id: v.id, impact: v.impact, help: v.help, route, theme: variant.theme, count: v.nodes.length, sample: v.nodes[0]?.target.join(' ') });
+    await scan(page, route, variant);
+    // In a round: the "End game?" question, a modal every game shares.
+    if (route.endsWith('?play=round')) {
+      const end = page.getByRole('button', { name: language === 'uk' ? 'Завершити гру' : 'End game', exact: true });
+      if ((await end.count()) > 0 && (await end.first().isEnabled())) {
+        await end.first().click();
+        // The typing test before its countdown has nothing to lose, so it ends without asking.
+        const asked = await page.locator('dialog[open]').waitFor({ timeout: 3000 }).then(() => true, () => false);
+        if (asked) await scan(page, `${route}#end-game`, variant);
+      }
     }
     await page.close();
   }
@@ -62,5 +84,5 @@ stop();
 const list = [...found.values()].sort((a, b) => a.id.localeCompare(b.id));
 const fresh = list.filter((v) => !KNOWN.has(`${v.id}|${v.route}|${v.theme}`));
 for (const v of list) console.log(`${KNOWN.has(`${v.id}|${v.route}|${v.theme}`) ? 'known ' : 'NEW   '}${v.impact?.padEnd(8)} ${v.id}  ${v.route} (${v.theme}) x${v.count}  ${v.sample}\n         ${v.help}`);
-console.log(`\n${list.length} axe violation group(s), ${fresh.length} new, on ${ROUTES.length} pages x ${VARIANTS.length} variants.`);
+console.log(`\n${list.length} axe violation group(s), ${fresh.length} new, on ${ROUTES.length} pages (and each game's End game question) x ${VARIANTS.length} variants.`);
 process.exit(fresh.length > 0 ? 1 : 0);

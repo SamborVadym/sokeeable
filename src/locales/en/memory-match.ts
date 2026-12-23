@@ -22,6 +22,7 @@ export const memoryMatch = {
   'board.hint': 'Tap any card to start.',
   'board.failed': 'The connection was lost, so this board can’t go on.',
   'board.newBoard': 'New board',
+  'board.notPair': 'Not a pair',
   'board.sameLanguage': 'Both cards are in one language, so they can’t be a pair. Not a mistake: a pair is an EN card and its UA translation.',
 
   'end.text': 'The board ends now and its time doesn’t count.',

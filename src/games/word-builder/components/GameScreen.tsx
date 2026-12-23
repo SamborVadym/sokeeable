@@ -70,10 +70,11 @@ export const GameScreen = ({
   return (
     <section className="flex flex-col items-center gap-6">
       <div className="flex w-full items-center justify-between text-lg">
-        <span className="text-slate-300">
+        {/* A status: screen readers hear the new count after each word that is taken. */}
+        <output className="text-slate-300">
           {t('game.words')} <strong className="text-emerald-400">{words.length}</strong>
           <span className="text-slate-400"> {t('game.ofPossible', { total })}</span>
-        </span>
+        </output>
         <span
           role="timer"
           aria-label={t('game.timeLeft')}
@@ -97,6 +98,7 @@ export const GameScreen = ({
               onChange={onChange}
               aria-label={t('game.input')}
               aria-invalid={error !== null}
+              data-focus-first
               autoCapitalize="none"
               autoComplete="off"
               autoCorrect="off"
