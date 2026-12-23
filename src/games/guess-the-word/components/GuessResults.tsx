@@ -7,6 +7,7 @@ import { headingKey, resultNoteKey } from '../utils/format';
 import { GuessStatsCard } from './GuessStatsCard';
 import { LetterTile } from './LetterTile';
 import { ResultShare, type Share } from './ResultShare';
+import { NextWord } from './NextWord';
 
 type Save = { can: boolean; state: 'idle' | 'busy' | 'done' | 'failed'; onSave: () => void };
 
@@ -38,6 +39,7 @@ export const GuessResults = ({ finish, kept, online, signedIn, translationFirst,
             {t('results.kept')}
           </p>
         )}
+        {finish.daily !== null && <NextWord />}
         <h2 data-testid="guess-heading" className={`dice-pop text-2xl font-black sm:text-3xl ${finish.solved ? 'text-emerald-400' : 'text-slate-100'}`}>
           {t(headingKey(finish), { count: tries })}
         </h2>
