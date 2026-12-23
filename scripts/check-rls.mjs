@@ -109,6 +109,11 @@ for (const { name, definer } of await rows(`select p.proname as name, p.prosecde
   if (!ANON_FUNCTIONS.has(name)) add('anon-can-run-function', `${name}${definer ? ' (security definer)' : ''}`);
 }
 
+// auth.uid() and friends in a policy run once per row unless wrapped in a select (Supabase's "Auth RLS Initialization Plan").
+for (const { name, policy, expr } of await rows(`select tablename as name, policyname as policy, concat_ws(' ', qual, with_check) as expr from pg_policies where schemaname = 'public'`)) {
+  if (/auth\.(uid|jwt|role)\(\)/.test(expr.replace(/SELECT auth\.(uid|jwt|role)\(\)/g, ''))) add('policy-calls-auth-per-row', `${name}: ${policy}`);
+}
+
 for (const { name } of await rows(`select c.relname as name from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'v' and not coalesce((select true from unnest(c.reloptions) o where o like 'security_invoker=%true'), false)`)) {
   add('view-without-security-invoker', name);
 }
