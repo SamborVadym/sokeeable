@@ -5,7 +5,6 @@ import { usePlayLevel } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { addSavedWords } from '../../../lib/savedWords';
 import { useAppStore } from '../../../store/appStore';
-import { copyToClipboard } from '../../../utils/duelShare';
 import { wantsTranslation } from '../../../utils/learner';
 import { readRecent, rememberRecent } from '../../../utils/recentPicks';
 import { loadWords } from '../data/words';
@@ -13,7 +12,7 @@ import { fetchStats, startRun } from '../lib/guess';
 import type { GuessStats } from '../types/guess';
 import { kyivDay } from '../utils/daily';
 import { localRound } from '../utils/local';
-import { parseSkip, shareText, SKIP_PARAM } from '../utils/share';
+import { parseSkip, SKIP_PARAM } from '../utils/share';
 import { readDailyResult, RECENT_KEY, writeDailyResult } from '../utils/storage';
 import { useGuessRound } from './useGuessRound';
 
@@ -22,10 +21,10 @@ type Status = 'idle' | 'busy' | 'done' | 'failed';
 /**
  * Guess the Word's rounds: the word of the day or a practice word, from the server (signed in, the round counts) or, with
  * no server, from the bundled words. At the end: the player's numbers (signed in), saving the word to My words, and
- * sharing the coloured squares with a link that gives a friend a different word. A visitor who isn't signed in sees
+ * what to share (the coloured squares and a link that gives a friend a different word). A visitor who isn't signed in sees
  * today's result again instead of replaying the word.
  */
-export const useGuessTheWord = (title: string, invite: string) => {
+export const useGuessTheWord = () => {
   const client = useSupabase();
   const member = useAppStore((state) => state.auth.status === 'signedIn');
   const translationFirst = wantsTranslation(usePlayLevel());
@@ -33,7 +32,6 @@ export const useGuessTheWord = (title: string, invite: string) => {
   const { loading, begin, show } = round;
   const [stats, setStats] = useState<GuessStats | null>(null);
   const [saved, setSaved] = useState<Status>('idle');
-  const [copied, setCopied] = useState<Status>('idle');
   const request = useRef(0);
   // The start screen's day; a round always asks for the day it starts on.
   const [today] = useState(() => kyivDay(new Date()));
@@ -55,7 +53,6 @@ export const useGuessTheWord = (title: string, invite: string) => {
       request.current += 1;
       const id = request.current;
       setSaved('idle');
-      setCopied('idle');
       setStats(null);
       const day = kyivDay(new Date());
       // A visitor sees the tab's result again; an account asks the server, which keeps it.
@@ -104,11 +101,6 @@ export const useGuessTheWord = (title: string, invite: string) => {
     setSaved((await addSavedWords(client, [finish.word])) ? 'done' : 'failed');
   }, [client, finish]);
 
-  const share = useCallback(async () => {
-    if (!finish) return;
-    setCopied((await copyToClipboard(shareText(finish, title, invite))) ? 'done' : 'failed');
-  }, [finish, invite, title]);
-
   return {
     round,
     signedIn: member,
@@ -118,7 +110,6 @@ export const useGuessTheWord = (title: string, invite: string) => {
     stats: member && finish?.counted ? stats : null,
     canSave: member && client !== null,
     saved,
-    copied,
     /** "End game": asks first, then ends the round (it doesn't count) and shows the word. */
     end: useEndGame(round.end),
     startDaily: () => void start(true),
@@ -126,6 +117,5 @@ export const useGuessTheWord = (title: string, invite: string) => {
     /** Whether the page was opened from a friend's shared result (its first round is a different word). */
     fromFriend: skip !== null,
     save: () => void save(),
-    share: () => void share(),
   };
 };

@@ -1,3 +1,5 @@
+import { ResultShare } from '../../../components/ResultShare';
+import { gameShareUrl } from '../../../utils/resultShare';
 import { MascotCheer } from '../../../components/MascotCheer';
 import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood } from '../../../utils/mascot';
@@ -39,6 +41,7 @@ export const DiceResults = ({ finish, score, found, ended, online, signedIn, cha
         <ChallengeButton challenge={challenge} />
         <HomeButton />
       </div>
+      {!ended && <ResultShare lines={[t('share.title'), t('results.score', { count: score }), t('results.wordCount', { count: words.length })]} url={gameShareUrl('/word-dice')} />}
     </section>
   );
 };

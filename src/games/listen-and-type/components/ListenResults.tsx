@@ -1,3 +1,5 @@
+import { ResultShare } from '../../../components/ResultShare';
+import { gameShareUrl } from '../../../utils/resultShare';
 import { MascotCheer } from '../../../components/MascotCheer';
 import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood, goodShare } from '../../../utils/mascot';
@@ -111,6 +113,7 @@ export const ListenResults = ({ game }: Props) => {
           )}
         </div>
       )}
+      {!state.ended && <ResultShare lines={[t('share.title'), t('results.score', { right, total: state.total })]} url={gameShareUrl('/listen-and-type')} />}
     </section>
   );
 };

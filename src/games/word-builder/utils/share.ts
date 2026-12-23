@@ -1,3 +1,4 @@
+import { gameShareUrl } from '../../../utils/resultShare';
 import type { Translate } from '../types/i18n';
 import { defaultTranslate } from './i18n';
 import type { ChallengeOutcome, ChallengePlace } from '../types/checked';
@@ -13,7 +14,7 @@ export const SKIP_PARAM = 'skip';
  * The link in a shared result: the game's start page, where "Play" gives the friend a different big word than the
  * sharer's (the shared text names the big word already, so the link gives nothing away).
  */
-export const shareUrl = (bigWord: string): string => `${SHARE_URL}?${SKIP_PARAM}=${encodeURIComponent(bigWord.toLowerCase())}`;
+export const shareUrl = (bigWord: string): string => gameShareUrl('/word-builder', { [SKIP_PARAM]: bigWord.toLowerCase() });
 
 /** The big word a link asks to skip; null when there is none or it isn't one. */
 export const parseSkip = (value: string | null): string | null => (value !== null && /^[a-z]{1,20}$/.test(value) ? value : null);

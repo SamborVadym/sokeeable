@@ -31,6 +31,7 @@ export const swipeCards = {
   'end.duelText': 'Твій хід закінчиться зараз із тим результатом, що є, і ти перейдеш на головну сторінку.',
   'end.duelLeaveText': 'Якщо ти вийдеш зараз, твій хід закінчиться із тим результатом, що є.',
 
+  'share.title': 'Swipe Cards 👆',
   'results.title': 'Результати',
   'results.right': { one: '{count} правильна відповідь', few: '{count} правильні відповіді', many: '{count} правильних відповідей', other: '{count} правильної відповіді' },
   'results.wrong': { one: '{count} помилка', few: '{count} помилки', many: '{count} помилок', other: '{count} помилки' },

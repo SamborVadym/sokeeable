@@ -31,6 +31,7 @@ export const memoryMatch = {
   'ended.title': 'Board ended',
   'ended.text': 'You found {found} of {total} pairs.',
 
+  'share.title': 'Memory Match 🃏',
   'results.title': 'Results',
   'results.wrong': { one: '{count} wrong pair', other: '{count} wrong pairs' },
   'results.flips': { one: '{count} card flipped', other: '{count} cards flipped' },

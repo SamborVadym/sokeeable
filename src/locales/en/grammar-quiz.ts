@@ -24,6 +24,7 @@ export const grammarQuiz = {
   'streak.best': 'best: {count}',
   'streak.carry': 'Right answers in a row count across sets while you keep playing. A mistake starts the streak over; so does leaving the quiz.',
 
+  'share.title': 'Grammar Quiz 📝',
   'results.title': 'Results',
   'results.score': '{score} of {total} right',
   'results.time': 'Time',

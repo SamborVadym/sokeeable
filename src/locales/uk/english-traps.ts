@@ -27,6 +27,7 @@ export const englishTraps = {
   'topic.confused-pair': 'Слова, які плутають',
   'topic.grammar': 'Граматичні помилки',
 
+  'share.title': 'English Traps 🪤',
   'results.title': 'Результати',
   'results.score': '{score} з {total} правильно',
   'results.perfect': 'Жодна пастка тебе не впіймала. Чудово!',

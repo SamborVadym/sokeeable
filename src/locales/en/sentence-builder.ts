@@ -33,6 +33,7 @@ export const sentenceBuilder = {
   'streak.best': 'best: {count}',
   'streak.carry': 'Sentences right on the first try count in a row across sets while you keep playing. A mistake starts the streak over; so does leaving the game.',
 
+  'share.title': 'Sentence Builder 🔤',
   'results.title': 'Results',
   'results.solved': '{solved} of {total} solved',
   'results.firstTry': 'Right on the first try: {count}',

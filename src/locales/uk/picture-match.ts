@@ -35,6 +35,7 @@ export const pictureMatch = {
 
   'end.text': 'Раунд зупиниться, і ти перейдеш на головну сторінку. Названі картинки не зарахуються.',
 
+  'share.title': 'Picture Match 🐱',
   'results.title': 'Раунд завершено',
   'results.stars': '{stars} з {total} з першої спроби',
   'results.perfect': 'Усі десять з першої спроби. Неймовірно!',

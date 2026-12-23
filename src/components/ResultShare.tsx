@@ -1,0 +1,47 @@
+import { useDuelShare } from '../hooks/useDuelShare';
+import { useI18n } from '../hooks/useI18n';
+import { buttonClass } from '../utils/buttonClass';
+import { shareMessage } from '../utils/resultShare';
+import { Button } from './Button';
+
+type Props = {
+  /** The game's lines: its name and the score, never an answer. */
+  lines: readonly string[];
+  /** The link (`gameShareUrl`): the game's start page. */
+  url: string;
+  /** The line asking a friend to try, when the game says more than the usual one. */
+  invite?: string | undefined;
+};
+
+/**
+ * "Share your result" on every game's end screen, the same everywhere (Vadym): the text and link, "Copy result" and the
+ * chat apps of duel links. The game gives its lines and link.
+ */
+export const ResultShare = ({ lines, url, invite }: Props) => {
+  const { t } = useI18n();
+  const message = shareMessage(lines, invite ?? t('share.invite'));
+  const share = useDuelShare(url, message);
+  return (
+    <section className="flex flex-col gap-2" aria-labelledby="result-share">
+      <h2 id="result-share" className="text-lg font-semibold text-slate-100">
+        {t('share.heading')}
+      </h2>
+      <pre data-testid="result-share" className="font-sans text-lg leading-6 whitespace-pre-wrap">
+        {message}
+        {'\n'}
+        <span className="text-base wrap-anywhere text-slate-300">{url}</span>
+      </pre>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="secondary" onClick={share.copy}>
+          {t('share.copy')}
+        </Button>
+        {share.links.map((link) => (
+          <a key={link.id} href={link.href} {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={buttonClass({ variant: 'secondary' })}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+      {share.copied && <output className={share.copied === 'copied' ? 'text-emerald-400' : 'text-rose-400'}>{share.copied === 'copied' ? t('share.copied') : t('share.copyFailed')}</output>}
+    </section>
+  );
+};

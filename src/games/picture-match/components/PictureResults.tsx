@@ -1,3 +1,5 @@
+import { ResultShare } from '../../../components/ResultShare';
+import { gameShareUrl } from '../../../utils/resultShare';
 import { MascotCheer } from '../../../components/MascotCheer';
 import { cheerMood, goodShare } from '../../../utils/mascot';
 import { UkrainianHelp } from '../../../components/UkrainianHelp';
@@ -69,6 +71,7 @@ export const PictureResults = ({ named, stars, account, onPlayAgain }: Props) =>
         </Button>
         <HomeButton size="lg" />
       </div>
+      <ResultShare lines={[t('share.title'), t('results.stars', { stars, total })]} url={gameShareUrl('/picture-match')} />
     </section>
   );
 };

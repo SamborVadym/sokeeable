@@ -147,6 +147,7 @@ describe('Listen & Type without a server', () => {
     await click('See results');
     expect(screen.getByRole('heading', { name: 'Round finished' })).toBeInTheDocument();
     expect(screen.getByTestId('listen-score')).toHaveTextContent('9 of 10 right');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Listen & Type 🎧 9 of 10 right Try it too: https://samborvadym.github.io/sokeeable/listen-and-type?from=share');
     expect(screen.getByText('1 with a clue')).toBeInTheDocument();
     expect(screen.getByText('Well done! Listen again to the ones you missed.')).toBeInTheDocument();
     expect(screen.getByTestId('listen-note')).toHaveTextContent('This round was played without a connection, so it doesn’t count.');
@@ -206,6 +207,7 @@ describe('Listen & Type without a server', () => {
       fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'End it' }));
     });
     expect(screen.getByTestId('listen-score')).toHaveTextContent('1 of 1 right');
+    expect(screen.queryByTestId('result-share')).toBeNull();
     expect(screen.getByTestId('listen-note')).toHaveTextContent('You ended this round early, so it doesn’t count.');
     expect(screen.queryByText(/Excellent|Well done|Good practice/)).not.toBeInTheDocument();
   });

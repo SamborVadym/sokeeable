@@ -8,7 +8,8 @@ import type { GuessFinish, GuessStats } from '../types/guess';
 import { headingKey, resultNoteKey } from '../utils/format';
 import { GuessStatsCard } from './GuessStatsCard';
 import { LetterTile } from './LetterTile';
-import { ResultShare, type Share } from './ResultShare';
+import { ResultShare } from '../../../components/ResultShare';
+import { shareLines, shareUrl } from '../utils/share';
 import { NextWord } from './NextWord';
 
 type Save = { can: boolean; state: 'idle' | 'busy' | 'done' | 'failed'; onSave: () => void };
@@ -23,7 +24,8 @@ type Props = {
   translationFirst: boolean;
   stats: GuessStats | null;
   save: Save;
-  share: Share;
+  /** The shared result's title and the line asking a friend to try. */
+  share: { title: string; invite: string };
   onAgain: () => void;
 };
 
@@ -90,7 +92,7 @@ export const GuessResults = ({ finish, kept, online, signedIn, translationFirst,
         <HomeButton />
       </div>
       {/* Only a practice word is shared (Vadym): the word of the day is the same for everyone, so its link would mean nothing. */}
-      {!finish.ended && finish.daily === null && <ResultShare finish={finish} share={share} />}
+      {!finish.ended && finish.daily === null && <ResultShare lines={shareLines(finish, share.title)} url={shareUrl(finish.word)} invite={share.invite} />}
       {stats && <GuessStatsCard stats={stats} tries={finish.solved ? tries : null} />}
     </section>
   );

@@ -40,6 +40,8 @@ export const typingSpeedTest = {
   'controls.newText': 'Новий текст',
   'controls.tipEsc': 'Підказка: натисни Esc, щоб почати заново.',
 
+  'share.title': 'Typing Speed Test ⌨️',
+  'share.line': '{wpm} слів/хв · точність {accuracy}% · {seconds} с',
   'results.title': 'Результати',
   'results.newBest': 'Новий особистий рекорд!',
   'results.playAgain': 'Грати знову',

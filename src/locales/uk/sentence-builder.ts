@@ -33,6 +33,7 @@ export const sentenceBuilder = {
   'streak.best': 'рекорд: {count}',
   'streak.carry': 'Речення, складені правильно з першої спроби, рахуються поспіль через набори, поки ти граєш. Помилка починає серію заново, як і вихід із гри.',
 
+  'share.title': 'Sentence Builder 🔤',
   'results.title': 'Результати',
   'results.solved': '{solved} з {total} складено',
   'results.firstTry': 'Правильно з першої спроби: {count}',

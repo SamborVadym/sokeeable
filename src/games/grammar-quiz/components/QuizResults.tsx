@@ -1,3 +1,5 @@
+import { ResultShare } from '../../../components/ResultShare';
+import { gameShareUrl } from '../../../utils/resultShare';
 import { MascotCheer } from '../../../components/MascotCheer';
 import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood, goodShare } from '../../../utils/mascot';
@@ -70,6 +72,7 @@ export const QuizResults = ({ summary, explainIn, onNewQuestions }: Props) => {
         </Button>
         <HomeButton />
       </div>
+      <ResultShare lines={[t('share.title'), t('results.score', { score: summary.score, total: summary.total })]} url={gameShareUrl('/grammar-quiz')} />
     </section>
   );
 };

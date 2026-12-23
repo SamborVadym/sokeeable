@@ -39,6 +39,8 @@ export const typingSpeedTest = {
   'controls.newText': 'New text',
   'controls.tipEsc': 'Tip: press Esc to restart.',
 
+  'share.title': 'Typing Speed Test ⌨️',
+  'share.line': '{wpm} WPM · {accuracy}% accuracy · {seconds} s',
   'results.title': 'Results',
   'results.newBest': 'New personal best!',
   'results.playAgain': 'Play again',

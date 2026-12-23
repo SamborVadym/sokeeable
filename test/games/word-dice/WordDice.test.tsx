@@ -158,6 +158,8 @@ describe('Word Dice without a server', () => {
     await click('End game');
     await click('End it');
     expect(screen.getByTestId('dice-final')).toHaveTextContent('1 point');
+    // A round left with End game isn't shared.
+    expect(screen.queryByTestId('result-share')).toBeNull();
     expect(screen.getByTestId('dice-note')).toHaveTextContent('Played offline');
     expect(screen.getByTestId('dice-word-list')).toHaveTextContent('ear+1');
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
@@ -181,6 +183,7 @@ describe('Word Dice without a server', () => {
       jest.advanceTimersByTime(11_000);
     });
     expect(screen.getByTestId('dice-final')).toHaveTextContent('0 points');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Word Dice 🎲 0 points 0 words Try it too: https://samborvadym.github.io/sokeeable/word-dice?from=share');
     expect(screen.getByText(/No words this time/)).toBeInTheDocument();
   });
 });

@@ -34,6 +34,7 @@ export const pictureMatch = {
 
   'end.text': 'The round stops now and you go to the home page. Pictures named so far don’t count.',
 
+  'share.title': 'Picture Match 🐱',
   'results.title': 'Round finished',
   'results.stars': '{stars} of {total} on the first try',
   'results.perfect': 'All ten on the first try. Amazing!',

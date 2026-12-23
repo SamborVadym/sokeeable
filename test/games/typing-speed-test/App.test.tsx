@@ -305,6 +305,8 @@ describe('TypingSpeedTest', () => {
     act(() => jest.advanceTimersByTime(3000));
     fireEvent.change(input(), { target: { value: fullText() } });
     expect(screen.getByTestId('result-wpm')).toBeInTheDocument();
+    expect(screen.getByTestId('result-share')).toHaveTextContent(/Typing Speed Test ⌨️ \d+ WPM · \d+% accuracy · \d+ s/);
+    expect(screen.getByTestId('result-share')).toHaveTextContent('https://samborvadym.github.io/sokeeable/typing-speed-test?from=share');
   });
 
   it('focuses the first name in the certificate form only where there is no on-screen keyboard', () => {

@@ -1,9 +1,7 @@
 import answers from '../../../../src/games/guess-the-word/data/answers.json';
 import type { GuessFinish } from '../../../../src/games/guess-the-word/types/guess';
 import { markGuess } from '../../../../src/games/guess-the-word/utils/marks';
-import { parseSkip, SHARE_URL, shareMessage, shareText, shareUrl, WORD_GROUPS, wordGroup } from '../../../../src/games/guess-the-word/utils/share';
-
-const INVITE = 'Try it too, you’ll get a different word:';
+import { parseSkip, shareLines, shareUrl, WORD_GROUPS, wordGroup } from '../../../../src/games/guess-the-word/utils/share';
 
 const finish = (over: Partial<GuessFinish> = {}): GuessFinish => ({
   word: 'plant',
@@ -23,16 +21,15 @@ const finish = (over: Partial<GuessFinish> = {}): GuessFinish => ({
 });
 
 describe('the shared result', () => {
-  it('shows the squares, the tries and a link for a friend, never the word', () => {
-    const text = shareText(finish(), 'Guess the Word', INVITE);
-    expect(text).toBe(['Guess the Word 2/6', '', '🟩🟩🟩🟨🟥', '🟩🟩🟩🟩🟩', '', INVITE, `${SHARE_URL}?skip=${wordGroup('plant')}`].join('\n'));
-    expect(text).not.toMatch(/plant/i);
-    expect(shareMessage(finish(), 'Guess the Word', INVITE)).toBe(text.slice(0, text.lastIndexOf('\n')));
+  it('shows the squares and the tries, never the word', () => {
+    const lines = shareLines(finish(), 'Guess the Word');
+    expect(lines).toEqual(['Guess the Word 2/6', '', '🟩🟩🟩🟨🟥', '🟩🟩🟩🟩🟩']);
+    expect(lines.join('\n')).not.toMatch(/plant/i);
   });
 
   it('says X/6 for a word not found, and the number of a word of the day', () => {
-    expect(shareMessage(finish({ solved: false }), 'Guess the Word', INVITE).split('\n')[0]).toBe('Guess the Word X/6');
-    expect(shareMessage(finish({ daily: '2026-12-23', number: 1 }), 'Guess the Word', INVITE).split('\n')[0]).toBe('Guess the Word #1 2/6');
+    expect(shareLines(finish({ solved: false }), 'Guess the Word')[0]).toBe('Guess the Word X/6');
+    expect(shareLines(finish({ daily: '2026-12-23', number: 1 }), 'Guess the Word')[0]).toBe('Guess the Word #1 2/6');
   });
 });
 
@@ -42,7 +39,7 @@ describe('the friend’s link', () => {
     for (const { word } of answers) sizes.set(wordGroup(word), (sizes.get(wordGroup(word)) ?? 0) + 1);
     expect(sizes.size).toBe(WORD_GROUPS);
     expect(Math.min(...sizes.values())).toBeGreaterThanOrEqual(5);
-    expect(shareUrl('plant')).toBe(`${SHARE_URL}?skip=13`);
+    expect(shareUrl('plant')).toBe('https://samborvadym.github.io/sokeeable/guess-the-word?skip=13&from=share');
   });
 
   it('reads only a real group from the address', () => {

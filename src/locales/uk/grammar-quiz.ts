@@ -24,6 +24,7 @@ export const grammarQuiz = {
   'streak.best': 'рекорд: {count}',
   'streak.carry': 'Правильні відповіді поспіль рахуються через набори, поки ти граєш. Помилка починає серію заново, як і вихід із квізу.',
 
+  'share.title': 'Grammar Quiz 📝',
   'results.title': 'Результати',
   'results.score': '{score} з {total} правильно',
   'results.time': 'Час',

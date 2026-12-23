@@ -143,6 +143,8 @@ describe('Swipe Cards without a server', () => {
     await click('End game');
     await click('End it');
     expect(screen.getByTestId('swipe-final')).toHaveTextContent('2 right');
+    // A round left with End game isn't shared.
+    expect(screen.queryByTestId('result-share')).toBeNull();
     expect(screen.getByTestId('swipe-note')).toHaveTextContent('Played offline');
     expect(screen.getByText('Your mistakes')).toBeInTheDocument();
     expect(screen.getByText('You said it doesn’t match:')).toBeInTheDocument();
@@ -201,6 +203,7 @@ describe('Swipe Cards without a server', () => {
       jest.advanceTimersByTime(9_000);
     });
     expect(screen.getByTestId('swipe-final')).toHaveTextContent('0 right');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Swipe Cards 👆 0 right 0 wrong Try it too: https://samborvadym.github.io/sokeeable/swipe-cards?from=share');
     expect(screen.getByText('No mistakes. Well done!')).toBeInTheDocument();
   });
 });

@@ -64,11 +64,7 @@ export const guessTheWord = {
   'results.again': 'New word',
 
   'share.title': 'Guess the Word',
-  'share.heading': 'Share your result',
   'share.invite': 'Try it too, you’ll get a different word:',
-  'share.copy': 'Copy result',
-  'share.copied': 'Copied. Paste it into a chat or a post.',
-  'share.copyFailed': 'Couldn’t copy. Select the squares and copy them.',
 
   'stats.title': 'Your numbers',
   'stats.played': 'Played',

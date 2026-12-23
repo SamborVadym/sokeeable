@@ -9,7 +9,7 @@ import { GuessResults } from './GuessResults';
 /** The start screen, a round, then the word and what's next. */
 export const SoloGame = () => {
   const { t } = useI18n();
-  const game = useGuessTheWord(t('share.title'), t('share.invite'));
+  const game = useGuessTheWord();
   const { phase, finish } = game.round.state;
   useGameStart(phase === 'intro');
   if (phase === 'intro') {
@@ -30,7 +30,7 @@ export const SoloGame = () => {
         translationFirst={game.translationFirst}
         stats={game.stats}
         save={{ can: game.canSave, state: game.saved, onSave: game.save }}
-        share={{ state: game.copied, onCopy: game.share, title: t('share.title'), invite: t('share.invite') }}
+        share={{ title: t('share.title'), invite: t('share.invite') }}
         onAgain={game.startPractice}
       />
     );
