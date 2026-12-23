@@ -1,3 +1,5 @@
+import { MascotCheer } from '../../../components/MascotCheer';
+import { cheerMood, goodShare } from '../../../utils/mascot';
 import { UkrainianHelp } from '../../../components/UkrainianHelp';
 import { Button } from '../../../components/Button';
 import { HomeButton } from '../../../components/HomeButton';
@@ -22,6 +24,7 @@ export const PictureResults = ({ named, stars, account, onPlayAgain }: Props) =>
       <h2 id="picture-results" className="text-2xl font-bold text-slate-100">
         {t('results.title')}
       </h2>
+      <MascotCheer mood={cheerMood(goodShare(stars, total))} seed={stars} />
       <div className={`${cardClass('panel')} flex flex-col items-center gap-2 text-center`}>
         <p aria-hidden="true" className="text-2xl sm:text-3xl">
           {'⭐'.repeat(stars)}

@@ -485,6 +485,41 @@ html {
 .skip-link:focus {
   transform: none;
 }
+/* Kee, the mascot: a happy Kee hops twice and its sparkles twinkle; a thinking Kee's dots fade in turn. */
+.mascot-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.mascot-happy .mascot-body {
+  animation: mascot-hop 0.9s ease-out 2;
+}
+.mascot-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-twinkle 1.2s ease-in-out 3;
+}
+.mascot-dots circle {
+  animation: mascot-dot 1.8s ease-in-out infinite;
+}
+.mascot-dots circle:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.mascot-dots circle:nth-child(3) {
+  animation-delay: 0.6s;
+}
+@keyframes mascot-hop {
+  0%, 60%, 100% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(0) scale(1.06, 0.92); }
+  40% { transform: translateY(-10%) scale(0.97, 1.04); }
+}
+@keyframes mascot-twinkle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.55); }
+}
+@keyframes mascot-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
 /* Less motion, for everything at once (each animation above also stops on its own): what moves or blinks still ends in
    its last frame, so nothing is lost, it just gets there at once (WCAG 2.3.3). */
 @media (prefers-reduced-motion: reduce) {

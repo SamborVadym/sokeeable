@@ -1,3 +1,5 @@
+import { MascotCheer } from '../../../components/MascotCheer';
+import { cheerMood } from '../../../utils/mascot';
 import { useFocusOnMount } from '../../../hooks/useFocusOnMount';
 import { longestWord, sortForResults } from '../utils/game';
 import { encouragement } from '../utils/encouragement';
@@ -69,6 +71,7 @@ export const ResultsScreen = ({
   return (
     <section className="flex flex-col items-center gap-6 text-center">
       <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold text-slate-100 outline-none">{endedEarly ? t('results.roundOver') : t('results.timesUp')}</h2>
+      <MascotCheer mood={cheerMood(words.length >= 5)} seed={words.length} />
       {challenge !== null && (
         <p className="text-slate-300" data-testid="challenge">
           {challenge.counted

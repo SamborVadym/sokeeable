@@ -1,3 +1,5 @@
+import { MascotCheer } from '../../../components/MascotCheer';
+import { cheerMood, goodShare } from '../../../utils/mascot';
 import { Button } from '../../../components/Button';
 import { HomeButton } from '../../../components/HomeButton';
 import { UkrainianHelp } from '../../../components/UkrainianHelp';
@@ -26,6 +28,7 @@ export const ListenResults = ({ game }: Props) => {
       <h2 id="listen-results" className="text-2xl font-bold text-slate-100">
         {t('results.title')}
       </h2>
+      <MascotCheer mood={cheerMood(goodShare(right, answered.length))} seed={right} />
       <div className={`${cardClass('panel')} flex flex-col gap-1 text-center`}>
         <p data-testid="listen-score" className="text-2xl font-black text-indigo-300">
           {t('results.score', { right, total: state.ended ? answered.length : state.total })}

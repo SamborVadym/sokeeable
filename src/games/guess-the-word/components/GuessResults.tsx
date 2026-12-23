@@ -1,3 +1,5 @@
+import { MascotCheer } from '../../../components/MascotCheer';
+import { cheerMood } from '../../../utils/mascot';
 import { Button } from '../../../components/Button';
 import { HomeButton } from '../../../components/HomeButton';
 import { cardClass } from '../../../utils/cardClass';
@@ -44,6 +46,7 @@ export const GuessResults = ({ finish, kept, online, signedIn, translationFirst,
           {t(headingKey(finish), { count: tries })}
         </h2>
       </div>
+      <MascotCheer mood={cheerMood(finish.solved)} seed={tries} />
       <div className={`${cardClass('note')} flex flex-col gap-2`}>
         <p className="text-xs text-slate-400">{t('results.word')}</p>
         <p data-testid="guess-word" lang="en" className="text-4xl font-black tracking-[0.2em] text-slate-100 uppercase">

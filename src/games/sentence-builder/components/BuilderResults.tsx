@@ -1,3 +1,5 @@
+import { MascotCheer } from '../../../components/MascotCheer';
+import { cheerMood, goodShare } from '../../../utils/mascot';
 import { UkrainianHelp } from '../../../components/UkrainianHelp';
 import { HomeButton } from '../../../components/HomeButton';
 import { useI18n } from '../hooks/useI18n';
@@ -11,6 +13,7 @@ export const BuilderResults = ({ summary, canPractice, onAgain, onPractise }: Pr
   const { t, language } = useI18n();
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
+      <MascotCheer mood={cheerMood(goodShare(summary.firstTry, summary.total))} seed={summary.firstTry} />
       <div className="flex flex-wrap items-end gap-x-10 gap-y-2">
         <p data-testid="builder-score" className="text-4xl font-bold text-sky-300">
           {t('results.solved', { solved: summary.solved, total: summary.total })}

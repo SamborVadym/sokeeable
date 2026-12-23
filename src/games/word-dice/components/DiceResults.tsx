@@ -1,3 +1,5 @@
+import { MascotCheer } from '../../../components/MascotCheer';
+import { cheerMood } from '../../../utils/mascot';
 import { Button } from '../../../components/Button';
 import { HomeButton } from '../../../components/HomeButton';
 import { useI18n } from '../hooks/useI18n';
@@ -16,6 +18,7 @@ export const DiceResults = ({ finish, score, found, ended, online, signedIn, cha
   const note = resultNoteKey({ online, signedIn, ended, counted: finish?.counted ?? false, score, best: finish?.best ?? null });
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
+      <MascotCheer mood={cheerMood(words.length >= 5)} seed={score} />
       <div className="flex flex-wrap items-end gap-x-10 gap-y-2">
         <p data-testid="dice-final" className="dice-pop text-5xl font-black text-teal-300">
           {t('results.score', { count: score })}
