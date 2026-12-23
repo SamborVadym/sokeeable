@@ -37,6 +37,12 @@ export type AchievementProgress = {
   guessSharp: number;
   /** The longest streak of days with the Guess the Word word of the day found. */
   guessStreak: number;
+  /** Listen & Type rounds played to the end at a person's pace. */
+  listenRounds: number;
+  /** Listen & Type rounds with all ten right without a clue. */
+  listenPerfect: number;
+  /** Listen & Type sentences typed right without a clue. */
+  listenSentences: number;
 };
 
 type AchievementMetric = keyof AchievementProgress;
@@ -73,7 +79,10 @@ type AchievementId =
   | 'swipeClean'
   | 'guessSolved'
   | 'guessSharp'
-  | 'guessStreak';
+  | 'guessStreak'
+  | 'listenRounds'
+  | 'listenPerfect'
+  | 'listenSentences';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
 export type AchievementGroup = 'platform' | GameId;

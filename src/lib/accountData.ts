@@ -31,7 +31,7 @@ const ownProfile = async (client: SupabaseClient, userId: string): Promise<Recor
 
 /** All of the person's data in one object, for "Download my data"; null when any part can't be read. */
 export const exportData = async (client: SupabaseClient, account: Account, now = new Date()): Promise<DataExport | null> => {
-  const [profile, wordBuilderRounds, typingTests, savedWords, challengeSessions, collectedWords, duels, leagueWeeks, leagueResults, trapsRuns, grammarRuns, sentenceRuns, sentenceAnswers, memoryRuns, memoryDuels, pictureRuns, diceRuns, diceDuels, swipeRuns, swipeDuels, guessRuns, bugReports] = await Promise.all([
+  const [profile, wordBuilderRounds, typingTests, savedWords, challengeSessions, collectedWords, duels, leagueWeeks, leagueResults, trapsRuns, grammarRuns, sentenceRuns, sentenceAnswers, memoryRuns, memoryDuels, pictureRuns, diceRuns, diceDuels, swipeRuns, swipeDuels, guessRuns, listenRuns, bugReports] = await Promise.all([
     ownProfile(client, account.id),
     ownRows(client, 'word_builder_rounds', 'played_at'),
     ownRows(client, 'typing_tests', 'played_at'),
@@ -55,10 +55,12 @@ export const exportData = async (client: SupabaseClient, account: Account, now =
     ownRows(client, 'swipe_duels', 'created_at', 'id, creator, opponent, created_at, joined_at'),
     // A round's hidden word is never readable from the table (a found word is its last try).
     ownRows(client, 'guess_runs', 'started_at', 'id, daily, guesses, started_at, finished_at, solved, ended, paced'),
+    // A round's items are never readable from the table.
+    ownRows(client, 'listen_runs', 'started_at', 'id, kind, tier, marks, started_at, finished_at, ended, paced'),
     // Screenshots stay in their private bucket: the export lists the reports, as written.
     ownRows(client, 'bug_reports', 'created_at', 'id, created_at, description, email, page, user_agent, screen, language, theme, screenshots, status'),
   ]);
-  if (profile === undefined || !wordBuilderRounds || !typingTests || !savedWords || !challengeSessions || !collectedWords || !duels || !leagueWeeks || !leagueResults || !trapsRuns || !grammarRuns || !sentenceRuns || !sentenceAnswers || !memoryRuns || !memoryDuels || !pictureRuns || !diceRuns || !diceDuels || !swipeRuns || !swipeDuels || !guessRuns || !bugReports) return null;
+  if (profile === undefined || !wordBuilderRounds || !typingTests || !savedWords || !challengeSessions || !collectedWords || !duels || !leagueWeeks || !leagueResults || !trapsRuns || !grammarRuns || !sentenceRuns || !sentenceAnswers || !memoryRuns || !memoryDuels || !pictureRuns || !diceRuns || !diceDuels || !swipeRuns || !swipeDuels || !guessRuns || !listenRuns || !bugReports) return null;
   return {
     exportedAt: now.toISOString(),
     email: account.email,
@@ -83,6 +85,7 @@ export const exportData = async (client: SupabaseClient, account: Account, now =
     swipeRuns,
     swipeDuels,
     guessRuns,
+    listenRuns,
     bugReports,
   };
 };

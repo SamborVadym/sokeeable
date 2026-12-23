@@ -226,6 +226,11 @@ const statsSection = (w: Writer, report: DataReport, t: Translate) => {
     [t('report.guessSolved'), String(report.guess.solved)],
     [t('report.guessDaily'), String(report.guess.daily)],
   ]);
+  w.subheading(t('game.listen-and-type.title'));
+  w.pairs([
+    [t('report.listenRounds'), String(report.listen.rounds)],
+    [t('report.listenRight'), String(report.listen.right)],
+  ]);
 };
 
 const tablesSection = (w: Writer, report: DataReport, t: Translate, language: Language) => {

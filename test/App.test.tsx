@@ -32,7 +32,7 @@ describe('the home page', () => {
     expect(links[1]).toHaveTextContent('Typing Speed Test');
     expect(links[2]).toHaveAttribute('href', '/grammar-quiz');
     expect(links[2]).toHaveTextContent('English Grammar Quiz');
-    expect(screen.getByRole('link', { name: 'Показати всі ігри (10)' })).toHaveAttribute('href', '/games');
+    expect(screen.getByRole('link', { name: 'Показати всі ігри (11)' })).toHaveAttribute('href', '/games');
     expect(document.documentElement.lang).toBe('uk');
   });
 
@@ -66,7 +66,7 @@ describe('the home page', () => {
 describe('the Games page', () => {
   it('opens from the home page and lists every game, with a way back', async () => {
     renderAt();
-    await userEvent.click(screen.getByRole('link', { name: 'Показати всі ігри (10)' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Показати всі ігри (11)' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
     const links = screen.getAllByRole('link', { name: /Грати/ });
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
@@ -80,6 +80,7 @@ describe('the Games page', () => {
       '/word-dice',
       '/swipe-cards',
       '/guess-the-word',
+      '/listen-and-type',
     ]);
     expect(links[7]).toHaveTextContent('Word Dice');
     expect(screen.getByText('Незабаром з’являться нові ігри та інструменти.')).toBeInTheDocument();
@@ -91,7 +92,7 @@ describe('the Games page', () => {
     useAppStore.getState().adoptSettings({ language: 'en' });
     renderAt('/games');
     expect(screen.getByRole('heading', { level: 1, name: 'All games' })).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /Play/ })).toHaveLength(10);
+    expect(screen.getAllByRole('link', { name: /Play/ })).toHaveLength(11);
   });
 });
 

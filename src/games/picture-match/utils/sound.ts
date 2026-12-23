@@ -1,3 +1,5 @@
+import { speak, type Speech } from '../../../utils/speech';
+
 /** A short tone: frequency in Hz, start and length in seconds. */
 type Tone = { frequency: number; start: number; duration: number };
 
@@ -38,19 +40,5 @@ export const playCue = (context: AudioContext, cue: Cue): void => {
   }
 };
 
-/** The browser's speech, when it has one. */
-export type Speech = { synth: SpeechSynthesis; Utterance: typeof SpeechSynthesisUtterance };
-
-export const browserSpeech = (): Speech | null =>
-  typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'
-    ? null
-    : { synth: window.speechSynthesis, Utterance: SpeechSynthesisUtterance };
-
 /** Says an English word aloud, a little slower than usual so a child can hear every sound. */
-export const sayWord = ({ synth, Utterance }: Speech, word: string): void => {
-  synth.cancel();
-  const utterance = new Utterance(word);
-  utterance.lang = 'en-GB';
-  utterance.rate = 0.8;
-  synth.speak(utterance);
-};
+export const sayWord = (speech: Speech, word: string): void => speak(speech, word, 0.8);

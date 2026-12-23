@@ -25,6 +25,7 @@ const EMPTY: DataExport = {
   swipeRuns: [],
   swipeDuels: [],
   guessRuns: [],
+  listenRuns: [],
   bugReports: [],
 };
 
@@ -86,6 +87,7 @@ describe('the data report', () => {
     expect(report.dice).toEqual({ rounds: 0, best: 0, words: 0 });
     expect(report.swipe).toEqual({ rounds: 0, best: 0, correct: 0 });
     expect(report.guess).toEqual({ rounds: 0, solved: 0, daily: 0 });
+    expect(report.listen).toEqual({ rounds: 0, right: 0 });
     expect(report.recentTests).toEqual([]);
     expect(report.leagueWeeks).toEqual([]);
     expect(report.savedWords).toEqual([]);
@@ -149,6 +151,14 @@ describe('the data report', () => {
         { finished_at: null, solved: false, daily: null, ended: false },
         'junk',
       ],
+      listenRuns: [
+        { finished_at: '2026-12-23T10:00:00Z', marks: 'rrrrrrrrrr', ended: false },
+        { finished_at: '2026-12-23T11:00:00Z', marks: 'rcwwrrrrrw', ended: false },
+        { finished_at: '2026-12-23T12:00:00Z', marks: 'rr', ended: true },
+        { finished_at: null, marks: 'r', ended: false },
+        { finished_at: '2026-12-23T13:00:00Z', ended: false },
+        'junk',
+      ],
     });
     expect(report.records.tests).toBe(RECENT_LIMIT + 5);
     expect(report.records.wordsFound).toBe(3);
@@ -174,6 +184,8 @@ describe('the data report', () => {
     expect(report.swipe).toEqual({ rounds: 4, best: 21, correct: 96 });
     // Rounds left early or still on are not rounds played.
     expect(report.guess).toEqual({ rounds: 3, solved: 2, daily: 1 });
+    // Rounds left early or still on are not rounds played; right answers with a clue count as right.
+    expect(report.listen).toEqual({ rounds: 3, right: 17 });
   });
 
   it('names the file after the day', () => {

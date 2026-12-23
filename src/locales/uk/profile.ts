@@ -195,6 +195,8 @@ export const profile = {
   'report.guessRounds': 'Зіграно раундів',
   'report.guessSolved': 'Знайдено слів',
   'report.guessDaily': 'Знайдено слів дня',
+  'report.listenRounds': 'Зіграно раундів',
+  'report.listenRight': 'Написано правильно',
   'report.averageAccuracy': 'Середня точність',
   'report.percent': '{value}%',
   'report.recentTests': 'Останні тести друку ({count})',
