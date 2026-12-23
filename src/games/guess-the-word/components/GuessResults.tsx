@@ -89,7 +89,8 @@ export const GuessResults = ({ finish, kept, online, signedIn, translationFirst,
         </Button>
         <HomeButton />
       </div>
-      {!finish.ended && <ResultShare finish={finish} share={share} />}
+      {/* Only a practice word is shared (Vadym): the word of the day is the same for everyone, so its link would mean nothing. */}
+      {!finish.ended && finish.daily === null && <ResultShare finish={finish} share={share} />}
       {stats && <GuessStatsCard stats={stats} tries={finish.solved ? tries : null} />}
     </section>
   );
