@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { isScreenKeyboardOpen } from '../utils/screenKeyboard';
 
 /**
  * On a phone the on-screen keyboard covers the lower half of the page. When the input is focused,
- * or the visible area changes because the keyboard opens, the typing area is scrolled to the top
- * so the text and the caret stay in view.
+ * or the keyboard opens, the typing area is scrolled to the top so the text and the caret stay in view.
+ *
+ * The visible area also changes size when the browser's bars slide in or out while the page scrolls.
+ * That must not scroll the page (it made the page jump back up to the typing area), so a resize
+ * scrolls only at the moment the keyboard opens, and only while the focus is in the typing area.
  */
 export const useKeyboardFocus = (isTouch: boolean) => {
   const areaRef = useRef<HTMLElement>(null);
@@ -19,8 +23,21 @@ export const useKeyboardFocus = (isTouch: boolean) => {
       return undefined;
     }
 
-    viewport.addEventListener('resize', scrollToArea);
-    return () => viewport.removeEventListener('resize', scrollToArea);
+    const keyboardOpen = () => isScreenKeyboardOpen(window.innerHeight, viewport.height, viewport.scale);
+    let wasOpen = keyboardOpen();
+
+    const onResize = () => {
+      const open = keyboardOpen();
+
+      if (open && !wasOpen && areaRef.current?.contains(document.activeElement)) {
+        scrollToArea();
+      }
+
+      wasOpen = open;
+    };
+
+    viewport.addEventListener('resize', onResize);
+    return () => viewport.removeEventListener('resize', onResize);
   }, [isTouch, scrollToArea]);
 
   const onFocus = useCallback(() => {
