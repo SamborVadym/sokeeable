@@ -11,7 +11,11 @@ export type AchievementProgress = {
   duelWins: number;
   words: number;
   longWord: number;
+  /** Days the Word Builder daily word was played (each day once). */
   daily: number;
+  typingTests: number;
+  trapsRuns: number;
+  grammarRuns: number;
   typingWpm: number;
   typingPerfect: number;
   trapsBest: number;
@@ -49,7 +53,10 @@ type AchievementId =
   | 'longWord'
   | 'dailyWord'
   | 'speed'
+  | 'typingTests'
   | 'flawless'
+  | 'trapRuns'
+  | 'grammarRuns'
   | 'trapStreak'
   | 'grammarStreak'
   | 'firstTry'

@@ -5,13 +5,13 @@ import type { Achievement, AvatarFrame } from '../types/achievements';
  * and Khan Academy (tiers). The counts come from the server (`my_achievements`); a level's goal is the count to reach.
  * Levels climb steeply (Vadym: the first set was earned in a few days): the first level comes soon, the last takes months of
  * play, as Duolingo's last tiers do. A skill badge stops where the game does (a grammar run is at most 50 questions, a
- * Word Builder word is at most 8 letters since the big word doesn't count, a Word Dice word at most 7). Card backs in
+ * Word Builder word is at most 8 letters since the big word doesn't count, a Word Dice word at most 10, an English Traps streak at most 50 since a run stops there). Card backs in
  * Memory Match keep their own, earlier goals (`src/games/memory-match/utils/backs.ts`).
  */
 export const ACHIEVEMENTS: readonly Achievement[] = [
   { id: 'streak', group: 'platform', emoji: '🔥', metric: 'streak', levels: [3, 7, 30, 100, 365] },
   { id: 'regular', group: 'platform', emoji: '🎯', metric: 'results', levels: [25, 100, 500, 1500, 5000] },
-  { id: 'explorer', group: 'platform', emoji: '🧭', metric: 'games', levels: [2, 4, 6, 8] },
+  { id: 'explorer', group: 'platform', emoji: '🧭', metric: 'games', levels: [2, 4, 6, 8, 10] },
   { id: 'duelist', group: 'platform', emoji: '⚔️', metric: 'duelWins', levels: [3, 15, 50, 150, 300] },
   { id: 'earlyBird', group: 'platform', emoji: '🌅', metric: 'early', levels: [1, 25, 100] },
   { id: 'nightOwl', group: 'platform', emoji: '🦉', metric: 'night', levels: [1, 25, 100] },
@@ -20,8 +20,11 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   { id: 'longWord', group: 'word-builder', emoji: '📏', metric: 'longWord', levels: [6, 7, 8] },
   { id: 'dailyWord', group: 'word-builder', emoji: '📅', metric: 'daily', levels: [3, 7, 30, 100, 365] },
   { id: 'speed', group: 'typing-speed-test', emoji: '⌨️', metric: 'typingWpm', levels: [35, 50, 65, 80, 100] },
+  { id: 'typingTests', group: 'typing-speed-test', emoji: '⏱️', metric: 'typingTests', levels: [10, 50, 150, 400, 1000] },
   { id: 'flawless', group: 'typing-speed-test', emoji: '✨', metric: 'typingPerfect', levels: [3, 10, 50, 150] },
-  { id: 'trapStreak', group: 'english-traps', emoji: '🪤', metric: 'trapsBest', levels: [15, 30, 50, 75, 100] },
+  { id: 'trapRuns', group: 'english-traps', emoji: '🧀', metric: 'trapsRuns', levels: [10, 50, 150, 400, 1000] },
+  { id: 'trapStreak', group: 'english-traps', emoji: '🪤', metric: 'trapsBest', levels: [10, 20, 30, 40, 50] },
+  { id: 'grammarRuns', group: 'grammar-quiz', emoji: '📚', metric: 'grammarRuns', levels: [10, 50, 150, 400, 1000] },
   { id: 'grammarStreak', group: 'grammar-quiz', emoji: '📝', metric: 'grammarBest', levels: [20, 35, 50] },
   { id: 'firstTry', group: 'sentence-builder', emoji: '🔤', metric: 'sentences', levels: [50, 200, 750, 2000, 5000] },
   { id: 'memoryBoards', group: 'memory-match', emoji: '🃏', metric: 'memoryBoards', levels: [10, 50, 150, 400, 1000] },
@@ -31,7 +34,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   { id: 'pictureStars', group: 'picture-match', emoji: '⭐', metric: 'picturePerfect', levels: [5, 25, 100, 250, 500] },
   { id: 'diceRounds', group: 'word-dice', emoji: '🎲', metric: 'diceRounds', levels: [10, 50, 150, 400, 1000] },
   { id: 'diceScore', group: 'word-dice', emoji: '🏆', metric: 'diceBest', levels: [25, 40, 60, 80, 100] },
-  { id: 'diceLong', group: 'word-dice', emoji: '🐍', metric: 'diceLong', levels: [5, 6, 7] },
+  { id: 'diceLong', group: 'word-dice', emoji: '🐍', metric: 'diceLong', levels: [6, 7, 8, 9, 10] },
   { id: 'swipeRounds', group: 'swipe-cards', emoji: '👆', metric: 'swipeRounds', levels: [10, 50, 150, 400, 1000] },
   { id: 'swipeScore', group: 'swipe-cards', emoji: '⚡', metric: 'swipeBest', levels: [15, 25, 35, 45, 55] },
   { id: 'swipeClean', group: 'swipe-cards', emoji: '🎯', metric: 'swipeClean', levels: [1, 10, 50, 150] },
