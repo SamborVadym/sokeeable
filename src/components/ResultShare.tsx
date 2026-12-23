@@ -19,7 +19,7 @@ type Props = {
  */
 export const ResultShare = ({ lines, url, invite }: Props) => {
   const { t } = useI18n();
-  const message = shareMessage(lines, invite ?? t('share.invite'));
+  const message = shareMessage(lines, invite ?? t('share.invite'), (game) => t('share.onSite', { game }));
   const share = useDuelShare(url, message);
   return (
     <section className="flex flex-col gap-2" aria-labelledby="result-share">

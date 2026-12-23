@@ -47,16 +47,20 @@ export const shareSections = (
   { kind: 'link', text: t('share.lineLink', { url }) },
 ];
 
+/** The lines of the shared text: the picture's, with the site's name after the title (it is too long for the picture). */
+const textSections = (content: ShareContent, t: Translate): ShareSection[] =>
+  shareSections(content, shareUrl(content.bigWord), t).map((section) => (section.kind === 'title' ? { ...section, text: t('share.onSite', { title: section.text }) } : section));
+
 /** The result without the link: for networks that take the link as a separate part. */
 export const shareMessage = (content: ShareContent, t: Translate = defaultTranslate): string =>
-  shareSections(content, shareUrl(content.bigWord), t)
+  textSections(content, t)
     .filter(({ kind }) => kind !== 'link')
     .map(({ text }) => text)
     .join('\n');
 
 /** The text of a shared result: the big word, the score and the link. */
 export const shareText = (content: ShareContent, t: Translate = defaultTranslate): string =>
-  shareSections(content, shareUrl(content.bigWord), t)
+  textSections(content, t)
     .map(({ text }) => text)
     .join('\n');
 

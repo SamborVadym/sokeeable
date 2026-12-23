@@ -134,7 +134,7 @@ describe('Picture Match', () => {
     await playRound(3);
     expect(screen.getByRole('heading', { name: 'Round finished' })).toBeInTheDocument();
     expect(screen.getByTestId('picture-score')).toHaveTextContent('7 of 10 on the first try');
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Picture Match 🐱 7 of 10 on the first try Try it too: https://samborvadym.github.io/sokeeable/picture-match?from=share');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Picture Match 🐱 on Sokeeable 7 of 10 on the first try Try it too: https://samborvadym.github.io/sokeeable/picture-match?from=share');
     expect(screen.getByText('Great job! Play again to get even more stars.')).toBeInTheDocument();
     expect(screen.getAllByText('second try or later')).toHaveLength(3);
     expect(screen.getByText('Your stars count in your weekly league.')).toBeInTheDocument();

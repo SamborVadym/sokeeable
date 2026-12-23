@@ -290,6 +290,7 @@ export const wordBuilder: Record<keyof typeof en, Message> = {
   'share.imageSaved': 'Зображення збережено як word-builder.png.',
   'share.deviceFailed': 'Не вдалося зробити це на цьому пристрої.',
   'share.close': 'Закрити',
+  'share.onSite': '{title} на Sokeeable',
   'share.lineTitle': 'Word Builder 🧩',
   'share.lineChallenge': 'Word Builder Daily #{number} 🧩',
   'share.linePlace': '#{place} з {total} сьогодні 🏆',

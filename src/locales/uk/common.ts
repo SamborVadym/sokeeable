@@ -88,6 +88,7 @@ export const common = {
   'duelNotice.open.yourTurn': 'Грати',
   'duelNotice.open.finished': 'Подивитися результат',
   'share.heading': 'Поділися результатом',
+  'share.onSite': '{game} на Sokeeable',
   'share.invite': 'Спробуй і ти:',
   'share.copy': 'Копіювати результат',
   'share.copied': 'Скопійовано. Встав у чат або допис.',

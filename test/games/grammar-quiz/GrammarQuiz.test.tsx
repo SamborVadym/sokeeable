@@ -75,7 +75,7 @@ describe('GrammarQuiz (bundled questions, checked in the browser)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
     finishWith(Array.from({ length: 9 }, () => 'right' as const));
     expect(screen.getByTestId('quiz-score')).toHaveTextContent('10 of 10 right');
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Grammar Quiz 📝 10 of 10 right Try it too: https://samborvadym.github.io/sokeeable/grammar-quiz?from=share');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Grammar Quiz 📝 on Sokeeable 10 of 10 right Try it too: https://samborvadym.github.io/sokeeable/grammar-quiz?from=share');
     expect(screen.getByText('Every answer was right. Great work!')).toBeInTheDocument();
   });
 

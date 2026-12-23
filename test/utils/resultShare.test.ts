@@ -9,4 +9,8 @@ describe('a shared result', () => {
   it('puts the line asking a friend to try after a blank line', () => {
     expect(shareMessage(['Word Dice 🎲', '12 points'], 'Try it too:')).toBe('Word Dice 🎲\n12 points\n\nTry it too:');
   });
+
+  it('gives the first line, the game’s name, the site’s name', () => {
+    expect(shareMessage(['Word Dice 🎲', '12 points'], 'Try it too:', (game) => `${game} on Sokeeable`)).toBe('Word Dice 🎲 on Sokeeable\n12 points\n\nTry it too:');
+  });
 });

@@ -15,8 +15,8 @@ describe('ResultShare', () => {
   it('shows the text and the link, and gives the same text to the chat apps', () => {
     renderShare();
     expect(screen.getByRole('heading', { name: 'Share your result' })).toBeInTheDocument();
-    expect(screen.getByTestId('result-share')).toHaveTextContent(`Word Dice 🎲 12 points Try it too: ${URL}`);
-    const message = encodeURIComponent(`Word Dice 🎲\n12 points\n\nTry it too:\n${URL}`);
+    expect(screen.getByTestId('result-share')).toHaveTextContent(`Word Dice 🎲 on Sokeeable 12 points Try it too: ${URL}`);
+    const message = encodeURIComponent(`Word Dice 🎲 on Sokeeable\n12 points\n\nTry it too:\n${URL}`);
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', `https://t.me/share/url?url=${message}`);
     expect(screen.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('link', { name: 'Viber' })).not.toHaveAttribute('target');
@@ -29,7 +29,7 @@ describe('ResultShare', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Copy result' }));
     });
-    expect(writeText).toHaveBeenCalledWith(`Word Dice 🎲\n12 points\n\nTry it too:\n${URL}`);
+    expect(writeText).toHaveBeenCalledWith(`Word Dice 🎲 on Sokeeable\n12 points\n\nTry it too:\n${URL}`);
     expect(screen.getByText(/Copied/)).toBeInTheDocument();
     writeText.mockRejectedValueOnce(new Error('denied'));
     await act(async () => {
