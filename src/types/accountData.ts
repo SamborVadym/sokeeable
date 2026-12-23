@@ -51,6 +51,8 @@ export type DataExport = {
   listenRuns: unknown[];
   /** Bug reports sent while signed in: the text, the email for a reply, the page and browser (the screenshots stay private). */
   bugReports: unknown[];
+  /** Devices with push notifications on: the push service's address, the time zone and when (never the keys). */
+  pushDevices: unknown[];
 };
 
 /** English Traps or Grammar Quiz runs, added up. */

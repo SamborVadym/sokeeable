@@ -25,15 +25,18 @@ import { GamePage } from './pages/GamePage';
 import { GamesPage } from './pages/GamesPage';
 import { HomePage } from './pages/HomePage';
 import type { AuthLanding } from './types/auth';
+import type { PushConfig } from './types/push';
+import { PushContext } from './hooks/usePushConfig';
 
 /** `client` is null where Supabase isn't configured: the site then works as before, without sign-in. */
-type Props = { client?: SupabaseClient | null; google?: boolean; landing?: AuthLanding | null };
+type Props = { client?: SupabaseClient | null; google?: boolean; landing?: AuthLanding | null; push?: PushConfig | null };
 
 /** Needs a router around it (a data router from `createBrowserRouter` in `main.tsx`, `MemoryRouter` in tests). */
-export const App = ({ client = null, google = false, landing = null }: Props) => {
+export const App = ({ client = null, google = false, landing = null, push = null }: Props) => {
   const app = useApp(client, landing);
   return (
     <SupabaseContext.Provider value={client}>
+      <PushContext.Provider value={push}>
       <LanguageContext.Provider value={app.settings.language}>
         <Routes>
           <Route
@@ -71,6 +74,7 @@ export const App = ({ client = null, google = false, landing = null }: Props) =>
         </Suspense>
         </PageErrorBoundary>
       </LanguageContext.Provider>
+      </PushContext.Provider>
     </SupabaseContext.Provider>
   );
 };

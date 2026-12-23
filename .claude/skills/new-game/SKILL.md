@@ -52,7 +52,8 @@ duels. Compare the finished game with them: a feature that several games have mu
 - Tests that count the games: `test/App.test.tsx`, `test/data/games.test.ts`, `test/AppAchievements.test.tsx`.
 - A board (only if Vadym wants one): the game in the `leaderboard` SQL and in `BOARD_GAMES` (`src/utils/leaderboard.ts`).
 - Duels (only if Vadym wants them): shared `DuelShare`, `DeleteDuelButton`; the duel table in `my_duels`,
-  `delete_duel`, `delete_waiting_duels`, and `src/utils/duelRecord.ts` (`duelRecordPath`).
+  `delete_duel`, `delete_waiting_duels`, and `src/utils/duelRecord.ts` (`duelRecordPath`); the push trigger
+  `push_duel_joined('<id>')` on the duel table, and the game's name in `src/locales/*/push.ts` (`push.game.<id>`).
 
 ## 3. The database (a new migration, see the database-migration skill)
 

@@ -2,12 +2,16 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { AuthLanding } from '../types/auth';
 import { readAuthLanding } from '../utils/authLanding';
 import { authStorage } from '../utils/authStorage';
+import { readPushConfig } from '../utils/pushConfig';
 import { authRedirectUrl, readSupabaseConfig } from '../utils/supabaseConfig';
 
 /** Not covered by tests (it reads `import.meta.env`): keep it this small. Everything else takes the client as an argument. */
 const config = readSupabaseConfig(import.meta.env);
 
 export const googleEnabled = config?.google ?? false;
+
+/** Push notifications need an account, so they are offered only with Supabase. */
+export const pushConfig = config ? readPushConfig(import.meta.env) : null;
 
 /** Read before the client takes the tokens out of the address. A failed link's error is removed from the address here. */
 export const authLanding: AuthLanding | null = config ? readAuthLanding(window.location) : null;

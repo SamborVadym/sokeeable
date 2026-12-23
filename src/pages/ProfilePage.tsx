@@ -7,6 +7,7 @@ import { DuelsSection } from '../components/profile/DuelsSection';
 import { LeagueSection } from '../components/profile/LeagueSection';
 import { IdentitySection } from '../components/profile/IdentitySection';
 import { LearningSection } from '../components/profile/LearningSection';
+import { NotificationsSection } from '../components/profile/NotificationsSection';
 import { PhotoSection } from '../components/profile/PhotoSection';
 import { RoleSection } from '../components/profile/RoleSection';
 import { StatsSection } from '../components/profile/StatsSection';
@@ -16,6 +17,7 @@ import { TrapsSection } from '../components/profile/TrapsSection';
 import { useAccount } from '../hooks/useAuth';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
+import { usePushConfig } from '../hooks/usePushConfig';
 import { useSupabase } from '../hooks/useSupabase';
 import { useAppStore } from '../store/appStore';
 
@@ -26,6 +28,7 @@ export const ProfilePage = () => {
   const client = useSupabase();
   const { status, account } = useAccount();
   const profileLoaded = useAppStore((state) => state.profile.loaded);
+  const push = usePushConfig();
   const heading = <h1 className="text-3xl font-extrabold text-slate-100">{t('profile.title')}</h1>;
   if (!client) {
     return (
@@ -61,6 +64,7 @@ export const ProfilePage = () => {
       <SentenceSection />
       <LeagueSection />
       <LearningSection />
+      {profileLoaded && push && <NotificationsSection client={client} account={account} config={push} />}
       {profileLoaded && <RoleSection />}
       <AccountSection client={client} account={account} />
       {profileLoaded && <DataSection client={client} account={account} />}

@@ -50,6 +50,8 @@ VITE_SUPABASE_URL=https://your-project-ref.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 # "true" once the Google provider is enabled (Authentication → Sign In / Providers).
 VITE_AUTH_GOOGLE=false
+# Push notifications (optional, public): the VAPID public key. They are offered only in a production build.
+VITE_VAPID_PUBLIC_KEY=
 ```
 
 - Without these the site works as before, just without sign-in.
@@ -85,3 +87,32 @@ big word, or an extra word that fits its letters.
 ## Scheduled jobs
 
 `20261216120000_platform_stats.sql` schedules `refresh-platform-stats` with pg_cron (every 10 minutes). If the migration prints "pg_cron is not available", enable pg_cron under Database → Extensions and run the migration's last block again. Check the job under Integrations → Cron.
+
+`20261223180000_push_notifications.sql` schedules `push-send` (every minute: asks the `send-push` Edge Function to send
+waiting notifications, through pg_net, only when something waits) and `push-streak` (on the hour: queues streak
+reminders for players whose device shows 19:00-19:59).
+
+## Push notifications
+
+Duel invitations, someone taking up your duel, and the evening streak reminder. The app subscribes a browser and saves it
+with `save_push_subscription`; database triggers and `push-streak` put rows in `push_outbox`; `push-send` calls the Edge
+Function in `functions/send-push/`, which takes the rows with `claim_push_batch` and sends them (VAPID, `npm:web-push`).
+The notification's text is written by the service worker (`src/sw.ts`) from `src/locales/*/push.ts`.
+
+Setting it up (once; the keys are Vadym's to handle, never in the repo or a chat):
+
+1. On your computer: `npx web-push generate-vapid-keys`. It prints a public key and a private key.
+2. Supabase → Edge Functions → Secrets: add `VAPID_PUBLIC_KEY` (the public key), `VAPID_PRIVATE_KEY` (the private key),
+   `VAPID_SUBJECT` (`mailto:` and an address the push services can write to) and `PUSH_TRIGGER_KEY`: run
+   `select trigger_key from private.push_settings;` in the SQL Editor and paste the result (the key the database shows
+   the function on every call; the function refuses any call without it, and any call while a secret is missing).
+3. GitHub → the repo's Settings → Secrets and variables → Actions → **Variables**: `VITE_VAPID_PUBLIC_KEY` = the public
+   key. Then run the Deploy workflow again, so the site offers notifications.
+4. Supabase → Edge Functions → Deploy a new function → Via editor: name `send-push`, paste `functions/send-push/index.ts`,
+   deploy, and switch **Enforce JWT verification** off in its settings (the database has no JWT to send; the function
+   checks `PUSH_TRIGGER_KEY` instead). With the Supabase CLI instead:
+   `supabase functions deploy send-push --no-verify-jwt`.
+
+A new key pair later means every device has to turn notifications on again. To check it works: Integrations → Cron
+shows `push-send` runs, and Edge Functions → `send-push` → Logs shows `{"sent":…}`.
+

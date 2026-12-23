@@ -9,4 +9,10 @@ describe('index.html', () => {
     expect(html).toMatch(/<html lang="en" translate="no" class="notranslate">/);
     expect(html).toContain('<meta name="google" content="notranslate" />');
   });
+
+  // On an iPhone, push notifications work only for a site added to the Home Screen, which needs the manifest.
+  it('links the Home Screen manifest and icon', () => {
+    expect(html).toContain('<link rel="manifest" href="/manifest.webmanifest" />');
+    expect(html).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png" />');
+  });
 });

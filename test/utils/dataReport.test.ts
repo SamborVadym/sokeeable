@@ -27,6 +27,7 @@ const EMPTY: DataExport = {
   guessRuns: [],
   listenRuns: [],
   bugReports: [],
+  pushDevices: [],
 };
 
 const test = (index: number, accuracy = 95) => ({
