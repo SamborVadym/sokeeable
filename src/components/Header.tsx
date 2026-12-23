@@ -45,7 +45,7 @@ export const Header = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           </div>
           {account}
-          <SiteMenuButton open={menu.open} onToggle={menu.toggle} buttonRef={menu.buttonRef} />
+          <SiteMenuButton open={menu.open} onToggle={menu.toggle} buttonRef={menu.buttonRef} waiting={menu.waiting} />
         </div>
       </div>
       {menu.open && (

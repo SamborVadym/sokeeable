@@ -4,6 +4,7 @@ import { useI18n } from '../hooks/useI18n';
 import { usePageTop } from '../hooks/usePageTop';
 import type { Language } from '../types/i18n';
 import type { Theme } from '../types/settings';
+import { DuelNotice } from './DuelNotice';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { PageErrorBoundary } from './PageErrorBoundary';
@@ -41,5 +42,6 @@ export const Layout = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
         <Footer />
       </div>
     </div>
+    <DuelNotice />
   </div>  );
 };

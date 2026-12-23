@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist, type PersistStorage } from 'zustand/middleware';
 import type { AchievementProgress, AvatarFrameId } from '../types/achievements';
 import type { Account, AuthLanding, AuthStatus } from '../types/auth';
+import type { DuelAlerts, SeenDuelAlerts } from '../types/duelAlerts';
 import type { Language } from '../types/i18n';
 import type { EnglishLevel } from '../types/learner';
 import type { Identity, Preferences } from '../types/profile';
@@ -10,6 +11,7 @@ import type { GameId } from '../types/game';
 import type { Role } from '../types/role';
 import type { Settings } from '../types/settings';
 import { loadFrame } from '../utils/achievements';
+import { addSeen, firstSeen, loadSeenAlerts, saveSeenAlerts } from '../utils/duelAlerts';
 import { loadPinnedGames } from '../utils/pinnedGames';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from '../utils/settings';
 
@@ -62,6 +64,14 @@ export type AppState = {
   avatarFrame: AvatarFrameId;
   /** The games the person pinned (registry order): they come first on the home page and the Games page. */
   pinnedGames: readonly GameId[];
+  /** The signed-in player's duels that want them (invitations, their turn, just decided); null = not read yet. */
+  duelAlerts: DuelAlerts | null;
+  /** Which of those alerts this tab already showed (saved in sessionStorage); null until the first check. */
+  seenAlerts: SeenDuelAlerts | null;
+  /** Goes up when the duels should be checked again (one was declined, a turn was played). */
+  duelAlertsVersion: number;
+  /** A round, test or duel turn is on (its "End game" button shows): nothing pops up over it. */
+  roundOn: boolean;
 
   toggleTheme: () => void;
   setLanguage: (language: Language) => void;
@@ -100,6 +110,13 @@ export type AppState = {
   refreshAchievements: () => void;
   setAvatarFrame: (frame: AvatarFrameId) => void;
   setPinnedGames: (pinned: readonly GameId[]) => void;
+  /** A fresh read of the duels that want the player; the first one in a tab also decides what counts as already shown. */
+  setDuelAlerts: (alerts: DuelAlerts) => void;
+  /** These alerts were shown (opened or closed): they don't pop up again in this tab. */
+  seeDuelAlerts: (keys: readonly string[]) => void;
+  /** Check the duels again. */
+  refreshDuelAlerts: () => void;
+  setRoundOn: (on: boolean) => void;
 };
 
 export const NO_IDENTITY: Identity = { firstName: null, lastName: null, nickname: null };
@@ -140,6 +157,10 @@ export const useAppStore = create<AppState>()(
       achievementsVersion: 0,
       avatarFrame: loadFrame(),
       pinnedGames: loadPinnedGames(),
+      duelAlerts: null,
+      seenAlerts: null,
+      duelAlertsVersion: 0,
+      roundOn: false,
 
       toggleTheme: () =>
         set(({ settings }) => ({ settings: { ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' } })),
@@ -155,7 +176,7 @@ export const useAppStore = create<AppState>()(
             auth: { status, account },
             profile: account?.id === profile.userId ? profile : NO_PROFILE,
             // Another person (or nobody) now: their rounds are not this person's.
-            ...(account?.id === auth.account?.id ? {} : { rounds: null, tests: null }),
+            ...(account?.id === auth.account?.id ? {} : { rounds: null, tests: null, duelAlerts: null, seenAlerts: null }),
           };
         }),
       setProfile: (userId, values) => set(({ profile }) => ({ profile: { ...forUser(profile, userId), ...values, loaded: true } })),
@@ -195,6 +216,22 @@ export const useAppStore = create<AppState>()(
       refreshAchievements: () => set(({ achievementsVersion }) => ({ achievementsVersion: achievementsVersion + 1 })),
       setAvatarFrame: (avatarFrame) => set({ avatarFrame }),
       setPinnedGames: (pinnedGames) => set({ pinnedGames }),
+      setDuelAlerts: (alerts) =>
+        set(({ seenAlerts }) => {
+          if (seenAlerts?.userId === alerts.userId) return { duelAlerts: alerts };
+          const seen = { userId: alerts.userId, keys: loadSeenAlerts(alerts.userId) ?? firstSeen(alerts) };
+          saveSeenAlerts(seen);
+          return { duelAlerts: alerts, seenAlerts: seen };
+        }),
+      seeDuelAlerts: (keys) =>
+        set(({ seenAlerts }) => {
+          if (!seenAlerts || keys.every((key) => seenAlerts.keys.includes(key))) return {};
+          const seen = { userId: seenAlerts.userId, keys: addSeen(seenAlerts.keys, keys) };
+          saveSeenAlerts(seen);
+          return { seenAlerts: seen };
+        }),
+      refreshDuelAlerts: () => set(({ duelAlertsVersion }) => ({ duelAlertsVersion: duelAlertsVersion + 1 })),
+      setRoundOn: (roundOn) => set({ roundOn }),
     }),
     { name: 'sokeeable:settings', storage: settingsStorage, partialize: ({ settings }) => ({ settings }) },
   ),
