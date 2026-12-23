@@ -281,3 +281,22 @@ describe('Picture Match', () => {
     }
   });
 });
+
+describe('Picture Match signed out', () => {
+  it('plays a whole round in English only', async () => {
+    act(() => useAppStore.getState().setAuth('signedOut', null));
+    renderGame(server().client);
+    await click(screen.getByRole('button', { name: 'Play' }));
+    await click(word('cat'));
+    expect(screen.getByText('Yes! Well done!')).toBeInTheDocument();
+    expect(screen.queryByText('In Ukrainian:')).not.toBeInTheDocument();
+    expect(screen.queryByText('кіт')).not.toBeInTheDocument();
+    await click(screen.getByRole('button', { name: 'Next picture' }));
+    for (let index = 1; index < 10; index += 1) {
+      await click(word(WORDS[index] as string));
+      await click(screen.getByRole('button', { name: index === 9 ? 'See my stars' : 'Next picture' }));
+    }
+    expect(screen.getByText('Your words')).toBeInTheDocument();
+    expect(document.querySelector('[lang="uk"]')).toBeNull();
+  });
+});

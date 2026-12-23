@@ -1,3 +1,4 @@
+import { UkrainianHelp } from '../../../components/UkrainianHelp';
 import { HomeButton } from '../../../components/HomeButton';
 import { useI18n } from '../hooks/useI18n';
 import type { BuilderSummary } from '../types/sentences';
@@ -35,9 +36,11 @@ export const BuilderResults = ({ summary, canPractice, onAgain, onPractise }: Pr
                 <p lang="en" className={solved ? 'font-semibold text-slate-100' : 'font-semibold text-emerald-300'}>
                   {sentenceText(answer, puzzle.ending)}
                 </p>
-                <p lang="uk" className="text-slate-300">
-                  {puzzle.translationUk}
-                </p>
+                <UkrainianHelp>
+                  <p lang="uk" className="text-slate-300">
+                    {puzzle.translationUk}
+                  </p>
+                </UkrainianHelp>
               </li>
             ))}
           </ul>

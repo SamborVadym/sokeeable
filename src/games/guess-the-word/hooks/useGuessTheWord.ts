@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useEndGame } from '../../../hooks/useEndGame';
+import { usePlayLevel } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { addSavedWords } from '../../../lib/savedWords';
 import { useAppStore } from '../../../store/appStore';
@@ -25,7 +26,7 @@ type Status = 'idle' | 'busy' | 'done' | 'failed';
 export const useGuessTheWord = (title: string) => {
   const client = useSupabase();
   const member = useAppStore((state) => state.auth.status === 'signedIn');
-  const translationFirst = wantsTranslation(useAppStore((state) => state.settings.level));
+  const translationFirst = wantsTranslation(usePlayLevel());
   const round = useGuessRound();
   const { loading, begin, show } = round;
   const [stats, setStats] = useState<GuessStats | null>(null);

@@ -1,3 +1,4 @@
+import { UkrainianHelp } from '../../../components/UkrainianHelp';
 import { Button } from '../../../components/Button';
 import { HomeButton } from '../../../components/HomeButton';
 import { cardClass } from '../../../utils/cardClass';
@@ -43,9 +44,11 @@ export const PictureResults = ({ named, stars, account, onPlayAgain }: Props) =>
                 <span lang="en" className="font-semibold text-slate-100">
                   {picture.word}
                 </span>
-                <span lang="uk" className="truncate text-sm text-slate-400">
-                  {picture.uk}
-                </span>
+                <UkrainianHelp>
+                  <span lang="uk" className="truncate text-sm text-slate-400">
+                    {picture.uk}
+                  </span>
+                </UkrainianHelp>
               </span>
               <span className="ml-auto" title={picture.firstTry ? t('results.firstTry') : t('results.retried')}>
                 <span aria-hidden="true">{picture.firstTry ? '⭐' : '🔁'}</span>

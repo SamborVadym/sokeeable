@@ -4,6 +4,7 @@ import type { Message } from '../../types/i18n';
 export const sentenceBuilder = {
   'end.text': 'This run stops here and you go to the home page.',
   'intro.level': 'Your level: {level}',
+  'intro.levelSignedOut': 'Level: {level}',
   'intro.text': '{count} sentences with their words mixed up. Tap the words in the right order (or drag them) and check. Each sentence has two tries.',
   'intro.start': 'Start building',
   'intro.loading': 'Loading sentences…',

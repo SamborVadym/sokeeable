@@ -185,3 +185,33 @@ describe('Sentence Builder (bundled sentences, checked in the browser)', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
+
+describe('Sentence Builder signed out', () => {
+  it('plays at B2 without translations, also when the page opened before sign-in was known', async () => {
+    setLevel('beginner');
+    renderGame();
+    expect(screen.getByText('Your level: A1')).toBeInTheDocument();
+    act(() => useAppStore.getState().setAuth('signedOut', null));
+    expect(screen.getByText('Level: B2')).toBeInTheDocument();
+    await start();
+    expect(screen.queryByRole('button', { name: /the translation/ })).not.toBeInTheDocument();
+
+    // A miss shows the right sentence, on the board and in the results, without its translation.
+    const missed = current();
+    build(wrongOrder(missed));
+    check();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    build(wrongOrder(missed));
+    check();
+    expect(screen.getByTestId('right-sentence')).toBeInTheDocument();
+    expect(screen.queryByText(missed.translationUk)).not.toBeInTheDocument();
+    goOn();
+    for (let step = 1; step < 10; step += 1) {
+      build((current().answers[0] as string).split(' '));
+      check();
+      goOn();
+    }
+    expect(screen.getByRole('region', { name: 'Results' })).toBeInTheDocument();
+    expect(document.querySelector('[lang="uk"]')).toBeNull();
+  });
+});

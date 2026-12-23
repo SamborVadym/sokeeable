@@ -1,14 +1,16 @@
 import { createContext, useCallback, useContext, useMemo } from 'react';
+import { useSignedOut } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import type { DefinitionResult } from '../types/definitions';
 import type { EnglishLevel } from '../types/learner';
+import { SIGNED_OUT_LEVEL } from '../../../utils/learner';
 import { DEFAULT_LEVEL, wantsTranslation } from '../utils/learner';
 import { createStoredDefinitions, fetchDefinition } from '../utils/definitions';
 import { createTranslationLookup, fetchHelp, type TranslationLookup } from '../utils/translations';
 
 /**
- * The learner's English level. It lives here and in `settings.level` only: when registration arrives and the level moves to
- * the profile, change where `App` takes the value from; everything else reads it through this hook.
+ * The learner's English level. `useApp` takes it from `usePlayLevel` (the profile's, or the
+ * signed-out one); everything else in the game reads it through this hook.
  */
 export const LearnerContext = createContext<EnglishLevel>(DEFAULT_LEVEL);
 
@@ -40,9 +42,13 @@ export const useHelp = (): ((word: string) => Promise<DefinitionResult>) => {
   return useCallback((word: string) => fetchHelp(word, level, definition, translation), [level, translation, definition]);
 };
 
-/** For revising saved words: the translation whatever the English level, the definition when there is none. */
+/**
+ * For revising saved words: the translation whatever the English level, the definition when there is none. Signed out,
+ * the definition only (Vadym: signed-out visitors see everything in English).
+ */
 export const useTranslationFirst = (): ((word: string) => Promise<DefinitionResult>) => {
   const translation = useTranslationLookup();
   const definition = useDefinitionLookup();
-  return useCallback((word: string) => fetchHelp(word, 'beginner', definition, translation), [translation, definition]);
+  const level = useSignedOut() ? SIGNED_OUT_LEVEL : 'beginner';
+  return useCallback((word: string) => fetchHelp(word, level, definition, translation), [level, translation, definition]);
 };

@@ -1,3 +1,4 @@
+import { UkrainianHelp } from '../../../components/UkrainianHelp';
 import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import type { ButtonVariant } from '../../../types/button';
@@ -88,12 +89,14 @@ export const PictureRound = ({ picture, step, total, stars, wrong, answer, check
           <p className="text-2xl font-bold text-slate-100">
             <span lang="en">{answer.word}</span>
           </p>
-          <p className="text-slate-300">
-            {t('round.inUkrainian')}{' '}
-            <span lang="uk" className="font-semibold text-slate-100">
-              {answer.uk}
-            </span>
-          </p>
+          <UkrainianHelp>
+            <p className="text-slate-300">
+              {t('round.inUkrainian')}{' '}
+              <span lang="uk" className="font-semibold text-slate-100">
+                {answer.uk}
+              </span>
+            </p>
+          </UkrainianHelp>
           <NextButton onClick={onNext} size="lg">
             {isLast ? t('round.finish') : t('round.next')}
           </NextButton>

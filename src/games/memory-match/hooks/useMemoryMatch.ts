@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { usePlayLevel } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { FALLBACK_PAIRS } from '../data/fallbackPairs';
@@ -18,7 +19,7 @@ import { useCardBacks } from './useCardBacks';
 export const useMemoryMatch = () => {
   const client = useSupabase();
   const member = useAppStore((state) => state.auth.status === 'signedIn');
-  const level = boardLevelFor(useAppStore((state) => state.settings.level));
+  const level = boardLevelFor(usePlayLevel());
   const navigate = useNavigate();
   const board = useMemoryBoard();
   // Read the achievement counts again after each finished board (a new back may be unlocked).

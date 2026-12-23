@@ -1,6 +1,6 @@
 import { useState } from 'react';
+import { usePlayLevel } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
-import { useAppStore } from '../../../store/appStore';
 import type { Settings } from '../types/settings';
 import { useDictionary } from './useDictionary';
 import { useCollectionStore } from './useCollection';
@@ -19,7 +19,7 @@ export const useApp = () => {
   const dictionary = useDictionary(client ? NO_DICTIONARY : undefined);
   const { settings: own, update } = useSettings();
   // The English level is Sokeeable's (the profile's when signed in), not the game's own: one level for every game.
-  const level = useAppStore((state) => state.settings.level);
+  const level = usePlayLevel();
   const settings: Settings = { ...own, level };
   // The game's own settings follow the account (not the level: that one is Sokeeable's).
   const { level: _ignored, ...gameSettings } = own;
