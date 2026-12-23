@@ -37,9 +37,12 @@ export const ListenResults = ({ game }: Props) => {
         </p>
         {clues > 0 && <p className="text-sm text-slate-300">{t('results.clues', { count: clues })}</p>}
         {!state.ended && <p className="text-slate-300">{t(praiseKey(answered, state.total))}</p>}
-        <p data-testid="listen-note" className={note === 'results.points' ? 'font-semibold text-emerald-400' : 'text-sm text-slate-400'}>
-          {t(note, { count: points })}
-        </p>
+        {/* Points earned show under Kee (the shared RoundRewards), as in every game; the other notes say why a round didn't count. */}
+        {note !== 'results.points' && (
+          <p data-testid="listen-note" className="text-sm text-slate-400">
+            {t(note, { count: points })}
+          </p>
+        )}
       </div>
       <div className="flex flex-wrap gap-3">
         <Button onClick={game.start}>{t('results.playAgain')}</Button>

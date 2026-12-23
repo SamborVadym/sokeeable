@@ -77,9 +77,12 @@ export const GuessResults = ({ finish, kept, online, signedIn, translationFirst,
           </div>
         ))}
       </div>
-      <p data-testid="guess-note" className={note === 'results.points' ? 'font-semibold text-emerald-400' : 'text-sm text-slate-400'}>
-        {t(note, { count: finish.points })}
-      </p>
+      {/* Points earned show under Kee (the shared RoundRewards), as in every game; the other notes say why a round didn't count. */}
+      {note !== 'results.points' && (
+        <p data-testid="guess-note" className="text-sm text-slate-400">
+          {t(note, { count: finish.points })}
+        </p>
+      )}
       <div className="flex flex-wrap gap-3">
         <Button type="button" onClick={onAgain}>
           {t('results.again')}

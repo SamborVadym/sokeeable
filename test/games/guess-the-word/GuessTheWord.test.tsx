@@ -261,7 +261,8 @@ describe('Guess the Word on the server', () => {
 
     expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Found in 2 tries!');
     expect(screen.queryByTestId('guess-kept')).toBeNull();
-    expect(screen.getByTestId('guess-note')).toHaveTextContent('+10 points in your weekly league');
+    // The points show under Kee (the shared RoundRewards), not in a note of the game's own.
+    expect(screen.queryByTestId('guess-note')).not.toBeInTheDocument();
     expect(await screen.findByText('Your numbers')).toBeInTheDocument();
     expect(screen.getByText('75%')).toBeInTheDocument();
     expect(screen.getByTestId('guess-share')).toHaveTextContent('Guess the Word #1 2/6');
