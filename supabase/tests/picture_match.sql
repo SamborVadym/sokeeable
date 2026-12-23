@@ -13,6 +13,33 @@ begin
 end $$;
 select count(*) >= 100 as enough from public.picture_words
 
+-- case: the bank has 197 pictures with no word or picture twice, and a picture never comes with a word of its own family
+do $$
+declare
+  i int;
+begin
+  if (select count(*) from public.picture_words) <> 197
+     or (select count(distinct lower(word)) from public.picture_words) <> 197
+     or (select count(distinct emoji) from public.picture_words) <> 197 then
+    raise exception 'the bank should have 197 different words and pictures';
+  end if;
+  for i in 1..60 loop
+    perform public.start_picture_run(case when i % 2 = 0 then 'transport' else 'clothes' end);
+  end loop;
+  -- Each picture's other two words, from the stored rounds: none may share the picture's family.
+  if exists (
+    select 1
+    from public.picture_runs r
+    cross join generate_series(1, 10) as k
+    join public.picture_words a on a.word = r.served[k]
+    cross join jsonb_array_elements_text(r.options -> (k - 1)) as o(word)
+    join public.picture_words d on d.word = o.word
+    where d.word <> a.word and a.family is not null and d.family = a.family
+  ) then
+    raise exception 'a picture came with a word of its own family';
+  end if;
+end $$;
+select count(*) as pictures from public.picture_words
 -- case: a signed-out visitor plays a round: ten pictures, three words each without the answer, wrong taps don't give it away
 set local role anon;
 create temp table got on commit drop as select public.start_picture_run('animals') as reply;
