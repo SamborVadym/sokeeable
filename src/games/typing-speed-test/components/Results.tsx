@@ -1,4 +1,5 @@
 import { MascotCheer } from '../../../components/MascotCheer';
+import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood } from '../../../utils/mascot';
 import { HomeButton } from '../../../components/HomeButton';
 import { SpeedChart } from './SpeedChart';
@@ -19,21 +20,23 @@ interface ResultsProps {
 
 export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain }: ResultsProps) => {
   const { t } = useI18n();
+  const shownWpm = useCountUp(stats.wpm);
+  const shownAccuracy = useCountUp(stats.accuracy);
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
-      <MascotCheer mood={cheerMood(isNewBest || stats.accuracy >= 90)} seed={stats.wpm} />
+      <MascotCheer mood={cheerMood(isNewBest || stats.accuracy >= 90)} seed={stats.wpm} align="start" />
       {isNewBest && <p className="text-lg font-semibold text-emerald-400">{t('results.newBest')}</p>}
       <div className="flex flex-wrap items-end gap-10">
         <div>
           <p className="text-sm uppercase tracking-wide text-slate-500">{t('results.wpm')}</p>
           <p data-testid="result-wpm" className="text-6xl font-bold text-amber-400">
-            {stats.wpm}
+            {shownWpm}
           </p>
         </div>
         <div>
           <p className="text-sm uppercase tracking-wide text-slate-500">{t('results.accuracy')}</p>
           <p data-testid="result-accuracy" className="text-6xl font-bold text-amber-400">
-            {stats.accuracy}%
+            {shownAccuracy}%
           </p>
         </div>
       </div>

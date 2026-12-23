@@ -342,7 +342,8 @@ describe('Listen & Type on the server', () => {
     }
     expect(rpc).toHaveBeenCalledWith('answer_listen', { p_run: 'run-1', p_answer: round[1]?.text, p_clue: true });
     await click('See results');
-    expect(screen.getByTestId('listen-note')).toHaveTextContent('+8 points in your weekly league');
+    // The points show under Kee (the shared RoundRewards), not in a note of the game's own.
+    expect(screen.queryByTestId('listen-note')).not.toBeInTheDocument();
     await click('Save the missed words to My words');
     expect(upsert).toHaveBeenCalledWith([{ word: round[0]?.text }], { onConflict: 'user_id,word', ignoreDuplicates: true });
     expect(screen.getByRole('button', { name: 'Saved to My words' })).toBeDisabled();

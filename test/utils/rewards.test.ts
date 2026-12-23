@@ -1,0 +1,38 @@
+import type { RoundProgress } from '../../src/types/rewards';
+import { badgeLevels, noRewards, roundRewards } from '../../src/utils/rewards';
+import { NO_COUNTS } from '../mocks/progressRpc';
+import { parseAchievements } from '../../src/utils/achievements';
+
+const start: RoundProgress = { userId: 'u1', week: '2026-12-21', points: 40, streak: 2, today: 9, levels: { streak: 0, wordHunter: 1 } };
+
+describe('what a round earned', () => {
+  it('finds the points, a longer streak, the goal and new badge levels', () => {
+    const after = { ...start, points: 52, streak: 3, today: 10, levels: { streak: 1, wordHunter: 1 } };
+    expect(roundRewards(start, after, 10)).toEqual({
+      points: 12,
+      streak: 3,
+      goal: true,
+      badges: [{ id: 'streak', emoji: '🔥', level: 1, levels: 5 }],
+    });
+  });
+
+  it('shows nothing that didn’t change, and the goal only when first reached', () => {
+    const found = roundRewards({ ...start, today: 10 }, { ...start, today: 11 }, 10);
+    expect(found).toEqual({ points: 0, streak: null, goal: false, badges: [] });
+    expect(noRewards(found)).toBe(true);
+    expect(noRewards({ ...found, goal: true })).toBe(false);
+  });
+
+  it('counts a new week’s points from 0 and never goes below 0', () => {
+    expect(roundRewards(start, { ...start, week: '2026-12-28', points: 8 }, 10).points).toBe(8);
+    expect(roundRewards(start, { ...start, points: 30 }, 10).points).toBe(0);
+  });
+
+  it('reads the badge levels from the server’s counts', () => {
+    const progress = parseAchievements({ ...NO_COUNTS, memory_fastest_ms: null, streak: 8, words: 1 });
+    if (progress === null) throw new Error('the counts should parse');
+    const levels = badgeLevels(progress);
+    expect(levels.streak).toBe(2);
+    expect(levels.typingTests).toBe(0);
+  });
+});

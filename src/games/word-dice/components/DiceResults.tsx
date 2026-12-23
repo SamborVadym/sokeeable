@@ -1,4 +1,5 @@
 import { MascotCheer } from '../../../components/MascotCheer';
+import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood } from '../../../utils/mascot';
 import { Button } from '../../../components/Button';
 import { HomeButton } from '../../../components/HomeButton';
@@ -14,6 +15,7 @@ type Props = { finish: Finish | null; score: number; found: readonly string[]; e
 /** The end of a solo round: the score, the words with their translations, and what's next. */
 export const DiceResults = ({ finish, score, found, ended, online, signedIn, challenge, onAgain }: Props) => {
   const { t } = useI18n();
+  const shownScore = useCountUp(score);
   const words = finish?.words ?? [...found].reverse().map((word) => ({ word, uk: null }));
   const note = resultNoteKey({ online, signedIn, ended, counted: finish?.counted ?? false, score, best: finish?.best ?? null });
   return (
@@ -21,7 +23,7 @@ export const DiceResults = ({ finish, score, found, ended, online, signedIn, cha
       <MascotCheer mood={cheerMood(words.length >= 5)} seed={score} />
       <div className="flex flex-wrap items-end gap-x-10 gap-y-2">
         <p data-testid="dice-final" className="dice-pop text-5xl font-black text-teal-300">
-          {t('results.score', { count: score })}
+          {t('results.score', { count: shownScore })}
         </p>
         <p className="text-lg text-slate-300">{t('results.wordCount', { count: words.length })}</p>
       </div>

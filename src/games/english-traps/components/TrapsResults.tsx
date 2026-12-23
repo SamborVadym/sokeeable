@@ -1,4 +1,5 @@
 import { MascotCheer } from '../../../components/MascotCheer';
+import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood, goodShare } from '../../../utils/mascot';
 import { HomeButton } from '../../../components/HomeButton';
 import { useI18n } from '../hooks/useI18n';
@@ -11,11 +12,12 @@ type Props = { summary: TrapsSummary; /** Explain in English rather than Ukraini
 /** The score, how each kind of trap went, and the traps to review. */
 export const TrapsResults = ({ summary, inEnglish, onAgain }: Props) => {
   const { t } = useI18n();
+  const shownScore = useCountUp(summary.score);
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
       <MascotCheer mood={cheerMood(goodShare(summary.score, summary.total))} seed={summary.score} />
       <p data-testid="traps-score" className="text-4xl font-bold text-rose-300">
-        {t('results.score', { score: summary.score, total: summary.total })}
+        {t('results.score', { score: shownScore, total: summary.total })}
       </p>
       <p data-testid="traps-run-streak" className="font-semibold text-amber-300">
         {t('streak.now', { count: summary.streak })} · {t('streak.best', { count: summary.best })}

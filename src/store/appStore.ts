@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist, type PersistStorage } from 'zustand/middleware';
+import type { RoundProgress } from '../types/rewards';
 import type { AchievementProgress, AvatarFrameId } from '../types/achievements';
 import type { Account, AuthLanding, AuthStatus } from '../types/auth';
 import type { DuelAlerts, SeenDuelAlerts } from '../types/duelAlerts';
@@ -72,6 +73,8 @@ export type AppState = {
   duelAlertsVersion: number;
   /** A round, test or duel turn is on (its "End game" button shows): nothing pops up over it. */
   roundOn: boolean;
+  /** Where the signed-in player stood when the round began, so its end screen can show what it earned; null = not read. */
+  roundStart: RoundProgress | null;
 
   toggleTheme: () => void;
   setLanguage: (language: Language) => void;
@@ -117,6 +120,7 @@ export type AppState = {
   /** Check the duels again. */
   refreshDuelAlerts: () => void;
   setRoundOn: (on: boolean) => void;
+  setRoundStart: (progress: RoundProgress | null) => void;
 };
 
 export const NO_IDENTITY: Identity = { firstName: null, lastName: null, nickname: null };
@@ -161,6 +165,7 @@ export const useAppStore = create<AppState>()(
       seenAlerts: null,
       duelAlertsVersion: 0,
       roundOn: false,
+      roundStart: null,
 
       toggleTheme: () =>
         set(({ settings }) => ({ settings: { ...settings, theme: settings.theme === 'dark' ? 'light' : 'dark' } })),
@@ -232,6 +237,7 @@ export const useAppStore = create<AppState>()(
         }),
       refreshDuelAlerts: () => set(({ duelAlertsVersion }) => ({ duelAlertsVersion: duelAlertsVersion + 1 })),
       setRoundOn: (roundOn) => set({ roundOn }),
+      setRoundStart: (roundStart) => set({ roundStart }),
     }),
     { name: 'sokeeable:settings', storage: settingsStorage, partialize: ({ settings }) => ({ settings }) },
   ),

@@ -1,4 +1,5 @@
 import { MascotCheer } from '../../../components/MascotCheer';
+import { useCountUp } from '../../../hooks/useCountUp';
 import { cheerMood, goodShare } from '../../../utils/mascot';
 import { Button } from '../../../components/Button';
 import { HomeButton } from '../../../components/HomeButton';
@@ -19,6 +20,7 @@ export const ListenResults = ({ game }: Props) => {
   const { state } = game;
   const { answered, reply } = state;
   const right = answered.filter(({ mark }) => mark !== 'w').length;
+  const shownScore = useCountUp(right);
   const clues = answered.filter(({ mark }) => mark === 'c').length;
   const points = reply?.points ?? 0;
   const canSaveMissed = game.canSave && game.missedWords.length !== 0;
@@ -31,13 +33,16 @@ export const ListenResults = ({ game }: Props) => {
       <MascotCheer mood={cheerMood(goodShare(right, answered.length))} seed={right} />
       <div className={`${cardClass('panel')} flex flex-col gap-1 text-center`}>
         <p data-testid="listen-score" className="text-2xl font-black text-indigo-300">
-          {t('results.score', { right, total: state.ended ? answered.length : state.total })}
+          {t('results.score', { right: shownScore, total: state.ended ? answered.length : state.total })}
         </p>
         {clues > 0 && <p className="text-sm text-slate-300">{t('results.clues', { count: clues })}</p>}
         {!state.ended && <p className="text-slate-300">{t(praiseKey(answered, state.total))}</p>}
-        <p data-testid="listen-note" className={note === 'results.points' ? 'font-semibold text-emerald-400' : 'text-sm text-slate-400'}>
-          {t(note, { count: points })}
-        </p>
+        {/* Points earned show under Kee (the shared RoundRewards), as in every game; the other notes say why a round didn't count. */}
+        {note !== 'results.points' && (
+          <p data-testid="listen-note" className="text-sm text-slate-400">
+            {t(note, { count: points })}
+          </p>
+        )}
       </div>
       <div className="flex flex-wrap gap-3">
         <Button onClick={game.start}>{t('results.playAgain')}</Button>
