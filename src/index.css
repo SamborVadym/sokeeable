@@ -124,6 +124,24 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
   }
 }
 
+/* Every button, in the shell and in every game (keys, letter tiles, dice, answers), shows a press: a light veil over its
+   colour while it's held (a dark one in the light theme), so on a phone the player sees which one they hit and notices a
+   miss (Vadym, 2026-12-23). It works on green, amber and red keys too, and with reduced motion, since nothing moves. */
+:root {
+  --press-veil: rgb(255 255 255 / 0.24);
+}
+html[data-theme='light'] {
+  --press-veil: rgb(0 0 0 / 0.16);
+}
+button,
+a.btn {
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled):active,
+a.btn:active {
+  box-shadow: inset 0 0 0 100vmax var(--press-veil) !important;
+}
+
 /* No movement for players who asked for less motion, in the system or with the Animations switch. */
 @media (prefers-reduced-motion: reduce) {
   .btn,
