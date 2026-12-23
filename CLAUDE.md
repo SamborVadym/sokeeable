@@ -13,6 +13,7 @@ This file holds only what you can't learn from the code. Read `package.json` and
 - **Same height side by side (Vadym, firm rule):** buttons, links that look like buttons and fields in one row must be the same height. Give every button in a row the same `size` (`sm` 36px, `md` 44px, `lg` 56px; `TextInput`/`Select` are 44px like `md`), including shared ones (`HomeButton size`, `EndGameButton size`, `ChallengeButton`). Never put a `lg` next to a `md`.
 - Browser storage: `sessionStorage` only, never `localStorage` (oxlint blocks it). The one exception (Vadym, 2026-12-22: phones kept signing him out) is the Supabase sign-in session (`src/utils/authStorage.ts`).
 - Don't add a dependency without saying why. Never commit secrets.
+- Step-by-step skills live in `.claude/skills/`: `new-game` (every place a game is registered) and `database-migration` (writing a migration and running it after the merge). Keep them in step when a rule here changes.
 
 ## Product decisions
 

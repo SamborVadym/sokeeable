@@ -1,0 +1,68 @@
+---
+name: new-game
+description: Checklist for adding a new game to Sokeeable or adding a mode to an existing one. Use before calling a game done, so no place it must be registered is missed.
+---
+
+# Adding or changing a Sokeeable game
+
+The rules themselves are in the root `CLAUDE.md` (Product decisions, Results and statistics, Accessibility). This is the
+list of places to touch, so nothing is forgotten. Copy the newest game as the model: `src/games/listen-and-type`
+(PR 161) for a solo game with a server run, `src/games/word-dice` or `src/games/swipe-cards` for one with a board and
+duels. Compare the finished game with them: a feature that several games have must work and look the same.
+
+## 1. The game itself
+
+- `src/games/<id>/` with `index.ts`, the page component, `components/`, `hooks/`, `utils/`, `types/`, its own i18n
+  files (`types/i18n.ts`, `utils/i18n.ts`, `hooks/useI18n.ts`, copied from a game) and a short `CLAUDE.md` with its decisions.
+- Shared pieces only: `Button`/`ButtonLink`, `TextInput`/`Select`, `Chip`, `Alert`, `cardClass`, `Dialog`. Buttons in one
+  row have the same `size`, `EndGameButton` and `HomeButton` included.
+- Start screen: `useGameStart(atStart)` and `<PlayFromAddress onStart={...} />` (`?play=round` starts a round at once).
+- During a round: `EndGameButton` + `useEndGame` with the game's own sentence and `onLeave` (back link, menu and
+  browser Back then ask the same question).
+- End screen: replay button that starts the next round at once, plus `HomeButton` next to it.
+- After an answer: the shared `NextButton`. Right/wrong shown with a sign too (`AnswerMark` or ✓/✗), news in an `<output>`.
+- Level from `usePlayLevel()`, never `settings.level`; Ukrainian next to English words inside `UkrainianHelp`.
+  Signed out must work (and without Supabase at all, from a bundled bank that counts nowhere).
+- No repeats: deal unseen items first (`src/utils/recentPicks.ts`, key `<id>:recent`; signed in, the server orders by
+  the account's own rows).
+- Settings that follow the account: `usePreference('<key>', ...)` with a strict `isValid`; add the key to the list in
+  `CLAUDE.md` (App state).
+- Fits a phone with no scrolling during a round: check at 390×664 (iPhone Safari) and 320 px wide, dark and light.
+
+## 2. Registering the game (all of these)
+
+- `src/types/game.ts`: the `GameId`, and a new `Accent` if it needs one, with its classes in `src/utils/games.ts`
+  and a light value in the `html[data-theme='light']` block of `src/index.css`.
+- `src/data/games.ts`: the entry (id, path, load, component, emoji, accent). The home/games redesign may add more
+  fields here (a group, a short line): follow whatever the other entries have.
+- Texts: `game.<id>.title` and `game.<id>.description` in `src/locales/{en,uk}/home.ts`; the game's texts in
+  `src/locales/{en,uk}/<id>.ts`; the catalog in `test/locales/locales.test.ts`; a `noHardcodedText` test like the other games.
+- `src/utils/totals.ts` `GAME_IDS` (profile's games played per game).
+- Badges: `src/data/achievements.ts`, `src/types/achievements.ts`, `FIELDS` in `src/utils/achievements.ts`, the group in
+  `src/components/profile/AchievementsSection.tsx`, texts in `src/locales/{en,uk}/achievements.ts`.
+- Data download: `exportData` in `src/lib/accountData.ts` (+ `src/types/accountData.ts`), the PDF report
+  (`src/utils/dataReport.ts`, `src/lib/reportPdf.ts`), and `/privacy` texts (`src/locales/{en,uk}/privacy.ts`).
+- `scripts/a11y.mjs` `GAMES` (axe checks its page, its round and its End game question).
+- `scripts/check-rls.mjs`: a bank table with no policy goes in `SERVICE_ONLY_TABLES`; run functions that signed-out
+  visitors call go in `ANON_FUNCTIONS`.
+- Tests that count the games: `test/App.test.tsx`, `test/data/games.test.ts`, `test/AppAchievements.test.tsx`.
+- A board (only if Vadym wants one): the game in the `leaderboard` SQL and in `BOARD_GAMES` (`src/utils/leaderboard.ts`).
+- Duels (only if Vadym wants them): shared `DuelShare`, `DeleteDuelButton`; the duel table in `my_duels`,
+  `delete_duel`, `delete_waiting_duels`, and `src/utils/duelRecord.ts` (`duelRecordPath`).
+
+## 3. The database (a new migration, see the database-migration skill)
+
+- Server-checked runs: a `<id>_runs` table (RLS, read own rows, column grants), `start_/answer_/end_` functions, a pace
+  check, the bank in its own table.
+- `create or replace` each shared function with the new game added: `played_results`, `refresh_platform_stats`,
+  `league_points`, `my_achievements`, `delete_my_results` (`my_totals` and `my_activity` read `played_results`, so
+  they follow). Copy the latest version of each from the newest migration that defines it, never an older one.
+- SQL tests in `supabase/tests/<id>.sql`, including what a player must not be able to do.
+
+## 4. Before saying it is done
+
+- Every check in `.github/workflows/ci.yml` (lint, typecheck, knip, deps, test:coverage, test:sql, check:rls,
+  migrations:check, build, a11y) passes.
+- Screenshots: desktop dark and phone light, one in each language, in project files under `<id>/`.
+- The PR lists which migrations Vadym must run, in order. Update `CLAUDE.md` (the game's line under Results and
+  statistics, the locale file list) when the game adds a platform-wide rule.
