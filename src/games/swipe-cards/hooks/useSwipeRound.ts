@@ -175,7 +175,8 @@ export const useSwipeRound = () => {
     begin,
     fail,
     reset,
-    end: () => void end(),
+    /** Resolves once the server has closed the round: a duel page is read again only then. */
+    end,
     answer,
   };
 };

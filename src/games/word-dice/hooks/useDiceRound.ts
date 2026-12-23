@@ -27,6 +27,8 @@ export const useDiceRound = () => {
   const request = useRef(0);
   // The words found and the score, for the browser's own check (local rounds).
   const local = useRef<{ found: string[]; score: number }>({ found: [], score: 0 });
+  // Resolves once every word sent so far has been answered: the end of a round waits for it, so none is missing.
+  const sending = useRef<Promise<unknown>>(Promise.resolve());
 
   useEffect(
     () => () => {
@@ -51,6 +53,7 @@ export const useDiceRound = () => {
       dispatch({ type: 'finished', finish: localFinish(local.current.found, local.current.score) });
       return;
     }
+    await sending.current;
     const result = await finishRun(current.client, current.round.run);
     if (id === request.current) dispatch({ type: 'finished', finish: result });
   }, []);
@@ -74,6 +77,7 @@ export const useDiceRound = () => {
     setOnline(next.kind === 'server');
     const round: DiceRound = next.kind === 'server' ? next.round : { run: 'local', tiles: [...next.round.tiles], secondsLeft: 180, found: [], score: 0 };
     local.current = { found: [...round.found], score: round.score };
+    sending.current = Promise.resolve();
     const at = Date.now();
     setNow(at);
     setPath([]);
@@ -100,6 +104,7 @@ export const useDiceRound = () => {
       dispatch({ type: 'endedWith', finish: localFinish(local.current.found, local.current.score) });
       return;
     }
+    await sending.current;
     await endRun(current.client, current.round.run);
     const result = await finishRun(current.client, current.round.run);
     if (id === request.current) dispatch({ type: 'endedWith', finish: result });
@@ -129,7 +134,9 @@ export const useDiceRound = () => {
     }
     const id = request.current;
     dispatch({ type: 'sent' });
-    const reply = await submitWord(current.client, current.round.run, sent);
+    const answered = submitWord(current.client, current.round.run, sent);
+    sending.current = Promise.all([sending.current, answered]);
+    const reply = await answered;
     if (id === request.current) dispatch({ type: 'replied', reply });
   }, [path, state.found, state.phase, state.tiles]);
 
@@ -148,7 +155,8 @@ export const useDiceRound = () => {
     begin,
     fail,
     reset,
-    end: () => void end(),
+    /** Resolves once the server has closed the round: a duel page is read again only then. */
+    end,
     pick: (tile: number) => canEdit && setPath((current) => pickTile(state.tiles, current, tile)),
     type: (letter: string) => canEdit && setPath((current) => typeLetter(state.tiles, current, letter)),
     back: () => setPath(dropLast),
