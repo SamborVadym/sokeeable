@@ -68,6 +68,12 @@ Running one twice is safe: sentences that are already there are skipped. To add 
 blank in the prompt) and run it; the table's checks reject a bad row. A question that is wrong is hidden with
 `update public.grammar_questions set active = false where id = '…'`.
 
+From batch 2 on, new questions come as a migration instead (`20261223210000_grammar_questions_02.sql`), so the
+migration log shows whether they are in. It is written by `scripts/grammar-quiz/build.py` from `questions_02.py`, which
+also checks every question: four different options, one blank, both explanations, no word doubled once the answer is in,
+and no prompt that repeats or nearly repeats one already in the bank. A new batch gets its own `questions_NN.py` and
+migration in the same way.
+
 `seed/words.sql` loads Word Builder's words (dictionary, big words, Ukrainian translations) and works out every big
 word's answers. It is now the **only copy** of the Ukrainian translations (the game reads them from the database), so edit the file
 itself and run it in the SQL Editor (after the `words` migration). Running it again updates the words and removes ones no
