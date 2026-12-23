@@ -169,6 +169,42 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
   }
 }
 
+/* The home page's Word Builder round (visitors): the word's letters drop in one by one, then it joins the words found;
+   every 5 s it starts again. The last keyframe is the finished picture, which is what less motion shows. */
+@keyframes try-letter {
+  0% {
+    opacity: 0;
+    transform: translateY(-120%) scale(0.6);
+  }
+  12%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes try-found {
+  0%,
+  40% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  58%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.try-letter {
+  animation: try-letter 5s ease-out infinite both;
+}
+.try-found {
+  animation: try-found 5s ease-out infinite both;
+}
+
 /* Word Dice: the dice roll onto the table at the start (each a little later than the one before), a picked die glows,
    a word that counts pops up and one that doesn't shakes. All of it stops when the system asks for less motion. */
 @keyframes dice-roll {

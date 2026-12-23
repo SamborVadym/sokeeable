@@ -36,7 +36,7 @@ describe('accounts', () => {
 
     act(() => fake.emit('SIGNED_IN', { user }));
     // The profile's language wins; its missing level is filled from this device.
-    expect(await screen.findByRole('heading', { level: 1, name: 'Learn English by playing' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^Welcome back/ })).toBeInTheDocument();
     await waitFor(() => expect(fake.updates).toEqual([{ english_level: 'intermediate' }]));
 
     await userEvent.click(screen.getByRole('radio', { name: 'Українська' }));

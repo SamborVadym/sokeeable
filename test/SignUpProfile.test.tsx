@@ -231,3 +231,32 @@ describe('settings that follow the account', () => {
     );
   });
 });
+
+describe('the home page for a signed-in player', () => {
+  it('welcomes them by name and continues the game they opened last', async () => {
+    const fake = fakeSupabase({
+      session: { user },
+      profile: { english_level: 'beginner', ui_language: 'uk', nickname: 'olena', first_name: 'Олена', preferences: { lastGame: 'word-dice' } },
+    });
+    renderApp(fake);
+    expect(await screen.findByRole('heading', { level: 1, name: 'З поверненням, Олена' })).toBeInTheDocument();
+    expect(await screen.findByText('Твоя остання гра: Word Dice. Ще один раунд, і серія триває.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Продовжити Word Dice' })).toHaveAttribute('href', '/word-dice?play=round');
+    expect(screen.getByRole('link', { name: 'Обрати гру' })).toHaveAttribute('href', '/games');
+    expect(screen.queryByRole('region', { name: 'Спробуй Word Builder' })).not.toBeInTheDocument();
+  });
+
+  it('remembers the game opened last in the account', async () => {
+    const fake = fakeSupabase({ session: { user }, profile: { english_level: 'beginner', ui_language: 'uk', nickname: 'olena', preferences: {} } });
+    renderApp(fake, '/memory-match');
+    await waitFor(() => expect(fake.updates).toContainEqual({ preferences: expect.objectContaining({ lastGame: 'memory-match' }) }));
+  });
+
+  it('without a game opened yet, offers to choose one', async () => {
+    const fake = fakeSupabase({ session: { user }, profile: { english_level: 'beginner', ui_language: 'uk', nickname: 'olena', preferences: { lastGame: 'chess' } } });
+    renderApp(fake);
+    expect(await screen.findByRole('heading', { level: 1, name: 'З поверненням, olena' })).toBeInTheDocument();
+    expect(screen.getByText('Обери гру і зіграй короткий раунд.')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Продовжити/ })).not.toBeInTheDocument();
+  });
+});
