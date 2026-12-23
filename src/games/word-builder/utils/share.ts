@@ -47,22 +47,27 @@ export const shareSections = (
   { kind: 'link', text: t('share.lineLink', { url }) },
 ];
 
+/** The lines of the shared text: the picture's, with the site's name after the title (it is too long for the picture). */
+const textSections = (content: ShareContent, t: Translate): ShareSection[] =>
+  shareSections(content, shareUrl(content.bigWord), t).map((section) => (section.kind === 'title' ? { ...section, text: t('share.onSite', { title: section.text }) } : section));
+
 /** The result without the link: for networks that take the link as a separate part. */
 export const shareMessage = (content: ShareContent, t: Translate = defaultTranslate): string =>
-  shareSections(content, shareUrl(content.bigWord), t)
+  textSections(content, t)
     .filter(({ kind }) => kind !== 'link')
     .map(({ text }) => text)
     .join('\n');
 
 /** The text of a shared result: the big word, the score and the link. */
 export const shareText = (content: ShareContent, t: Translate = defaultTranslate): string =>
-  shareSections(content, shareUrl(content.bigWord), t)
+  textSections(content, t)
     .map(({ text }) => text)
     .join('\n');
 
 /**
  * Direct share links for the networks that have a public share page (Instagram and TikTok have none, so only the phone's
- * share sheet covers them). The text is the whole message where the network has no separate link field.
+ * share sheet covers them). The text is the whole message where the network has no separate link field, and on Telegram,
+ * which shows its link field above the text, so the message reads in order.
  */
 export const shareLinks = (content: ShareContent, t: Translate = defaultTranslate): ShareLink[] => {
   const message = encodeURIComponent(shareMessage(content, t));
@@ -70,7 +75,7 @@ export const shareLinks = (content: ShareContent, t: Translate = defaultTranslat
   const url = encodeURIComponent(shareUrl(content.bigWord));
   const title = encodeURIComponent(t('share.redditTitle', { found: content.found, total: content.total }));
   return [
-    { id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${url}&text=${message}`, newTab: true },
+    { id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${full}`, newTab: true },
     { id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/?text=${full}`, newTab: true },
     { id: 'viber', label: 'Viber', href: `viber://forward?text=${full}`, newTab: false },
     { id: 'x', label: 'X', href: `https://x.com/intent/post?text=${message}&url=${url}`, newTab: true },

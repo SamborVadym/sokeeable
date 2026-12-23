@@ -121,7 +121,7 @@ describe('Guess the Word without a server', () => {
     expect(screen.getByTestId('guess-help')).toHaveTextContent(hiddenOf(practiceWord)?.meaning ?? 'missing');
     expect(screen.getByTestId('guess-note')).toHaveTextContent('Played offline');
     expect(screen.getByText(/Sign in to save words/)).toBeInTheDocument();
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Guess the Word 2/6');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Guess the Word 2/6 on Sokeeable');
     expect(screen.getByTestId('result-share')).not.toHaveTextContent(practiceWord);
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining('t.me'));
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
@@ -142,7 +142,7 @@ describe('Guess the Word without a server', () => {
     expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Not this time');
     expect(screen.getByTestId('guess-note')).toHaveTextContent('Played offline');
     await click('Copy result');
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Guess the Word X/6'));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Guess the Word X/6 on Sokeeable'));
     expect(screen.getByText(/Copied/)).toBeInTheDocument();
     writeText.mockRejectedValueOnce(new Error('denied'));
     await click('Copy result');

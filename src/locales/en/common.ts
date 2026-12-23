@@ -87,6 +87,7 @@ export const common = {
   'duelNotice.open.yourTurn': 'Play',
   'duelNotice.open.finished': 'See the result',
   'share.heading': 'Share your result',
+  'share.onSite': '{game} on Sokeeable',
   'share.invite': 'Try it too:',
   'share.copy': 'Copy result',
   'share.copied': 'Copied. Paste it into a chat or a post.',

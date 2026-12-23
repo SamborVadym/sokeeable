@@ -12,5 +12,9 @@ const SHARE_SOURCE = 'share';
 export const gameShareUrl = (path: string, params: Readonly<Record<string, string>> = {}): string =>
   `${SITE_URL}${path}?${new URLSearchParams({ ...params, [SHARE_SOURCE_PARAM]: SHARE_SOURCE }).toString()}`;
 
-/** The shared text: the game's lines, a blank line and the line asking a friend to try it (the link follows). */
-export const shareMessage = (lines: readonly string[], invite: string): string => [...lines, '', invite].join('\n');
+/**
+ * The shared text: the game's lines (the first, its name, given the site's name by `onSite`), a blank line and the line
+ * asking a friend to try it (the link follows).
+ */
+export const shareMessage = (lines: readonly string[], invite: string, onSite: (game: string) => string = (game) => game): string =>
+  [...lines.map((line, i) => (i === 0 ? onSite(line) : line)), '', invite].join('\n');

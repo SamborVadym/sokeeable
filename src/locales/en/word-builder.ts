@@ -274,6 +274,7 @@ export const wordBuilder = {
   'share.imageSaved': 'Image saved as word-builder.png.',
   'share.deviceFailed': "Couldn't do that on this device.",
   'share.close': 'Close',
+  'share.onSite': '{title} on Sokeeable',
   'share.lineTitle': 'Word Builder 🧩',
   'share.lineChallenge': 'Word Builder Daily #{number} 🧩',
   'share.linePlace': '#{place} of {total} today 🏆',

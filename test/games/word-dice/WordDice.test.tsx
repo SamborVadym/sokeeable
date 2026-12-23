@@ -183,7 +183,7 @@ describe('Word Dice without a server', () => {
       jest.advanceTimersByTime(11_000);
     });
     expect(screen.getByTestId('dice-final')).toHaveTextContent('0 points');
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Word Dice 🎲 0 points 0 words Try it too: https://samborvadym.github.io/sokeeable/word-dice?from=share');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Word Dice 🎲 on Sokeeable 0 points 0 words Try it too: https://samborvadym.github.io/sokeeable/word-dice?from=share');
     expect(screen.getByText(/No words this time/)).toBeInTheDocument();
   });
 });

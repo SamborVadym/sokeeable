@@ -17,7 +17,7 @@ import { translator } from '../../../../src/games/word-builder/utils/i18n';
 describe('shareText', () => {
   it('says the word, the score and where to play', () => {
     expect(shareText({ bigWord: 'trouble', found: 9, total: 38 })).toBe(
-      `Word Builder 🧩\nWord: TROUBLE\nI found 9 of 38 words!\nTry it: ${SHARE_URL}?skip=trouble&from=share`,
+      `Word Builder 🧩 on Sokeeable\nWord: TROUBLE\nI found 9 of 38 words!\nTry it: ${SHARE_URL}?skip=trouble&from=share`,
     );
   });
 
@@ -29,7 +29,7 @@ describe('shareText', () => {
 
   it('numbers a daily challenge and adds the place when it counts', () => {
     expect(shareText({ bigWord: 'trouble', found: 9, total: 38, challenge: { number: 12, place: 3, total: 41 } })).toBe(
-      `Word Builder Daily #12 🧩\nWord: TROUBLE\n#3 of 41 today 🏆\nI found 9 of 38 words!\nTry it: ${SHARE_URL}?skip=trouble&from=share`,
+      `Word Builder Daily #12 🧩 on Sokeeable\nWord: TROUBLE\n#3 of 41 today 🏆\nI found 9 of 38 words!\nTry it: ${SHARE_URL}?skip=trouble&from=share`,
     );
     expect(shareText({ bigWord: 'trouble', found: 9, total: 38, challenge: { number: 12, place: null, total: null } })).not.toContain('today');
   });
@@ -112,7 +112,7 @@ describe('shareMessage and shareLinks', () => {
     const links = Object.fromEntries(shareLinks({ ...content, dailyStreak: 2 }).map((link) => [link.id, link]));
     expect(Object.keys(links)).toEqual(['telegram', 'whatsapp', 'viber', 'x', 'facebook', 'reddit']);
     const url = encodeURIComponent(`${SHARE_URL}?skip=trouble&from=share`);
-    expect(links['telegram']?.href).toBe(`https://t.me/share/url?url=${url}&text=${encodeURIComponent(shareMessage({ ...content, dailyStreak: 2 }))}`);
+    expect(links['telegram']?.href).toBe(`https://t.me/share/url?url=${encodeURIComponent(shareText({ ...content, dailyStreak: 2 }))}`);
     expect(links['whatsapp']?.href).toBe(`https://wa.me/?text=${encodeURIComponent(shareText({ ...content, dailyStreak: 2 }))}`);
     expect(links['viber']?.href).toMatch(/^viber:\/\/forward\?text=/);
     expect(links['x']?.href).toContain(`https://x.com/intent/post?text=`);
@@ -225,7 +225,7 @@ describe('the shared result in Ukrainian', () => {
   it('says the same lines in Ukrainian, with the streak in the right form', () => {
     const t = translator('uk');
     expect(shareText(content, t).split('\n').slice(0, 4)).toEqual([
-      'Word Builder 🧩',
+      'Word Builder 🧩 на Sokeeable',
       'Слово: TROUBLE',
       'Слово дня, серія 2 дні 🔥',
       'Я знайшов 12 з 40 слів!',
