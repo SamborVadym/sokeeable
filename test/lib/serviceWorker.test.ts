@@ -40,6 +40,7 @@ describe('the service worker', () => {
       icon: `${SCOPE}icon-192.png`,
       badge: `${SCOPE}icon-192.png`,
       tag: 'duel-d1',
+      renotify: true,
       lang: 'en',
       data: { url: `${SCOPE}word-builder/duel/d1` },
     });
