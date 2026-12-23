@@ -1,3 +1,4 @@
+import { MascotCheer } from '../../../components/MascotCheer';
 import { HomeButton } from '../../../components/HomeButton';
 import { Button } from '../../../components/Button';
 import { useI18n } from '../hooks/useI18n';
@@ -15,6 +16,7 @@ export const MemoryResults = ({ finish, wrong, flips, online, signedIn, challeng
   const note = resultNoteKey({ online, signedIn, paced: finish.paced, ms: finish.ms, bestMs: finish.bestMs });
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
+      <MascotCheer mood="happy" seed={wrong} />
       <div className="flex flex-wrap items-end gap-x-10 gap-y-2">
         <p data-testid="memory-score" className="text-4xl font-bold text-fuchsia-300">
           {t('board.seconds', { seconds: formatSeconds(finish.ms, language) })}

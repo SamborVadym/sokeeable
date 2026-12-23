@@ -21,7 +21,7 @@ duels. Compare the finished game with them: a feature that several games have mu
 - Start screen: `useGameStart(atStart)` and `<PlayFromAddress onStart={...} />` (`?play=round` starts a round at once).
 - During a round: `EndGameButton` + `useEndGame` with the game's own sentence and `onLeave` (back link, menu and
   browser Back then ask the same question).
-- End screen: replay button that starts the next round at once, plus `HomeButton` next to it.
+- End screen: replay button that starts the next round at once, plus `HomeButton` next to it. It starts with the shared `MascotCheer` (Kee happy after a good round, encouraging otherwise; pick the rule with `cheerMood` / `goodShare` from `src/utils/mascot.ts`).
 - After an answer: the shared `NextButton`. Right/wrong shown with a sign too (`AnswerMark` or ✓/✗), news in an `<output>`.
 - Level from `usePlayLevel()`, never `settings.level`; Ukrainian next to English words inside `UkrainianHelp`.
   Signed out must work (and without Supabase at all, from a bundled bank that counts nowhere).

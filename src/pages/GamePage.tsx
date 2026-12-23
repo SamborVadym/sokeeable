@@ -1,3 +1,4 @@
+import { MascotLoading } from '../components/MascotLoading';
 import { Suspense } from 'react';
 import { GameShell } from '../components/GameShell';
 import type { GameEntry } from '../data/games';
@@ -13,7 +14,7 @@ export const GamePage = ({ game }: Props) => {
   useRememberGame(game.id);
   return (
     <GameShell path={game.path} title={t(`game.${game.id}.title`)} look={game}>
-      <Suspense fallback={<p className="text-slate-400">{t('game.loading')}</p>}>
+      <Suspense fallback={<MascotLoading text={t('game.loading')} />}>
         <Game />
       </Suspense>
     </GameShell>

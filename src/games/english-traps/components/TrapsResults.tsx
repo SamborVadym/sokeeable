@@ -1,3 +1,5 @@
+import { MascotCheer } from '../../../components/MascotCheer';
+import { cheerMood, goodShare } from '../../../utils/mascot';
 import { HomeButton } from '../../../components/HomeButton';
 import { useI18n } from '../hooks/useI18n';
 import type { TrapsSummary } from '../types/traps';
@@ -11,6 +13,7 @@ export const TrapsResults = ({ summary, inEnglish, onAgain }: Props) => {
   const { t } = useI18n();
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
+      <MascotCheer mood={cheerMood(goodShare(summary.score, summary.total))} seed={summary.score} />
       <p data-testid="traps-score" className="text-4xl font-bold text-rose-300">
         {t('results.score', { score: summary.score, total: summary.total })}
       </p>

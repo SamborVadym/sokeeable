@@ -1,3 +1,5 @@
+import { MascotCheer } from '../../../components/MascotCheer';
+import { cheerMood, goodShare } from '../../../utils/mascot';
 import { Button } from '../../../components/Button';
 import { HomeButton } from '../../../components/HomeButton';
 import { useI18n } from '../hooks/useI18n';
@@ -15,6 +17,7 @@ export const SwipeResults = ({ finish, correct, wrong, ended, online, signedIn, 
   const note = resultNoteKey({ online, signedIn, ended, counted: finish?.counted ?? false, score: correct, best: finish?.best ?? null });
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
+      <MascotCheer mood={cheerMood(goodShare(correct, correct + wrong))} seed={correct} />
       <div className="flex flex-wrap items-end gap-x-10 gap-y-2">
         <p data-testid="swipe-final" className="swipe-pop text-5xl font-black text-emerald-400">
           {t('results.right', { count: correct })}

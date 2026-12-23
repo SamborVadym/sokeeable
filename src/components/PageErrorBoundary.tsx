@@ -1,3 +1,4 @@
+import { Mascot } from './Mascot';
 import { Component, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useI18n } from '../hooks/useI18n';
@@ -20,6 +21,7 @@ type State = { error: PageErrorKind | null; pathname: string };
 /** The message shown instead of a blank page. */
 const PageError = ({ kind, t, reload }: { kind: PageErrorKind; t: Translate; reload: () => void }) => (
   <section role="alert" className="mx-auto flex max-w-md flex-col items-center gap-4 py-16 text-center">
+    <Mascot mood="encourage" size={96} />
     <h1 className="text-2xl font-bold text-amber-400">{t(kind === 'load' ? 'pageError.loadTitle' : 'pageError.crashTitle')}</h1>
     <p className="text-slate-300">{t(kind === 'load' ? 'pageError.loadText' : 'pageError.crashText')}</p>
     <Button type="button" onClick={reload}>

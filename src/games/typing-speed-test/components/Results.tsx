@@ -1,3 +1,5 @@
+import { MascotCheer } from '../../../components/MascotCheer';
+import { cheerMood } from '../../../utils/mascot';
 import { HomeButton } from '../../../components/HomeButton';
 import { SpeedChart } from './SpeedChart';
 import type { ChartLayout } from '../types/chart';
@@ -19,6 +21,7 @@ export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain }: Re
   const { t } = useI18n();
   return (
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
+      <MascotCheer mood={cheerMood(isNewBest || stats.accuracy >= 90)} seed={stats.wpm} />
       {isNewBest && <p className="text-lg font-semibold text-emerald-400">{t('results.newBest')}</p>}
       <div className="flex flex-wrap items-end gap-10">
         <div>

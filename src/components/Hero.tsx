@@ -1,3 +1,4 @@
+import { Mascot } from './Mascot';
 import { useHomeTop } from '../hooks/useHomeTop';
 import { useI18n } from '../hooks/useI18n';
 import { ButtonLink } from './Button';
@@ -11,9 +12,12 @@ const Welcome = () => {
   const { t } = useI18n();
   return (
     <div className="flex flex-col items-start gap-5">
-      <p className="rounded-full bg-emerald-400/15 px-4 py-1 text-sm font-bold text-emerald-400 ring-1 ring-emerald-400/30">
-        {t('hero.badge')}
-      </p>
+      <div className="flex items-center gap-3">
+        <Mascot mood="happy" size={64} />
+        <p className="rounded-full bg-emerald-400/15 px-4 py-1 text-sm font-bold text-emerald-400 ring-1 ring-emerald-400/30">
+          {t('hero.badge')}
+        </p>
+      </div>
       <h1 className="text-4xl leading-tight font-extrabold text-slate-100 sm:text-5xl">{t('hero.title')}</h1>
       <p className="text-lg text-slate-300">{t('hero.text')}</p>
       <ul className="flex flex-col gap-2 text-slate-300">
@@ -41,6 +45,7 @@ const WelcomeBack = ({ name, lastGame }: BackProps) => {
   const game = lastGame ? t(`game.${lastGame.id}.title`) : null;
   return (
     <div className="flex flex-col items-start gap-5">
+      <Mascot mood="happy" size={64} />
       <h1 className="text-4xl leading-tight font-extrabold text-slate-100 sm:text-5xl">
         {name ? t('welcome.title', { name }) : t('welcome.titleNoName')}
       </h1>

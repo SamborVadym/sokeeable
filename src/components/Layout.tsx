@@ -1,3 +1,4 @@
+import { MascotLoading } from './MascotLoading';
 import { Suspense, useRef, type ReactNode } from 'react';
 import { Outlet } from 'react-router';
 import { useI18n } from '../hooks/useI18n';
@@ -34,7 +35,7 @@ export const Layout = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
         {/* tabIndex -1: a new page moves focus here (usePageTop); it isn't a tab stop. */}
         <main id="main" ref={mainRef} tabIndex={-1} className="flex flex-1 flex-col gap-10 outline-none">
           <PageErrorBoundary>
-            <Suspense fallback={<p className="text-slate-400">{t('game.loading')}</p>}>
+            <Suspense fallback={<MascotLoading text={t('game.loading')} />}>
               <Outlet />
             </Suspense>
           </PageErrorBoundary>
