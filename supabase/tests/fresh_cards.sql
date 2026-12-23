@@ -1,7 +1,9 @@
 -- Cases for fewer repeats (20261221130000_fresh_cards), run by `npm run test:sql`: a signed-in player is dealt what they
 -- haven't seen yet before anything comes back. Each case fails with an error when a repeat comes too soon.
+-- The rows that migrations load into traps (batch 2) are cleared at the start of each case, so a case sees only what it adds.
 
 -- case: English Traps deals the traps a player hasn't seen before the ones from their last run
+delete from public.traps;
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 insert into public.traps (topic, level, prompt, options, correct_index, explanation_uk, example_en)
 select 'calque', 'A2', 'Trap ' || n || ' ___.', array['wrong', 'right', 'other', 'more'], 1, 'Пояснення.', 'An example.' from generate_series(1, 12) n;
