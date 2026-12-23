@@ -6,6 +6,7 @@ import { PictureRound } from './components/PictureRound';
 import { useI18n } from './hooks/useI18n';
 import { usePictureMatch } from './hooks/usePictureMatch';
 import { useGameStart } from '../../hooks/useGameStart';
+import { GameTitle } from '../../components/GameTitle';
 
 /** Picture Match, for kids: a picture and three English words; tap the right one. No clock. */
 export const PictureMatch = () => {
@@ -15,7 +16,7 @@ export const PictureMatch = () => {
   useGameStart(game.phase === 'intro' || game.phase === 'loading');
   return (
     <div ref={game.topRef} data-game="picture-match" className="flex scroll-mt-4 flex-col gap-6">
-      <h1 className="text-3xl font-extrabold text-slate-100">Picture Match</h1>
+      <GameTitle>Picture Match</GameTitle>
       <PlayFromAddress onStart={game.start} />
       {(game.phase === 'intro' || game.phase === 'loading') && (
         <PictureIntro

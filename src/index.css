@@ -169,6 +169,27 @@ html[data-theme='light'] [data-game='typing-speed-test'] {
   }
 }
 
+/* A game's page: its colour (`--game-accent`, set by `GameShell` from the card's accent) glows softly behind the header,
+   a little taller on the start screen, so each game feels its own while buttons and focus rings stay amber. It is only a
+   background tint (no text sits on the colour itself), so contrast stays that of the slate background. */
+.game-stage {
+  position: relative;
+  isolation: isolate;
+}
+.game-stage::before {
+  content: '';
+  position: absolute;
+  inset: -1rem 0 auto;
+  z-index: -1;
+  height: 10rem;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--game-accent) 18%, transparent), transparent);
+  pointer-events: none;
+}
+.game-stage[data-at-start]::before {
+  height: 20rem;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--game-accent) 24%, transparent), transparent);
+}
+
 /* The home page's Word Builder round (visitors): the word's letters drop in one by one, then it joins the words found;
    every 5 s it starts again. The last keyframe is the finished picture, which is what less motion shows. */
 @keyframes try-letter {

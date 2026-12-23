@@ -30,6 +30,9 @@ export type Game = {
   accent: Accent;
 };
 
+/** How a game looks on its own page: the card's icon and colour, carried into the game's title and start screen. */
+export type GameLook = Pick<Game, 'emoji' | 'accent'>;
+
 /** A shelf of the Games page (Words, Grammar, …); its title is `games.group.<id>`. */
 export type GameGroupId = 'words' | 'grammar' | 'typing' | 'kids';
 

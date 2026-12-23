@@ -9,6 +9,7 @@ import { useApp } from './hooks/useApp';
 import { CollectionContext } from './hooks/useCollection';
 import { SavedWordsContext } from './hooks/useSavedWords';
 import { Alert } from '../../components/Alert';
+import { GameTitle } from '../../components/GameTitle';
 
 /** Word Builder as a Sokeeable module: the theme and the interface language come from Sokeeable. */
 export const WordBuilder = () => {
@@ -24,7 +25,7 @@ export const WordBuilder = () => {
       {/* One row: the title keeps the middle column (also when "My words" is hidden) and wraps before it ever reaches the buttons. */}
       <header className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3">
         <MyWordsButton count={app.savedWords.words.length} disabled={app.playing} open={app.page === 'words'} onClick={app.toggleWords} />
-        <h1 className="col-start-2 text-center text-4xl font-bold tracking-tight text-amber-400">Word Builder</h1>
+        <GameTitle className="col-start-2 justify-center text-center">Word Builder</GameTitle>
         {app.showSettings && <SettingsButton disabled={app.playing} open={app.page === 'settings'} onClick={app.toggleSettings} />}
       </header>
       {app.page === 'settings' && (

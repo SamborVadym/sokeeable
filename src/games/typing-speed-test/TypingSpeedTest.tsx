@@ -16,6 +16,7 @@ import { useKeyboardFocus } from './hooks/useKeyboardFocus';
 import { TOUCH_QUERY, useMediaQuery } from './hooks/useMediaQuery';
 import { useTypingTest } from './hooks/useTypingTest';
 import { useGameStart } from '../../hooks/useGameStart';
+import { GameTitle } from '../../components/GameTitle';
 
 /** Typing Speed Test as a Sokeeable module: the theme is Sokeeable's. */
 export const TypingSpeedTest = () => {
@@ -34,7 +35,7 @@ export const TypingSpeedTest = () => {
     <div data-game="typing-speed-test" className="mx-auto flex w-full max-w-4xl flex-col gap-8 py-2 text-slate-200">
       <DurationFromAddress onChoose={test.chooseDurationOnce} onStart={test.start} />
       <header className="flex flex-col items-center gap-4">
-        <h1 className="text-3xl font-bold text-amber-400">Typing Speed Test</h1>
+        <GameTitle className="justify-center">Typing Speed Test</GameTitle>
         <SettingsBar
           settings={test.settings}
           onSelectDuration={test.selectDuration}

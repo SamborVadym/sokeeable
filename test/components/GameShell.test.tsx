@@ -15,13 +15,22 @@ const FakeGame = () => {
 const renderShell = (child = <FakeGame />) =>
   render(
     <MemoryRouter initialEntries={['/fake']}>
-      <GameShell path="/fake" title="Fake Game">
+      <GameShell path="/fake" title="Fake Game" look={{ emoji: '🎮', accent: 'sky' }}>
         {child}
       </GameShell>
     </MemoryRouter>,
   );
 
 describe('GameShell', () => {
+  it('glows in the game colour, more on the start screen', async () => {
+    const { container } = renderShell();
+    const stage = container.querySelector('.game-stage');
+    expect(stage).toHaveAttribute('data-accent', 'sky');
+    expect(stage).toHaveAttribute('data-at-start', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Play' }));
+    expect(stage).not.toHaveAttribute('data-at-start');
+  });
+
   it('links home from the start screen', () => {
     renderShell();
     expect(screen.getByRole('link', { name: '← Home' })).toHaveAttribute('href', '/');
