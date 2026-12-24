@@ -1,4 +1,3 @@
-import { Mascot } from './Mascot';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useI18n } from '../hooks/useI18n';
@@ -35,11 +34,10 @@ export const Header = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
         <Link
           to="/"
           aria-label={t('header.home')}
-          className="flex shrink-0 items-center gap-1.5 justify-self-start rounded-xl text-2xl font-extrabold tracking-tight text-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60"
+          className="flex shrink-0 items-center justify-self-start rounded-xl text-2xl font-extrabold tracking-tight text-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60"
         >
-          <Mascot size={32} className="hidden min-[360px]:block" />
           <span>
-          So<span className="text-amber-400">kee</span>able
+            So<span className="text-amber-400">kee</span>able
           </span>
         </Link>
         <SiteMenuBar items={menu.items} />
