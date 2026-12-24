@@ -17,6 +17,7 @@ const Report = ({ report }: { report: VisitReport }) => {
   const { t, language } = useI18n();
   const totals = visitTotals(report.days);
   const tiles: ReadonlyArray<{ label: MessageKey; value: number }> = [
+    { label: 'visits.total.people', value: totals.people },
     { label: 'visits.total.visits', value: totals.visits },
     { label: 'visits.total.pages', value: totals.pages },
     { label: 'visits.total.rounds', value: totals.rounds },
@@ -27,7 +28,7 @@ const Report = ({ report }: { report: VisitReport }) => {
   const hours = allHours(report.hours).map((item) => ({ key: String(item.hour), label: t('visits.hour', { hour: item.hour }), count: item.count }));
   return (
     <>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {tiles.map(({ label, value }) => (
           <div key={label} className={`${cardClass('soft')} flex flex-col-reverse justify-end gap-1`}>
             <dt className="text-sm leading-snug text-slate-400">{t(label)}</dt>

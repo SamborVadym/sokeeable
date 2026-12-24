@@ -7,8 +7,8 @@ export type Device = 'phone' | 'tablet' | 'computer';
 /** The periods the Visits page offers, in days. */
 export type VisitPeriod = 7 | 30 | 90;
 
-/** One Kyiv day of the statistics. */
-export type VisitDay = { day: string; visits: number; pages: number; rounds: number };
+/** One Kyiv day of the statistics. `people`: different people that day (each counted once a day). */
+export type VisitDay = { day: string; people: number; visits: number; pages: number; rounds: number };
 
 /** A count by page, game or device, most first. */
 export type VisitCount = { key: string; count: number };
