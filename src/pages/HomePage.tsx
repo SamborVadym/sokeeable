@@ -6,9 +6,11 @@ import { LeagueCard } from '../components/LeagueCard';
 import { DailyBoardCard } from '../components/stats/DailyBoardCard';
 import { HomeStats } from '../components/home/HomeStats';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useI18n } from '../hooks/useI18n';
 
 export const HomePage = () => {
-  useDocumentTitle();
+  const { t } = useI18n();
+  useDocumentTitle(t('seo.home.title'));
   return (
   <>
     <Hero />
