@@ -1,10 +1,16 @@
-import { activityDays, activityLevel, activityWeeks, dailyProgress, dayKey, monthStarts, personalRecords, speedChart } from '../../src/utils/activity';
+import { activityDays, activityLevel, activityWeeks, dailyProgress, dayKey, monthStarts, personalRecords, playedOnly, speedChart } from '../../src/utils/activity';
 import { ROUND, TEST } from '../mocks/results';
 
 const at = (day: string, hour = 12) => ({ playedAt: new Date(`${day}T${String(hour).padStart(2, '0')}:00:00`).toISOString() });
 const NOW = new Date('2026-12-16T15:00:00');
 
 describe('activity', () => {
+  it('keeps only rounds with a word and tests above 0 wpm', () => {
+    const empty = { ...ROUND, foundWords: [] };
+    const blank = { ...TEST, wpm: 0 };
+    expect(playedOnly([ROUND, empty], [TEST, blank])).toEqual({ rounds: [ROUND], tests: [TEST] });
+  });
+
   it('names local days', () => {
     expect(dayKey(new Date(2026, 0, 5))).toBe('2026-01-05');
   });

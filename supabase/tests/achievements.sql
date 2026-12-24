@@ -32,7 +32,7 @@ insert into public.word_builder_rounds (user_id, client_id, played_at, duration_
   ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-10 03:30+00', 3, 3, 'trouble', '{rot,tub,blue}', true, '2026-12-10'),
   ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-11 12:00+00', 3, 3, 'trouble', '{rot,trouble}', true, null),
   ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-15 12:00+00', 3, 3, 'trouble', '{lob}', false, null),
-  -- The daily word of the 10th played again and sent later: still one day.
+  -- The daily word of the 10th played again with no word: not a played round (not an early game either).
   ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-10 03:40+00', 3, 3, 'trouble', '{}', true, '2026-12-10'),
   ('22222222-2222-2222-2222-222222222222', gen_random_uuid(), '2026-12-15 12:00+00', 3, 3, 'trouble', '{rot,tub,blue,bolt}', true, null);
 insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, deferred) values
@@ -52,7 +52,7 @@ do $$
 declare
   a jsonb := public.my_achievements();
 begin
-  if (a ->> 'results')::int <> 9 or (a ->> 'games')::int <> 4 or (a ->> 'streak')::int <> 3 or (a ->> 'early')::int <> 2
+  if (a ->> 'results')::int <> 8 or (a ->> 'games')::int <> 4 or (a ->> 'streak')::int <> 3 or (a ->> 'early')::int <> 1
     or (a ->> 'night')::int <> 1 or (a ->> 'photo')::int <> 1 then
     raise exception 'wrong platform counts: %', a;
   end if;

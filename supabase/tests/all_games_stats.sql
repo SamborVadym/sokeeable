@@ -10,14 +10,17 @@ insert into public.word_builder_rounds (user_id, client_id, duration_minutes, mi
   ('22222222-2222-2222-2222-222222222222', gen_random_uuid(), 3, 3, 'trouble', array['rot'], now());
 insert into public.typing_tests (user_id, client_id, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy)
 values ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), 60, 'paragraphs', false, 70, 72, 98);
--- Traps with an answer counts, an empty run doesn't; a Sentence Builder practice run doesn't.
+-- A Traps set of 10 with a right answer counts, an empty run or a set left half way doesn't; a Sentence Builder
+-- practice run doesn't.
+insert into public.traps_runs (user_id, served, answered, correct, streak, best)
+select '11111111-1111-1111-1111-111111111111', array_agg(gen_random_uuid()), 10, 4, 2, 3 from generate_series(1, 10);
 insert into public.traps_runs (user_id, served, answered, correct, streak, best)
 select '11111111-1111-1111-1111-111111111111', array_agg(gen_random_uuid()), 5, 4, 2, 3 from generate_series(1, 5);
 insert into public.traps_runs (user_id) values ('11111111-1111-1111-1111-111111111111');
 insert into public.grammar_runs (user_id, served, answered, correct, best)
-select '11111111-1111-1111-1111-111111111111', array_agg(gen_random_uuid()), 3, 3, 3 from generate_series(1, 3);
+select '11111111-1111-1111-1111-111111111111', array_agg(gen_random_uuid()), 10, 3, 3 from generate_series(1, 10);
 insert into public.sentence_runs (user_id, served, answered, solved, correct, practice) values
-  ('11111111-1111-1111-1111-111111111111', array(select gen_random_uuid() from generate_series(1, 4)), 4, 4, 3, false),
+  ('11111111-1111-1111-1111-111111111111', array(select gen_random_uuid() from generate_series(1, 10)), 10, 4, 3, false),
   ('11111111-1111-1111-1111-111111111111', array(select gen_random_uuid() from generate_series(1, 2)), 2, 2, 2, true);
 -- Two finished Memory Match boards (the faster at a person's pace counts as the record) and one still open.
 insert into public.memory_runs (user_id, words, faces, layout, finished_at, ms, paced) values
