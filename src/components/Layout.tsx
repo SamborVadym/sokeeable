@@ -37,7 +37,7 @@ export const Layout = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
         {/* tabIndex -1: a new page moves focus here (usePageTop); it isn't a tab stop. */}
         <main id="main" ref={mainRef} tabIndex={-1} className="flex flex-1 flex-col gap-10 outline-none">
           <PageErrorBoundary>
-            <Suspense fallback={<MascotLoading text={t('game.loading')} />}>
+            <Suspense fallback={<MascotLoading text={t('game.loading')} size="page" />}>
               <Outlet />
             </Suspense>
           </PageErrorBoundary>

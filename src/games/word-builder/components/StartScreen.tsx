@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../../components/MascotLoading';
 import type { DailyStatus } from '../types/daily';
 import type { Stats } from '../types/stats';
 import { StatsPanel } from './StatsPanel';
@@ -51,7 +52,7 @@ export const StartScreen = ({ minutes, minLength, daily, stats, onStart, onStart
           </Button>
         )}
       </div>
-      {starting && <output className="text-slate-400">{t('start.loadingRound')}</output>}
+      {starting && <MascotLoading text={t('start.loadingRound')} />}
       {startFailed && (
         <Alert>
           {t('start.roundError')}

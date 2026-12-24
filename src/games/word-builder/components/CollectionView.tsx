@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../../components/MascotLoading';
 import { useCollectionView } from '../hooks/useCollectionView';
 import { useI18n } from '../hooks/useI18n';
 import { useSavedWords } from '../hooks/useSavedWords';
@@ -78,7 +79,7 @@ export const CollectionView = () => {
         </label>
       </div>
 
-      {view.loading && <output className="text-slate-400">{t('collection.loading')}</output>}
+      {view.loading && <MascotLoading text={t('collection.loading')} />}
       {view.failed && (
         <Alert>
           {t('collection.failed')}

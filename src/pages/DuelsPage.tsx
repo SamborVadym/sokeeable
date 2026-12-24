@@ -1,3 +1,4 @@
+import { MascotLoading } from '../components/MascotLoading';
 import { BackButton } from '../components/BackButton';
 import { DuelList } from '../components/DuelList';
 import { useDuelsPage } from '../hooks/useDuelsPage';
@@ -73,7 +74,7 @@ export const DuelsPage = () => {
         {duels.deleted?.kind === 'one' && t('duelDelete.done')}
         {duels.deleted?.kind === 'all' && t('duelDelete.allDone', { count: duels.deleted.count })}
       </output>
-      {duels.loading && <output className="text-slate-400">{t('duelsPage.loading')}</output>}
+      {duels.loading && <MascotLoading text={t('duelsPage.loading')} />}
       {duels.available && !duels.loading && !record && (
         <Alert>
           {t('duelsPage.failed')}

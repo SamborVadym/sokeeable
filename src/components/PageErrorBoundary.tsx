@@ -60,7 +60,7 @@ class Boundary extends Component<Props, State> {
 
   override render(): ReactNode {
     const { error, reloading } = this.state;
-    if (error && reloading) return <MascotLoading text={this.props.t('pageError.updating')} />;
+    if (error && reloading) return <MascotLoading text={this.props.t('pageError.updating')} size="page" />;
     return error ? <PageError kind={error} t={this.props.t} reload={this.props.reload} /> : this.props.children;
   }
 }

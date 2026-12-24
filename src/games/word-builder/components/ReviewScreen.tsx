@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../../components/MascotLoading';
 import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import { EndGameButton } from '../../../components/EndGameButton';
@@ -132,7 +133,7 @@ export const ReviewScreen = ({ onBack, onPlayRound, onPlayingChange }: Props) =>
           </div>
         </>
       )}
-      {status === 'loading' && <p className="text-slate-300">{t('review.loading')}</p>}
+      {status === 'loading' && <MascotLoading text={t('review.loading')} />}
       {status === 'error' && (
         <>
           <Alert>{t('review.error')}</Alert>

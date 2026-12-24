@@ -1,3 +1,4 @@
+import { MascotLoading } from '../MascotLoading';
 import { useAchievements, useBadgeTarget } from '../../hooks/useAchievements';
 import { useAvatarUrl } from '../../hooks/useAvatar';
 import { useI18n } from '../../hooks/useI18n';
@@ -65,7 +66,7 @@ export const AchievementsSection = () => {
         {achievements.loaded ? (
           <p className="font-bold text-amber-300">{t('achievements.earned', { earned: achievements.earned, total: achievements.total })}</p>
         ) : (
-          <output className="text-sm text-slate-400">{t('achievements.loading')}</output>
+          <MascotLoading text={t('achievements.loading')} />
         )}
         {GROUPS.map((group) => (
           <div key={group} className="flex flex-col gap-2">

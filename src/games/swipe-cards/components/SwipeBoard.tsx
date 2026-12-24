@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../../components/MascotLoading';
 import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import { EndGameButton } from '../../../components/EndGameButton';
@@ -22,7 +23,7 @@ export const SwipeBoard = ({ round, onRetry, retryLabel, end, endText, leaveText
   const active = playing && !end.confirming;
   useSwipeKeys(round.answer, active);
   const { dx, handlers } = useCardDrag(round.answer, active);
-  if (state.phase === 'loading') return <output className="text-slate-400">{t('board.loading')}</output>;
+  if (state.phase === 'loading') return <MascotLoading text={t('board.loading')} />;
   const card = state.cards[state.index];
   const below = state.cards[state.index + 1];
   const { last } = state;

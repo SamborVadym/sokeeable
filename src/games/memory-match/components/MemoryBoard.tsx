@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../../components/MascotLoading';
 import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import { useI18n } from '../hooks/useI18n';
@@ -18,7 +19,7 @@ export const MemoryBoard = ({ board, onRetry, retryLabel, end, endText, leaveTex
   const { state } = board;
   const sameLanguage = openSameLanguage(state);
   const wrongPair = !sameLanguage && state.open.length === 2;
-  if (state.phase === 'loading') return <output className="text-slate-400">{t('board.loading')}</output>;
+  if (state.phase === 'loading') return <MascotLoading text={t('board.loading')} />;
   return (
     <section aria-label={t('board.label')} className="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <dl className="grid grid-cols-3 gap-2 text-center">

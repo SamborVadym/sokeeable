@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../components/MascotLoading';
 import { Game } from './components/Game';
 import { MyWordsButton } from './components/MyWordsButton';
 import { MyWordsScreen } from './components/MyWordsScreen';
@@ -34,7 +35,7 @@ export const WordBuilder = () => {
       )}
       {app.page === 'words' && <MyWordsScreen onBack={app.closePage} onReview={app.openReview} />}
       {app.page === 'review' && <ReviewScreen onBack={app.closePage} onPlayRound={app.playRound} onPlayingChange={app.onPlayingChange} />}
-      {app.page === 'game' && dictionary.status === 'loading' && <p className="text-slate-400">{t('app.loading')}</p>}
+      {app.page === 'game' && dictionary.status === 'loading' && <MascotLoading text={t('app.loading')} />}
       {app.page === 'game' && dictionary.status === 'error' && (
         <Alert>
           {t('app.dictionaryError')}
