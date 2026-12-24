@@ -201,29 +201,76 @@ a.btn:active {
   }
 }
 
-/* A game's page: its colour (`--game-accent`, set by `GameShell` from the card's accent) tints almost the whole window
-   (Vadym, 2026-12-24): a wide glow from under the header that fades out towards the bottom, plus a fainter one in the
-   lower corner, a little stronger on the start screen, so each game feels its own while buttons and focus rings stay
-   amber. The layer is fixed to the window, so it stays put while the page scrolls, and sits under the sticky header. It
-   is only a soft background tint (cards and tiles keep their own backgrounds), so text contrast stays AA in both themes. */
+/* A game's page: its colour (the card's `accent`, which `GameShell` puts on `.game-stage` as `data-accent`) tints the
+   whole window from the very top (Vadym, 2026-12-24): a wide glow that starts behind the header and fades out towards the
+   bottom, plus fainter ones in the lower corners, a little stronger on the start screen, so each game feels its own while
+   buttons and focus rings stay amber. The page's layer is fixed to the window, so it stays put while the page scrolls;
+   the sticky header stays opaque (content never shows through it) but paints the same glow, sized to the window, so
+   there is no edge under it. The colours are set on `html` so both reach them (the light theme's darker shades too).
+   It is only a soft background tint (cards and tiles keep their own backgrounds), so text contrast stays AA. */
+html:has(.game-stage[data-accent='amber']) {
+  --game-accent: var(--color-amber-400);
+}
+html:has(.game-stage[data-accent='violet']) {
+  --game-accent: var(--color-violet-400);
+}
+html:has(.game-stage[data-accent='emerald']) {
+  --game-accent: var(--color-emerald-400);
+}
+html:has(.game-stage[data-accent='sky']) {
+  --game-accent: var(--color-sky-400);
+}
+html:has(.game-stage[data-accent='fuchsia']) {
+  --game-accent: var(--color-fuchsia-400);
+}
+html:has(.game-stage[data-accent='lime']) {
+  --game-accent: var(--color-lime-400);
+}
+html:has(.game-stage[data-accent='teal']) {
+  --game-accent: var(--color-teal-400);
+}
+html:has(.game-stage[data-accent='orange']) {
+  --game-accent: var(--color-orange-400);
+}
+html:has(.game-stage[data-accent='rose']) {
+  --game-accent: var(--color-rose-400);
+}
+html:has(.game-stage[data-accent='cyan']) {
+  --game-accent: var(--color-cyan-400);
+}
+html:has(.game-stage[data-accent='indigo']) {
+  --game-accent: var(--color-indigo-400);
+}
+html:has(.game-stage[data-accent='blue']) {
+  --game-accent: var(--color-blue-400);
+}
+html:has(.game-stage) {
+  --game-glow: 16%;
+  --game-glow-image:
+    radial-gradient(ellipse 90% 75% at 50% 0%, color-mix(in oklab, var(--game-accent) var(--game-glow), transparent), transparent),
+    radial-gradient(ellipse 55% 45% at 90% 100%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 2), transparent), transparent),
+    radial-gradient(ellipse 45% 40% at 0% 60%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 3), transparent), transparent);
+}
+html:has(.game-stage[data-at-start]) {
+  --game-glow: 22%;
+}
 .game-stage {
   position: relative;
   isolation: isolate;
 }
 .game-stage::before {
-  --game-glow: 16%;
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(ellipse 85% 65% at 50% 10%, color-mix(in oklab, var(--game-accent) var(--game-glow), transparent), transparent),
-    radial-gradient(ellipse 55% 45% at 90% 100%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 2), transparent), transparent),
-    radial-gradient(ellipse 45% 40% at 0% 60%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 3), transparent), transparent);
+  background-image: var(--game-glow-image);
   pointer-events: none;
 }
-.game-stage[data-at-start]::before {
-  --game-glow: 22%;
+html:has(.game-stage) .site-header {
+  background-color: var(--color-slate-900);
+  background-image: var(--game-glow-image);
+  background-size: 100% 100dvh;
+  background-repeat: no-repeat;
 }
 
 /* The page loader: Kee bobs gently while a page or a game downloads (still with less motion). */
