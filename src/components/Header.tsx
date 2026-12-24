@@ -27,7 +27,7 @@ export const Header = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
     // Full width and opaque, so cards (and their borders) never show beside or behind it while scrolling.
     <header
       ref={menu.headerRef}
-      className="sticky top-0 z-30 bg-slate-900 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
+      className="site-header sticky top-0 z-30 bg-slate-900 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
     >
       {/* Wide screens: a three-column grid with equal side columns, so the menu sits in the middle of the header. */}
       <div className="mx-auto flex w-full max-w-4xl items-center gap-3 px-5 py-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">

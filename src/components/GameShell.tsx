@@ -8,7 +8,6 @@ import { useGameShell } from '../hooks/useGameShell';
 import { useI18n } from '../hooks/useI18n';
 import { LeaveGuardContext } from '../hooks/useLeaveGuard';
 import type { GameLook } from '../types/game';
-import { ACCENT_CLASSES } from '../utils/games';
 import { EndGameQuestion } from './EndGameQuestion';
 import { LeaveBlocker } from './LeaveBlocker';
 
@@ -20,7 +19,7 @@ type Props = { path: string; title: string; look: GameLook; children: ReactNode 
  * nowhere on the site, like a shared link);
  * on any other screen (a round, the results, a duel) it goes back to the game's start screen.
  * While a round is on, leaving it (this link, the menu, the browser's Back) asks "End the game?" first.
- * The game's colour (`look`) tints almost the whole window behind the page, a little more on the start screen, and colours its title.
+ * The game's colour (`look`) tints the whole window behind the page and the header, a little more on the start screen, and colours its title.
  */
 export const GameShell = ({ path, title, look, children }: Props) => {
   const { t } = useI18n();
@@ -33,7 +32,7 @@ export const GameShell = ({ path, title, look, children }: Props) => {
       ref={boxRef}
       data-accent={look.accent}
       data-at-start={shell.atStart ? 'true' : undefined}
-      className={`game-stage flex flex-col gap-6 ${ACCENT_CLASSES[look.accent].stage}`}
+      className="game-stage flex flex-col gap-6"
     >
       {shell.atStart ? (
         <Link to={shell.back.to} className="back-link" onClick={shell.back.onClick}>

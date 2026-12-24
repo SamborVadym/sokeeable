@@ -17,7 +17,7 @@ duels. Compare the finished game with them: a feature that several games have mu
 - Shared pieces only: `Button`/`ButtonLink`, `TextInput`/`Select`, `Chip`, `Alert`, `cardClass`, `Dialog`. Buttons in one
   row have the same `size`, `EndGameButton` and `HomeButton` included.
 - Title: the page's `h1` is `<GameTitle>Game name</GameTitle>` (shared): it shows the card's icon and colour, and
-  `GameShell` adds the colour's glow behind the whole page. Pick an `accent` no other game uses (see section 2).
+  `GameShell` adds the colour's glow behind the whole page and header (a new accent also needs its `--game-accent` rule in `src/index.css`). Pick an `accent` no other game uses (see section 2).
 - Start screen: `useGameStart(atStart)` and `<PlayFromAddress onStart={...} />` (`?play=round` starts a round at once).
 - During a round: `EndGameButton` + `useEndGame` with the game's own sentence and `onLeave` (back link, menu and
   browser Back then ask the same question).
