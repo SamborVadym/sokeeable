@@ -13,8 +13,8 @@ const ACCOUNT_PAGES: readonly NavItem[] = [
   { id: 'profile', to: '/profile', inBar: false },
 ];
 
-/** The owner's Visits page: only in the menu panel, and only for the site's owner. */
-const VISITS: NavItem = { id: 'visits', to: VISITS_PATH, inBar: false };
+/** The owner's Visits page, only for the site's owner: in the bar too, as wide screens have no menu panel. */
+const VISITS: NavItem = { id: 'visits', to: VISITS_PATH, inBar: true };
 
 /** The address of the bug report page. */
 export const REPORT_PATH = '/report-bug';
