@@ -34,10 +34,11 @@ describe('PageErrorBoundary', () => {
   });
   afterEach(() => consoleError.mockRestore());
 
-  it('reloads once by itself when the page’s code could not be downloaded, and shows a message', () => {
+  it('reloads once by itself when the page’s code could not be downloaded, showing the loader, not an error', () => {
     const reload = renderWith(LOAD_ERROR);
     expect(reload).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('alert')).toHaveTextContent('This page didn’t load');
+    expect(screen.getByText('Loading the new version of Sokeeable…')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(sessionStorage.getItem(RELOAD_KEY)).not.toBeNull();
   });
 
@@ -45,6 +46,7 @@ describe('PageErrorBoundary', () => {
     sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
     const reload = renderWith(LOAD_ERROR);
     expect(reload).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('This page didn’t load');
     await userEvent.click(screen.getByRole('button', { name: 'Reload the page' }));
     expect(reload).toHaveBeenCalledTimes(1);
   });

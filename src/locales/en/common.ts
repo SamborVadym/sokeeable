@@ -21,6 +21,7 @@ export const common = {
   'pageError.loadText': 'Sokeeable was probably just updated. Reload the page to get the new version.',
   'pageError.crashTitle': 'Something went wrong',
   'pageError.crashText': 'This page stopped working. Reload it and try again.',
+  'pageError.updating': 'Loading the new version of Sokeeable…',
   'pageError.reload': 'Reload the page',
   'mascot.happy.1': 'Brilliant! Keep it going.',
   'mascot.happy.2': 'Great round! I knew you could.',

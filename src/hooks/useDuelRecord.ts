@@ -9,6 +9,8 @@ import { useSupabase } from './useSupabase';
 export const useDuelRecord = ({ filter, limit, offset, game = 'all' }: DuelQuery) => {
   const client = useSupabase();
   const userId = useAppStore((state) => state.auth.account?.id ?? null);
+  // Right after a page loads, the saved sign-in is still being read: that is loading, not "signed out".
+  const authLoading = useAppStore((state) => state.auth.status === 'loading');
   const key = `${userId}:${filter}:${game}:${limit}:${offset}`;
   // Bumped by reload(): the same list is read again.
   const [version, setVersion] = useState(0);
@@ -30,7 +32,7 @@ export const useDuelRecord = ({ filter, limit, offset, game = 'all' }: DuelQuery
   return {
     /** Signed in with a backend: the list can be read. */
     available: client !== null && userId !== null,
-    loading: client !== null && userId !== null && shown === null,
+    loading: client !== null && (userId === null ? authLoading : shown === null),
     record: shown?.record ?? null,
     /** Reads the list again (after duels were deleted). */
     reload: () => setVersion((current) => current + 1),

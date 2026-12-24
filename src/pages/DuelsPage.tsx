@@ -24,7 +24,7 @@ export const DuelsPage = () => {
         <BackButton />
       </div>
       <h1 className="text-3xl font-extrabold text-slate-100">{t('duelsPage.title')}</h1>
-      {!duels.available && <p className="text-slate-400">{t('duelsPage.signIn')}</p>}
+      {!duels.available && !duels.loading && <p className="text-slate-400">{t('duelsPage.signIn')}</p>}
       {duels.available && (
         <fieldset className="flex flex-wrap gap-2">
           <legend className="sr-only">{t('duelsPage.filters')}</legend>
