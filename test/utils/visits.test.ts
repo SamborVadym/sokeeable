@@ -14,7 +14,7 @@ import {
 } from '../../src/utils/visits';
 
 const REPORT = {
-  days: [{ day: '2026-12-23', visits: 2, pages: '5', rounds: 1 }],
+  days: [{ day: '2026-12-23', people: 1, visits: 2, pages: '5', rounds: 1 }],
   pages: [{ key: 'word-builder', count: 3 }],
   rounds: [{ key: 'word-builder', count: 1 }],
   entries: [{ key: 'home', count: 2 }],
@@ -60,12 +60,17 @@ it('leaves out browsers driven by a program', () => {
 
 describe('parseVisitReport', () => {
   it('reads the database reply, numbers sent as text included', () => {
-    expect(parseVisitReport(REPORT)).toEqual({ ...REPORT, days: [{ day: '2026-12-23', visits: 2, pages: 5, rounds: 1 }] });
+    expect(parseVisitReport(REPORT)).toEqual({ ...REPORT, days: [{ day: '2026-12-23', people: 1, visits: 2, pages: 5, rounds: 1 }] });
+  });
+
+  it('reads a day from before people were counted as none', () => {
+    expect(parseVisitReport({ ...REPORT, days: [{ day: '2026-12-23', visits: 2, pages: 5, rounds: 1 }] })?.days[0]?.people).toBe(0);
   });
 
   it.each([
     ['not an object', null],
     ['a day without its numbers', { ...REPORT, days: [{ day: '2026-12-23', visits: 1 }] }],
+    ['a day with a broken count of people', { ...REPORT, days: [{ day: '2026-12-23', people: 'x', visits: 1, pages: 1, rounds: 1 }] }],
     ['a day that is not text', { ...REPORT, days: [{ day: 1, visits: 1, pages: 1, rounds: 1 }] }],
     ['a count without a key', { ...REPORT, pages: [{ count: 1 }] }],
     ['a negative count', { ...REPORT, devices: [{ key: 'phone', count: -1 }] }],
@@ -81,10 +86,10 @@ describe('parseVisitReport', () => {
 it('adds up the days', () => {
   expect(
     visitTotals([
-      { day: 'a', visits: 1, pages: 2, rounds: 3 },
-      { day: 'b', visits: 4, pages: 5, rounds: 6 },
+      { day: 'a', people: 1, visits: 1, pages: 2, rounds: 3 },
+      { day: 'b', people: 2, visits: 4, pages: 5, rounds: 6 },
     ]),
-  ).toEqual({ visits: 5, pages: 7, rounds: 9 });
+  ).toEqual({ people: 3, visits: 5, pages: 7, rounds: 9 });
 });
 
 it('fills in the hours without visits', () => {

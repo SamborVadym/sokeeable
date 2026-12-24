@@ -54,10 +54,13 @@ const listOf = <T>(value: unknown, parse: (item: unknown) => T | null): T[] | nu
 
 const parseDay = (item: unknown): VisitDay | null => {
   if (!isRecord(item) || typeof item['day'] !== 'string') return null;
+  // A day from before people were counted has none.
+  const people = item['people'] === undefined ? 0 : count(item['people']);
   const visits = count(item['visits']);
   const pages = count(item['pages']);
   const rounds = count(item['rounds']);
-  return visits === null || pages === null || rounds === null ? null : { day: item['day'], visits, pages, rounds };
+  if (people === null || visits === null || pages === null || rounds === null) return null;
+  return { day: item['day'], people, visits, pages, rounds };
 };
 
 const parseCount = (item: unknown): VisitCount | null => {
@@ -87,11 +90,16 @@ export const parseVisitReport = (raw: unknown): VisitReport | null => {
   return { days, pages, rounds, entries, devices, shared, hours };
 };
 
-/** The period's totals: visits, pages opened, rounds finished. */
+/** The period's totals: people (the days' counts added up), visits, pages opened, rounds finished. */
 export const visitTotals = (days: readonly VisitDay[]): Omit<VisitDay, 'day'> =>
   days.reduce(
-    (sum, day) => ({ visits: sum.visits + day.visits, pages: sum.pages + day.pages, rounds: sum.rounds + day.rounds }),
-    { visits: 0, pages: 0, rounds: 0 },
+    (sum, day) => ({
+      people: sum.people + day.people,
+      visits: sum.visits + day.visits,
+      pages: sum.pages + day.pages,
+      rounds: sum.rounds + day.rounds,
+    }),
+    { people: 0, visits: 0, pages: 0, rounds: 0 },
   );
 
 /** Every hour of the day, 0 to 23, with the hours that had no visit as 0. */

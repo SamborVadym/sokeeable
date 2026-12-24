@@ -8,8 +8,8 @@ import { fakeSupabase } from '../mocks/fakeSupabase';
 
 const REPORT = {
   days: [
-    { day: '2026-12-22', visits: 3, pages: 7, rounds: 2 },
-    { day: '2026-12-23', visits: 2, pages: 4, rounds: 1 },
+    { day: '2026-12-22', people: 2, visits: 3, pages: 7, rounds: 2 },
+    { day: '2026-12-23', people: 1, visits: 2, pages: 4, rounds: 1 },
   ],
   pages: [
     { key: 'word-builder', count: 6 },
@@ -125,6 +125,8 @@ describe('the Visits page', () => {
     const tiles = around(screen.getByText('Visits from shared links'));
     expect(within(tiles).getByText('2')).toBeInTheDocument();
     expect(screen.getByText('Rounds finished').parentElement).toHaveTextContent('3');
+    expect(screen.getByText('People (counted each day)').parentElement).toHaveTextContent('3');
+    expect(screen.getByRole('columnheader', { name: 'People' })).toBeInTheDocument();
     // Newest day first.
     const rows = screen.getAllByRole('row');
     expect(rows[1]).toHaveTextContent('Dec 23');

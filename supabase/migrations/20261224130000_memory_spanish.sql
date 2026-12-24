@@ -843,4 +843,4 @@ revoke execute on function public.start_memory_run(text, text), public.create_me
 grant execute on function public.start_memory_run(text, text) to anon, authenticated;
 grant execute on function public.create_memory_duel(text, text) to authenticated;
 
-select private.record_migration('20261224120000_memory_spanish');
+select private.record_migration('20261224130000_memory_spanish');

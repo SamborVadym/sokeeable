@@ -85,3 +85,36 @@ select array_agg(owner) from answers
 -- case: FAIL a signed-out visitor asks who is the owner
 set local role anon;
 select public.is_site_owner()
+-- case: people are counted once a day from a one-way hash; no address is kept
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+insert into private.site_owners (user_id) values ('11111111-1111-1111-1111-111111111111');
+set local role anon; select set_config('request.jwt.claim.sub', '', true);
+select set_config('request.headers', '{"x-forwarded-for": "203.0.113.7, 10.0.0.1", "user-agent": "Phone UA"}', true);
+select public.record_visit('visit', 'home', 'phone', false);
+select public.record_visit('page', 'home', 'phone');
+select public.record_visit('page', 'word-dice', 'phone');
+select set_config('request.headers', '{"x-forwarded-for": "198.51.100.2", "user-agent": "Desk UA"}', true);
+select public.record_visit('visit', 'home', 'computer', false);
+select set_config('request.headers', '', true);
+select public.record_visit('visit', 'home', 'computer', false);
+set local role authenticated; select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+create temporary table report on commit drop as select public.site_visits(1) as r;
+reset role;
+select r->'days'->0->'people' as people, r->'days'->0->'visits' as visits,
+  (select count(*) from private.visit_people) as hashes,
+  (select bool_and(hash ~ '^[0-9a-f]{64}$') from private.visit_people) as only_hashes
+from report
+-- case: the next night the hashes and the day's secret are deleted, the count of people stays
+set local role anon; select set_config('request.jwt.claim.sub', '', true);
+select set_config('request.headers', '{"x-forwarded-for": "203.0.113.7"}', true);
+select public.record_visit('visit', 'home', 'phone', false);
+reset role;
+update private.visit_people set day = day - 1;
+update private.visit_salts set day = day - 1;
+update private.visit_days set day = day - 1;
+select private.purge_old_visits();
+select (select count(*) from private.visit_people) as hashes, (select count(*) from private.visit_salts) as secrets,
+  (select sum(count) from private.visit_days where kind = 'person') as people
+-- case: FAIL a member reads the day's secret
+set local role authenticated;
+select * from private.visit_salts
