@@ -12,10 +12,10 @@ const renderShare = (language: 'en' | 'uk' = 'en', invite?: string) =>
   );
 
 describe('ResultShare', () => {
-  it('shows the text and the link, and gives the same text to the chat apps', () => {
+  it('shows only the result, and gives the chat apps the whole text with the invitation and the link', () => {
     renderShare();
     expect(screen.getByRole('heading', { name: 'Share your result' })).toBeInTheDocument();
-    expect(screen.getByTestId('result-share')).toHaveTextContent(`Word Dice 🎲 on Sokeeable 12 points Try it too: ${URL}`);
+    expect(screen.getByTestId('result-share').textContent).toBe('Word Dice 🎲\n12 points');
     const message = encodeURIComponent(`Word Dice 🎲 on Sokeeable\n12 points\n\nTry it too:\n${URL}`);
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', `https://t.me/share/url?url=${message}`);
     expect(screen.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('target', '_blank');
@@ -41,6 +41,7 @@ describe('ResultShare', () => {
   it('speaks the interface language and takes a game’s own invitation', () => {
     renderShare('uk', 'Спробуй і ти, тобі випаде інше слово:');
     expect(screen.getByRole('heading', { name: 'Поділися результатом' })).toBeInTheDocument();
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Спробуй і ти, тобі випаде інше слово:');
+    const message = encodeURIComponent(`Word Dice 🎲 на Sokeeable\n12 points\n\nСпробуй і ти, тобі випаде інше слово:\n${URL}`);
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', `https://t.me/share/url?url=${message}`);
   });
 });

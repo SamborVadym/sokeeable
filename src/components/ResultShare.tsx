@@ -14,8 +14,9 @@ type Props = {
 };
 
 /**
- * "Share your result" on every game's end screen, the same everywhere (Vadym): the text and link, "Copy result" and the
- * chat apps of duel links. The game gives its lines and link.
+ * "Share your result" on every game's end screen, the same everywhere (Vadym): the result, "Copy result" and the chat
+ * apps of duel links. The page shows only the game's lines; "Try it too:" and the link go only into what is sent (Vadym).
+ * The game gives its lines and link.
  */
 export const ResultShare = ({ lines, url, invite }: Props) => {
   const { t } = useI18n();
@@ -27,9 +28,7 @@ export const ResultShare = ({ lines, url, invite }: Props) => {
         {t('share.heading')}
       </h2>
       <pre data-testid="result-share" className="font-sans text-lg leading-6 whitespace-pre-wrap">
-        {message}
-        {'\n'}
-        <span className="text-base wrap-anywhere text-slate-300">{url}</span>
+        {lines.join('\n')}
       </pre>
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="secondary" onClick={share.copy}>

@@ -41,7 +41,9 @@ describe('English Traps', () => {
     }
 
     expect(screen.getByTestId('traps-score')).toHaveTextContent('9 of 10 right');
-    expect(screen.getByTestId('result-share')).toHaveTextContent('English Traps 🪤 on Sokeeable 9 of 10 right Try it too: https://samborvadym.github.io/sokeeable/english-traps?from=share');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('English Traps 🪤 9 of 10 right');
+    expect(screen.getByTestId('result-share')).not.toHaveTextContent('Try it too');
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('https://samborvadym.github.io/sokeeable/english-traps?from=share')));
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
     const review = screen.getByRole('heading', { name: 'Review these' }).parentElement as HTMLElement;
     expect(within(review).getByText(first.prompt)).toBeInTheDocument();

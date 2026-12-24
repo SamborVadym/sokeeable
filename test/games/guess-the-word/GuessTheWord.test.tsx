@@ -121,7 +121,7 @@ describe('Guess the Word without a server', () => {
     expect(screen.getByTestId('guess-help')).toHaveTextContent(hiddenOf(practiceWord)?.meaning ?? 'missing');
     expect(screen.getByTestId('guess-note')).toHaveTextContent('Played offline');
     expect(screen.getByText(/Sign in to save words/)).toBeInTheDocument();
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Guess the Word 2/6 on Sokeeable');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Guess the Word 2/6');
     expect(screen.getByTestId('result-share')).not.toHaveTextContent(practiceWord);
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining('t.me'));
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
@@ -198,8 +198,8 @@ describe('Guess the Word without a server', () => {
     await screen.findByText('Try 1 of 6');
     await type(other);
     expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Found on the first try!');
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Try it too, you’ll get a different word:');
-    expect(screen.getByTestId('result-share')).toHaveTextContent(`guess-the-word?skip=${wordGroup(other)}`);
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('Try it too, you’ll get a different word:')));
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent(`guess-the-word?skip=${wordGroup(other)}`)));
   });
 
   it('gives a practice word instead of the word of the day when a friend’s link skips its group', async () => {
