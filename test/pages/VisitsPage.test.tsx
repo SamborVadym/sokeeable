@@ -113,6 +113,9 @@ describe('the Visits page', () => {
   it('shows the owner a menu link and the statistics, and changes the period', async () => {
     const { rpc, client } = setUp({ signedIn: true, owner: true });
     renderAt(client, '/');
+    // In the bar too (the panel is shut, so this one is the bar's): wide screens have no menu panel.
+    expect(await screen.findByRole('link', { name: 'Visits' })).toBeInTheDocument();
+    expect(document.getElementById('site-menu')).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: /menu/i }));
     await userEvent.click(await within(panel()).findByRole('link', { name: 'Visits' }));
 
