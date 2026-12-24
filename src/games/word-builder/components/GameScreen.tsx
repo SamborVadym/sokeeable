@@ -68,7 +68,7 @@ export const GameScreen = ({
   }, []);
 
   return (
-    <section className="flex flex-col items-center gap-6">
+    <section className="flex w-full flex-col items-center gap-6">
       <div className="flex w-full items-center justify-between text-lg">
         {/* A status: screen readers hear the new count after each word that is taken. */}
         <output className="text-slate-300">
