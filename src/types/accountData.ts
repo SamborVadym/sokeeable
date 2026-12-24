@@ -49,6 +49,10 @@ export type DataExport = {
   guessRuns: unknown[];
   /** Listen & Type rounds: words or sentences, the level's tier, how each answer went, when, left early or counted. */
   listenRuns: unknown[];
+  /** My mistakes still to put right: which game and question, how often missed and when. */
+  mistakes: unknown[];
+  /** My mistakes rounds: the questions dealt, how each answer went, when, left early or counted. */
+  mistakeRuns: unknown[];
   /** Bug reports sent while signed in: the text, the email for a reply, the page and browser (the screenshots stay private). */
   bugReports: unknown[];
   /** Devices with push notifications on: the push service's address, the time zone and when (never the keys). */
@@ -78,6 +82,9 @@ export type GuessTotals = { rounds: number; solved: number; daily: number };
 
 /** Listen & Type: rounds finished, and items typed right (with or without a clue). */
 export type ListenTotals = { rounds: number; right: number };
+
+/** My mistakes: rounds played to the end, mistakes put right in them, and mistakes still to put right. */
+export type MistakeTotals = { rounds: number; fixed: number; left: number };
 
 /** The profile as the report shows it; null = not set. */
 export type ReportProfile = {
@@ -111,6 +118,8 @@ export type DataReport = {
   swipe: SwipeTotals;
   guess: GuessTotals;
   listen: ListenTotals;
+  /** My mistakes: rounds played to the end, mistakes put right, and mistakes still to put right. */
+  mistakes: MistakeTotals;
   /** The latest tests and rounds, newest first. */
   recentTests: TypingTestRecord[];
   recentRounds: WordBuilderRound[];

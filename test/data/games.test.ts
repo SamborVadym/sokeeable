@@ -10,8 +10,8 @@ describe('the game registry', () => {
     GAMES.forEach(({ path }) => expect(path).toMatch(/^\/[a-z-]+$/));
   });
 
-  it('lists Word Builder, Typing Speed Test, Grammar Quiz, English Traps, Sentence Builder, Memory Match, Picture Match, Word Dice, Swipe Cards and Guess the Word', () => {
-    expect(GAMES.map(({ id }) => id)).toEqual(['word-builder', 'typing-speed-test', 'grammar-quiz', 'english-traps', 'sentence-builder', 'memory-match', 'picture-match', 'word-dice', 'swipe-cards', 'guess-the-word', 'listen-and-type']);
+  it('lists Word Builder, Typing Speed Test, Grammar Quiz, English Traps, Sentence Builder, Memory Match, Picture Match, Word Dice, Swipe Cards, Guess the Word, Listen & Type and My Mistakes', () => {
+    expect(GAMES.map(({ id }) => id)).toEqual(['word-builder', 'typing-speed-test', 'grammar-quiz', 'english-traps', 'sentence-builder', 'memory-match', 'picture-match', 'word-dice', 'swipe-cards', 'guess-the-word', 'listen-and-type', 'my-mistakes']);
   });
 
   it.each(GAMES)('has texts in every language and an accent for $id', ({ id, accent }) => {

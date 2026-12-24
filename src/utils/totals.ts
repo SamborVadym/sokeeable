@@ -14,6 +14,7 @@ export const GAME_IDS: readonly GameId[] = [
   'swipe-cards',
   'guess-the-word',
   'listen-and-type',
+  'my-mistakes',
 ];
 
 const count = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null);

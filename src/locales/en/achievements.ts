@@ -80,6 +80,8 @@ export const achievements = {
   'achievement.listenPerfect.text': 'Type all ten right without a clue in a Listen & Type round, this many times',
   'achievement.listenSentences.name': 'Dictation star',
   'achievement.listenSentences.text': 'Type this many sentences right without a clue in Listen & Type',
+  'achievement.mistakesFixed.name': 'Fixer',
+  'achievement.mistakesFixed.text': 'Put this many mistakes right in My Mistakes',
   'frames.title': 'Avatar frames',
   'frames.text': 'Badge levels unlock frames for your photo. Only you see your frame.',
   'frames.need': 'Levels needed: {count}',

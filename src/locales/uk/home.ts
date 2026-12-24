@@ -79,6 +79,8 @@ export const home = {
   'game.guess-the-word.description': 'Слово з 5 літер за 6 спроб',
   'game.listen-and-type.title': 'Listen & Type',
   'game.listen-and-type.description': 'Послухай слово й напиши його',
+  'game.my-mistakes.title': 'My Mistakes',
+  'game.my-mistakes.description': 'Ще раз питання з помилками',
   'homeStats.title': 'Sokeeable у цифрах',
   'homeStats.more': 'Уся статистика й рейтинги →',
 } as const satisfies Record<keyof typeof english, string>;

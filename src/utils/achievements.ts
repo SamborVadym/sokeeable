@@ -42,6 +42,7 @@ const FIELDS: Readonly<Record<Exclude<keyof AchievementProgress, 'memoryFastestM
   listenRounds: 'listen_rounds',
   listenPerfect: 'listen_perfect',
   listenSentences: 'listen_sentences',
+  mistakesFixed: 'mistakes_fixed',
 };
 
 /** The counts from `my_achievements`, or null when anything is missing or not a whole count. */
