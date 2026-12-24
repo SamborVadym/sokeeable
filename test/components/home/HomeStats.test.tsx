@@ -40,8 +40,15 @@ const renderApp = (path: string, { signedIn = false, summary = SUMMARY as unknow
 beforeEach(() => useAppStore.getState().adoptSettings({ language: 'en' }));
 
 describe('statistics on the home page', () => {
-  it('shows the platform’s numbers to everyone, with a link to Statistics', async () => {
+  it('shows the platform’s numbers to everyone; the link to Statistics only to a signed-in player', async () => {
     renderApp('/');
+    const visitorBlock = await screen.findByRole('region', { name: 'Sokeeable in numbers' });
+    expect(within(visitorBlock).getByText('1,234')).toBeInTheDocument();
+    expect(within(visitorBlock).queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('links a signed-in player to Statistics', async () => {
+    renderApp('/', { signedIn: true });
     const block = await screen.findByRole('region', { name: 'Sokeeable in numbers' });
     expect(within(block).getByText('Players')).toBeInTheDocument();
     expect(within(block).getByText('1,234')).toBeInTheDocument();

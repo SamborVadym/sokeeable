@@ -3,6 +3,8 @@ export const stats = {
   'stats.title': 'Statistics',
   'stats.intro': 'The best players of each game. Only results played live count; results sent later stay in your own stats.',
   'stats.unavailable': 'Leaderboards are not available right now.',
+  'stats.signedOut': 'Leaderboards and weekly leagues are for players with an account. Sign in or create a free one to see the boards and get on them.',
+  'stats.signedOutGames': 'Choose a game',
   'stats.board.word-builder': 'Word Builder: most words in a round',
   'stats.board.typing-test': 'Typing Speed Test: fastest speed',
   'stats.board.english-traps': 'English Traps: longest streak without mistakes',

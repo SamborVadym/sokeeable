@@ -26,9 +26,9 @@ const withRpc = (reply: (args: Args) => unknown, signedIn = false) => {
   return { fake, rpc, client: { ...fake.client, rpc } as unknown as SupabaseClient };
 };
 
-const renderStats = (client: SupabaseClient | null) =>
+const renderStats = (client: SupabaseClient | null, path = '/stats') =>
   render(
-    <MemoryRouter initialEntries={['/stats']}>
+    <MemoryRouter initialEntries={[path]}>
       <App client={client} />
     </MemoryRouter>,
   );
@@ -36,21 +36,39 @@ const renderStats = (client: SupabaseClient | null) =>
 beforeEach(() => useAppStore.getState().adoptSettings({ language: 'en' }));
 
 describe('the Statistics page', () => {
-  it('is linked from every page, and says when there are no leaderboards', async () => {
-    render(
-      <MemoryRouter>
-        <App />
-      </MemoryRouter>,
-    );
-    await userEvent.click(screen.getByRole('link', { name: 'Statistics' }));
-    // react-router renders a navigation as a transition, so the new page can come a moment after the click.
+  it('says when there are no leaderboards', async () => {
+    renderStats(null);
     expect(await screen.findByRole('heading', { level: 1, name: 'Statistics' })).toBeInTheDocument();
     expect(screen.getByText('Leaderboards are not available right now.')).toBeInTheDocument();
   });
 
+  it('is in the menu only for a signed-in player', async () => {
+    const visitor = withRpc(() => BOARD);
+    const { unmount } = renderStats(visitor.client, '/');
+    expect(await screen.findByRole('link', { name: 'Games' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Statistics' })).not.toBeInTheDocument();
+    unmount();
+    const player = withRpc(() => BOARD, true);
+    renderStats(player.client, '/');
+    await userEvent.click(await screen.findByRole('link', { name: 'Statistics' }));
+    // react-router renders a navigation as a transition, so the new page can come a moment after the click.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Statistics' })).toBeInTheDocument();
+  });
+
+  it('asks a signed-out visitor to sign in instead of showing the boards', async () => {
+    const { rpc, client } = withRpc(() => BOARD);
+    renderStats(client);
+    expect(await screen.findByText(/Leaderboards and weekly leagues are for players with an account/)).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Word Builder: most words in a round' })).not.toBeInTheDocument();
+    expect(rpc).not.toHaveBeenCalledWith('leaderboard', expect.anything());
+    expect(screen.getByRole('link', { name: 'Choose a game' })).toHaveAttribute('href', '/games');
+    await userEvent.click(within(screen.getByRole('main')).getByRole('button', { name: 'Sign in' }));
+    expect(useAppStore.getState().dialog).toBe('signIn');
+  });
+
   it('has a Back button: the home page when opened directly, the previous page otherwise', async () => {
     renderStats(null);
-    await userEvent.click(screen.getByRole('button', { name: '← Back' }));
+    await userEvent.click(await screen.findByRole('button', { name: '← Back' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Learn English by playing' })).toBeInTheDocument();
   });
 
@@ -65,15 +83,13 @@ describe('the Statistics page', () => {
     expect(await screen.findByRole('link', { name: '← Back' })).toHaveAttribute('href', '/games');
   });
 
-  it('shows each game’s board, with tabs and filters, and asks a visitor to sign in', async () => {
-    const { rpc, client } = withRpc((args) => (args.p_game === 'typing-test' && args.p_a === 30 ? { total: 0, top: [], me: null } : BOARD));
+  it('shows each game’s board, with tabs and filters', async () => {
+    const { rpc, client } = withRpc((args) => (args.p_game === 'typing-test' && args.p_a === 30 ? { total: 0, top: [], me: null } : BOARD), true);
     renderStats(client);
-    const words = screen.getByRole('region', { name: 'Word Builder: most words in a round' });
-    expect(within(words).getByText('Loading the board…')).toBeInTheDocument();
+    const words = await screen.findByRole('region', { name: 'Word Builder: most words in a round' });
     expect(await within(words).findByText('Olena_K')).toBeInTheDocument();
     expect(within(words).getByText('Player')).toBeInTheDocument();
     expect(within(words).getByText('12 words')).toBeInTheDocument();
-    expect(within(words).getByText('Sign in to see your place.')).toBeInTheDocument();
     expect(within(words).getByRole('link', { name: 'Play to get on the board' })).toHaveAttribute('href', '/word-builder?play=round&minutes=3&min=3');
     expect(words.querySelector('img')).toHaveAttribute('src', 'https://cdn.test/avatars/u1/a.webp');
     expect(rpc).toHaveBeenCalledWith('leaderboard', { p_game: 'word-builder', p_period: 'all', p_a: 3, p_b: 3, p_limit: 10 });
@@ -98,7 +114,7 @@ describe('the Statistics page', () => {
       true,
     );
     renderStats(client);
-    const words = screen.getByRole('region', { name: 'Word Builder: most words in a round' });
+    const words = await screen.findByRole('region', { name: 'Word Builder: most words in a round' });
     expect(await within(words).findByText('You are #3 of 3')).toBeInTheDocument();
     expect(within(words).getByText(/up 2 this week/)).toBeInTheDocument();
     expect(within(words).getByRole('link', { name: 'Climb the ranking: 2 more to pass #2' })).toBeInTheDocument();
@@ -124,14 +140,14 @@ describe('the Statistics page', () => {
   describe('today’s challenge', () => {
     const DAILY = { ...BOARD, day: '2026-12-16', number: 4 };
 
-    it('shows the day’s best players and asks a visitor to sign in and play', async () => {
+    it('shows the day’s best players on the home page and asks a visitor to sign in and play', async () => {
       const { rpc, client } = withRpc((args) => ('p_day' in args ? DAILY : BOARD));
-      renderStats(client);
+      renderStats(client, '/');
       const daily = await screen.findByRole('region', { name: 'Today’s challenge: Daily #4' });
       expect(within(daily).getByText('Olena_K')).toBeInTheDocument();
       expect(within(daily).getByText('Sign in to get on today’s board.')).toBeInTheDocument();
       expect(within(daily).getByRole('link', { name: 'Play today’s challenge' })).toHaveAttribute('href', '/word-builder?play=daily');
-      expect(rpc).toHaveBeenCalledWith('daily_board', { p_day: null, p_limit: 10 });
+      expect(rpc).toHaveBeenCalledWith('daily_board', { p_day: null, p_limit: 3 });
     });
 
     it('shows your place once you played, and says when you haven’t', async () => {
@@ -147,7 +163,7 @@ describe('the Statistics page', () => {
     });
 
     it('is left out when it can’t be read', async () => {
-      const { client } = withRpc((args) => ('p_day' in args ? new Error('offline') : BOARD));
+      const { client } = withRpc((args) => ('p_day' in args ? new Error('offline') : BOARD), true);
       renderStats(client);
       expect(await screen.findAllByText('Olena_K')).toHaveLength(8);
       expect(screen.queryByRole('region', { name: /Today’s challenge/ })).not.toBeInTheDocument();
