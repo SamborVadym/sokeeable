@@ -6,6 +6,7 @@ import type { AchievementGroup, AchievementState } from '../../types/achievement
 import { badgeAnchor, levelShare, progressText } from '../../utils/achievements';
 import { cardClass } from '../../utils/cardClass';
 import { Avatar } from '../Avatar';
+import { Mascot } from '../Mascot';
 import { ProfileSection } from './ProfileSection';
 
 const GROUPS: readonly AchievementGroup[] = ['platform', 'word-builder', 'typing-speed-test', 'english-traps', 'grammar-quiz', 'sentence-builder', 'memory-match', 'picture-match', 'word-dice', 'swipe-cards', 'guess-the-word', 'listen-and-type'];
@@ -50,7 +51,7 @@ const Badge = ({ state, target }: { state: AchievementState; target: boolean }) 
   );
 };
 
-/** The profile's badges, by game, and the avatar frames their levels unlock. */
+/** The profile's badges, by game, and the avatar frames and helpers their levels unlock. */
 export const AchievementsSection = () => {
   const { t } = useI18n();
   const achievements = useAchievements();
@@ -102,6 +103,40 @@ export const AchievementsSection = () => {
                     <span className="text-sm font-semibold text-slate-100">{t(`frames.${frame.id}`)}</span>
                     <span className="text-xs text-slate-400">
                       {open ? t(chosen ? 'frames.chosen' : 'frames.pick') : t('frames.need', { count: frame.levels })}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <h3 className="font-bold text-slate-200">{t('helpers.title')}</h3>
+          <p className="text-sm text-slate-400">{t('helpers.text')}</p>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {achievements.helpers.map(({ id, unlock }) => {
+              const open = achievements.helpersOpen.includes(id);
+              const chosen = achievements.helper === id;
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    data-testid={`helper-${id}`}
+                    aria-pressed={chosen}
+                    disabled={!open}
+                    onClick={() => achievements.pickHelper(id)}
+                    className={`flex h-full w-full flex-col items-center gap-1 rounded-2xl p-2 text-center ring-2 focus-visible:outline-2 focus-visible:outline-amber-300 disabled:cursor-not-allowed ${chosen ? 'ring-amber-400' : 'ring-transparent hover:ring-slate-600'}`}
+                  >
+                    <span className={open ? '' : 'opacity-40 grayscale'}>
+                      <Mascot helper={id} size={64} />
+                    </span>
+                    <span className="text-sm font-semibold text-slate-100">{t(`helper.${id}.name`)}</span>
+                    <span className="text-xs text-slate-400">{t(`helper.${id}.kind`)}</span>
+                    <span className="text-xs text-slate-300">
+                      {open || unlock === null
+                        ? t(chosen ? 'helpers.chosen' : 'helpers.pick')
+                        : t('helpers.need', { badge: t(`achievement.${unlock.badge}.name`), level: unlock.level })}
                     </span>
                   </button>
                 </li>

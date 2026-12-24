@@ -3,6 +3,7 @@ import { persist, type PersistStorage } from 'zustand/middleware';
 import type { RoundProgress } from '../types/rewards';
 import type { TrailEntry } from '../types/pageTrail';
 import type { AchievementProgress, AvatarFrameId } from '../types/achievements';
+import type { HelperId } from '../types/mascot';
 import type { Account, AuthLanding, AuthStatus } from '../types/auth';
 import type { DuelAlerts, SeenDuelAlerts } from '../types/duelAlerts';
 import type { Language } from '../types/i18n';
@@ -13,6 +14,7 @@ import type { GameId } from '../types/game';
 import type { Role } from '../types/role';
 import type { Settings } from '../types/settings';
 import { loadFrame } from '../utils/achievements';
+import { loadHelper } from '../utils/helpers';
 import { addSeen, firstSeen, loadSeenAlerts, saveSeenAlerts } from '../utils/duelAlerts';
 import { moveTrail } from '../utils/pageTrail';
 import { loadPinnedGames } from '../utils/pinnedGames';
@@ -65,6 +67,8 @@ export type AppState = {
   achievementsVersion: number;
   /** The avatar frame the person picked (shown only while their badges unlock it). */
   avatarFrame: AvatarFrameId;
+  /** The helper the person picked (shown only while their badges unlock it). */
+  helper: HelperId;
   /** The games the person pinned (registry order): they come first on the home page and the Games page. */
   pinnedGames: readonly GameId[];
   /** The signed-in player's duels that want them (invitations, their turn, just decided); null = not read yet. */
@@ -116,6 +120,7 @@ export type AppState = {
   /** Read the achievement counts again. */
   refreshAchievements: () => void;
   setAvatarFrame: (frame: AvatarFrameId) => void;
+  setHelper: (helper: HelperId) => void;
   setPinnedGames: (pinned: readonly GameId[]) => void;
   /** A fresh read of the duels that want the player; the first one in a tab also decides what counts as already shown. */
   setDuelAlerts: (alerts: DuelAlerts) => void;
@@ -166,6 +171,7 @@ export const useAppStore = create<AppState>()(
       achievements: null,
       achievementsVersion: 0,
       avatarFrame: loadFrame(),
+      helper: loadHelper(),
       pinnedGames: loadPinnedGames(),
       duelAlerts: null,
       seenAlerts: null,
@@ -227,6 +233,7 @@ export const useAppStore = create<AppState>()(
       setAchievements: (userId, progress) => set({ achievements: { userId, progress } }),
       refreshAchievements: () => set(({ achievementsVersion }) => ({ achievementsVersion: achievementsVersion + 1 })),
       setAvatarFrame: (avatarFrame) => set({ avatarFrame }),
+      setHelper: (helper) => set({ helper }),
       setPinnedGames: (pinnedGames) => set({ pinnedGames }),
       setDuelAlerts: (alerts) =>
         set(({ seenAlerts }) => {

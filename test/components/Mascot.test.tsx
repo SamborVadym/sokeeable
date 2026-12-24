@@ -5,9 +5,11 @@ import { Mascot } from '../../src/components/Mascot';
 import { MascotCheer } from '../../src/components/MascotCheer';
 import { MascotLoading } from '../../src/components/MascotLoading';
 import { SupabaseContext } from '../../src/hooks/useSupabase';
-import type { MascotMood } from '../../src/types/mascot';
+import { useAppStore } from '../../src/store/appStore';
+import type { HelperId, MascotMood } from '../../src/types/mascot';
 
 const MOODS: MascotMood[] = ['neutral', 'happy', 'encourage', 'thinking'];
+const HELPERS: HelperId[] = ['kee', 'cat', 'bunny', 'beagle', 'owl', 'fox', 'lion', 'turtle'];
 
 describe('Mascot', () => {
   it.each(MOODS)('draws Kee %s, hidden from screen readers', (mood) => {
@@ -18,9 +20,18 @@ describe('Mascot', () => {
     expect(svg).toHaveAttribute('width', '40');
   });
 
-  it('is neutral by default', () => {
+  it('is neutral Kee by default', () => {
     const { container } = render(<Mascot />);
     expect(container.querySelector('svg')).toHaveAttribute('data-mood', 'neutral');
+    expect(container.querySelector('svg')).toHaveAttribute('data-helper', 'kee');
+  });
+
+  it.each(HELPERS.flatMap((helper) => MOODS.map((mood) => [helper, mood] as const)))('draws %s %s', (helper, mood) => {
+    const { container } = render(<Mascot helper={helper} mood={mood} />);
+    const svg = container.querySelector('svg');
+    expect(svg).toHaveAttribute('data-helper', helper);
+    expect(svg).toHaveAttribute('data-mood', mood);
+    expect(svg?.querySelectorAll('path, circle, ellipse, rect').length).toBeGreaterThan(5);
   });
 });
 
@@ -29,6 +40,17 @@ describe('MascotCheer', () => {
     render(<MascotCheer mood="happy" seed={0} />, { wrapper: MemoryRouter });
     expect(screen.getByText('Brilliant! Keep it going.')).toBeInTheDocument();
     expect(screen.getByTestId('mascot-cheer').querySelector('svg')).toHaveAttribute('data-mood', 'happy');
+  });
+
+  it('is Kee unless the player picked a helper their badges unlock', () => {
+    useAppStore.setState({ helper: 'cat' });
+    const { unmount } = render(<MascotCheer mood="happy" seed={0} />, { wrapper: MemoryRouter });
+    expect(screen.getByTestId('mascot-cheer').querySelector('svg')).toHaveAttribute('data-helper', 'kee');
+    unmount();
+    useAppStore.setState({ auth: { status: 'signedIn', account: { id: 'u1', email: 'a@b.c' } } } as never);
+    useAppStore.getState().setAchievements('u1', { games: 2 } as never);
+    render(<MascotCheer mood="happy" seed={0} />, { wrapper: MemoryRouter });
+    expect(screen.getByTestId('mascot-cheer').querySelector('svg')).toHaveAttribute('data-helper', 'cat');
   });
 
   it('says a kind line after a weak round', () => {
