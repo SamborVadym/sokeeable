@@ -13,7 +13,7 @@ export const GamePage = ({ game }: Props) => {
   const Game = game.component;
   useRememberGame(game.id);
   return (
-    <GameShell path={game.path} title={t(`game.${game.id}.title`)} look={game}>
+    <GameShell path={game.path} title={t(`game.${game.id}.title`)} description={t(`seo.${game.id}.description`)} look={game}>
       <Suspense fallback={<MascotLoading text={t('game.loading')} size="page" />}>
         <Game />
       </Suspense>

@@ -18,7 +18,7 @@ const trail = (...pages: string[]) => pages.map((page, n) => ({ key: `k${n}`, pa
 const renderShell = (child = <FakeGame />) =>
   render(
     <MemoryRouter initialEntries={['/fake']}>
-      <GameShell path="/fake" title="Fake Game" look={{ emoji: '🎮', accent: 'sky' }}>
+      <GameShell path="/fake" title="Fake Game" description="A fake game." look={{ emoji: '🎮', accent: 'sky' }}>
         {child}
       </GameShell>
     </MemoryRouter>,

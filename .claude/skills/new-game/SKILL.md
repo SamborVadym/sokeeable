@@ -41,6 +41,9 @@ duels. Compare the finished game with them: a feature that several games have mu
 - Texts: `game.<id>.title` and `game.<id>.description` in `src/locales/{en,uk}/home.ts` (the description is one short
   line for the compact card, about 30 characters, not a paragraph); the game's texts in
   `src/locales/{en,uk}/<id>.ts`; the catalog in `test/locales/locales.test.ts`; a `noHardcodedText` test like the other games.
+- Search: `seo.<id>.description` in `src/locales/{en,uk}/seo.ts` (one or two sentences, at most about 160 characters,
+  for Google and link previews) and the id in `INDEXED_GAMES` (`src/utils/seo.ts`), so the build writes `<id>.html` and
+  lists it in `sitemap.xml`; a test fails if it is missing. Leave a game out only if visitors can't play it (My Mistakes).
 - `src/utils/totals.ts` `GAME_IDS` (profile's games played per game).
 - Badges: `src/data/achievements.ts`, `src/types/achievements.ts`, `FIELDS` in `src/utils/achievements.ts`, the group in
   `src/components/profile/AchievementsSection.tsx`, texts in `src/locales/{en,uk}/achievements.ts`.

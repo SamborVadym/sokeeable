@@ -16,7 +16,7 @@ const SECTIONS: ReadonlyArray<{ title: MessageKey; text: MessageKey }> = [
 /** What Sokeeable keeps about players, in plain words. */
 export const PrivacyPage = () => {
   const { t } = useI18n();
-  useDocumentTitle(t('privacy.title'));
+  useDocumentTitle(t('privacy.title'), t('seo.privacy.description'));
   return (
     <article className="flex max-w-2xl flex-col gap-6 py-8">
       <h1 className="text-3xl font-extrabold text-slate-100">{t('privacy.title')}</h1>

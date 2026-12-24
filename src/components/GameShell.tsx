@@ -11,7 +11,7 @@ import type { GameLook } from '../types/game';
 import { EndGameQuestion } from './EndGameQuestion';
 import { LeaveBlocker } from './LeaveBlocker';
 
-type Props = { path: string; title: string; look: GameLook; children: ReactNode };
+type Props = { path: string; title: string; description: string; look: GameLook; children: ReactNode };
 
 /**
  * What every game page has around the game: a back link. On the game's start screen it goes back to the page the
@@ -21,10 +21,10 @@ type Props = { path: string; title: string; look: GameLook; children: ReactNode 
  * While a round is on, leaving it (this link, the menu, the browser's Back) asks "End the game?" first.
  * The game's colour (`look`) tints the whole window behind the page and the header, a little more on the start screen, and colours its title.
  */
-export const GameShell = ({ path, title, look, children }: Props) => {
+export const GameShell = ({ path, title, description, look, children }: Props) => {
   const { t } = useI18n();
   const shell = useGameShell(path);
-  useDocumentTitle(title);
+  useDocumentTitle(title, description);
   const boxRef = useFocusRescue<HTMLDivElement>();
   const { leave } = shell;
   return (

@@ -8,7 +8,7 @@ import { useI18n } from '../hooks/useI18n';
 /** The Games page: every game of the platform on shelves (pinned first), with chips to show one shelf. */
 export const GamesPage = () => {
   const { t } = useI18n();
-  useDocumentTitle(t('games.page.title'));
+  useDocumentTitle(t('games.page.title'), t('seo.games.description'));
   const { filters, filter, setFilter, sections } = useGamesPage();
   return (
     <article className="flex flex-col gap-6 py-8">

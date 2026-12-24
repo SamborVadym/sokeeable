@@ -8,6 +8,7 @@ import { achievements } from './achievements';
 import { bugReport } from './bug-report';
 import { levelTest } from './level-test';
 import { visits } from './visits';
+import { seo } from './seo';
 
 /** All text of the shell (header, home, auth, profile, privacy). The keys here are the reference: Ukrainian has exactly the same ones. The games' texts are in their own files here and load with the game. */
 export const en = {
@@ -21,4 +22,5 @@ export const en = {
   ...bugReport,
   ...levelTest,
   ...visits,
+  ...seo,
 } as const;

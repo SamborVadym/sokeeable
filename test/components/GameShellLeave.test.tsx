@@ -43,7 +43,7 @@ const FakeGame = ({ onEnd, home, leaveText }: GameProps) => {
 const page = (props: GameProps) => (
   <>
     <Link to="/other">Menu: Other</Link>
-    <GameShell path="/fake" title="Fake Game" look={{ emoji: '🎮', accent: 'sky' }}>
+    <GameShell path="/fake" title="Fake Game" description="A fake game." look={{ emoji: '🎮', accent: 'sky' }}>
       <FakeGame {...props} />
     </GameShell>
   </>
