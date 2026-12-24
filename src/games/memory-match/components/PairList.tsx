@@ -1,11 +1,13 @@
 import { useI18n } from '../hooks/useI18n';
-import type { WordPair } from '../types/memory';
+import type { SecondLanguage, WordPair } from '../types/memory';
 import { cardClass } from '../../../utils/cardClass';
 
-type Props = { pairs: readonly WordPair[] };
+type Props = { pairs: readonly WordPair[]; lang: SecondLanguage };
+
+const COLOUR = { uk: 'text-amber-300', es: 'text-violet-300' } as const;
 
 /** The board's words with their translations, to learn after the round. */
-export const PairList = ({ pairs }: Props) => {
+export const PairList = ({ pairs, lang }: Props) => {
   const { t } = useI18n();
   return (
     <section className="flex flex-col gap-3">
@@ -16,8 +18,8 @@ export const PairList = ({ pairs }: Props) => {
             <span lang="en" className="font-semibold text-slate-100">
               {pair.en}
             </span>
-            <span lang="uk" className="text-right text-amber-300">
-              {pair.uk}
+            <span lang={lang} className={`text-right ${COLOUR[lang]}`}>
+              {pair.tr}
             </span>
           </li>
         ))}

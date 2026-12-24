@@ -20,13 +20,13 @@ export const SoloGame = () => {
     return (
       <div className="flex flex-col gap-8">
         <PlayFromAddress onStart={game.start} />
-        <MemoryIntro level={game.level} signedIn={game.signedIn} challenge={challenge} onStart={game.start} />
+        <MemoryIntro level={game.level} signedIn={game.signedIn} language={game.language} challenge={challenge} onStart={game.start} />
         <CardBackPicker backs={game.backs} />
       </div>
     );
   }
   if (phase === 'done' && finish) {
-    return <MemoryResults finish={finish} wrong={game.board.state.wrong} flips={game.board.state.flips} online={game.board.online} signedIn={game.signedIn} challenge={challenge} fresh={game.backs.fresh} onAgain={game.start} />;
+    return <MemoryResults finish={finish} lang={game.board.lang} wrong={game.board.state.wrong} flips={game.board.state.flips} online={game.board.online} signedIn={game.signedIn} challenge={challenge} fresh={game.backs.fresh} onAgain={game.start} />;
   }
   if (phase === 'ended') return <MemoryEnded found={pairsFound(game.board.state)} onAgain={game.start} />;
   return <MemoryBoard board={game.board} onRetry={game.start} retryLabel={t('board.newBoard')} end={game.end} endText={t('end.text')} back={game.backs.back} />;

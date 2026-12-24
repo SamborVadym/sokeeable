@@ -18,9 +18,9 @@ describe('parseFlip', () => {
     expect(parseFlip({ card: 4, text: 'кіт', lang: 'uk', pair: true, match: true, done: false })).toMatchObject({ pair: true, match: true, finish: null });
     expect(parseFlip({ card: 4, text: 'кіт', lang: 'uk', pair: true, match: true, done: true, ms: 30000, paced: true, best_ms: 41000, pairs })).toMatchObject({
       done: true,
-      finish: { ms: 30000, paced: true, bestMs: 41000, pairs },
+      finish: { ms: 30000, paced: true, bestMs: 41000, pairs: [{ en: 'cat', tr: 'кіт' }] },
     });
-    expect(parseFlip({ card: 4, text: 'кіт', lang: 'uk', pair: true, match: true, done: true, ms: 30000, paced: null, best_ms: null, pairs })?.finish).toEqual({ ms: 30000, paced: false, bestMs: null, pairs });
+    expect(parseFlip({ card: 4, text: 'кіт', lang: 'uk', pair: true, match: true, done: true, ms: 30000, paced: null, best_ms: null, pairs })?.finish).toEqual({ ms: 30000, paced: false, bestMs: null, pairs: [{ en: 'cat', tr: 'кіт' }] });
   });
 
   it.each([
@@ -59,8 +59,10 @@ describe('parseTurn and parseDuel', () => {
       sides: [{ turn: 'done', finished: true, ms: 30000, wrong: 1 }, { turn: 'done', finished: false, ms: null, wrong: null }],
       winner: 'creator',
     };
+    expect(parseDuel({ ...raw, lang: 'es' })?.lang).toBe('es');
     expect(parseDuel(raw)).toEqual({
       id: ID,
+      lang: 'uk',
       status: 'done',
       me: null,
       creator: { name: 'Olena', avatar: 'a.png', deleted: false, guest: false },
@@ -85,16 +87,16 @@ describe('parseTurn and parseDuel', () => {
 describe('the calls', () => {
   it('start a run and flip a card', async () => {
     const { client: ok, rpc } = client((name) => (name === 'start_memory_run' ? 'run-1' : { card: 0, text: 'cat', lang: 'en', pair: false }));
-    await expect(startRun(ok, 'easy')).resolves.toBe('run-1');
-    expect(rpc).toHaveBeenCalledWith('start_memory_run', { p_level: 'easy' });
+    await expect(startRun(ok, 'easy', 'es')).resolves.toBe('run-1');
+    expect(rpc).toHaveBeenCalledWith('start_memory_run', { p_level: 'easy', p_lang: 'es' });
     await expect(flipCard(ok, 'run-1', 0)).resolves.toMatchObject({ card: 0 });
     expect(rpc).toHaveBeenCalledWith('flip_memory_card', { p_run: 'run-1', p_card: 0 });
   });
 
   it('give null on an error or a thrown request', async () => {
     const { client: failing } = client(() => undefined);
-    await expect(startRun(failing, 'easy')).resolves.toBeNull();
-    await expect(createDuel(failing, 'easy')).resolves.toBeNull();
+    await expect(startRun(failing, 'easy', 'uk')).resolves.toBeNull();
+    await expect(createDuel(failing, 'easy', 'uk')).resolves.toBeNull();
     const { client: throwing } = client(() => new Error('offline'));
     await expect(flipCard(throwing, 'run-1', 0)).resolves.toBeNull();
     await expect(endRun(throwing, 'run-1')).resolves.toBeUndefined();
@@ -108,7 +110,7 @@ describe('the calls', () => {
       if (name === 'join_memory_duel') return { ...duel, status: 'ready', me: 'opponent' };
       return duel;
     });
-    await expect(createDuel(ok, 'medium')).resolves.toBe(ID);
+    await expect(createDuel(ok, 'medium', 'uk')).resolves.toBe(ID);
     await expect(fetchDuel(ok, ID)).resolves.toMatchObject({ status: 'open' });
     await expect(joinDuel(ok, ID)).resolves.toMatchObject({ me: 'opponent' });
     await expect(startTurn(ok, ID)).resolves.toEqual({ run: 'run-2', found: [] });

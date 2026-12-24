@@ -1,10 +1,16 @@
-/** A card shows an English word or its Ukrainian translation. */
-type CardLang = 'en' | 'uk';
+/** The language of the translation cards, picked on the start screen: Ukrainian or Spanish. */
+export type SecondLanguage = 'uk' | 'es';
+
+/** A card shows an English word or its translation. */
+type CardLang = 'en' | SecondLanguage;
 
 export type CardFace = { text: string; lang: CardLang };
 
-/** A word and its translation: the two cards of a pair. */
-export type WordPair = { en: string; uk: string };
+/** A word and its translation (in the board's second language): the two cards of a pair. */
+export type WordPair = { en: string; tr: string };
+
+/** A bundled word with both translations, for boards played without the server. */
+export type FallbackPair = { en: string; uk: string; es: string };
 
 /** Word sizes: 3-5 letters, 4-7, 6-10 (the same bands as the database's `memory_new_board`). */
 export type BoardLevel = 'easy' | 'medium' | 'hard';
@@ -16,7 +22,7 @@ export type Finish = { ms: number; paced: boolean; bestMs: number | null; pairs:
 export type FlipReply = { card: number; face: CardFace; pair: boolean; match: boolean; done: boolean; finish: Finish | null };
 
 /** A board played in the browser (no server): the pairs and the places of the 16 cards (`layout[card] % 8` is the pair, below 8 the English card). */
-export type LocalBoard = { pairs: readonly WordPair[]; layout: readonly number[] };
+export type LocalBoard = { pairs: readonly WordPair[]; layout: readonly number[]; lang: SecondLanguage };
 
 /** A card found before (a duel turn picked up again). */
 export type FoundCard = { card: number; face: CardFace };
@@ -61,6 +67,8 @@ type DuelWinner = 'me' | 'them' | 'creator' | 'opponent' | 'draw';
 export type MemoryDuel = {
   id: string;
   status: DuelStatus;
+  /** The second language of the duel's cards (the creator's pick); both players play it. */
+  lang: SecondLanguage;
   me: DuelRole | null;
   creator: DuelPlayer | null;
   opponent: DuelPlayer | null;

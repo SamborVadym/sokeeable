@@ -1,20 +1,28 @@
 import type { Message } from '../../types/i18n';
 
-/** All text of Memory Match's interface. The keys here are the reference: every other language has exactly the same ones. The words on the cards stay English and Ukrainian. */
+/** All text of Memory Match's interface. The keys here are the reference: every other language has exactly the same ones. The words on the cards are English and Ukrainian or Spanish. */
 export const memoryMatch = {
   'intro.level.easy': 'Short words',
   'intro.level.medium': 'Everyday words',
   'intro.level.hard': 'Longer words',
-  'intro.text': '16 cards face down: 8 English words and their Ukrainian translations. Flip two at a time to find each pair. The clock starts at your first card.',
+  'intro.text': '16 cards face down: 8 English words and their translations. Flip two at a time to find each pair. The clock starts at your first card.',
   'intro.counts': 'Your time counts on the leaderboard and in your weekly league.',
   'intro.signIn': 'Sign in to get your time on the leaderboard and to challenge friends.',
   'intro.start': 'Start',
+
+  'language.label': 'Second language of the cards',
+  'language.uk': 'Ukrainian',
+  'language.es': 'Spanish',
+  'language.missing': 'Choose the second language first.',
+  'language.duel.uk': 'Cards: English and Ukrainian.',
+  'language.duel.es': 'Cards: English and Spanish.',
 
   'board.label': 'Cards',
   'board.loading': 'Dealing the cards…',
   'board.cardDown': 'Card {number}, face down',
   'board.en': 'EN',
   'board.uk': 'UA',
+  'board.es': 'ES',
   'board.time': 'Time',
   'board.seconds': '{seconds} s',
   'board.pairs': 'Pairs',
@@ -23,7 +31,7 @@ export const memoryMatch = {
   'board.failed': 'The connection was lost, so this board can’t go on.',
   'board.newBoard': 'New board',
   'board.notPair': 'Not a pair',
-  'board.sameLanguage': 'Both cards are in one language, so they can’t be a pair. Not a mistake: a pair is an EN card and its UA translation.',
+  'board.sameLanguage': 'Both cards are in one language, so they can’t be a pair. Not a mistake: a pair is an EN card and its translation.',
 
   'end.text': 'The board ends now and its time doesn’t count.',
   'end.duelText': 'Your turn ends unfinished, and you go to the home page. An unfinished turn loses to a finished one.',

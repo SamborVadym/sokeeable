@@ -294,4 +294,28 @@ describe('a memory duel', () => {
     await renderDuel(client);
     expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
   });
+
+  it('is played in its creator’s language: says which, and lists the words in it', async () => {
+    as('signedIn');
+    let mine: unknown = ready;
+    const { client } = server(() => ({ id: ID, lang: 'es', status: 'ready', me: 'opponent', creator: olena, opponent: petro, mine, theirs: { turn: 'ready' } }), {
+      flip_memory_card: ({ p_card }) => {
+        const index = p_card as number;
+        const value = LAYOUT[index] as number;
+        const last = index === 15;
+        if (last) mine = done(20000, 0);
+        return { card: index, text: value < 8 ? `w${index}` : `p${index}`, lang: value < 8 ? 'en' : 'es', pair: index % 2 === 1, match: true, done: last, ...(last ? { ms: 20000, paced: true, best_ms: null, pairs: [{ en: 'tea', uk: 'té' }] } : {}) };
+      },
+    });
+    await renderDuel(client);
+    expect(screen.getByTestId('duel-language')).toHaveTextContent('Cards: English and Spanish.');
+    await click('Play your turn');
+    for (let index = 0; index < 16; index += 1) {
+      await act(async () => {
+        fireEvent.click(screen.getByTestId(`card-${index}`));
+      });
+    }
+    expect(await screen.findByText('té')).toHaveAttribute('lang', 'es');
+  });
 });
+
