@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../../components/MascotLoading';
 import { Alert } from '../../../components/Alert';
 import { Button, ButtonLink } from '../../../components/Button';
 import { HomeButton } from '../../../components/HomeButton';
@@ -26,7 +27,7 @@ export const DuelPage = ({ id }: Props) => {
   const { duel } = page;
 
   if (page.playing) return <MemoryBoard board={page.board} onRetry={page.play} retryLabel={t('duel.continue')} end={page.end} endText={t('end.duelText')} leaveText={t('end.duelLeaveText')} back={page.back} />;
-  if (page.status === 'loading') return <output className="text-slate-400">{t('duel.loading')}</output>;
+  if (page.status === 'loading') return <MascotLoading text={t('duel.loading')} />;
 
   const footer = (
     <div className="flex flex-wrap gap-3">

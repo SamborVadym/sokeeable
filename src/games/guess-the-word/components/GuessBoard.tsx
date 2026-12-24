@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../../components/MascotLoading';
 import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import { EndGameButton } from '../../../components/EndGameButton';
@@ -17,7 +18,7 @@ export const GuessBoard = ({ round, end, onRetry }: Props) => {
   const { state } = round;
   const playing = state.phase === 'playing';
   useGuessKeys(round, playing && !end.confirming);
-  if (state.phase === 'loading') return <output className="text-slate-400">{t('board.loading')}</output>;
+  if (state.phase === 'loading') return <MascotLoading text={t('board.loading')} />;
   const { feedback } = state;
   const tries = Math.min(state.guesses.length + 1, MAX_TRIES);
   const last = state.guesses.at(-1);

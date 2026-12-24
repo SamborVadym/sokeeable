@@ -1,3 +1,4 @@
+import { MascotLoading } from '../MascotLoading';
 import { useDailyBoard } from '../../hooks/useDailyBoard';
 import { useI18n } from '../../hooks/useI18n';
 import { dailyRankKey } from '../../utils/leaderboard';
@@ -25,7 +26,7 @@ export const DailyBoardCard = ({ limit, id }: Props) => {
         {board ? t('dailyBoard.title', { number: board.number }) : t('dailyBoard.titlePlain')}
       </h2>
       <p className="text-slate-300">{t('dailyBoard.intro')}</p>
-      {daily.status === 'loading' && <output className="text-slate-400">{t('stats.loading')}</output>}
+      {daily.status === 'loading' && <MascotLoading text={t('stats.loading')} />}
       {board && board.top.length === 0 && <p className="text-slate-400">{t('dailyBoard.empty')}</p>}
       {board && board.top.length > 0 && (
         <BoardRows entries={board.top} avatarOf={daily.avatarOf} scoreLabel={(score) => t('stats.score.word-builder', { score })} />

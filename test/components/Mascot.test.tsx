@@ -84,5 +84,14 @@ describe('MascotLoading', () => {
     const { container } = render(<MascotLoading text="Loading the game…" />);
     expect(screen.getByText('Loading the game…')).toBeInTheDocument();
     expect(container.querySelector('svg')).toHaveAttribute('data-mood', 'thinking');
+    expect(container.querySelector('svg')).toHaveAttribute('width', '48');
+    expect(screen.getByRole('status')).toHaveTextContent('Loading the game…');
+  });
+
+  it('shows a big, bobbing Kee for a whole page', () => {
+    const { container } = render(<MascotLoading text="Loading the game…" size="page" />);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading the game…');
+    expect(container.querySelector('svg')).toHaveAttribute('width', '128');
+    expect(container.querySelector('svg')).toHaveClass('kee-bob');
   });
 });

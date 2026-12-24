@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../../components/MascotLoading';
 import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import { EndGameButton } from '../../../components/EndGameButton';
@@ -22,7 +23,7 @@ export const DiceBoard = ({ round, onRetry, retryLabel, end, endText, leaveText 
   const { state, path, word } = round;
   const playing = state.phase === 'playing';
   useDiceKeys(round, playing && !end.confirming);
-  if (state.phase === 'loading') return <output className="text-slate-400">{t('board.loading')}</output>;
+  if (state.phase === 'loading') return <MascotLoading text={t('board.loading')} />;
   const { feedback } = state;
   return (
     <section aria-label={t('board.label')} className="mx-auto flex w-full max-w-4xl flex-col gap-3 sm:gap-4">

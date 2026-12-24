@@ -1,3 +1,4 @@
+import { MascotLoading } from '../../../components/MascotLoading';
 import { Link } from 'react-router';
 import { Avatar } from '../../../components/Avatar';
 import { useDuel } from '../hooks/useDuel';
@@ -50,7 +51,7 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
         {t('duel.title')}
       </h2>
       {!lobby.available && <p className="text-slate-400">{t('duel.unavailable')}</p>}
-      {lobby.loading && <output className="text-slate-400">{t('duel.loading')}</output>}
+      {lobby.loading && <MascotLoading text={t('duel.loading')} />}
       {lobby.missing && <p className="text-slate-400">{t('duel.missing')}</p>}
       {lobby.failed && (
         <Alert>

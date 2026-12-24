@@ -1,3 +1,4 @@
+import { MascotLoading } from '../MascotLoading';
 import { useI18n } from '../../hooks/useI18n';
 import { useLeaderboard } from '../../hooks/useLeaderboard';
 import type { BoardGame } from '../../types/leaderboard';
@@ -62,7 +63,7 @@ export const LeaderboardCard = ({ game }: Props) => {
         )}
       </div>
 
-      {board.status === 'loading' && <output className="text-slate-400">{t('stats.loading')}</output>}
+      {board.status === 'loading' && <MascotLoading text={t('stats.loading')} />}
       {board.status === 'failed' && (
         <Alert>
           {t('stats.failed')}
