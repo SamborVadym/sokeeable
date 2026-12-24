@@ -23,6 +23,7 @@ export const common = {
   'pageError.loadText': 'Мабуть, Sokeeable щойно оновився. Перезавантаж сторінку, щоб отримати нову версію.',
   'pageError.crashTitle': 'Щось пішло не так',
   'pageError.crashText': 'Ця сторінка перестала працювати. Перезавантаж її і спробуй ще раз.',
+  'pageError.updating': 'Завантажуємо нову версію Sokeeable…',
   'pageError.reload': 'Перезавантажити сторінку',
   'mascot.happy.1': 'Блискуче! Так тримати.',
   'mascot.happy.2': 'Чудовий раунд! Так і треба.',

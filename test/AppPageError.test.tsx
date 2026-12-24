@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { App } from '../src/App';
+import { RELOAD_KEY } from '../src/utils/pageError';
 
 // Like a tab opened before the site was updated: the old file of the game is gone from the server.
 jest.mock('../src/games/word-builder', () => {
@@ -16,7 +17,22 @@ describe('a page whose code fails to load', () => {
   });
   afterEach(() => consoleError.mockRestore());
 
-  it('shows a message under the header instead of a blank screen (“Start a new duel” after an update)', async () => {
+  const renderGame = () =>
+    render(
+      <MemoryRouter initialEntries={['/word-builder?play=duel']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+  it('shows the loader under the header while it reloads to get the new version', async () => {
+    renderGame();
+    expect(await screen.findByText('Завантажуємо нову версію Sokeeable…')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Sokeeable, головна' })).toBeInTheDocument();
+  });
+
+  it('shows a message instead of a blank screen when reloading didn’t help (“Start a new duel” after an update)', async () => {
+    sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
     render(
       <MemoryRouter initialEntries={['/word-builder?play=duel']}>
         <App />

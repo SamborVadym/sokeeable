@@ -142,7 +142,15 @@ describe('the "All duels" page', () => {
     expect(screen.getByRole('button', { name: 'All games' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('says it is loading, not "sign in", while the saved sign-in is still being read', () => {
+    act(() => useAppStore.getState().setAuth('loading', null));
+    renderAt(() => null);
+    expect(screen.getByText('Loading your duels…')).toBeInTheDocument();
+    expect(screen.queryByText('Sign in to see your duels.')).not.toBeInTheDocument();
+  });
+
   it('asks a visitor to sign in', () => {
+    act(() => useAppStore.getState().setAuth('signedOut', null));
     renderAt(() => null);
     expect(screen.getByText('Sign in to see your duels.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'All' })).not.toBeInTheDocument();

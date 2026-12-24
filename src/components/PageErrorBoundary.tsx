@@ -1,4 +1,5 @@
 import { Mascot } from './Mascot';
+import { MascotLoading } from './MascotLoading';
 import { Component, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useI18n } from '../hooks/useI18n';
@@ -16,7 +17,8 @@ type Props = {
   pathname: string;
 };
 
-type State = { error: PageErrorKind | null; pathname: string };
+/** `reloading`: the page is being reloaded to get the new version, so the loader shows, not an error. */
+type State = { error: PageErrorKind | null; pathname: string; reloading: boolean };
 
 /** The message shown instead of a blank page. */
 const PageError = ({ kind, t, reload }: { kind: PageErrorKind; t: Translate; reload: () => void }) => (
@@ -38,7 +40,7 @@ const PageError = ({ kind, t, reload }: { kind: PageErrorKind; t: Translate; rel
  * code couldn't be downloaded (the site was updated while the tab was open), it first reloads once by itself.
  */
 class Boundary extends Component<Props, State> {
-  override state: State = { error: null, pathname: this.props.pathname };
+  override state: State = { error: null, pathname: this.props.pathname, reloading: false };
 
   static getDerivedStateFromError(error: unknown): Partial<State> {
     return { error: pageErrorKind(error) };
@@ -46,15 +48,19 @@ class Boundary extends Component<Props, State> {
 
   // Not a `key`: remounting would also drop the page that stays on screen while the next one loads.
   static getDerivedStateFromProps(props: Props, state: State): Partial<State> | null {
-    return props.pathname === state.pathname ? null : { error: null, pathname: props.pathname };
+    return props.pathname === state.pathname ? null : { error: null, pathname: props.pathname, reloading: false };
   }
 
+  // React applies this state before the browser paints, so the error message never flashes while the page reloads.
   override componentDidCatch(error: unknown): void {
-    if (shouldReload(pageErrorKind(error))) this.props.reload();
+    if (!shouldReload(pageErrorKind(error))) return;
+    this.setState({ reloading: true });
+    this.props.reload();
   }
 
   override render(): ReactNode {
-    const { error } = this.state;
+    const { error, reloading } = this.state;
+    if (error && reloading) return <MascotLoading text={this.props.t('pageError.updating')} />;
     return error ? <PageError kind={error} t={this.props.t} reload={this.props.reload} /> : this.props.children;
   }
 }
