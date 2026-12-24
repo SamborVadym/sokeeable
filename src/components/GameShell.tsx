@@ -20,7 +20,7 @@ type Props = { path: string; title: string; look: GameLook; children: ReactNode 
  * nowhere on the site, like a shared link);
  * on any other screen (a round, the results, a duel) it goes back to the game's start screen.
  * While a round is on, leaving it (this link, the menu, the browser's Back) asks "End the game?" first.
- * The game's colour (`look`) glows softly behind its header, a little more on the start screen, and colours its title.
+ * The game's colour (`look`) tints almost the whole window behind the page, a little more on the start screen, and colours its title.
  */
 export const GameShell = ({ path, title, look, children }: Props) => {
   const { t } = useI18n();

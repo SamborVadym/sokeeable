@@ -200,25 +200,29 @@ a.btn:active {
   }
 }
 
-/* A game's page: its colour (`--game-accent`, set by `GameShell` from the card's accent) glows softly behind the header,
-   a little taller on the start screen, so each game feels its own while buttons and focus rings stay amber. It is only a
-   background tint (no text sits on the colour itself), so contrast stays that of the slate background. */
+/* A game's page: its colour (`--game-accent`, set by `GameShell` from the card's accent) tints almost the whole window
+   (Vadym, 2026-12-24): a wide glow from under the header that fades out towards the bottom, plus a fainter one in the
+   lower corner, a little stronger on the start screen, so each game feels its own while buttons and focus rings stay
+   amber. The layer is fixed to the window, so it stays put while the page scrolls, and sits under the sticky header. It
+   is only a soft background tint (cards and tiles keep their own backgrounds), so text contrast stays AA in both themes. */
 .game-stage {
   position: relative;
   isolation: isolate;
 }
 .game-stage::before {
+  --game-glow: 16%;
   content: '';
-  position: absolute;
-  inset: -1rem 0 auto;
+  position: fixed;
+  inset: 0;
   z-index: -1;
-  height: 10rem;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--game-accent) 18%, transparent), transparent);
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 10%, color-mix(in oklab, var(--game-accent) var(--game-glow), transparent), transparent),
+    radial-gradient(ellipse 55% 45% at 90% 100%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 2), transparent), transparent),
+    radial-gradient(ellipse 45% 40% at 0% 60%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 3), transparent), transparent);
   pointer-events: none;
 }
 .game-stage[data-at-start]::before {
-  height: 20rem;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--game-accent) 24%, transparent), transparent);
+  --game-glow: 22%;
 }
 
 /* The home page's Word Builder round (visitors): the word's letters drop in one by one, then it joins the words found;
