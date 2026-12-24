@@ -149,18 +149,31 @@ describe('WordBuilder extras', () => {
   });
 
   it('shows the best score for the word after a round', async () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    dealNext('traveler');
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    jest.useFakeTimers({ doNotFake: ['setTimeout', 'queueMicrotask', 'nextTick'] });
+    render(<WordBuilder />);
+    await user.click(await screen.findByRole('button', { name: 'Start' }));
+    await user.type(screen.getByRole('textbox', { name: 'Your word' }), 'rare{Enter}');
+    act(() => jest.advanceTimersByTime(180_000));
+    await waitFor(() => expect(screen.getByText("Time's up!")).toBeInTheDocument());
+    expect(screen.getByTestId('best')).toHaveTextContent('Best for this word: 1 · Best overall: 1');
+    expect(screen.getByText('Game played')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Play again' }));
+    expect(JSON.parse(sessionStorage.getItem('word-builder:stats') as string)).toEqual({ games: 1, totalWords: 1, best: 1 });
+    expect(await screen.findByRole('timer')).toBeInTheDocument();
+    jest.useRealTimers();
+  });
+
+  it('does not count a round where the time ran out with no word', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     jest.useFakeTimers({ doNotFake: ['setTimeout', 'queueMicrotask', 'nextTick'] });
     render(<WordBuilder />);
     await user.click(await screen.findByRole('button', { name: 'Start' }));
     act(() => jest.advanceTimersByTime(180_000));
     await waitFor(() => expect(screen.getByText("Time's up!")).toBeInTheDocument());
-    expect(screen.getByTestId('best')).toHaveTextContent('Best for this word: 0 · Best overall: 0');
-    expect(screen.getByText('Game played')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Play again' }));
-    expect(JSON.parse(sessionStorage.getItem('word-builder:stats') as string)).toEqual({ games: 1, totalWords: 0, best: 0 });
-    expect(await screen.findByRole('timer')).toBeInTheDocument();
+    expect(screen.queryByText('Game played')).not.toBeInTheDocument();
+    expect(sessionStorage.getItem('word-builder:stats')).toBeNull();
     jest.useRealTimers();
   });
 });
@@ -190,6 +203,11 @@ describe('WordBuilder daily word', () => {
     const { dailyWord, dateKey } = await import('../../../src/games/word-builder/utils/daily');
     const word = dailyWord(dateKey(new Date()), BIG_WORDS);
     expect(screen.getByRole('list', { name: `Word: ${word}` })).toBeInTheDocument();
+    // A round counts only with a word: find the shortest one there is.
+    const { loadDictionary } = await import('../../../src/games/word-builder/data/words');
+    const { possibleWords } = await import('../../../src/games/word-builder/utils/possible');
+    const answer = possibleWords(word, await loadDictionary()).at(-1) as string;
+    await user.type(screen.getByRole('textbox', { name: 'Your word' }), `${answer}{Enter}`);
     act(() => jest.advanceTimersByTime(180_000));
     await waitFor(() => expect(screen.getByTestId('daily-streak')).toHaveTextContent('Daily word done! Streak: 1 day'));
     // The daily word can't be played twice: "New round" starts a plain round at once.

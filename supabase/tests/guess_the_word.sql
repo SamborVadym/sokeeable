@@ -170,7 +170,8 @@ begin
   if today not in (18, 28) then
     raise exception 'league points: %', today;
   end if;
-  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'guess-the-word') <> 5 then
+  -- The word not found is no result.
+  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'guess-the-word') <> 4 then
     raise exception 'played results';
   end if;
   perform public.delete_my_results();

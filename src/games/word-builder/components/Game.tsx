@@ -8,6 +8,7 @@ import { useFeedback } from '../hooks/useFeedback';
 import { useFriendSkip } from '../hooks/useFriendSkip';
 import { useGame } from '../hooks/useGame';
 import { useRecordRound } from '../hooks/useRecordRound';
+import { roundCounts } from '../utils/round';
 import { useNewWords } from '../hooks/useNewWords';
 import { useOnlineCheck } from '../hooks/useOnlineCheck';
 import { useRoundSource } from '../hooks/useRoundSource';
@@ -44,8 +45,8 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
       game.checkedRound ? roundFromChecked(game.checkedRound, { bigWord: game.bigWord, minutes: game.minutes, minLength: game.minLength }) : null,
     [game.checkedRound, game.bigWord, game.minutes, game.minLength],
   );
-  // Leaving at once, with no words, is not a played round: it counts for neither the streak nor the stats.
-  const counted = game.phase === 'finished' && !(game.endedEarly && game.words.length === 0);
+  // Only a round played to its end with a word is a played round: it counts for neither the streak nor the stats otherwise.
+  const counted = game.phase === 'finished' && roundCounts(game.endedEarly, game.words.length);
   const round = useRecordRound({
     // A checked round is written by the database itself.
     counted: counted && !game.checked,

@@ -23,3 +23,9 @@ export const parseRoundReply = (value: unknown): RoundReply | null => {
 /** The words the player can score with in a round, for its minimum word length (the game's dictionary for that round). */
 export const roundDictionary = (round: Round, minLength: number): ReadonlySet<string> =>
   new Set(round.answers.filter((word) => word.length >= minLength));
+
+/**
+ * A round counts as played (saved, in the streak and the stats) only when it ran to its end with at least one word:
+ * leaving with End game, or letting the clock run out with no word, is not a played round (Vadym).
+ */
+export const roundCounts = (endedEarly: boolean, words: number): boolean => !endedEarly && words > 0;

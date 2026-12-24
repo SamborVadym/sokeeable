@@ -1,7 +1,7 @@
 import { useAppStore } from '../store/appStore';
 import { useMyActivity } from './useMyActivity';
 import { useMyTotals } from './useMyTotals';
-import { activityDays, countByDay, dailyProgress, mergeCounts, personalRecords, speedChart } from '../utils/activity';
+import { activityDays, countByDay, dailyProgress, mergeCounts, personalRecords, playedOnly, speedChart } from '../utils/activity';
 
 /**
  * The signed-in player's streak, daily goal, records and charts, from the account's results in the store (at most a
@@ -17,11 +17,12 @@ export const useMyStats = (now: () => Date = () => new Date()) => {
   if (!rounds || !tests) return null;
   const today = now();
   // Per day: the database's counts (they reach back past the loaded rows) with what is loaded (it may be a moment ahead).
-  const loaded = countByDay([...rounds, ...tests]);
+  const played = playedOnly(rounds, tests);
+  const loaded = countByDay([...played.rounds, ...played.tests]);
   const counts = days ? mergeCounts(days, loaded) : loaded;
   return {
     progress: dailyProgress(counts, today, goal),
-    records: totals ?? personalRecords(rounds, tests),
+    records: totals ?? personalRecords(played.rounds, played.tests),
     activity: activityDays(counts, today),
     speed: speedChart(tests),
   };

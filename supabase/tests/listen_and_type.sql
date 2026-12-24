@@ -133,7 +133,7 @@ insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 insert into public.listen_runs (user_id, kind, tier, items, marks, finished_at) values
   ('11111111-1111-1111-1111-111111111111', 'word', 1, (select array_agg(text) from (select text from public.listen_items limit 10) t), 'rrrrrrrrrr', now()),
   ('11111111-1111-1111-1111-111111111111', 'sentence', 2, (select array_agg(text) from (select text from public.listen_items limit 10) t), 'rrrcwrrrrr', now());
--- One left with End game and one too fast: results, but no points or badges.
+-- One left with End game (no result at all) and one too fast (a result, but no points or badges).
 insert into public.listen_runs (user_id, kind, tier, items, marks, finished_at, ended) values
   ('11111111-1111-1111-1111-111111111111', 'word', 1, (select array_agg(text) from (select text from public.listen_items limit 10) t), 'rr', now(), true);
 insert into public.listen_runs (user_id, kind, tier, items, marks, finished_at, paced) values
@@ -149,7 +149,7 @@ begin
   end if;
   -- 10 for the words, 16 for eight sentences.
   if points <> 26 then raise exception 'league points: %', points; end if;
-  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'listen-and-type') <> 4 then
+  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'listen-and-type') <> 3 then
     raise exception 'played results';
   end if;
   perform public.delete_my_results();
