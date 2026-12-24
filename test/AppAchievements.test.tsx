@@ -83,6 +83,33 @@ describe('achievements on the profile', () => {
     expect(headerLink().querySelector('[data-frame]')).toBeNull();
   });
 
+  it('unlocks helpers by their badge; the picked one goes to the account and the home page', async () => {
+    const { fake, section } = await openProfile();
+    await within(section).findByText('Badge levels earned: 15 of 160');
+    expect(within(section).getByTestId('helper-kee')).toHaveAttribute('aria-pressed', 'true');
+    // Explorer (4 games) and Word hunter (1,200 words) are reached; Night owl isn't.
+    expect(within(section).getByTestId('helper-owl')).toBeDisabled();
+    expect(within(section).getByTestId('helper-owl')).toHaveTextContent('Unlocks with “Night owl”, level 1');
+    expect(within(section).getByTestId('helper-turtle')).toHaveTextContent('Unlocks with “On fire”, level 3');
+
+    await userEvent.click(within(section).getByTestId('helper-beagle'));
+    expect(within(section).getByTestId('helper-beagle')).toHaveAttribute('aria-pressed', 'true');
+    expect(within(section).getByTestId('helper-beagle')).toHaveTextContent('In use');
+    expect(sessionStorage.getItem('sokeeable:helper')).toBe('beagle');
+    await waitFor(() => expect(fake.updates).toContainEqual({ preferences: expect.objectContaining({ helper: 'beagle' }) }));
+
+    await userEvent.click(screen.getAllByRole('link', { name: /Sokeeable/ })[0] as HTMLElement);
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(document.querySelector('main svg[data-helper]')).toHaveAttribute('data-helper', 'beagle');
+  });
+
+  it('takes the account’s helper on sign-in, but shows Kee while the badge is missing', async () => {
+    const { section } = await openProfile({ ...COUNTS, games: 0 }, { helper: 'cat' });
+    await waitFor(() => expect(useAppStore.getState().helper).toBe('cat'));
+    expect(within(section).getByTestId('helper-cat')).toBeDisabled();
+    expect(within(section).getByTestId('helper-kee')).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('says it is reading until the counts arrive, and stays that way when they can’t be read', async () => {
     const { section } = await openProfile(null);
     await act(async () => {});

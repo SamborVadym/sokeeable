@@ -210,11 +210,11 @@ describe('the daily goal', () => {
 });
 
 describe('settings that follow the account', () => {
-  it('fills the theme, daily goal, avatar frame and pinned games in one go, without one write undoing another', async () => {
+  it('fills the theme, daily goal, avatar frame, helper and pinned games in one go, without one write undoing another', async () => {
     const fake = fakeSupabase({ session: { user }, profile: { english_level: 'beginner', ui_language: 'uk', nickname: 'olena', preferences: {} } });
     renderApp(fake);
     await waitFor(() =>
-      expect(fake.updates.at(-1)).toEqual({ preferences: { theme: 'dark', dailyGoal: 10, avatarFrame: 'none', pinnedGames: [] } }),
+      expect(fake.updates.at(-1)).toEqual({ preferences: { theme: 'dark', dailyGoal: 10, avatarFrame: 'none', helper: 'kee', pinnedGames: [] } }),
     );
   });
 

@@ -1,4 +1,5 @@
 import { Mascot } from './Mascot';
+import { useHelper } from '../hooks/useAchievements';
 import { useHomeTop } from '../hooks/useHomeTop';
 import { useI18n } from '../hooks/useI18n';
 import { ButtonLink } from './Button';
@@ -39,13 +40,14 @@ const Welcome = () => {
 
 type BackProps = Pick<ReturnType<typeof useHomeTop>, 'name' | 'lastGame'>;
 
-/** A signed-in player: a welcome by name, and a button straight into the game they opened last. */
+/** A signed-in player: their helper, a welcome by name, and a button straight into the game they opened last. */
 const WelcomeBack = ({ name, lastGame }: BackProps) => {
   const { t } = useI18n();
+  const helper = useHelper();
   const game = lastGame ? t(`game.${lastGame.id}.title`) : null;
   return (
     <div className="flex flex-col items-start gap-5">
-      <Mascot mood="happy" size={64} />
+      <Mascot mood="happy" helper={helper} size={64} />
       <h1 className="text-4xl leading-tight font-extrabold text-slate-100 sm:text-5xl">
         {name ? t('welcome.title', { name }) : t('welcome.titleNoName')}
       </h1>

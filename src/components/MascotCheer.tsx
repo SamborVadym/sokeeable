@@ -1,3 +1,4 @@
+import { useHelper } from '../hooks/useAchievements';
 import { useI18n } from '../hooks/useI18n';
 import { useCountRound } from '../hooks/useVisitTracking';
 import type { CheerMood } from '../types/mascot';
@@ -14,14 +15,15 @@ type Props = {
   align?: 'center' | 'start';
 };
 
-/** Kee at the top of an end screen, saying one short line in a speech bubble, and what the round earned. The same in every game; it also counts the round for the owner's visit statistics. */
+/** Kee (or the helper the player picked) at the top of an end screen, saying one short line in a speech bubble, and what the round earned. The same in every game; it also counts the round for the owner's visit statistics. */
 export const MascotCheer = ({ mood, seed, align = 'center' }: Props) => {
   const { t } = useI18n();
+  const helper = useHelper();
   useCountRound();
   return (
     <div className={`flex flex-col gap-2 ${align === 'center' ? 'items-center' : 'items-start'}`}>
       <div className="flex items-end gap-3" data-testid="mascot-cheer">
-        <Mascot mood={mood} size={72} />
+        <Mascot mood={mood} helper={helper} size={72} />
         <p className="mb-5 rounded-2xl rounded-bl-sm bg-slate-800 px-4 py-2.5 font-bold text-slate-100 ring-1 ring-slate-700">
           {t(cheerLine(mood, seed))}
         </p>
