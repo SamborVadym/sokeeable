@@ -1,4 +1,4 @@
-import type { CardFace, FlipReply, LocalBoard, MemoryAction, MemoryState, WordPair } from '../types/memory';
+import type { CardFace, FallbackPair, FlipReply, LocalBoard, MemoryAction, MemoryState, SecondLanguage, WordPair } from '../types/memory';
 
 /** 8 pairs: 16 cards in a 4 × 4 grid. */
 export const PAIRS = 8;
@@ -102,9 +102,12 @@ export const shuffle = <T>(items: readonly T[], random: () => number): T[] => {
   return copy;
 };
 
-/** A board from a list of pairs: 8 random pairs, and the 16 cards in a random order. */
-export const makeLocalBoard = (pool: readonly WordPair[], random: () => number): LocalBoard => ({
-  pairs: shuffle(pool, random).slice(0, PAIRS),
+/** A board from a list of pairs in a second language: 8 random pairs, and the 16 cards in a random order. */
+export const makeLocalBoard = (pool: readonly FallbackPair[], lang: SecondLanguage, random: () => number): LocalBoard => ({
+  lang,
+  pairs: shuffle(pool, random)
+    .slice(0, PAIRS)
+    .map((pair) => ({ en: pair.en, tr: pair[lang] })),
   layout: shuffle(
     Array.from({ length: CARDS }, (_, index) => index),
     random,
@@ -115,7 +118,7 @@ export const makeLocalBoard = (pool: readonly WordPair[], random: () => number):
 export const localFace = (board: LocalBoard, card: number): CardFace => {
   const value = board.layout[card] as number;
   const pair = board.pairs[value % PAIRS] as WordPair;
-  return value < PAIRS ? { text: pair.en, lang: 'en' } : { text: pair.uk, lang: 'uk' };
+  return value < PAIRS ? { text: pair.en, lang: 'en' } : { text: pair.tr, lang: board.lang };
 };
 
 /** A flip on a browser board, by the same rules as the server's `flip_memory_card`. The time is the browser's. */

@@ -59,6 +59,8 @@ for (const variant of VARIANTS) {
   const context = await browser.newContext(device);
   await context.addInitScript((settings) => {
     sessionStorage.setItem('sokeeable:settings', JSON.stringify({ ...settings, level: 'intermediate' }));
+    // Memory Match asks for the second language of its cards before a round; its round is scanned with one picked.
+    sessionStorage.setItem('memory-match:language', 'uk');
   }, { theme, language });
   for (const route of ROUTES) {
     const page = await context.newPage();

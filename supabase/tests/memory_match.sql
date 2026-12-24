@@ -485,3 +485,43 @@ begin
   end if;
 end $$;
 select (select show_on_leaderboards from public.profiles where id = '99999999-9999-9999-9999-999999999999') as on_boards
+-- case: a Spanish board deals only words with a Spanish card, shows ES cards, and leaves out Spanish that reads like an English word
+insert into public.words (word, is_answer, translation_uk, translation_es) values ('cat', true, 'кіт', 'gato'), ('dog', true, 'пес', 'perro'),
+  ('sun', true, 'сонце', 'sol'), ('tea', true, 'чай', 'té'), ('map', true, 'мапа', 'mapa'), ('egg', true, 'яйце', 'huevo'),
+  ('box', true, 'коробка', 'caja'), ('pen', true, 'ручка', 'bolígrafo'), ('hat', true, 'капелюх', null), ('cup', true, 'чашка', 'taza'),
+  ('red', true, 'червоний', 'rojo'), ('pie', true, 'пиріг', 'sol'), ('ten', true, 'десять', 'tén');
+create temp table run on commit drop as select public.start_memory_run('easy', 'es') as id;
+do $$
+declare
+  r public.memory_runs := (select m from public.memory_runs m where m.id = (select id from run));
+  langs text[] := array(select public.flip_memory_card(r.id, c) ->> 'lang' from generate_series(0, 1) as c);
+begin
+  if r.lang <> 'es' or 'hat' = any(r.words) or 'ten' = any(r.words) or 'Кіт' = any(r.faces) or (select count(distinct f) from unnest(r.faces) f) <> 8 then
+    raise exception 'board: % %', r.words, r.faces;
+  end if;
+  if not (array_remove(langs, 'en') <@ array['es']) then
+    raise exception 'langs: %', langs;
+  end if;
+end $$;
+select (select lang from public.memory_runs where id = (select id from run)) as lang
+-- case: FAIL a board in an unknown language
+insert into public.words (word, is_answer, translation_uk) values ('cat', true, 'кіт');
+select public.start_memory_run('easy', 'de')
+-- case: a duel is played in its creator's language, and says which
+insert into public.words (word, is_answer, translation_uk, translation_es) values ('cat', true, 'кіт', 'gato'), ('dog', true, 'пес', 'perro'),
+  ('sun', true, 'сонце', 'sol'), ('tea', true, 'чай', 'té'), ('map', true, 'мапа', 'mapa'), ('egg', true, 'яйце', 'huevo'),
+  ('box', true, 'коробка', 'caja'), ('pen', true, 'ручка', 'bolígrafo'), ('cup', true, 'чашка', 'taza');
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
+select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+create temp table duel on commit drop as select public.create_memory_duel('easy', 'es') as id;
+select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true);
+select public.join_memory_duel((select id from duel));
+create temp table turn on commit drop as select public.start_memory_duel_turn((select id from duel)) as reply;
+do $$
+begin
+  if (select lang from public.memory_runs where id = ((select reply from turn) ->> 'run')::uuid) <> 'es'
+    or (select lang from public.memory_duels) <> 'es' then
+    raise exception 'turn not in Spanish';
+  end if;
+end $$;
+select public.get_memory_duel((select id from duel)) ->> 'lang' as lang

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { BoardLevel, CardFace, DuelPlayer, DuelSide, Finish, FlipReply, FoundCard, MemoryDuel, MemoryProgress, WordPair } from '../types/memory';
+import type { BoardLevel, CardFace, DuelPlayer, DuelSide, Finish, FlipReply, FoundCard, MemoryDuel, MemoryProgress, SecondLanguage, WordPair } from '../types/memory';
 import { CARDS } from '../utils/board';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
@@ -8,9 +8,10 @@ const count = (value: unknown): number | null => (typeof value === 'number' && N
 const isCard = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < CARDS;
 
 const parseFace = (raw: Record<string, unknown>): CardFace | null =>
-  isText(raw['text']) && (raw['lang'] === 'en' || raw['lang'] === 'uk') ? { text: raw['text'], lang: raw['lang'] } : null;
+  isText(raw['text']) && (raw['lang'] === 'en' || raw['lang'] === 'uk' || raw['lang'] === 'es') ? { text: raw['text'], lang: raw['lang'] } : null;
 
-const parsePair = (raw: unknown): WordPair | null => (isRecord(raw) && isText(raw['en']) && isText(raw['uk']) ? { en: raw['en'], uk: raw['uk'] } : null);
+/** The server keeps the key `uk` for the translation, whatever the board's language. */
+const parsePair = (raw: unknown): WordPair | null => (isRecord(raw) && isText(raw['en']) && isText(raw['uk']) ? { en: raw['en'], tr: raw['uk'] } : null);
 
 const parseFinish = (raw: Record<string, unknown>): Finish | null => {
   const ms = count(raw['ms']);
@@ -70,6 +71,8 @@ export const parseDuel = (raw: unknown): MemoryDuel | null => {
   const sides = Array.isArray(raw['sides']) ? raw['sides'].map(parseSide) : null;
   return {
     id: raw['id'],
+    // Duels made before Spanish boards have no language: they are Ukrainian.
+    lang: raw['lang'] === 'es' ? 'es' : 'uk',
     status: raw['status'] as MemoryDuel['status'],
     me,
     creator: parsePlayer(raw['creator']),
@@ -90,9 +93,9 @@ const call = async (client: SupabaseClient, name: string, args?: Record<string, 
   }
 };
 
-/** Starts a board on the server; its id, or null when it can't. */
-export const startRun = async (client: SupabaseClient, level: BoardLevel): Promise<string | null> => {
-  const id = await call(client, 'start_memory_run', { p_level: level });
+/** Starts a board on the server in a second language; its id, or null when it can't. */
+export const startRun = async (client: SupabaseClient, level: BoardLevel, lang: SecondLanguage): Promise<string | null> => {
+  const id = await call(client, 'start_memory_run', { p_level: level, p_lang: lang });
   return isText(id) ? id : null;
 };
 
@@ -105,9 +108,9 @@ export const endRun = async (client: SupabaseClient, run: string): Promise<void>
   await call(client, 'end_memory_run', { p_run: run });
 };
 
-/** Makes a duel on a new board; its id, or null. */
-export const createDuel = async (client: SupabaseClient, level: BoardLevel): Promise<string | null> => {
-  const id = await call(client, 'create_memory_duel', { p_level: level });
+/** Makes a duel on a new board in the creator's second language; its id, or null. */
+export const createDuel = async (client: SupabaseClient, level: BoardLevel, lang: SecondLanguage): Promise<string | null> => {
+  const id = await call(client, 'create_memory_duel', { p_level: level, p_lang: lang });
   return isText(id) ? id : null;
 };
 

@@ -15,10 +15,11 @@ type Props = {
 
 const stateOf = (up: boolean) => (up ? 'up' : 'down');
 
-/** Each language has its own colour on the face, so an English card never looks like a Ukrainian one. */
+/** Each language has its own colour on the face, so an English card never looks like a translation. */
 const LANG_STYLE = {
   en: { face: 'bg-sky-500/15', ring: 'ring-sky-400', tag: 'bg-sky-500/25 text-sky-300', text: 'text-sky-300' },
   uk: { face: 'bg-amber-500/15', ring: 'ring-amber-400', tag: 'bg-amber-500/25 text-amber-300', text: 'text-amber-300' },
+  es: { face: 'bg-violet-500/15', ring: 'ring-violet-400', tag: 'bg-violet-500/25 text-violet-300', text: 'text-violet-300' },
 } as const;
 
 /** One card: the back (with its number for screen readers) until flipped, then the word; it turns over in 3D. */
@@ -61,7 +62,7 @@ export const MemoryCard = ({ index, face, matched, wrong, pending, back, onFlip 
           {face && style && (
             <span className={`flex size-full flex-col items-center justify-center gap-1 p-1.5 ${style.face}`}>
               <span className={`rounded-full px-2 py-0.5 text-[0.65rem] font-black tracking-wider sm:text-xs ${style.tag}`}>
-                {face.lang === 'en' ? t('board.en') : t('board.uk')}
+                {t(`board.${face.lang}`)}
               </span>
               <span lang={face.lang} className={`text-center text-sm leading-tight font-bold break-words hyphens-auto sm:text-lg ${style.text}`}>
                 {face.text}

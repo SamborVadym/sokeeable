@@ -33,7 +33,7 @@ describe('shuffle', () => {
 });
 
 describe('a browser board', () => {
-  const board = makeLocalBoard(FALLBACK_PAIRS, () => 0.5);
+  const board = makeLocalBoard(FALLBACK_PAIRS, 'uk', () => 0.5);
 
   it('has 8 pairs and every card once', () => {
     expect(board.pairs).toHaveLength(PAIRS);
@@ -44,7 +44,7 @@ describe('a browser board', () => {
     const english = board.layout.indexOf(0);
     const ukrainian = board.layout.indexOf(8);
     expect(localFace(board, english)).toEqual({ text: board.pairs[0]?.en, lang: 'en' });
-    expect(localFace(board, ukrainian)).toEqual({ text: board.pairs[0]?.uk, lang: 'uk' });
+    expect(localFace(board, ukrainian)).toEqual({ text: board.pairs[0]?.tr, lang: 'uk' });
   });
 
   it('flips by the same rules as the server: a first card, a wrong pair, the last pair with the time', () => {

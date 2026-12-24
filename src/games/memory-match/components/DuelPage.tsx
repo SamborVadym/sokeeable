@@ -55,6 +55,7 @@ export const DuelPage = ({ id }: Props) => {
     <section aria-label={t('duel.title')} className="flex flex-col gap-6">
       <div className={`${cardClass('panel')} flex flex-col gap-4`}>
         <h2 className="text-xl font-extrabold text-slate-100">{t('duel.title')}</h2>
+        <p data-testid="duel-language" className="text-slate-300">{t(`language.duel.${duel.lang}`)}</p>
         <DuelScores duel={duel} />
         {duel.status === 'expired' && <p className="text-slate-400">{t('duel.expired')}</p>}
         {!page.signedIn && duel.status !== 'done' && duel.status !== 'expired' && (
@@ -100,7 +101,7 @@ export const DuelPage = ({ id }: Props) => {
           </div>
         )}
       </div>
-      {finish && <PairList pairs={finish.pairs} />}
+      {finish && <PairList pairs={finish.pairs} lang={page.board.lang} />}
       {footer}
     </section>
   );

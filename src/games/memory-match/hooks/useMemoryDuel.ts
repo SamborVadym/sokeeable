@@ -56,6 +56,7 @@ export const useMemoryDuel = (id: string) => {
   }, [endBoard]);
   const end = useEndGame(() => void closeTurn());
 
+  const duelLang = duel?.lang ?? 'uk';
   const play = useCallback(async () => {
     if (!client) return;
     setTurnFailed(false);
@@ -67,8 +68,8 @@ export const useMemoryDuel = (id: string) => {
       setReload((count) => count + 1);
       return;
     }
-    begin({ kind: 'server', client, run: turn.run }, turn.found);
-  }, [begin, client, id, loading, reset]);
+    begin({ kind: 'server', client, run: turn.run, lang: duelLang }, turn.found);
+  }, [begin, client, duelLang, id, loading, reset]);
 
   const link = duelLink(window.location.href, id);
 

@@ -1,11 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { endRun, flipCard } from '../lib/memory';
-import type { FoundCard, LocalBoard } from '../types/memory';
+import type { FoundCard, LocalBoard, SecondLanguage } from '../types/memory';
 import { canFlip, elapsedMs, initialMemoryState, localFlip, MISMATCH_MS, reduceMemory } from '../utils/board';
 
 /** Where the cards come from: a run on the server (each card's text arrives when it is flipped) or a board in the browser. */
-export type BoardSource = { kind: 'server'; client: SupabaseClient; run: string } | { kind: 'local'; board: LocalBoard };
+export type BoardSource = { kind: 'server'; client: SupabaseClient; run: string; lang: SecondLanguage } | { kind: 'local'; board: LocalBoard };
 
 /** The clock ticks ten times a second while it runs. */
 const TICK_MS = 100;
@@ -19,6 +19,7 @@ export const useMemoryBoard = () => {
   const [state, dispatch] = useReducer(reduceMemory, initialMemoryState);
   const [now, setNow] = useState(() => Date.now());
   const [online, setOnline] = useState(false);
+  const [lang, setLang] = useState<SecondLanguage>('uk');
   const source = useRef<BoardSource | null>(null);
   const request = useRef(0);
 
@@ -53,6 +54,7 @@ export const useMemoryBoard = () => {
   const begin = useCallback((next: BoardSource, found: readonly FoundCard[] = []) => {
     source.current = next;
     setOnline(next.kind === 'server');
+    setLang(next.kind === 'server' ? next.lang : next.board.lang);
     const at = Date.now();
     setNow(at);
     dispatch({ type: 'loaded', found, now: at });
@@ -99,6 +101,8 @@ export const useMemoryBoard = () => {
     elapsedMs: state.finish ? state.finish.ms : elapsedMs(state, now),
     /** Whether the board is checked by the server (and so may count), not played in the browser. */
     online,
+    /** The second language of the board being played (or the last one). */
+    lang,
     loading,
     begin,
     fail,

@@ -8,7 +8,7 @@ import { LanguageContext } from '../../../src/hooks/useI18n';
 import { SupabaseContext } from '../../../src/hooks/useSupabase';
 import { useAppStore } from '../../../src/store/appStore';
 
-const BOARD = makeLocalBoard(FALLBACK_PAIRS, () => 0);
+const BOARD = makeLocalBoard(FALLBACK_PAIRS, 'uk', () => 0);
 const LAYOUT = BOARD.layout;
 const cardOf = (value: number) => LAYOUT.indexOf(value);
 const card = (index: number) => screen.getByTestId(`card-${index}`);
@@ -82,6 +82,11 @@ const server = (overrides: Record<string, (args: Record<string, unknown>) => unk
 afterEach(() => {
   jest.restoreAllMocks();
   jest.useRealTimers();
+});
+
+// The second language is picked (its own cases, with none picked yet, are at the end).
+beforeEach(() => {
+  sessionStorage.setItem('memory-match:language', 'uk');
 });
 
 describe('Memory Match without a server', () => {
@@ -185,7 +190,7 @@ describe('Memory Match on the server', () => {
     expect(screen.getByText(/counts on the leaderboard/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     await screen.findByText('Tap any card to start.');
-    expect(rpc).toHaveBeenCalledWith('start_memory_run', { p_level: 'medium' });
+    expect(rpc).toHaveBeenCalledWith('start_memory_run', { p_level: 'medium', p_lang: 'uk' });
     await clearBoard(2);
     expect(rpc).toHaveBeenCalledWith('flip_memory_card', { p_run: 'run-1', p_card: cardOf(0) });
     expect(screen.getByTestId('memory-score')).toHaveTextContent('30.5 s');
@@ -281,7 +286,7 @@ describe('Memory Match on the server', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Challenge a friend' }));
     });
-    expect(rpc).toHaveBeenCalledWith('create_memory_duel', { p_level: 'medium' });
+    expect(rpc).toHaveBeenCalledWith('create_memory_duel', { p_level: 'medium', p_lang: 'uk' });
     // The new duel's page opens (this server has no duels to show).
     expect(await screen.findByText('This duel doesn’t exist.')).toBeInTheDocument();
   });
@@ -294,5 +299,61 @@ describe('Memory Match on the server', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Challenge a friend' }));
     });
     expect(screen.getByRole('alert')).toHaveTextContent('The duel couldn’t be made');
+  });
+});
+
+describe('the second language of the cards', () => {
+  beforeEach(() => {
+    sessionStorage.removeItem('memory-match:language');
+  });
+
+  it('is not picked at first: Start asks for one and deals nothing', () => {
+    const { client, rpc } = server();
+    renderGame(client);
+    expect(screen.getByTestId('language-uk')).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByTestId('language-es')).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose the second language first.');
+    expect(screen.getByRole('group', { name: 'Second language of the cards' })).toHaveAccessibleDescription('Choose the second language first.');
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('asks from the leaderboard’s Play button and from Challenge a friend too', async () => {
+    const { client, rpc } = server();
+    signIn();
+    renderGame(client, '/memory-match?play=round');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Choose the second language first.');
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Challenge a friend' }));
+    });
+    expect(rpc).not.toHaveBeenCalledWith('create_memory_duel', expect.anything());
+  });
+
+  it('plays a Spanish board once Spanish is picked, and keeps the pick in the tab', async () => {
+    const { client, rpc } = server({
+      flip_memory_card: ({ p_card }) => ({ card: p_card, text: (LAYOUT[p_card as number] as number) < 8 ? 'cat' : 'gato', lang: (LAYOUT[p_card as number] as number) < 8 ? 'en' : 'es', pair: false }),
+    });
+    renderGame(client);
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    fireEvent.click(screen.getByTestId('language-es'));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByTestId('language-es')).toHaveAttribute('aria-pressed', 'true');
+    expect(sessionStorage.getItem('memory-match:language')).toBe('es');
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await screen.findByText('Tap any card to start.');
+    expect(rpc).toHaveBeenCalledWith('start_memory_run', { p_level: 'medium', p_lang: 'es' });
+    await flip(cardOf(8));
+    expect(screen.getByText('ES')).toBeInTheDocument();
+    expect(screen.getByText('gato')).toHaveAttribute('lang', 'es');
+  });
+
+  it('plays the bundled Spanish words without a server, and lists them after the board', async () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0);
+    sessionStorage.setItem('memory-match:language', 'es');
+    renderGame();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await clearBoard();
+    const spanish = makeLocalBoard(FALLBACK_PAIRS, 'es', () => 0).pairs[0];
+    expect(screen.getByText(spanish?.tr ?? '')).toHaveAttribute('lang', 'es');
   });
 });
