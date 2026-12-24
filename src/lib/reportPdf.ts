@@ -231,6 +231,12 @@ const statsSection = (w: Writer, report: DataReport, t: Translate) => {
     [t('report.listenRounds'), String(report.listen.rounds)],
     [t('report.listenRight'), String(report.listen.right)],
   ]);
+  w.subheading(t('game.my-mistakes.title'));
+  w.pairs([
+    [t('report.mistakeRounds'), String(report.mistakes.rounds)],
+    [t('report.mistakesFixed'), String(report.mistakes.fixed)],
+    [t('report.mistakesLeft'), String(report.mistakes.left)],
+  ]);
 };
 
 const tablesSection = (w: Writer, report: DataReport, t: Translate, language: Language) => {

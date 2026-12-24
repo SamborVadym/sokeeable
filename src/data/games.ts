@@ -12,6 +12,7 @@ const wordDice = () => import('../games/word-dice');
 const swipeCards = () => import('../games/swipe-cards');
 const guessTheWord = () => import('../games/guess-the-word');
 const listenAndType = () => import('../games/listen-and-type');
+const myMistakes = () => import('../games/my-mistakes');
 
 /** The games on the home page, in order. To add one: an entry here (its route) plus its two texts in both locale files. */
 export const GAMES = [
@@ -26,6 +27,8 @@ export const GAMES = [
   { id: 'swipe-cards', path: '/swipe-cards', load: swipeCards, component: lazy(swipeCards), emoji: '👆', accent: 'orange' },
   { id: 'guess-the-word', path: '/guess-the-word', load: guessTheWord, component: lazy(guessTheWord), emoji: '🔠', accent: 'cyan' },
   { id: 'listen-and-type', path: '/listen-and-type', load: listenAndType, component: lazy(listenAndType), emoji: '🎧', accent: 'indigo' },
+  // Shown only to a signed-in player with mistakes to put right (`visibleGames`); the page itself always opens.
+  { id: 'my-mistakes', path: '/my-mistakes', load: myMistakes, component: lazy(myMistakes), emoji: '🔁', accent: 'blue' },
 ] as const satisfies readonly Game[];
 
 /** A registry entry with its literal id, so `game.${id}.title` is a checked locale key. */

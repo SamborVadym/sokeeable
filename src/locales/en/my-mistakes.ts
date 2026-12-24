@@ -1,0 +1,63 @@
+import type { Message } from '../../types/i18n';
+
+/** All text of My Mistakes' interface. The keys here are the reference: every other language has exactly the same ones. */
+export const myMistakes = {
+  'game.grammar-quiz': 'English Grammar Quiz',
+  'game.english-traps': 'English Traps',
+  'game.sentence-builder': 'Sentence Builder',
+
+  'intro.text':
+    'The questions you got wrong in English Grammar Quiz, English Traps and Sentence Builder come back here. Answer one right and it leaves your list; miss it again and it comes back later.',
+  'intro.count': { one: 'You have {count} mistake to fix:', other: 'You have {count} mistakes to fix:' },
+  'intro.points': 'Up to ten in a round. A round played to the end earns a league point for each mistake you fix.',
+  'intro.start': 'Start',
+  'intro.loading': 'Getting ready…',
+  'intro.signIn':
+    'Sign in, and the questions you get wrong in English Grammar Quiz, English Traps and Sentence Builder will come back here for you to practise.',
+  'intro.none': 'No mistakes to fix right now. Well done! The questions you get wrong in these games come back here:',
+  'intro.failed': 'Your mistakes can’t be loaded right now. Try again in a moment.',
+
+  'round.label': 'Round',
+  'round.progress': 'Question {current} of {total}',
+  'round.right': '{count} fixed',
+  'round.from': 'From {game}',
+  'round.options': 'Answers',
+  'round.answer': 'Your sentence',
+  'round.answerEmpty': 'Tap the words in the right order',
+  'round.pool': 'Words left',
+  'round.check': 'Check',
+  'round.clear': 'Clear',
+  'round.checking': 'Checking…',
+  'round.correct': 'Right! This mistake is fixed.',
+  'round.wrong': 'Not quite. It stays on your list for later.',
+  'round.rightAnswer': 'The right answer:',
+  'round.why': 'Why:',
+  'round.example': 'Example:',
+  'round.translation': 'Translation',
+  'round.showTranslation': 'Show the translation',
+  'round.hideTranslation': 'Hide the translation',
+  'round.next': 'Next question',
+  'round.finish': 'See results',
+  'round.failed': 'The connection was lost, so this round can’t go on.',
+  'round.newRound': 'New round',
+
+  'end.text': 'The round stops now and doesn’t count. The mistakes you fixed so far stay fixed.',
+
+  'share.title': 'My Mistakes 🔁',
+  'results.title': 'Round finished',
+  'results.score': '{right} of {total} fixed',
+  'results.perfect': 'Every one fixed. Excellent!',
+  'results.good': 'Well done! The ones you missed will come back later.',
+  'results.practice': 'Good practice. Read the answers below; these will come back later.',
+  'results.ended': 'You ended this round early, so it doesn’t count.',
+  'results.notCounted': 'This round was answered too fast to count.',
+  'results.counts': 'This round counts for your badges.',
+  'results.left': { one: '{count} mistake left to fix.', other: '{count} mistakes left to fix.' },
+  'results.noneLeft': 'No mistakes left to fix.',
+  'results.answers': 'Your answers',
+  'results.mark.r': 'fixed',
+  'results.mark.w': 'still wrong',
+  'results.youAnswered': 'You answered:',
+  'results.playAgain': 'Next mistakes',
+  'results.playGame': 'Play {game}',
+} as const satisfies Record<string, Message>;

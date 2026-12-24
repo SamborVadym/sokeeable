@@ -80,6 +80,8 @@ export const achievements = {
   'achievement.listenPerfect.text': 'Напиши всі десять правильно без підказок у раунді Listen & Type, стільки разів',
   'achievement.listenSentences.name': 'Зірка диктанту',
   'achievement.listenSentences.text': 'Напиши стільки речень правильно без підказки в Listen & Type',
+  'achievement.mistakesFixed.name': 'Майстер виправлень',
+  'achievement.mistakesFixed.text': 'Виправ стільки помилок у My Mistakes',
   'frames.title': 'Рамки для фото',
   'frames.text': 'Рівні відзнак відкривають рамки для твого фото. Свою рамку бачиш тільки ти.',
   'frames.need': 'Потрібно рівнів: {count}',

@@ -26,6 +26,8 @@ const EMPTY: DataExport = {
   swipeDuels: [],
   guessRuns: [],
   listenRuns: [],
+  mistakes: [],
+  mistakeRuns: [],
   bugReports: [],
   pushDevices: [],
 };
@@ -89,6 +91,7 @@ describe('the data report', () => {
     expect(report.swipe).toEqual({ rounds: 0, best: 0, correct: 0 });
     expect(report.guess).toEqual({ rounds: 0, solved: 0, daily: 0 });
     expect(report.listen).toEqual({ rounds: 0, right: 0 });
+    expect(report.mistakes).toEqual({ rounds: 0, fixed: 0, left: 0 });
     expect(report.recentTests).toEqual([]);
     expect(report.leagueWeeks).toEqual([]);
     expect(report.savedWords).toEqual([]);
@@ -160,6 +163,14 @@ describe('the data report', () => {
         { finished_at: '2026-12-23T13:00:00Z', ended: false },
         'junk',
       ],
+      mistakes: [{ game: 'grammar-quiz' }, { game: 'sentence-builder' }],
+      mistakeRuns: [
+        { finished_at: '2026-12-24T10:00:00Z', marks: 'rrrwr', ended: false },
+        { finished_at: '2026-12-24T11:00:00Z', marks: 'rr', ended: true },
+        { finished_at: null, marks: 'r', ended: false },
+        { finished_at: '2026-12-24T12:00:00Z', ended: false },
+        'junk',
+      ],
     });
     expect(report.records.tests).toBe(RECENT_LIMIT + 5);
     expect(report.records.wordsFound).toBe(3);
@@ -187,6 +198,8 @@ describe('the data report', () => {
     expect(report.guess).toEqual({ rounds: 3, solved: 2, daily: 1 });
     // Rounds left early or still on are not rounds played; right answers with a clue count as right.
     expect(report.listen).toEqual({ rounds: 3, right: 17 });
+    // My mistakes: rounds played to the end, the mistakes put right in them, and the ones still to put right.
+    expect(report.mistakes).toEqual({ rounds: 2, fixed: 4, left: 2 });
   });
 
   it('names the file after the day', () => {

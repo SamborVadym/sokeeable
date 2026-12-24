@@ -20,13 +20,13 @@ describe('the Games page shelves', () => {
     expect(ids(gameSections(GAMES, ['picture-match', 'grammar-quiz'], 'all'))).toEqual([
       ['pinned', ['picture-match', 'grammar-quiz']],
       ['words', ['word-builder', 'word-dice', 'guess-the-word', 'memory-match', 'swipe-cards']],
-      ['grammar', ['english-traps', 'sentence-builder']],
+      ['grammar', ['english-traps', 'sentence-builder', 'my-mistakes']],
       ['typing', ['typing-speed-test', 'listen-and-type']],
     ]);
   });
 
   it('show one shelf whole, pinned games included, or only the pinned ones', () => {
-    expect(ids(gameSections(GAMES, ['grammar-quiz'], 'grammar'))).toEqual([['grammar', ['grammar-quiz', 'english-traps', 'sentence-builder']]]);
+    expect(ids(gameSections(GAMES, ['grammar-quiz'], 'grammar'))).toEqual([['grammar', ['grammar-quiz', 'english-traps', 'sentence-builder', 'my-mistakes']]]);
     expect(ids(gameSections(GAMES, ['grammar-quiz'], 'pinned'))).toEqual([['pinned', ['grammar-quiz']]]);
     expect(gameSections(GAMES, [], 'pinned')).toEqual([]);
   });

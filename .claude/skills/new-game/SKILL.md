@@ -65,6 +65,8 @@ duels. Compare the finished game with them: a feature that several games have mu
 - A round goes into `played_results` (and the game's round badges) only when it was played to the end, not left with
   End game, and scored above zero.
 - SQL tests in `supabase/tests/<id>.sql`, including what a player must not be able to do.
+- A game with questions that are right or wrong may feed My Mistakes: a trigger calling `note_mistake`, its game in the
+  `mistakes.game` check, and its bank in `mistake_live`, `mistake_item` and `answer_mistake` (only if Vadym wants it).
 
 ## 4. Before saying it is done
 

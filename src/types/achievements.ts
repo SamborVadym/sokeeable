@@ -43,6 +43,8 @@ export type AchievementProgress = {
   listenPerfect: number;
   /** Listen & Type sentences typed right without a clue. */
   listenSentences: number;
+  /** My mistakes put right in rounds played to the end at a person's pace. */
+  mistakesFixed: number;
 };
 
 type AchievementMetric = keyof AchievementProgress;
@@ -82,7 +84,8 @@ export type AchievementId =
   | 'guessStreak'
   | 'listenRounds'
   | 'listenPerfect'
-  | 'listenSentences';
+  | 'listenSentences'
+  | 'mistakesFixed';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
 export type AchievementGroup = 'platform' | GameId;

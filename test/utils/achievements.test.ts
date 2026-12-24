@@ -50,6 +50,7 @@ const RAW = {
   listen_rounds: 0,
   listen_perfect: 0,
   listen_sentences: 0,
+  mistakes_fixed: 0,
 };
 
 const progress = parseAchievements(RAW) as AchievementProgress;
@@ -93,7 +94,7 @@ describe('badge levels', () => {
 
   it('adds up the levels earned', () => {
     expect(levelsEarned(achievementStates(progress))).toBe(23);
-    expect(ALL_LEVELS).toBe(160);
+    expect(ALL_LEVELS).toBe(165);
   });
 
   it('fills the bar from the last level reached to the next', () => {

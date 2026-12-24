@@ -1,4 +1,4 @@
-import type { DataExport, DataReport, DiceTotals, GuessTotals, ListenTotals, MemoryTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals } from '../types/accountData';
+import type { DataExport, DataReport, DiceTotals, GuessTotals, ListenTotals, MemoryTotals, MistakeTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals } from '../types/accountData';
 import type { Language } from '../types/i18n';
 import { personalRecords } from './activity';
 import { parseLanguage } from './i18n';
@@ -84,6 +84,12 @@ const listenTotals = (rows: readonly unknown[]): ListenTotals => {
   return { rounds: finished.length, right };
 };
 
+const mistakeTotals = (runs: readonly unknown[], left: readonly unknown[]): MistakeTotals => {
+  const finished = records(runs).filter((row) => typeof row['finished_at'] === 'string' && row['ended'] !== true);
+  const fixed = finished.reduce((total, row) => total + (typeof row['marks'] === 'string' ? row['marks'].replace(/w/g, '').length : 0), 0);
+  return { rounds: finished.length, fixed, left: left.length };
+};
+
 /** The readable summary of everything the account holds, for the PDF report. */
 export const buildReport = (data: DataExport): DataReport => {
   const rounds = data.wordBuilderRounds.map(fromRoundRow).filter(present);
@@ -106,6 +112,7 @@ export const buildReport = (data: DataExport): DataReport => {
     swipe: swipeTotals(data.swipeRuns),
     guess: guessTotals(data.guessRuns),
     listen: listenTotals(data.listenRuns),
+    mistakes: mistakeTotals(data.mistakeRuns, data.mistakes),
     recentTests: newestFirst(tests).slice(0, RECENT_LIMIT),
     recentRounds: newestFirst(rounds).slice(0, RECENT_LIMIT),
     leagueWeeks: data.leagueResults
