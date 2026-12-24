@@ -29,19 +29,18 @@ const menuButton = () => screen.getByRole('button', { name: /меню/ });
 const panel = () => document.getElementById('site-menu');
 
 describe('the site menu', () => {
-  it('shows Home, Games and Statistics in the bar, marking the open page', () => {
+  it('shows Home and Games in the bar to a visitor, marking the open page', () => {
     renderAt('/games');
     const links = within(bar()).getAllByRole('link');
     expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
       ['Головна', '/'],
       ['Ігри', '/games'],
-      ['Статистика', '/stats'],
     ]);
     expect(within(bar()).getByRole('link', { name: 'Ігри' })).toHaveAttribute('aria-current', 'page');
     expect(within(bar()).getByRole('link', { name: 'Головна' })).not.toHaveAttribute('aria-current');
   });
 
-  it('adds Duels to the bar and Duels and Profile to the panel when signed in', async () => {
+  it('adds Statistics and Duels to the bar and Profile to the panel when signed in', async () => {
     act(() => useAppStore.getState().setAuth('signedIn', { id: 'u1', email: 'a@b.c' }));
     renderAt('/');
     expect(
@@ -71,8 +70,8 @@ describe('the site menu', () => {
   it('closes after following a link', async () => {
     renderAt('/');
     await userEvent.click(menuButton());
-    await userEvent.click(within(panel() as HTMLElement).getByRole('link', { name: 'Статистика' }));
-    expect(screen.getByTestId('where')).toHaveTextContent('/stats');
+    await userEvent.click(within(panel() as HTMLElement).getByRole('link', { name: 'Ігри' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/games');
     expect(panel()).toBeNull();
   });
 

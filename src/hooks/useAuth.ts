@@ -27,6 +27,12 @@ export const useAuthSync = (client: SupabaseClient | null): void => {
 
 export const useAccount = (): { status: AuthStatus; account: Account | null } => useAppStore((state) => state.auth);
 
+/** Opens the sign-in dialog. */
+export const useOpenSignIn = (): (() => void) => {
+  const openDialog = useAppStore((state) => state.openDialog);
+  return useCallback(() => openDialog('signIn'), [openDialog]);
+};
+
 /** Signs out and closes any dialog. */
 export const useSignOut = (): (() => Promise<void>) => {
   const client = useSupabase();

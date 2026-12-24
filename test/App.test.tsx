@@ -172,8 +172,9 @@ describe('routing', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
     await userEvent.click(screen.getAllByRole('link', { name: /Typing Speed Test/ })[0] as HTMLElement);
     expect(await screen.findByRole('heading', { level: 1, name: 'Typing Speed Test' })).toBeInTheDocument();
-    // On to the stats from the menu, then Back on each page: stats → the game → the Games page.
-    await userEvent.click(screen.getAllByRole('link', { name: 'Статистика' })[0] as HTMLElement);
+    // On to the Games page again from the menu, then Back on each page: Games → the game → the first Games page.
+    await userEvent.click(screen.getAllByRole('link', { name: 'Ігри' })[0] as HTMLElement);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
     await userEvent.click(await screen.findByRole('button', { name: '← Назад' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Typing Speed Test' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('link', { name: '← Назад' }));

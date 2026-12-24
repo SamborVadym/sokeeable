@@ -76,9 +76,9 @@ describe('counting visits', () => {
       { p_kind: 'page', p_target: 'word-builder', p_device: 'computer', p_shared: false },
     ]);
 
-    await userEvent.click(screen.getAllByRole('link', { name: 'Statistics' })[0] as HTMLElement);
+    await userEvent.click(screen.getAllByRole('link', { name: 'Games' })[0] as HTMLElement);
     await waitFor(() => expect(visitCalls(rpc)).toHaveLength(3));
-    expect(visitCalls(rpc)[2]).toMatchObject({ p_kind: 'page', p_target: 'stats' });
+    expect(visitCalls(rpc)[2]).toMatchObject({ p_kind: 'page', p_target: 'games' });
 
     // A reload in the same tab: a page, but not a new visit.
     unmount();
