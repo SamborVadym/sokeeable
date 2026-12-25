@@ -19,14 +19,14 @@ type Props = {
   account?: ReactNode;
 };
 
-/** The frame of every page: header with the language and theme switches, the page, footer. */
+/** The frame of every page: header with the language and theme switches, the page, footer, over the soft page glow (`.page-glow` in `index.css`). */
 export const Layout = ({ theme, onToggleTheme, onLanguageChange, account }: Props) => {
   const { t } = useI18n();
   const mainRef = useRef<HTMLElement>(null);
   usePageTop(mainRef);
   useVisitTracking();
   return (
-  <div className="flex min-h-dvh flex-col bg-slate-900 text-slate-100">
+  <div className="page-glow flex min-h-dvh flex-col bg-slate-900 text-slate-100">
     {/* The first Tab stop: keyboard users jump over the header and menu straight to the page (WCAG 2.4.1). */}
     <a href="#main" className="skip-link">
       {t('a11y.skipToContent')}

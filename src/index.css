@@ -201,15 +201,21 @@ a.btn:active {
   }
 }
 
-/* A game's page: its colour (the card's `accent`, which `GameShell` puts on `.game-stage` as `data-accent`) tints the
-   whole window from the very top (Vadym, 2026-12-24): a wide glow that starts behind the header and fades out towards the
-   bottom, plus fainter ones in the lower corners, a little stronger on the start screen, so each game feels its own while
-   buttons and focus rings stay amber. The page's layer is fixed to the window, so it stays put while the page scrolls;
-   the sticky header stays opaque (content never shows through it) but paints the same glow, sized to the window, so
-   there is no edge under it. The colours are set on `html` so both reach them (the light theme's darker shades too).
-   It is only a soft background tint (cards and tiles keep their own backgrounds), so text contrast stays AA. */
-html:has(.game-stage[data-accent='amber']) {
+/* The page glow (Vadym, 2026-12-24 for games, 2026-12-25 for every page): a soft tint over the whole window from the very
+   top, a wide glow that starts behind the header and fades out towards the bottom, plus fainter ones in the lower corners.
+   Every page glows amber, Sokeeable's colour; a game's page glows in its own colour (the card's `accent`, which
+   `GameShell` puts on `.game-stage` as `data-accent`), a little stronger on its start screen, while buttons and focus
+   rings stay amber. The layer (`.page-glow`, on `Layout`'s frame) is fixed to the window, so it stays put while the page
+   scrolls; the sticky header stays opaque (content never shows through it) but paints the same glow, sized to the
+   window, so there is no edge under it. The colours are set on `html` so both reach them (the light theme's darker
+   shades too). It is only a soft background tint (cards and tiles keep their own backgrounds), so text contrast stays AA. */
+html {
   --game-accent: var(--color-amber-400);
+  --game-glow: 16%;
+  --game-glow-image:
+    radial-gradient(ellipse 90% 75% at 50% 0%, color-mix(in oklab, var(--game-accent) var(--game-glow), transparent), transparent),
+    radial-gradient(ellipse 55% 45% at 90% 100%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 2), transparent), transparent),
+    radial-gradient(ellipse 45% 40% at 0% 60%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 3), transparent), transparent);
 }
 html:has(.game-stage[data-accent='violet']) {
   --game-accent: var(--color-violet-400);
@@ -244,21 +250,14 @@ html:has(.game-stage[data-accent='indigo']) {
 html:has(.game-stage[data-accent='blue']) {
   --game-accent: var(--color-blue-400);
 }
-html:has(.game-stage) {
-  --game-glow: 16%;
-  --game-glow-image:
-    radial-gradient(ellipse 90% 75% at 50% 0%, color-mix(in oklab, var(--game-accent) var(--game-glow), transparent), transparent),
-    radial-gradient(ellipse 55% 45% at 90% 100%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 2), transparent), transparent),
-    radial-gradient(ellipse 45% 40% at 0% 60%, color-mix(in oklab, var(--game-accent) calc(var(--game-glow) / 3), transparent), transparent);
-}
 html:has(.game-stage[data-at-start]) {
   --game-glow: 22%;
 }
-.game-stage {
+.page-glow {
   position: relative;
   isolation: isolate;
 }
-.game-stage::before {
+.page-glow::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -266,8 +265,7 @@ html:has(.game-stage[data-at-start]) {
   background-image: var(--game-glow-image);
   pointer-events: none;
 }
-html:has(.game-stage) .site-header {
-  background-color: var(--color-slate-900);
+.site-header {
   background-image: var(--game-glow-image);
   background-size: 100% 100dvh;
   background-repeat: no-repeat;
