@@ -214,3 +214,95 @@ insert into public.mistake_runs (id, user_id, games, items, started_at, last_at)
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
 select public.answer_mistake('00000000-0000-0000-0000-00000000f009', 'any')
+
+-- case: a wrong Swipe Cards answer makes the word a mistake; only a right answer on its own definition puts it right
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+create temporary table picked on commit drop as
+  select (array_agg(c.id order by c.id))[1] as a, (array_agg(c.id order by c.id))[2] as b from public.swipe_cards c;
+-- Card a shows its own definition, card b shows a's.
+insert into public.swipe_runs (id, user_id, cards, shown)
+select '00000000-0000-0000-0000-00000000f101', '11111111-1111-1111-1111-111111111111', array[p.a, p.b, p.b], array[p.a, p.a, p.b] from picked p;
+-- "No" to a's own definition: wrong. "Yes" to b with a's definition: wrong.
+update public.swipe_runs set answers = array[false], wrong = 1 where id = '00000000-0000-0000-0000-00000000f101';
+update public.swipe_runs set answers = array[false, true], wrong = 2 where id = '00000000-0000-0000-0000-00000000f101';
+do $$ begin
+  assert (select count(*) from public.mistakes where game = 'swipe-cards') = 2, 'both words are mistakes';
+  assert (select item_id from public.mistakes where game = 'swipe-cards' order by item_id limit 1) = (select a::text from picked), 'kept by card id';
+end $$;
+-- A right "no" to someone else's definition leaves the mistake; a right "yes" to its own puts it right.
+insert into public.swipe_runs (id, user_id, cards, shown)
+select '00000000-0000-0000-0000-00000000f102', '11111111-1111-1111-1111-111111111111', array[p.a, p.b], array[p.b, p.b] from picked p;
+update public.swipe_runs set answers = array[false], correct = 1 where id = '00000000-0000-0000-0000-00000000f102';
+update public.swipe_runs set answers = array[false, true], correct = 2 where id = '00000000-0000-0000-0000-00000000f102';
+do $$ begin
+  assert (select array_agg(item_id) from public.mistakes where game = 'swipe-cards') = array[(select a::text from picked)], 'only b is put right';
+end $$;
+
+-- case: a word typed wrong in Listen & Type is a mistake, typed right (after a clue too) it is put right
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+create temporary table heard on commit drop as
+  select array_agg(i.text order by i.text) as items from (select text from public.listen_items where kind = 'word' and tier = 1 order by text limit 10) as i;
+insert into public.listen_runs (id, user_id, kind, tier, items)
+select '00000000-0000-0000-0000-00000000f201', '11111111-1111-1111-1111-111111111111', 'word', 1, h.items from heard h;
+insert into public.listen_runs (id, user_id, kind, tier, items)
+select '00000000-0000-0000-0000-00000000f202', null, 'word', 1, h.items from heard h;
+update public.listen_runs set marks = 'w';
+update public.listen_runs set marks = 'ww';
+do $$ begin
+  assert (select count(*) from public.mistakes where game = 'listen-and-type') = 2, 'two mistakes, none for the visitor';
+end $$;
+insert into public.listen_runs (id, user_id, kind, tier, items)
+select '00000000-0000-0000-0000-00000000f203', '11111111-1111-1111-1111-111111111111', 'word', 1, h.items from heard h;
+update public.listen_runs set marks = 'c' where id = '00000000-0000-0000-0000-00000000f203';
+do $$ begin
+  assert (select array_agg(item_id) from public.mistakes where game = 'listen-and-type') = array[(select items[2] from heard)], 'the first is put right';
+end $$;
+
+-- case: a round deals Swipe Cards and Listen & Type mistakes; right after a clue puts it right with no point
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+delete from public.grammar_questions; delete from public.traps; delete from public.sentences;
+create temporary table chosen on commit drop as
+  select (select c.id from public.swipe_cards c order by c.id limit 1) as card,
+    (select i.text from public.listen_items i where i.kind = 'word' and i.accept = '{}' order by i.text limit 1) as word;
+insert into public.mistakes (user_id, game, item_id, missed_at)
+select '11111111-1111-1111-1111-111111111111'::uuid, 'swipe-cards', c.card::text, now() - interval '2 hours' from chosen c
+union all
+select '11111111-1111-1111-1111-111111111111'::uuid, 'listen-and-type', c.word, now() - interval '1 hour' from chosen c;
+create temporary table log (n serial, reply jsonb) on commit drop;
+grant all on log, log_n_seq to authenticated;
+grant select on chosen to authenticated;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+do $$ begin
+  assert (public.my_mistakes() ->> 'swipe-cards')::int = 1 and (public.my_mistakes() ->> 'listen-and-type')::int = 1, 'counted per game';
+end $$;
+insert into log (reply) select public.start_mistake_run();
+reset role;
+update public.mistake_runs set last_at = last_at - interval '3 seconds', started_at = started_at - interval '3 seconds';
+create temporary table answer on commit drop as select c.definition from public.swipe_cards c where c.id = (select card from chosen);
+grant select on answer to authenticated;
+set local role authenticated;
+insert into log (reply) select public.answer_mistake(((select reply from log where n = 1) ->> 'run')::uuid, (select definition from answer));
+reset role;
+update public.mistake_runs set last_at = last_at - interval '3 seconds', started_at = started_at - interval '3 seconds';
+set local role authenticated;
+insert into log (reply) select public.answer_mistake(((select reply from log where n = 1) ->> 'run')::uuid,
+  upper((select word from chosen)) || '!', null, true);
+reset role;
+do $$
+declare
+  item jsonb := (select reply from log where n = 1) -> 'item';
+  card public.swipe_cards := (select c from public.swipe_cards c where c.id = (select card from chosen));
+  second jsonb := (select reply from log where n = 2);
+  last jsonb := (select reply from log where n = 3);
+begin
+  assert item ->> 'game' = 'swipe-cards' and item ->> 'kind' = 'choice' and item ->> 'prompt' = card.word, 'the word first';
+  assert jsonb_array_length(item -> 'options') = 3 and item -> 'options' ? card.definition, 'its definition among three';
+  assert (select count(distinct o) from jsonb_array_elements_text(item -> 'options') as o) = 3, 'three different ones';
+  assert (second ->> 'correct')::boolean and second ->> 'mark' = 'r' and second ->> 'answer' = card.definition, 'right';
+  assert second -> 'next' ->> 'kind' = 'listen' and second -> 'next' ->> 'text' = (select word from chosen)
+    and not (second -> 'next' ->> 'sentence')::boolean and second -> 'next' ? 'meaning', 'the word to hear, with its clue';
+  assert (last ->> 'correct')::boolean and last ->> 'mark' = 'c' and last ->> 'text' = (select word from chosen), 'right after a clue';
+  assert (last ->> 'right')::int = 2 and (last ->> 'points')::int = 1 and (last ->> 'left')::int = 0, 'both put right, one point';
+  assert (select count(*) from public.mistakes) = 0, 'no mistakes left';
+end $$;

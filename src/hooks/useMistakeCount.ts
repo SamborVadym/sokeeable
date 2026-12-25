@@ -5,7 +5,7 @@ import type { MistakeCount } from '../types/mistakes';
 import { useSupabase } from './useSupabase';
 
 /**
- * The signed-in player's mistakes still to put right (Grammar Quiz, English Traps, Sentence Builder), read each time a
+ * The signed-in player's mistakes still to put right (from every game in `MISTAKE_GAMES`), read each time a
  * page that shows it opens. Null signed out, without a server, until read, or when it can't be read.
  */
 export const useMistakeCount = (): MistakeCount | null => {

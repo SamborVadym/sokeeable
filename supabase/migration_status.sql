@@ -92,7 +92,8 @@ with files (version, name) as (
     ('20261224060000', '20261224060000_played_rounds_only'),
     ('20261224100000', '20261224100000_my_mistakes'),
     ('20261224120000', '20261224120000_visit_people'),
-    ('20261224130000', '20261224130000_memory_spanish')
+    ('20261224130000', '20261224130000_memory_spanish'),
+    ('20261225120000', '20261225120000_more_mistakes')
 )
 select
   coalesce(f.version, a.version) as version,
