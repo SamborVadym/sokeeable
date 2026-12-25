@@ -46,6 +46,9 @@ const FIELDS: Readonly<Record<Exclude<keyof AchievementProgress, 'memoryFastestM
   phrasalPerfect: 'phrasal_perfect',
   phrasalRight: 'phrasal_right',
   mistakesFixed: 'mistakes_fixed',
+  irregularRounds: 'irregular_rounds',
+  irregularPerfect: 'irregular_perfect',
+  irregularVerbs: 'irregular_verbs',
 };
 
 /** The counts from `my_achievements`, or null when anything is missing or not a whole count. */

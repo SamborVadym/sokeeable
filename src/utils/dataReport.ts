@@ -1,4 +1,4 @@
-import type { DataExport, DataReport, DiceTotals, GuessTotals, ListenTotals, MemoryTotals, MistakeTotals, PhrasalTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals } from '../types/accountData';
+import type { DataExport, DataReport, DiceTotals, GuessTotals, IrregularTotals, ListenTotals, MemoryTotals, MistakeTotals, PhrasalTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals } from '../types/accountData';
 import type { Language } from '../types/i18n';
 import { personalRecords } from './activity';
 import { parseLanguage } from './i18n';
@@ -91,6 +91,12 @@ const phrasalTotals = (rows: readonly unknown[]): PhrasalTotals => {
   return { rounds: finished.length, right };
 };
 
+const irregularTotals = (rows: readonly unknown[]): IrregularTotals => {
+  const finished = records(rows).filter((row) => typeof row['finished_at'] === 'string' && row['ended'] !== true);
+  const right = finished.reduce((total, row) => total + (typeof row['marks'] === 'string' ? row['marks'].replace(/[^r]/g, '').length : 0), 0);
+  return { rounds: finished.length, right };
+};
+
 const mistakeTotals = (runs: readonly unknown[], left: readonly unknown[]): MistakeTotals => {
   const finished = records(runs).filter((row) => typeof row['finished_at'] === 'string' && row['ended'] !== true);
   const fixed = finished.reduce((total, row) => total + (typeof row['marks'] === 'string' ? row['marks'].replace(/w/g, '').length : 0), 0);
@@ -120,6 +126,7 @@ export const buildReport = (data: DataExport): DataReport => {
     guess: guessTotals(data.guessRuns),
     listen: listenTotals(data.listenRuns),
     phrasal: phrasalTotals(data.phrasalRuns),
+    irregular: irregularTotals(data.irregularRuns),
     mistakes: mistakeTotals(data.mistakeRuns, data.mistakes),
     recentTests: newestFirst(tests).slice(0, RECENT_LIMIT),
     recentRounds: newestFirst(rounds).slice(0, RECENT_LIMIT),

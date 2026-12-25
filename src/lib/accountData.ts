@@ -31,7 +31,7 @@ const ownProfile = async (client: SupabaseClient, userId: string): Promise<Recor
 
 /** All of the person's data in one object, for "Download my data"; null when any part can't be read. */
 export const exportData = async (client: SupabaseClient, account: Account, now = new Date()): Promise<DataExport | null> => {
-  const [profile, wordBuilderRounds, typingTests, savedWords, challengeSessions, collectedWords, duels, leagueWeeks, leagueResults, trapsRuns, grammarRuns, sentenceRuns, sentenceAnswers, memoryRuns, memoryDuels, pictureRuns, diceRuns, diceDuels, swipeRuns, swipeDuels, guessRuns, listenRuns, phrasalRuns, mistakes, mistakeRuns, bugReports, pushDevices] = await Promise.all([
+  const [profile, wordBuilderRounds, typingTests, savedWords, challengeSessions, collectedWords, duels, leagueWeeks, leagueResults, trapsRuns, grammarRuns, sentenceRuns, sentenceAnswers, memoryRuns, memoryDuels, pictureRuns, diceRuns, diceDuels, swipeRuns, swipeDuels, guessRuns, listenRuns, phrasalRuns, irregularRuns, mistakes, mistakeRuns, bugReports, pushDevices] = await Promise.all([
     ownProfile(client, account.id),
     ownRows(client, 'word_builder_rounds', 'played_at'),
     ownRows(client, 'typing_tests', 'played_at'),
@@ -59,6 +59,8 @@ export const exportData = async (client: SupabaseClient, account: Account, now =
     ownRows(client, 'listen_runs', 'started_at', 'id, kind, tier, marks, started_at, finished_at, ended, paced'),
     // A round's sentences are never readable from the table.
     ownRows(client, 'phrasal_runs', 'started_at', 'id, tier, marks, started_at, finished_at, ended, paced'),
+    // A round's verbs are never readable from the table.
+    ownRows(client, 'irregular_runs', 'started_at', 'id, tier, lang, marks, started_at, finished_at, ended, paced'),
     // My mistakes: the questions still to put right (which game and question, how often missed, when), and the rounds.
     ownRows(client, 'mistakes', 'missed_at', 'game, item_id, missed_at, misses, practised_at'),
     ownRows(client, 'mistake_runs', 'started_at', 'id, games, items, marks, started_at, finished_at, ended, paced'),
@@ -67,7 +69,7 @@ export const exportData = async (client: SupabaseClient, account: Account, now =
     // A device's keys are its browser's own: the export lists the devices (push service address, time zone, when).
     ownRows(client, 'push_subscriptions', 'created_at', 'id, endpoint, tz, created_at, updated_at'),
   ]);
-  if (profile === undefined || !wordBuilderRounds || !typingTests || !savedWords || !challengeSessions || !collectedWords || !duels || !leagueWeeks || !leagueResults || !trapsRuns || !grammarRuns || !sentenceRuns || !sentenceAnswers || !memoryRuns || !memoryDuels || !pictureRuns || !diceRuns || !diceDuels || !swipeRuns || !swipeDuels || !guessRuns || !listenRuns || !phrasalRuns || !mistakes || !mistakeRuns || !bugReports || !pushDevices) return null;
+  if (profile === undefined || !wordBuilderRounds || !typingTests || !savedWords || !challengeSessions || !collectedWords || !duels || !leagueWeeks || !leagueResults || !trapsRuns || !grammarRuns || !sentenceRuns || !sentenceAnswers || !memoryRuns || !memoryDuels || !pictureRuns || !diceRuns || !diceDuels || !swipeRuns || !swipeDuels || !guessRuns || !listenRuns || !phrasalRuns || !irregularRuns || !mistakes || !mistakeRuns || !bugReports || !pushDevices) return null;
   return {
     exportedAt: now.toISOString(),
     email: account.email,
@@ -94,6 +96,7 @@ export const exportData = async (client: SupabaseClient, account: Account, now =
     guessRuns,
     listenRuns,
     phrasalRuns,
+    irregularRuns,
     mistakes,
     mistakeRuns,
     bugReports,

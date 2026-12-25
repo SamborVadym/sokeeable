@@ -1,9 +1,11 @@
-import { isLanguageChoice, isSecondLanguage, LANGUAGE_KEY, loadLanguage, saveLanguage } from '../../../../src/games/memory-match/utils/language';
+import { isLanguageChoice, isSecondLanguage, loadLanguage, saveLanguage, SECOND_LANGUAGES } from '../../src/utils/secondLanguage';
 
+const KEY = 'some-game:language';
 const broken = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('full'); } } as unknown as Storage;
 
 describe('the second language', () => {
   it('is Ukrainian or Spanish; a choice may also be none yet', () => {
+    expect(SECOND_LANGUAGES).toEqual(['uk', 'es']);
     expect(isSecondLanguage('uk')).toBe(true);
     expect(isSecondLanguage('es')).toBe(true);
     expect(isSecondLanguage('en')).toBe(false);
@@ -14,17 +16,18 @@ describe('the second language', () => {
     expect(isLanguageChoice(undefined)).toBe(false);
   });
 
-  it('is kept in the tab, and none is picked until then', () => {
-    sessionStorage.removeItem(LANGUAGE_KEY);
-    expect(loadLanguage()).toBeNull();
-    saveLanguage('es');
-    expect(loadLanguage()).toBe('es');
-    sessionStorage.setItem(LANGUAGE_KEY, 'de');
-    expect(loadLanguage()).toBeNull();
+  it('is kept in the tab under the game’s key, and none is picked until then', () => {
+    sessionStorage.removeItem(KEY);
+    expect(loadLanguage(KEY)).toBeNull();
+    saveLanguage(KEY, 'es');
+    expect(loadLanguage(KEY)).toBe('es');
+    expect(sessionStorage.getItem(KEY)).toBe('es');
+    sessionStorage.setItem(KEY, 'de');
+    expect(loadLanguage(KEY)).toBeNull();
   });
 
   it('never throws when the storage is blocked', () => {
-    expect(loadLanguage(broken)).toBeNull();
-    expect(() => saveLanguage('uk', broken)).not.toThrow();
+    expect(loadLanguage(KEY, broken)).toBeNull();
+    expect(() => saveLanguage(KEY, 'uk', broken)).not.toThrow();
   });
 });

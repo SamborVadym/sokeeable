@@ -27,6 +27,7 @@ const EMPTY: DataExport = {
   guessRuns: [],
   listenRuns: [],
   phrasalRuns: [],
+  irregularRuns: [],
   mistakes: [],
   mistakeRuns: [],
   bugReports: [],
@@ -93,6 +94,7 @@ describe('the data report', () => {
     expect(report.guess).toEqual({ rounds: 0, solved: 0, daily: 0 });
     expect(report.listen).toEqual({ rounds: 0, right: 0 });
     expect(report.phrasal).toEqual({ rounds: 0, right: 0 });
+    expect(report.irregular).toEqual({ rounds: 0, right: 0 });
     expect(report.mistakes).toEqual({ rounds: 0, fixed: 0, left: 0 });
     expect(report.recentTests).toEqual([]);
     expect(report.leagueWeeks).toEqual([]);
@@ -173,6 +175,14 @@ describe('the data report', () => {
         { finished_at: '2026-12-25T13:00:00Z', ended: false },
         'junk',
       ],
+      irregularRuns: [
+        { finished_at: '2026-12-25T10:00:00Z', marks: 'rrrrrrrrrr', ended: false },
+        { finished_at: '2026-12-25T11:00:00Z', marks: 'rhwtrrrrrw', ended: false },
+        { finished_at: '2026-12-25T12:00:00Z', marks: 'rr', ended: true },
+        { finished_at: null, marks: 'r', ended: false },
+        { finished_at: '2026-12-25T13:00:00Z', ended: false },
+        'junk',
+      ],
       mistakes: [{ game: 'grammar-quiz' }, { game: 'sentence-builder' }],
       mistakeRuns: [
         { finished_at: '2026-12-24T10:00:00Z', marks: 'rrrwr', ended: false },
@@ -210,6 +220,7 @@ describe('the data report', () => {
     expect(report.listen).toEqual({ rounds: 3, right: 17 });
     // Phrasal Verbs: rounds left early or still on are not rounds played.
     expect(report.phrasal).toEqual({ rounds: 3, right: 16 });
+    expect(report.irregular).toEqual({ rounds: 3, right: 16 });
     // My mistakes: rounds played to the end, the mistakes put right in them, and the ones still to put right.
     expect(report.mistakes).toEqual({ rounds: 2, fixed: 4, left: 2 });
   });

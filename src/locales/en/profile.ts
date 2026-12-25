@@ -197,6 +197,8 @@ export const profile = {
   'report.listenRight': 'Typed right',
   'report.phrasalRounds': 'Rounds played',
   'report.phrasalRight': 'Gaps filled right',
+  'report.irregularRounds': 'Rounds played',
+  'report.irregularRight': 'Verbs right',
   'report.mistakeRounds': 'Rounds played',
   'report.mistakesFixed': 'Mistakes fixed',
   'report.mistakesLeft': 'Mistakes to fix',

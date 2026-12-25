@@ -55,6 +55,7 @@ const EMPTY: DataReport = {
   guess: { rounds: 0, solved: 0, daily: 0 },
   listen: { rounds: 0, right: 0 },
   phrasal: { rounds: 0, right: 0 },
+  irregular: { rounds: 0, right: 0 },
   mistakes: { rounds: 0, fixed: 0, left: 0 },
   recentTests: [],
   recentRounds: [],
@@ -71,6 +72,7 @@ const FULL: DataReport = {
   guess: { rounds: 8, solved: 6, daily: 3 },
   listen: { rounds: 4, right: 31 },
   phrasal: { rounds: 7, right: 58 },
+  irregular: { rounds: 2, right: 15 },
   mistakes: { rounds: 3, fixed: 22, left: 5 },
   profile: {
     email: 'olena@example.com',

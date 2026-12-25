@@ -5,7 +5,7 @@ export const NO_COUNTS: Record<string, number | null> = Object.fromEntries(
   ['results', 'games', 'streak', 'early', 'night', 'photo', 'duel_wins', 'words', 'long_word', 'daily', 'typing_tests', 'traps_runs',
     'grammar_runs', 'typing_wpm', 'typing_perfect', 'traps_best', 'grammar_best', 'sentences', 'memory_boards', 'memory_clean',
     'picture_rounds', 'picture_perfect', 'dice_rounds', 'dice_best', 'dice_long', 'swipe_rounds', 'swipe_best', 'swipe_clean',
-    'guess_solved', 'guess_sharp', 'guess_streak', 'listen_rounds', 'listen_perfect', 'listen_sentences', 'phrasal_rounds', 'phrasal_perfect', 'phrasal_right', 'mistakes_fixed'].map((key) => [key, 0]),
+    'guess_solved', 'guess_sharp', 'guess_streak', 'listen_rounds', 'listen_perfect', 'listen_sentences', 'phrasal_rounds', 'phrasal_perfect', 'phrasal_right', 'mistakes_fixed', 'irregular_rounds', 'irregular_perfect', 'irregular_verbs'].map((key) => [key, 0]),
 );
 
 export type ProgressState = {
