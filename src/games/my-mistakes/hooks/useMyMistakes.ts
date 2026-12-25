@@ -1,20 +1,29 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { useSpeech } from '../../../hooks/useSpeech';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { useMistakeCount } from '../../../hooks/useMistakeCount';
 import { usePlayLevel } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
-import { endRun, sendAnswer, startRun } from '../lib/mistakes';
+import { wantsTranslation } from '../../../utils/learner';
+import { endRun, sendAnswer, startRun, type MistakeAnswer } from '../lib/mistakes';
+import type { MistakeItem } from '../types/mistakes';
 import { translationOpenAt } from '../utils/explain';
 import { initialRound, reduceRound } from '../utils/round';
 
 type Source = { client: SupabaseClient; run: string };
 
+/** How fast the voice reads a listen, as in Listen & Type: a little slower than usual, and much slower on "Slower". */
+const RATE = 0.9;
+const SLOW_RATE = 0.55;
+
 /**
- * A round of My mistakes: up to ten questions the player got wrong in Grammar Quiz, English Traps and Sentence Builder,
- * dealt and checked by the server (signed in only). A right answer puts the mistake right; a wrong one keeps it for
- * later. End game closes the round (it doesn't count) and shows the answers so far; leaving the page ends it too.
+ * A round of My mistakes: up to ten questions the player got wrong in Grammar Quiz, English Traps, Sentence Builder,
+ * Swipe Cards and Listen & Type, dealt and checked by the server (signed in only). A right answer puts the mistake right;
+ * a wrong one keeps it for later. End game closes the round (it doesn't count) and shows the answers so far; leaving the
+ * page ends it too. A Listen & Type mistake is read aloud as it comes up (or opens its clue when the browser has no
+ * English voice), as in that game.
  */
 export const useMyMistakes = () => {
   const client = useSupabase();
@@ -23,6 +32,16 @@ export const useMyMistakes = () => {
   const count = useMistakeCount();
   const [state, dispatch] = useReducer(reduceRound, initialRound);
   const [translationShown, setTranslationShown] = useState(false);
+  const speech = useSpeech();
+  const noVoice = speech.voice === 'no';
+  const inputRef = useRef<HTMLInputElement>(null);
+  /** Reads a listen aloud as it comes up (not when there is no voice: its clue is open instead). */
+  const readOut = useCallback(
+    (item: MistakeItem | null) => {
+      if (item?.kind === 'listen') speech.say(item.text, RATE);
+    },
+    [speech],
+  );
   const source = useRef<Source | null>(null);
   // A reply that comes after leaving, or after a new round started, must change nothing.
   const request = useRef(0);
@@ -43,6 +62,8 @@ export const useMyMistakes = () => {
     const id = request.current;
     source.current = null;
     setTranslationShown(false);
+    // Safari on iPhone speaks only from a tap: the tap on Start lets the round read aloud.
+    speech.prime();
     dispatch({ type: 'loading' });
     const run = await startRun(client);
     if (id !== request.current) return;
@@ -55,11 +76,12 @@ export const useMyMistakes = () => {
       return;
     }
     source.current = { client, run: run.run };
-    dispatch({ type: 'loaded', start: run });
-  }, [client, signedIn]);
+    dispatch({ type: 'loaded', start: run, autoClue: noVoice });
+    readOut(run.item);
+  }, [client, noVoice, readOut, signedIn, speech]);
 
   const submit = useCallback(
-    async (answer: string | readonly string[]) => {
+    async (answer: MistakeAnswer) => {
       const current = source.current;
       if (!current || state.phase !== 'playing' || state.reply || state.checking) return;
       const id = request.current;
@@ -94,6 +116,15 @@ export const useMyMistakes = () => {
     canPlay: client !== null && signedIn,
     /** The mistakes to put right when the page opened (null until read). */
     count,
+    /** The browser can't read English aloud: a listen opens its clue by itself and has nothing to listen to. */
+    noVoice,
+    /** A listen's clue shows the Ukrainian translation too at lower levels, as in Listen & Type. */
+    clueTranslation: wantsTranslation(level),
+    inputRef,
+    listen: (text: string) => speech.say(text, RATE),
+    listenSlowly: (text: string) => speech.say(text, SLOW_RATE),
+    openClue: () => dispatch({ type: 'clue' }),
+    type: (text: string) => dispatch({ type: 'type', text }),
     /** The sentence's Ukrainian translation is open: from the start up to elementary, else after the button. */
     translationOpen: translationShown || translationOpenAt(level),
     toggleTranslation: () => setTranslationShown((shown) => !shown),
@@ -109,15 +140,25 @@ export const useMyMistakes = () => {
     place: (tile: number) => dispatch({ type: 'place', tile }),
     remove: (position: number) => dispatch({ type: 'remove', position }),
     clear: () => dispatch({ type: 'clear' }),
-    /** Checks the sentence once every tile is placed. */
+    /** Checks the sentence once every tile is placed, or what was typed once there is something. */
     check: () => {
-      const { item, placed } = state;
+      const { item, placed, typed, clue } = state;
+      if (item?.kind === 'listen') {
+        if (typed.trim() !== '') void submit({ typed, clue });
+        return;
+      }
       if (item?.kind !== 'order' || placed.length !== item.tiles.length) return;
       void submit(placed.map((index) => item.tiles[index] as string));
     },
+    /** Next question: a listen is read in the same tap, and its box takes the focus (so a phone keeps its keyboard). */
     next: () => {
       setTranslationShown(false);
       dispatch({ type: 'next' });
+      const coming = state.reply?.over ? null : (state.reply?.next ?? null);
+      if (coming?.kind === 'listen') {
+        inputRef.current?.focus();
+        readOut(coming);
+      }
     },
   };
 };

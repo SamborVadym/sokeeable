@@ -1,6 +1,6 @@
 import { freshFirst } from '../../../utils/recentPicks';
 import type { BankItem, ListenItem, ListenKind, ListenReply, ListenStart, Mark, Tier } from '../types/listen';
-import { isRight } from './check';
+import { isRight } from '../../../utils/dictation';
 import { ROUND_LENGTH } from './round';
 
 /** A round played in the browser (no server): its items, with the answers, and the marks so far. It counts nowhere. */

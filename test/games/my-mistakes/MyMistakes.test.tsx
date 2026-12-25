@@ -39,6 +39,62 @@ const TRAP_REPLY = {
   left: 1,
 };
 
+type Said = { text: string; rate: number };
+
+/** The browser's speech with an English voice: what was said, at which rate. */
+const installSpeech = () => {
+  const said: Said[] = [];
+  class Utterance {
+    text: string;
+    lang = '';
+    rate = 1;
+    volume = 1;
+    voice: unknown = null;
+    constructor(text: string) {
+      this.text = text;
+    }
+  }
+  Object.assign(window, {
+    speechSynthesis: {
+      speak: (utterance: Utterance) => said.push({ text: utterance.text, rate: utterance.rate }),
+      cancel: jest.fn(),
+      getVoices: () => [{ lang: 'en-GB', localService: true }],
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    },
+    SpeechSynthesisUtterance: Utterance,
+  });
+  return { said, spoken: () => said.filter(({ text }) => text !== '').map(({ text }) => text) };
+};
+
+const removeSpeech = () => {
+  for (const key of ['speechSynthesis', 'SpeechSynthesisUtterance']) {
+    delete (window as unknown as Record<string, unknown>)[key];
+  }
+};
+
+const SWIPE = { pos: 1, game: 'swipe-cards', kind: 'choice', level: '1', prompt: 'brave', options: ['Very small.', 'Not afraid.', 'Quite old.'] };
+const WORD = { pos: 2, game: 'listen-and-type', kind: 'listen', level: '1', text: 'colour', sentence: false, meaning: 'Red, blue or green.', uk: 'колір' };
+const SENTENCE_TO_HEAR = { pos: 3, game: 'listen-and-type', kind: 'listen', level: '1', text: 'I like green apples.', sentence: true, meaning: null, uk: null };
+const SWIPE_START = { run: 'run-2', total: 3, item: SWIPE, left: 3 };
+const SWIPE_REPLY = { correct: false, mark: 'w', game: 'swipe-cards', answer: 'Not afraid.', explanation_uk: null, explanation_en: null, example_en: null, right: 0, over: false, next: WORD };
+const WORD_REPLY = { correct: true, mark: 'c', game: 'listen-and-type', text: 'colour', accept: ['color'], meaning: 'Red, blue or green.', uk: 'колір', right: 1, over: false, next: SENTENCE_TO_HEAR };
+const SENTENCE_HEARD = {
+  correct: false,
+  mark: 'w',
+  game: 'listen-and-type',
+  text: 'I like green apples.',
+  accept: [],
+  meaning: null,
+  uk: null,
+  right: 1,
+  over: true,
+  next: null,
+  counted: true,
+  points: 0,
+  left: 2,
+};
+
 type Handlers = Record<string, unknown[]>;
 
 /** A client whose functions answer in turn from `handlers` (a value per call; an Error rejects, `failed` is an error reply). */
@@ -89,14 +145,16 @@ const signIn = (level = 'intermediate') => {
 
 afterEach(() => {
   act(() => useAppStore.getState().setAuth('signedOut', null));
+  removeSpeech();
 });
 
 describe('My Mistakes', () => {
-  it('invites a visitor to sign in, with links to the three games', () => {
+  it('invites a visitor to sign in, with links to the games', () => {
     const { rpc, client } = fakeClient({});
     renderGame(client);
     expect(screen.getByRole('heading', { level: 1, name: 'My Mistakes' })).toBeInTheDocument();
-    expect(screen.getByText(/^Sign in, and the questions/)).toBeInTheDocument();
+    expect(screen.getByText(/^Sign in, and what you get wrong/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Listen & Type' })).toHaveAttribute('href', '/listen-and-type');
     expect(screen.getByRole('link', { name: 'English Traps' })).toHaveAttribute('href', '/english-traps');
     expect(screen.queryByRole('button', { name: 'Start' })).not.toBeInTheDocument();
     expect(rpc).not.toHaveBeenCalled();
@@ -179,6 +237,90 @@ describe('My Mistakes', () => {
 
     await click('Next mistakes');
     expect(screen.getByTestId('mistakes-none')).toBeInTheDocument();
+  });
+
+  it('asks a Swipe Cards word’s meaning, and reads a Listen & Type item aloud to be typed, with Slower and the clue', async () => {
+    const speech = installSpeech();
+    signIn('elementary');
+    const { client, rpc } = fakeClient({
+      my_mistakes: [{ ...COUNT, total: 3, 'swipe-cards': 1, 'listen-and-type': 2 }],
+      start_mistake_run: [SWIPE_START],
+      answer_mistake: [SWIPE_REPLY, WORD_REPLY, SENTENCE_HEARD],
+    });
+    renderGame(client);
+    await flush();
+    expect(screen.getByText('Listen & Type:')).toBeInTheDocument();
+    await click('Start');
+
+    expect(screen.getByText('From Swipe Cards')).toBeInTheDocument();
+    expect(screen.getByText('Which definition is this word’s?')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'brave' })).toBeInTheDocument();
+    await click('Very small.');
+    expect(screen.getByText('The right answer:')).toBeInTheDocument();
+    expect(screen.queryByText('Why:')).not.toBeInTheDocument();
+    expect(speech.spoken()).toEqual([]);
+    await click('Next question');
+
+    // The word is read as it comes up, in the tap on Next.
+    expect(screen.getByText('From Listen & Type')).toBeInTheDocument();
+    expect(speech.spoken()).toEqual(['colour']);
+    await click('Slower');
+    expect(speech.said.at(-1)).toEqual({ text: 'colour', rate: 0.55 });
+    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+    await click('Clue');
+    expect(screen.getByTestId('dictation-clue')).toHaveTextContent('c·····');
+    // Elementary: the clue has the translation too.
+    expect(screen.getByTestId('dictation-clue')).toHaveTextContent('In Ukrainian: колір');
+    await act(async () => fireEvent.change(screen.getByLabelText('Type what you hear'), { target: { value: 'Color' } }));
+    await click('Check');
+    expect(rpc).toHaveBeenCalledWith('answer_mistake', { p_run: 'run-2', p_answer: 'Color', p_clue: true });
+    expect(screen.getByTestId('mistakes-verdict')).toHaveTextContent('✓ Right, with a clue. This mistake is fixed (no point for it).');
+    expect(screen.getByText('color')).toBeInTheDocument();
+    // The answer has its own Listen, as in Listen & Type.
+    await act(async () => fireEvent.click(screen.getAllByRole('button', { name: 'Listen' })[1] as HTMLElement));
+    expect(speech.said.at(-1)).toEqual({ text: 'colour', rate: 0.9 });
+    await click('Next question');
+
+    expect(speech.spoken().at(-1)).toBe('I like green apples.');
+    expect(screen.queryByTestId('dictation-clue')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Type what you hear')).toHaveValue('');
+    await act(async () => fireEvent.change(screen.getByLabelText('Type what you hear'), { target: { value: 'i like apples' } }));
+    await act(async () => fireEvent.submit(screen.getByLabelText('Type what you hear')));
+    await flush();
+    expect(rpc).toHaveBeenLastCalledWith('answer_mistake', { p_run: 'run-2', p_answer: 'i like apples', p_clue: false });
+    expect(screen.getByTestId('dictation-checked')).toHaveTextContent('I like ✗green (missed or misspelt) apples.');
+    expect(screen.getByText('You typed:')).toBeInTheDocument();
+    await click('See results');
+
+    expect(screen.getByText('fixed with a clue')).toBeInTheDocument();
+    expect(screen.getByText('Not afraid.')).toBeInTheDocument();
+    expect(screen.getByText('i like apples', { selector: '.text-rose-300' })).toBeInTheDocument();
+    expect(screen.getByTestId('mistakes-note')).toHaveTextContent('This round counts for your badges.');
+  });
+
+  it('opens a listen’s clue by itself when the browser has no English voice, with nothing to listen to', async () => {
+    signIn('advanced');
+    const { client, rpc } = fakeClient({
+      my_mistakes: [COUNT],
+      start_mistake_run: [{ ...SWIPE_START, total: 1, item: { ...WORD, pos: 1 } }],
+      answer_mistake: [{ ...WORD_REPLY, correct: false, mark: 'w', over: true, next: null, counted: true, points: 0, left: 1 }],
+    });
+    renderGame(client);
+    await flush();
+    await click('Start');
+    expect(screen.getByText('No English voice here, so use the clue.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Listen' })).not.toBeInTheDocument();
+    expect(screen.getByTestId('dictation-clue')).toHaveTextContent('Meaning: Red, blue or green.');
+    // Above pre-intermediate the clue has no translation.
+    expect(screen.getByTestId('dictation-clue')).not.toHaveTextContent('In Ukrainian');
+    const box = screen.getByLabelText('Type the word or sentence');
+    // Nothing typed: Check does nothing.
+    await act(async () => fireEvent.submit(box));
+    expect(rpc).not.toHaveBeenCalledWith('answer_mistake', expect.anything());
+    await act(async () => fireEvent.change(box, { target: { value: 'colur' } }));
+    await click('Check');
+    expect(screen.getByTestId('mistakes-verdict')).toHaveTextContent('✗ Not quite.');
+    expect(screen.queryByRole('button', { name: /Listen/ })).not.toBeInTheDocument();
   });
 
   it('explains Grammar Quiz in English above intermediate, and opens the translation from the start for beginners', async () => {

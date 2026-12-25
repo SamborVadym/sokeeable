@@ -6,7 +6,7 @@ import { MistakesIntro } from './components/MistakesIntro';
 import { MistakesResults } from './components/MistakesResults';
 import { useMyMistakes } from './hooks/useMyMistakes';
 
-/** My Mistakes: the questions you got wrong in Grammar Quiz, English Traps and Sentence Builder, until you put them right. */
+/** My Mistakes: what you got wrong in Grammar Quiz, English Traps, Sentence Builder, Swipe Cards and Listen & Type, until you put it right. */
 export const MyMistakes = () => {
   const game = useMyMistakes();
   const { phase, item } = game.state;

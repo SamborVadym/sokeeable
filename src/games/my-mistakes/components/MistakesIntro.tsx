@@ -7,7 +7,7 @@ import { useI18n } from '../hooks/useI18n';
 
 type Props = { game: MyMistakesGame };
 
-/** Links to the three games whose mistakes come here, all the same size. */
+/** Links to the games whose mistakes come here, all the same size. */
 const GameLinks = () => {
   const { t } = useI18n();
   return (
@@ -23,7 +23,7 @@ const GameLinks = () => {
 
 /**
  * The start screen: how it works, how many mistakes there are from each game, and Start. Signed out it invites the
- * visitor to sign in; with no mistakes it says so and links to the three games.
+ * visitor to sign in; with no mistakes it says so and links to the games.
  */
 export const MistakesIntro = ({ game }: Props) => {
   const { t } = useI18n();

@@ -6,7 +6,7 @@ import { cardClass } from '../../../utils/cardClass';
 import type { ListenGame } from '../hooks/useListenAndType';
 import type { ListenItem } from '../types/listen';
 import { useI18n } from '../hooks/useI18n';
-import { ClueBox } from './ClueBox';
+import { DictationClue } from '../../../components/DictationClue';
 import { ListenAnswer } from './ListenAnswer';
 
 type Props = { game: ListenGame; item: ListenItem };
@@ -62,7 +62,7 @@ export const ListenRound = ({ game, item }: Props) => {
             </Button>
           </div>
         )}
-        {state.clue && <ClueBox item={item} translationFirst={game.translationFirst} />}
+        {state.clue && <DictationClue text={item.text} meaning={item.meaning} uk={item.uk} translationFirst={game.translationFirst} />}
         <form
           noValidate
           className="flex flex-col gap-1"

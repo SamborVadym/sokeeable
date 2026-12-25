@@ -1,11 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { MistakeItem, MistakeReply, MistakeReveal, MistakeStart } from '../types/mistakes';
+import type { Mark, MistakeItem, MistakeReply, MistakeReveal, MistakeStart } from '../types/mistakes';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim() !== '';
 const textOrNull = (value: unknown): string | null => (isText(value) ? value : null);
 const count = (value: unknown): number | null => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : null);
 const texts = (value: unknown): string[] | null => (Array.isArray(value) && value.length > 0 && value.every(isText) ? value : null);
+const maybeTexts = (value: unknown): string[] | null => (Array.isArray(value) && value.every(isText) ? value : null);
+const isMark = (value: unknown): value is Mark => value === 'r' || value === 'c' || value === 'w';
 
 /** A question from the server; null when it isn't one. */
 export const parseItem = (raw: unknown): MistakeItem | null => {
@@ -14,7 +16,7 @@ export const parseItem = (raw: unknown): MistakeItem | null => {
   const level = isText(raw['level']) ? raw['level'] : null;
   if (pos === null || pos < 1 || level === null) return null;
   const { game, kind } = raw;
-  if (kind === 'choice' && (game === 'grammar-quiz' || game === 'english-traps')) {
+  if (kind === 'choice' && (game === 'grammar-quiz' || game === 'english-traps' || game === 'swipe-cards')) {
     const options = texts(raw['options']);
     return isText(raw['prompt']) && options ? { pos, game, kind, level, prompt: raw['prompt'], options } : null;
   }
@@ -22,6 +24,11 @@ export const parseItem = (raw: unknown): MistakeItem | null => {
     const tiles = texts(raw['tiles']);
     return tiles && isText(raw['ending']) && isText(raw['translation_uk'])
       ? { pos, game, kind, level, tiles, ending: raw['ending'], translationUk: raw['translation_uk'] }
+      : null;
+  }
+  if (kind === 'listen' && game === 'listen-and-type') {
+    return isText(raw['text']) && typeof raw['sentence'] === 'boolean'
+      ? { pos, game, kind, level, text: raw['text'], sentence: raw['sentence'], meaning: textOrNull(raw['meaning']), uk: textOrNull(raw['uk']) }
       : null;
   }
   return null;
@@ -38,14 +45,18 @@ export const parseStart = (raw: unknown): MistakeStart | null | undefined => {
 };
 
 const parseReveal = (raw: Record<string, unknown>): MistakeReveal | null => {
-  if (isText(raw['answer']) && isText(raw['explanation_uk'])) {
+  if (isText(raw['answer'])) {
     return {
       kind: 'choice',
       answer: raw['answer'],
-      explanationUk: raw['explanation_uk'],
+      explanationUk: textOrNull(raw['explanation_uk']),
       explanationEn: textOrNull(raw['explanation_en']),
       example: textOrNull(raw['example_en']),
     };
+  }
+  const accept = maybeTexts(raw['accept']);
+  if (isText(raw['text']) && accept) {
+    return { kind: 'listen', text: raw['text'], accept, meaning: textOrNull(raw['meaning']), uk: textOrNull(raw['uk']) };
   }
   const words = texts(raw['words']);
   return words && isText(raw['ending']) && isText(raw['translation_uk'])
@@ -60,8 +71,12 @@ export const parseReply = (raw: unknown): MistakeReply | null => {
   const right = count(raw['right']);
   const next = raw['over'] ? null : parseItem(raw['next']);
   if (!reveal || right === null || (!raw['over'] && !next)) return null;
+  // A server from before Listen & Type mistakes sends no mark: right or wrong is all it knew.
+  const fallback: Mark = raw['correct'] ? 'r' : 'w';
+  const mark = isMark(raw['mark']) ? raw['mark'] : fallback;
   return {
     correct: raw['correct'],
+    mark,
     reveal,
     right,
     over: raw['over'],
@@ -87,11 +102,18 @@ export const startRun = async (client: SupabaseClient): Promise<MistakeStart | n
   return data === undefined ? undefined : parseStart(data);
 };
 
-/** Checks an answer: an option's text, or a sentence's words in the order built. Null when it couldn't be checked. */
-export const sendAnswer = async (client: SupabaseClient, run: string, answer: string | readonly string[]): Promise<MistakeReply | null> =>
-  parseReply(
-    await call(client, 'answer_mistake', typeof answer === 'string' ? { p_run: run, p_answer: answer } : { p_run: run, p_words: answer }),
-  );
+/** An answer: an option's text, a sentence's words in the order built, or what was typed with whether the clue was open. */
+export type MistakeAnswer = string | readonly string[] | { typed: string; clue: boolean };
+
+const answerArgs = (run: string, answer: MistakeAnswer): Record<string, unknown> => {
+  if (typeof answer === 'string') return { p_run: run, p_answer: answer };
+  if ('typed' in answer) return { p_run: run, p_answer: answer.typed, p_clue: answer.clue };
+  return { p_run: run, p_words: answer };
+};
+
+/** Checks an answer. Null when it couldn't be checked. */
+export const sendAnswer = async (client: SupabaseClient, run: string, answer: MistakeAnswer): Promise<MistakeReply | null> =>
+  parseReply(await call(client, 'answer_mistake', answerArgs(run, answer)));
 
 /** Ends a round the player leaves; never fails. */
 export const endRun = async (client: SupabaseClient, run: string): Promise<void> => {
