@@ -54,6 +54,7 @@ const EMPTY: DataReport = {
   swipe: { rounds: 0, best: 0, correct: 0 },
   guess: { rounds: 0, solved: 0, daily: 0 },
   listen: { rounds: 0, right: 0 },
+  phrasal: { rounds: 0, right: 0 },
   mistakes: { rounds: 0, fixed: 0, left: 0 },
   recentTests: [],
   recentRounds: [],
@@ -69,6 +70,7 @@ const FULL: DataReport = {
   swipe: { rounds: 5, best: 31, correct: 140 },
   guess: { rounds: 8, solved: 6, daily: 3 },
   listen: { rounds: 4, right: 31 },
+  phrasal: { rounds: 7, right: 58 },
   mistakes: { rounds: 3, fixed: 22, left: 5 },
   profile: {
     email: 'olena@example.com',
@@ -134,7 +136,7 @@ describe('the PDF report', () => {
     await makeReportPdf(FULL, translator('uk'), 'uk');
     expect(mockPages.added).toBeGreaterThan(0);
     expect(mockTexts).toEqual(
-      expect.arrayContaining(['Звіт про твої дані', 'Olena', 'Хочу навчатися', 'Середній (B1)', 'Українська', 'Так', 'GARDEN', 'Срібло', 'Підвищення', 'apple, garden', '96%', 'Memory Match', '31.3 с', 'Picture Match', 'Раундів з усіма десятьма зірками', 'Word Dice', 'Знайдено слів', '37', 'Guess the Word', 'Знайдено слів дня']),
+      expect.arrayContaining(['Звіт про твої дані', 'Olena', 'Хочу навчатися', 'Середній (B1)', 'Українська', 'Так', 'GARDEN', 'Срібло', 'Підвищення', 'apple, garden', '96%', 'Memory Match', '31.3 с', 'Picture Match', 'Раундів з усіма десятьма зірками', 'Word Dice', 'Знайдено слів', '37', 'Guess the Word', 'Знайдено слів дня', 'Phrasal Verbs', 'Пропусків заповнено правильно', '58']),
     );
     expect(mockTexts.filter((text) => text === 'Дата').length).toBeGreaterThan(2);
     expect(mockTexts.at(-1)).toMatch(/^Sokeeable · сторінка \d з \d$/);

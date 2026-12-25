@@ -42,6 +42,9 @@ const FIELDS: Readonly<Record<Exclude<keyof AchievementProgress, 'memoryFastestM
   listenRounds: 'listen_rounds',
   listenPerfect: 'listen_perfect',
   listenSentences: 'listen_sentences',
+  phrasalRounds: 'phrasal_rounds',
+  phrasalPerfect: 'phrasal_perfect',
+  phrasalRight: 'phrasal_right',
   mistakesFixed: 'mistakes_fixed',
 };
 

@@ -14,6 +14,7 @@ export const GAME_IDS: readonly GameId[] = [
   'swipe-cards',
   'guess-the-word',
   'listen-and-type',
+  'phrasal-verbs',
   'my-mistakes',
 ];
 

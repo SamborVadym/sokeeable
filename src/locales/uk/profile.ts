@@ -197,6 +197,8 @@ export const profile = {
   'report.guessDaily': 'Знайдено слів дня',
   'report.listenRounds': 'Зіграно раундів',
   'report.listenRight': 'Написано правильно',
+  'report.phrasalRounds': 'Зіграно раундів',
+  'report.phrasalRight': 'Пропусків заповнено правильно',
   'report.mistakeRounds': 'Зіграно раундів',
   'report.mistakesFixed': 'Виправлено помилок',
   'report.mistakesLeft': 'Лишилося виправити',
