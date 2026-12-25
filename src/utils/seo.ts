@@ -27,6 +27,7 @@ export const INDEXED_GAMES = [
   'swipe-cards',
   'guess-the-word',
   'listen-and-type',
+  'irregular-verbs',
 ] as const;
 
 type SeoLink = { readonly path: string; readonly text: string };

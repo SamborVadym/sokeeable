@@ -45,6 +45,12 @@ export type AchievementProgress = {
   listenSentences: number;
   /** My mistakes put right in rounds played to the end at a person's pace. */
   mistakesFixed: number;
+  /** Irregular Verbs rounds played to the end at a person's pace, with a verb right. */
+  irregularRounds: number;
+  /** Irregular Verbs rounds with all ten verbs right. */
+  irregularPerfect: number;
+  /** Irregular Verbs verbs with both forms right. */
+  irregularVerbs: number;
 };
 
 type AchievementMetric = keyof AchievementProgress;
@@ -85,7 +91,10 @@ export type AchievementId =
   | 'listenRounds'
   | 'listenPerfect'
   | 'listenSentences'
-  | 'mistakesFixed';
+  | 'mistakesFixed'
+  | 'irregularRounds'
+  | 'irregularPerfect'
+  | 'irregularVerbs';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
 export type AchievementGroup = 'platform' | GameId;

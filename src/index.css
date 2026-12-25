@@ -42,6 +42,8 @@ html[data-theme='light'] {
   --color-indigo-400: #4338ca;
   --color-blue-300: #1d4ed8;
   --color-blue-400: #1d4ed8;
+  --color-purple-300: #7e22ce;
+  --color-purple-400: #7e22ce;
 }
 
 /* Typing Speed Test was designed with its own light shades (oklch); they apply inside the game only. */
@@ -243,6 +245,9 @@ html:has(.game-stage[data-accent='indigo']) {
 }
 html:has(.game-stage[data-accent='blue']) {
   --game-accent: var(--color-blue-400);
+}
+html:has(.game-stage[data-accent='purple']) {
+  --game-accent: var(--color-purple-400);
 }
 html:has(.game-stage) {
   --game-glow: 16%;

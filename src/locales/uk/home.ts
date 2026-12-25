@@ -79,6 +79,8 @@ export const home = {
   'game.guess-the-word.description': 'Слово з 5 літер за 6 спроб',
   'game.listen-and-type.title': 'Listen & Type',
   'game.listen-and-type.description': 'Послухай слово й напиши його',
+  'game.irregular-verbs.title': 'Irregular Verbs',
+  'game.irregular-verbs.description': 'Go, went, gone за 15 секунд',
   'game.my-mistakes.title': 'My Mistakes',
   'game.my-mistakes.description': 'Ще раз питання з помилками',
   'homeStats.title': 'Sokeeable у цифрах',

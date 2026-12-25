@@ -12,7 +12,7 @@ begin
   if a <> jsonb_build_object('results', 0, 'games', 0, 'streak', 0, 'early', 0, 'night', 0, 'photo', 0, 'duel_wins', 0,
     'words', 0, 'long_word', 0, 'daily', 0, 'typing_tests', 0, 'traps_runs', 0, 'grammar_runs', 0, 'typing_wpm', 0, 'typing_perfect', 0, 'traps_best', 0, 'grammar_best', 0,
     'sentences', 0, 'memory_boards', 0, 'memory_clean', 0, 'memory_fastest_ms', null, 'picture_rounds', 0, 'picture_perfect', 0, 'dice_rounds', 0, 'dice_best', 0, 'dice_long', 0, 'swipe_rounds', 0, 'swipe_best', 0, 'swipe_clean', 0,
-    'guess_solved', 0, 'guess_sharp', 0, 'guess_streak', 0, 'listen_rounds', 0, 'listen_perfect', 0, 'listen_sentences', 0, 'mistakes_fixed', 0) then
+    'guess_solved', 0, 'guess_sharp', 0, 'guess_streak', 0, 'listen_rounds', 0, 'listen_perfect', 0, 'listen_sentences', 0, 'mistakes_fixed', 0, 'irregular_rounds', 0, 'irregular_perfect', 0, 'irregular_verbs', 0) then
     raise exception 'wrong counts: %', a;
   end if;
   perform set_config('request.jwt.claim.sub', '', true);

@@ -18,6 +18,7 @@
     "build:swipe-cards": "node scripts/swipe-cards/build-cards.mjs",
     "build:guess-words": "node scripts/guess-the-word/build-words.mjs",
     "build:listen-items": "node scripts/listen-and-type/build-items.mjs",
+    "build:irregular-verbs": "node scripts/irregular-verbs/build-verbs.mjs",
     "knip": "knip",
     "deps": "depcruise src --config .dependency-cruiser.cjs --ignore-known",
     "a11y": "node scripts/a11y.mjs",

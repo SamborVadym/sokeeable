@@ -1,0 +1,162 @@
+# Irregular Verbs' bank. Written for Sokeeable (never copied from a book, a course or a site).
+# tier | base form | past simple | past participle | meaning (English, ends with a full stop) | Ukrainian | Spanish
+# Other right forms go after a slash, the usual one first (learned/learnt). Every form is lower-case letters a-z.
+# Tiers: 1 beginner and elementary, 2 pre-intermediate and intermediate, 3 upper-intermediate and advanced. A round
+# deals verbs of the player's tier and the tiers below it. Add lines at the end of a tier; a change needs a new
+# migration (npm run build:irregular-verbs -- <migration name>).
+
+1 | be | was/were | been | To exist, or to have a quality. | бути | ser, estar
+1 | have | had | had | To own or hold something. | мати | tener
+1 | do | did | done | To carry out an action. | робити | hacer
+1 | go | went | gone | To move to another place. | іти, їхати | ir
+1 | come | came | come | To move towards the speaker. | приходити | venir
+1 | get | got | got/gotten | To receive something, or to become. | отримувати | conseguir, recibir
+1 | make | made | made | To create or prepare something. | робити, створювати | hacer, crear
+1 | take | took | taken | To pick something up and carry it with you. | брати | tomar, llevar
+1 | see | saw | seen | To notice something with your eyes. | бачити | ver
+1 | know | knew | known | To have information in your mind. | знати | saber, conocer
+1 | think | thought | thought | To use your mind to form ideas. | думати | pensar
+1 | say | said | said | To speak words. | казати | decir
+1 | tell | told | told | To give someone information. | розповідати | contar, decir
+1 | give | gave | given | To hand something to someone. | давати | dar
+1 | find | found | found | To discover something you were looking for. | знаходити | encontrar
+1 | eat | ate | eaten | To put food in your mouth and swallow it. | їсти | comer
+1 | drink | drank | drunk | To take a liquid into your mouth and swallow it. | пити | beber
+1 | sleep | slept | slept | To rest at night with your eyes closed. | спати | dormir
+1 | write | wrote | written | To put words on paper or a screen. | писати | escribir
+1 | read | read | read | To look at words and understand them. | читати | leer
+1 | speak | spoke | spoken | To talk to someone. | говорити | hablar
+1 | buy | bought | bought | To get something by paying for it. | купувати | comprar
+1 | pay | paid | paid | To give money for something. | платити | pagar
+1 | sell | sold | sold | To give something to someone for money. | продавати | vender
+1 | run | ran | run | To move fast on your feet. | бігти | correr
+1 | swim | swam | swum | To move through water using your arms and legs. | плавати | nadar
+1 | sing | sang | sung | To make music with your voice. | співати | cantar
+1 | sit | sat | sat | To rest on a chair or on the floor. | сидіти | sentarse
+1 | stand | stood | stood | To be on your feet without moving. | стояти | estar de pie
+1 | meet | met | met | To see someone and talk to them. | зустрічати | conocer, quedar con
+1 | leave | left | left | To go away from a place. | іти геть, залишати | irse, dejar
+1 | put | put | put | To place something somewhere. | класти, ставити | poner
+1 | cut | cut | cut | To divide something with a knife. | різати | cortar
+1 | begin | began | begun | To start doing something. | починати | empezar
+1 | break | broke | broken | To make something go into pieces. | ламати | romper
+1 | bring | brought | brought | To carry something to the place where you are. | приносити | traer
+1 | build | built | built | To make a house or another structure. | будувати | construir
+1 | choose | chose | chosen | To pick one thing from several. | обирати | elegir
+1 | draw | drew | drawn | To make a picture with a pencil or pen. | малювати | dibujar
+1 | drive | drove | driven | To control a car and make it move. | керувати автомобілем | conducir
+1 | fall | fell | fallen | To drop down to the ground. | падати | caer
+1 | feel | felt | felt | To have an emotion, or to notice by touching. | відчувати | sentir
+1 | fly | flew | flown | To move through the air. | літати | volar
+1 | forget | forgot | forgotten | To stop remembering something. | забувати | olvidar
+1 | hear | heard | heard | To notice sounds with your ears. | чути | oír
+1 | keep | kept | kept | To have something and not give it back. | тримати, зберігати | guardar, mantener
+1 | lose | lost | lost | To be unable to find something. | губити | perder
+1 | send | sent | sent | To make something go to someone. | надсилати | enviar
+1 | spend | spent | spent | To use money or time. | витрачати | gastar, pasar (tiempo)
+1 | teach | taught | taught | To help someone learn something. | навчати | enseñar
+1 | understand | understood | understood | To know what something means. | розуміти | entender
+1 | wear | wore | worn | To have clothes on your body. | носити (одяг) | llevar puesto
+1 | win | won | won | To be the best in a game or a race. | перемагати | ganar
+1 | wake | woke | woken | To stop sleeping. | прокидатися | despertarse
+1 | become | became | become | To start to be something. | ставати | llegar a ser
+2 | bite | bit | bitten | To cut into something with your teeth. | кусати | morder
+2 | blow | blew | blown | To push air out of your mouth. | дути | soplar
+2 | catch | caught | caught | To take hold of something that is moving. | ловити | atrapar
+2 | cost | cost | cost | To have a price. | коштувати | costar
+2 | dig | dug | dug | To make a hole in the ground. | копати | cavar
+2 | dream | dreamed/dreamt | dreamed/dreamt | To see pictures in your mind while you sleep. | бачити сни, мріяти | soñar
+2 | feed | fed | fed | To give food to a person or an animal. | годувати | alimentar
+2 | fight | fought | fought | To use force against someone. | битися | pelear
+2 | forgive | forgave | forgiven | To stop being angry with someone. | прощати | perdonar
+2 | freeze | froze | frozen | To become ice, or to become very cold. | замерзати | congelarse
+2 | grow | grew | grown | To get bigger. | рости | crecer
+2 | hang | hung | hung | To fix something at the top so that the rest is free. | вішати | colgar
+2 | hide | hid | hidden | To put something where nobody can see it. | ховати | esconder
+2 | hit | hit | hit | To touch something hard with your hand or a thing. | ударяти | golpear
+2 | hold | held | held | To have something in your hands. | тримати | sostener
+2 | hurt | hurt | hurt | To cause pain. | завдавати болю | hacer daño
+2 | lead | led | led | To show the way by going first. | вести | guiar
+2 | learn | learned/learnt | learned/learnt | To get knowledge or a skill. | вчити, вчитися | aprender
+2 | lend | lent | lent | To give something to someone for a short time. | позичати (комусь) | prestar
+2 | let | let | let | To allow someone to do something. | дозволяти | dejar, permitir
+2 | lie | lay | lain | To be in a flat position on a bed or the floor. | лежати | estar tumbado
+2 | light | lit/lighted | lit/lighted | To make a fire or a candle start to burn. | запалювати | encender
+2 | mean | meant | meant | To have a meaning, or to want to say. | означати | significar
+2 | ride | rode | ridden | To sit on a bike or a horse and travel on it. | їздити верхи | montar
+2 | ring | rang | rung | To make a bell or a phone sound. | дзвонити | sonar, llamar
+2 | rise | rose | risen | To go up. | підніматися | subir, elevarse
+2 | set | set | set | To put something in a place or a position. | ставити, встановлювати | colocar
+2 | shake | shook | shaken | To move something quickly up and down. | трусити | sacudir
+2 | shine | shone | shone | To give out bright light. | сяяти | brillar
+2 | shoot | shot | shot | To fire a gun, or to film something. | стріляти, знімати | disparar, rodar
+2 | show | showed | shown/showed | To let someone see something. | показувати | mostrar
+2 | shut | shut | shut | To close something. | зачиняти | cerrar
+2 | sink | sank | sunk | To go down under water. | тонути | hundirse
+2 | smell | smelled/smelt | smelled/smelt | To notice something with your nose. | нюхати, пахнути | oler
+2 | spell | spelled/spelt | spelled/spelt | To say or write the letters of a word in order. | писати або називати по літерах | deletrear
+2 | spill | spilled/spilt | spilled/spilt | To let a liquid fall out by accident. | розливати | derramar
+2 | steal | stole | stolen | To take something that is not yours. | красти | robar
+2 | stick | stuck | stuck | To fix one thing to another, for example with glue. | приклеювати | pegar
+2 | swing | swung | swung | To move from side to side while hanging. | гойдатися | balancearse
+2 | tear | tore | torn | To pull paper or cloth into pieces. | рвати | rasgar
+2 | throw | threw | thrown | To send something through the air with your hand. | кидати | lanzar
+2 | burn | burned/burnt | burned/burnt | To be on fire, or to damage with fire. | горіти, палити | quemar, arder
+2 | lay | laid | laid | To put something down in a flat position. | класти | poner, colocar
+2 | beat | beat | beaten | To win against someone, or to hit again and again. | перемагати, бити | vencer, golpear
+2 | bend | bent | bent | To make something curved. | гнути | doblar
+2 | fit | fitted/fit | fitted/fit | To be the right size and shape. | пасувати за розміром | quedar bien (de talla)
+2 | quit | quit | quit | To stop doing something, or to leave a job. | кидати (справу) | dejar (de hacer)
+2 | upset | upset | upset | To make someone unhappy or worried. | засмучувати | disgustar
+2 | deal | dealt | dealt | To give out cards, or to handle a problem. | роздавати, мати справу | repartir, tratar con
+2 | bet | bet | bet | To risk money on what will happen. | робити ставку | apostar
+3 | arise | arose | arisen | To begin to exist or to appear. | виникати | surgir
+3 | bear | bore | borne/born | To accept something difficult or painful. | терпіти, виносити | soportar
+3 | bind | bound | bound | To tie things together tightly. | зв'язувати | atar
+3 | bleed | bled | bled | To lose blood. | кровоточити | sangrar
+3 | breed | bred | bred | To keep animals so that they produce young. | розводити (тварин) | criar (animales)
+3 | broadcast | broadcast | broadcast | To send out a programme on TV or radio. | транслювати | emitir
+3 | burst | burst | burst | To break open suddenly. | лопатися | reventar
+3 | cling | clung | clung | To hold on to something tightly. | чіплятися | aferrarse
+3 | creep | crept | crept | To move slowly and quietly. | підкрадатися | deslizarse sigilosamente
+3 | dwell | dwelt/dwelled | dwelt/dwelled | To live in a place, or to think about something for too long. | мешкати, зациклюватися | residir, darle vueltas
+3 | flee | fled | fled | To run away from danger. | тікати | huir
+3 | fling | flung | flung | To throw something hard and carelessly. | жбурляти | arrojar
+3 | forbid | forbade | forbidden | To say that someone must not do something. | забороняти | prohibir
+3 | foresee | foresaw | foreseen | To know about something before it happens. | передбачати | prever
+3 | grind | ground | ground | To crush something into very small pieces. | молоти | moler
+3 | kneel | knelt/kneeled | knelt/kneeled | To go down on your knees. | ставати на коліна | arrodillarse
+3 | lean | leaned/leant | leaned/leant | To bend your body, or to rest against something. | нахилятися, спиратися | inclinarse, apoyarse
+3 | leap | leaped/leapt | leaped/leapt | To jump high or far. | стрибати | saltar
+3 | mislead | misled | misled | To make someone believe something that is not true. | вводити в оману | engañar
+3 | overcome | overcame | overcome | To deal with a problem and succeed. | долати | superar
+3 | seek | sought | sought | To look for something. | шукати | buscar
+3 | sew | sewed | sewn/sewed | To join cloth with a needle and thread. | шити | coser
+3 | shrink | shrank | shrunk | To become smaller. | зменшуватися | encoger
+3 | slide | slid | slid | To move smoothly over a surface. | ковзати | deslizarse
+3 | sow | sowed | sown/sowed | To put seeds in the ground. | сіяти | sembrar
+3 | spin | spun | spun | To turn round and round fast. | крутитися | girar
+3 | spit | spat/spit | spat/spit | To send liquid out of your mouth. | плювати | escupir
+3 | split | split | split | To divide something into parts. | розділяти | dividir
+3 | spread | spread | spread | To open something out over a surface. | поширювати, намазувати | extender, untar
+3 | spring | sprang | sprung | To jump or move suddenly. | схоплюватися | saltar de repente
+3 | sting | stung | stung | To hurt with a small sharp point, as a bee does. | жалити | picar
+3 | stink | stank | stunk | To smell very bad. | смердіти | apestar
+3 | stride | strode | stridden | To walk with long steps. | крокувати | caminar a zancadas
+3 | strike | struck | struck | To hit someone or something hard. | ударяти | golpear
+3 | swear | swore | sworn | To make a serious promise, or to use rude words. | присягати, лаятися | jurar, decir palabrotas
+3 | sweep | swept | swept | To clean the floor with a brush. | підмітати | barrer
+3 | swell | swelled | swollen/swelled | To become bigger, often because of an injury. | набрякати | hincharse
+3 | tread | trod | trodden | To put your foot down on something. | ступати | pisar
+3 | undertake | undertook | undertaken | To agree to do a job and start it. | братися (за справу) | emprender
+3 | weave | wove | woven | To make cloth by crossing threads. | ткати | tejer
+3 | weep | wept | wept | To cry. | плакати | llorar
+3 | wind | wound | wound | To turn something round and round. | намотувати | enrollar
+3 | withdraw | withdrew | withdrawn | To take money out of a bank, or to move back. | знімати (гроші), відступати | retirar, sacar (dinero)
+3 | wring | wrung | wrung | To twist something to get water out of it. | викручувати | escurrir
+3 | forecast | forecast | forecast | To say what will happen, for example with the weather. | прогнозувати | pronosticar
+3 | oversleep | overslept | overslept | To sleep longer than you planned. | проспати | quedarse dormido
+3 | mistake | mistook | mistaken | To think that one person or thing is another. | плутати, помилятися | confundir
+3 | bid | bid | bid | To offer a price at an auction. | пропонувати ціну | pujar
+3 | shed | shed | shed | To let leaves, hair or tears fall. | скидати, проливати | mudar, derramar
+3 | speed | sped/speeded | sped/speeded | To move very fast. | мчати | ir a toda velocidad

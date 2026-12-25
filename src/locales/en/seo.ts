@@ -14,6 +14,7 @@ export const seo = {
   'seo.word-dice.description': 'Roll 16 letter dice and find as many English words as you can before the clock stops. Play alone or duel a friend on the same roll.',
   'seo.swipe-cards.description': 'Does the meaning fit the English word? Swipe right or left, or use the buttons, and see how many cards you get right in one round.',
   'seo.guess-the-word.description': 'Guess the hidden five-letter English word in six tries, with a new word of the day for everyone and colour hints after each try.',
+  'seo.irregular-verbs.description': 'See an English irregular verb and type its past simple and past participle in 15 seconds. Ten verbs a round, at your level.',
   'seo.listen-and-type.description': 'Listen to an English word or sentence and type what you hear. Practise listening and spelling at your level, with clues when you need them.',
   'seo.my-mistakes.description': 'Answer again the English questions you got wrong in Sokeeable’s grammar, traps and sentence games, until you get them right.',
 } as const;

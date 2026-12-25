@@ -12,7 +12,7 @@
 import { createMigratedDb } from './lib/migrated-db.mjs';
 
 /** RLS on, no policy on purpose: only SECURITY DEFINER functions or the service role touch them. */
-const SERVICE_ONLY_TABLES = new Set(['push_outbox', 'round_answers', 'grammar_seen', 'daily_words', 'platform_stats', 'nickname_holds', 'player_lookups', 'sentences', 'picture_words', 'dice_words', 'swipe_cards', 'guess_words', 'guess_allowed', 'listen_items']);
+const SERVICE_ONLY_TABLES = new Set(['push_outbox', 'round_answers', 'grammar_seen', 'daily_words', 'platform_stats', 'nickname_holds', 'player_lookups', 'sentences', 'picture_words', 'dice_words', 'swipe_cards', 'guess_words', 'guess_allowed', 'listen_items', 'irregular_verbs']);
 /** Functions signed-out visitors may call (public boards and totals, by design). */
 const ANON_FUNCTIONS = new Set([
   'leaderboard',
@@ -65,6 +65,10 @@ const ANON_FUNCTIONS = new Set([
   'start_listen_run',
   'answer_listen',
   'end_listen_run',
+  'start_irregular_run',
+  'answer_irregular',
+  'next_irregular_verb',
+  'end_irregular_run',
   // Bug reports from anyone, signed in or not: rate-limited, returns only the new report's id. The storage rule for
   // its screenshots calls bug_screenshot_allowed, which answers only true or false.
   'submit_bug_report',

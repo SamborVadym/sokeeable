@@ -1,5 +1,7 @@
-/** The language of the translation cards, picked on the start screen: Ukrainian or Spanish. */
-export type SecondLanguage = 'uk' | 'es';
+import type { SecondLanguage } from '../../../types/secondLanguage';
+
+/** The language of the translation cards, picked on the start screen: Ukrainian or Spanish (shared with other games). */
+export type { SecondLanguage };
 
 /** A card shows an English word or its translation. */
 type CardLang = 'en' | SecondLanguage;

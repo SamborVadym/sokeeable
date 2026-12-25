@@ -77,6 +77,8 @@ export const home = {
   'game.guess-the-word.description': 'A 5-letter word in 6 tries',
   'game.listen-and-type.title': 'Listen & Type',
   'game.listen-and-type.description': 'Hear a word, then type it',
+  'game.irregular-verbs.title': 'Irregular Verbs',
+  'game.irregular-verbs.description': 'Go, went, gone in 15 seconds',
   'game.my-mistakes.title': 'My Mistakes',
   'game.my-mistakes.description': 'Answer your wrong ones again',
   'homeStats.title': 'Sokeeable in numbers',
