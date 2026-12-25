@@ -29,6 +29,7 @@ export const INDEXED_GAMES = [
   'listen-and-type',
   'phrasal-verbs',
   'irregular-verbs',
+  'word-groups',
 ] as const;
 
 type SeoLink = { readonly path: string; readonly text: string };

@@ -1,0 +1,370 @@
+# Word Groups' bank, written for Sokeeable (never copied from another game, a book or a site).
+# A puzzle starts with "== <tier>" (1 beginner and elementary, 2 pre-intermediate and intermediate, 3 upper-intermediate
+# and advanced) and has four groups, the easiest first, one per line:
+#   What links the words (English) | Ukrainian | four words
+# The easy puzzle (3 groups of 3) is the first three groups with their first three words, so keep the clearest words first.
+# Words are everyday English that learners meet, in lower case, at most 10 letters, never twice in one puzzle.
+# A word that could also belong to another group of its puzzle is marked with "+<that group's number>" (chair+3): the
+# build script then checks that the puzzle, at both sizes, still sorts into groups in only one way. Mark every such word:
+# a word that fits two groups unmarked can make a second answer. Add puzzles at the end only (their ids follow the order),
+# and a change needs a new migration.
+
+== 1
+Fruit | Фрукти | apple, banana, pear, grape
+Colours | Кольори | red, blue, brown, orange+1
+Animals on a farm | Тварини на фермі | cow, sheep, pig, horse
+Things you wear | Те, що вдягають | shirt, coat, hat, dress
+
+== 1
+Rooms in a house | Кімнати в домі | kitchen, bedroom, bathroom, hall
+People in a family | Члени родини | mother, uncle, sister, cousin
+Weather | Погода | rain, snow, wind, fog
+Things in a school bag | Речі в шкільному рюкзаку | pen, ruler, book, pencil
+
+== 2
+Body parts | Частини тіла | arm, knee, neck, chin
+Go before “ball” | Стоять перед «ball» | basket, snow, base, foot+1
+Musical instruments | Музичні інструменти | piano, guitar, drum, violin
+Sweet things | Солодке | honey, sugar, cake, chocolate
+
+== 2
+Jobs | Професії | doctor, pilot, nurse, farmer
+Ways to cook food | Способи готувати їжу | boil, fry, bake, roast
+Things in the sky | Те, що в небі | moon, star, cloud, rainbow
+Go before “room” | Стоять перед «room» | bed, bath, class, living
+
+== 3
+Things with keys | Те, що має ключі або клавіші | door, keyboard, map, piano
+Go before “party” | Стоять перед «party» | birthday, dinner, office, garden
+Body parts that are also verbs | Частини тіла, які є й дієсловами | hand, face, head, shoulder
+Sound like numbers | Звучать як числа | won, too, ate, for
+
+== 3
+Ways to say “very good” | Як сказати «дуже добре» | great, brilliant, awesome, superb
+Things you can break | Те, що можна порушити або побити | promise, record, rule, heart
+Go before “line” | Стоять перед «line» | dead, head, coast, guide
+Silent first letter | Перша літера не вимовляється | knee, knife, hour, write
+
+== 1
+Numbers | Числа | seven, twelve, twenty, nine
+Body parts | Частини тіла | nose, ear, foot, mouth
+Drinks | Напої | tea, milk, juice, water
+Things on a table | Те, що на столі | plate, fork, spoon, cup
+
+== 1
+Vegetables | Овочі | carrot, potato, onion, cabbage
+Pets | Домашні улюбленці | cat, dog, rabbit, parrot
+Transport | Транспорт | bus, train, bike, plane
+Shapes | Фігури | circle, square, triangle, oval
+
+== 1
+Sports | Види спорту | tennis, football, golf, swimming
+Places in a town | Місця в місті | bank, park, school, cinema
+Things in a bathroom | Речі у ванній | soap, towel, shower, mirror
+Jobs | Професії | teacher, doctor, driver, cook
+
+== 1
+Feelings | Почуття | happy, sad, angry, tired
+Seasons | Пори року | spring, summer, autumn, winter
+Wild animals | Дикі тварини | lion, tiger, elephant, monkey
+Musical instruments | Музичні інструменти | piano, guitar, drum, violin
+
+== 1
+Things in the sky | Те, що в небі | sun, moon, star, cloud
+Things in a kitchen | Речі на кухні | fridge, cooker, kettle, sink
+Sea animals | Морські тварини | fish, shark, whale, crab
+Times to eat | Час їсти | breakfast, lunch, dinner, snack
+
+== 1
+Clothes for cold weather | Одяг для холоду | scarf, gloves, jumper, boots
+Birds | Птахи | duck, owl, eagle, chicken
+Breakfast food | Їжа на сніданок | toast, cereal, egg, pancake
+Things you read | Те, що читають | book, newspaper, magazine, menu
+
+== 1
+Toys | Іграшки | doll, kite, ball, robot
+Insects | Комахи | bee, ant, fly, butterfly
+Furniture | Меблі | chair, table, sofa, bed
+Places to swim | Де можна плавати | sea, river, lake, pool
+
+== 1
+Things with wheels | Те, що має колеса | car, bike, lorry, skateboard
+Yellow things | Жовте | lemon, banana, chick, sunflower+3
+Things in a garden | Те, що в саду | grass, tree, flower, bush
+School subjects | Шкільні предмети | maths, music, art, history
+
+== 1
+Clothes | Одяг | skirt, jeans, socks, jacket
+Things that fly | Те, що літає | plane, bird, kite, helicopter
+Things in an office | Речі в офісі | computer, desk, phone, printer
+Animal sounds | Звуки тварин | moo, woof, quack, baa
+
+== 1
+Parts of your face | Частини обличчя | eye, nose, lip, cheek
+Things at the beach | Те, що на пляжі | sand, shell, wave, towel
+Ice cream flavours | Смаки морозива | vanilla, chocolate, strawberry, mint
+Baby animals | Дитинчата тварин | puppy, kitten, lamb, calf
+
+== 1
+Parts of a house | Частини будинку | roof, wall, door, window
+Ways to move | Способи рухатися | run, jump, walk, swim
+Fast food | Фастфуд | pizza, burger, chips, hot dog
+Things in a park | Те, що в парку | bench, pond, swing+2, slide+2
+
+== 1
+Desserts | Десерти | cake, pie, biscuit, ice cream
+Things in a bedroom | Речі в спальні | pillow, lamp, wardrobe, bed
+Things for rainy days | Речі для дощу | umbrella, raincoat, boots, hood
+Animals with stripes | Тварини зі смужками | zebra, tiger, bee, wasp
+
+== 1
+Birthday things | Речі на день народження | cake, card, candle, present
+Things in a living room | Речі у вітальні | sofa, television, armchair, carpet
+Ways to say hello | Як привітатися | hello, hi, hey, welcome
+Things you do with a ball | Що роблять з мʼячем | kick, throw, catch, bounce
+
+== 1
+Numbers | Числа | three, ten, hundred, million
+Words that mean “big” | Слова зі значенням «великий» | big, large, huge, giant
+Words that mean “small” | Слова зі значенням «малий» | little, tiny, small, mini
+Words for time | Слова про час | hour, week, second+1, minute+3
+
+== 1
+Things in a fridge | Те, що в холодильнику | milk, butter, cheese, juice
+Things you write with | Чим пишуть | pen, pencil, crayon, chalk
+Round things | Круглі речі | ball, coin, wheel, ring
+Body parts you have two of | Частини тіла, яких дві | eye, ear, leg, hand
+
+== 1
+Winter things | Зимове | snow, ice, sledge, snowman
+Summer things | Літнє | beach, sunglasses, sandals, swimsuit
+Kitchen things to cook and eat with | Кухонне начиння | knife, spoon, pan, bowl
+Sweets | Солодощі | chocolate, lollipop, toffee, jelly
+
+== 1
+Things with a screen | Те, що має екран | phone, laptop, tablet, television
+Jobs | Професії | pilot, farmer, singer, waiter
+Big wild animals | Великі дикі тварини | giraffe, zebra, hippo, rhino
+Things on a bed | Те, що на ліжку | pillow, sheet, blanket, duvet
+
+== 1
+Things you take on holiday | Що беруть у відпустку | suitcase, passport, ticket, camera
+Places in a school | Місця в школі | library, gym, playground, canteen
+Red fruit | Червоні фрукти та ягоди | cherry, strawberry, raspberry, watermelon
+Things you do in a kitchen | Що роблять на кухні | cook, cut, mix, wash
+
+== 2
+Words that mean “happy” | Слова зі значенням «щасливий» | glad, cheerful, pleased, delighted
+Words that mean “angry” | Слова зі значенням «сердитий» | cross, mad, furious, annoyed
+Words that mean “afraid” | Слова зі значенням «наляканий» | scared, frightened, terrified, fearful
+Words that mean “tired” | Слова зі значенням «втомлений» | sleepy, exhausted, worn out, drained
+
+== 2
+Things in a toolbox | Те, що в ящику з інструментами | hammer, nail, saw, drill
+Go before “ache” | Стоять перед «ache» (біль) | head, tooth, back, stomach
+Go before “work” | Стоять перед «work» | home, house, team, net
+Go before “storm” | Стоять перед «storm» | snow, thunder, sand, brain
+
+== 2
+Parts of a tree | Частини дерева | leaf, branch, root, trunk+3
+Things in a wallet | Те, що в гаманці | coin, card, cash, receipt
+Parts of a car | Частини автомобіля | wheel, engine, brake, mirror
+Things that can be sharp | Те, що буває гострим | knife, pencil, needle, scissors
+
+== 2
+Go after “switch on” | Стоять після «switch on» | light, radio, heater, oven
+Go after “catch” | Стоять після «catch» | bus, train, flight, ball
+Go after “make” | Стоять після «make» | mistake, noise, bed, cake
+Go after “keep” | Стоять після «keep» | secret, calm, warm, diary
+
+== 2
+Insects | Комахи | ant, fly, wasp, moth
+Drinks | Напої | coffee, juice, milk, lemonade
+Body parts | Частини тіла | arm, leg, nose, chin
+Sound like letters | Звучать як літери | bee+1, tea+2, eye+3, sea
+
+== 2
+Go before “cake” | Стоять перед «cake» | cup, pan, cheese, birthday
+Go before “box” | Стоять перед «box» | lunch, tool, post, sand+3
+Go before “paper” | Стоять перед «paper» | news, wall, toilet, waste
+Go before “case” | Стоять перед «case» | suit, book, brief, pencil+2
+
+== 2
+Kinds of shoes | Види взуття | boots, trainers, sandals, slippers
+Kinds of bags | Види сумок | backpack, handbag, suitcase, purse
+Kinds of bread | Види хліба | loaf, roll, bagel, baguette
+Go before “light” | Стоять перед «light» | sun, moon, traffic, head
+
+== 2
+Things in a restaurant | Те, що в ресторані | menu, waiter, chef, table
+Words about money | Слова про гроші | price, cash, salary, bill+1+3
+Parts of a bird | Частини птаха | wing, beak, feather, tail
+Go before “card” | Стоять перед «card» | credit, post, gift, business
+
+== 2
+Kinds of film | Жанри кіно | comedy, horror, cartoon, thriller
+Kinds of music | Музичні жанри | jazz, rock, pop, rap
+Kinds of dance | Види танців | salsa, ballet, tango, disco+2
+Things in a cinema | Те, що в кінотеатрі | screen, ticket, popcorn, seat
+
+== 2
+Go after “bus” | Стоять після «bus» | stop, driver, ticket, station+4
+Go after “post” | Стоять після «post» | office, code, card, box+3
+Go after “ice” | Стоять після «ice» | cream, cube, skate, berg
+Go after “fire” | Стоять після «fire» | place, work, fighter, alarm
+
+== 2
+Kind people | Хороші риси характеру | kind, friendly, polite, honest
+Unkind people | Погані риси характеру | rude, lazy, selfish, mean
+How people look | Зовнішність | tall, slim, curly, bald
+Ages | Вік | young, old, elderly, adult
+
+== 2
+Places to stay on holiday | Де жити у відпустці | hotel, hostel, cottage, campsite
+Things at an airport | Те, що в аеропорту | runway, gate, terminal, luggage
+Holiday activities | Заняття у відпустці | skiing, hiking, camping, diving
+Things you pack | Що пакують у валізу | swimsuit, sunscreen, towel, toothbrush
+
+== 2
+Animal homes | Домівки тварин | nest, hive, den, kennel
+Animal body parts | Частини тіла тварин | paw, hoof, fur, tail
+Baby animals | Дитинчата тварин | calf, foal, cub, chick
+Groups of animals | Групи тварин | herd, flock, pack, swarm
+
+== 2
+Go after “sun” | Стоять після «sun» | glasses, shine, set, flower
+Go after “rain” | Стоять після «rain» | coat, bow, drop+3, forest
+Go after “snow” | Стоять після «snow» | man, ball, flake, board
+Go after “tooth” | Стоять після «tooth» | brush, paste, ache, pick
+
+== 2
+Go with “play” | Ідуть з «play» | chess, cards, tennis, piano
+Go with “go” | Ідуть з «go» | swimming, skiing, fishing, shopping+3
+Go with “do” | Ідуть з «do» | yoga, karate, exercise, homework+4
+Go with “have” | Ідуть з «have» | lunch, fun, shower, rest
+
+== 2
+Small animals | Маленькі тварини | rat, hamster, squirrel, rabbit
+Computer things | Компʼютерне | keyboard, screen, printer, mouse+1
+Kinds of tree | Види дерев | oak, pine, birch, maple
+Parts of your hand | Частини руки | thumb, finger, nail, palm+3
+
+== 2
+Sweet food | Солодке | honey, sugar, jam, syrup
+Sour food | Кисле | lemon, lime, vinegar, grapefruit
+Salty food | Солоне | crisps, bacon, olive, popcorn+1
+Spicy food | Гостре | chilli, curry, ginger, mustard
+
+== 2
+Water | Водойми | lake, pond, stream, ocean
+Land | Рельєф | hill, valley, cliff, cave
+Bad weather | Негода | storm, hail, thunder, flood
+Plants | Рослини | bush, ivy, moss, fern
+
+== 3
+Ways to talk | Як говорити | whisper, shout, mumble, chat
+Ways to walk | Як ходити | march, stroll, wander, tiptoe
+Ways to look | Як дивитися | stare, glance, peek, gaze
+Ways to eat | Як їсти | munch, nibble, chew, gobble
+
+== 3
+Silent “l” | Німа «l» | walk, talk, half, calm
+Silent “b” | Німа «b» | lamb, comb, thumb, climb
+Silent “w” | Німа «w» | write, wrong, wrist, sword
+Silent “h” | Німа «h» | hour, honest, ghost, honour
+
+== 3
+Animals | Тварини | rabbit, fox, deer, owl
+Seafood | Морепродукти | crab, prawn, lobster, oyster
+Mean “get better” | Означають «одужати, покращитися» | recover, improve, mend, cure
+Sound like body parts | Звучать як частини тіла | knows, hare+1, heal+3, mussel+2
+
+== 3
+Go after “hand” | Стоять після «hand» | bag, writing, shake, made
+Go after “back” | Стоять після «back» | pack, ground, bone, fire
+Go after “break” | Стоять після «break» | fast, down, through, up+2
+Go after “over” | Стоять після «over» | time, seas, night, weight
+
+== 3
+Kinds of bags | Види сумок | handbag, rucksack, suitcase, purse
+Parts of a bicycle | Частини велосипеда | pedal, chain, saddle, bell
+Things at a bank | Те, що в банку | loan, account, cashier, safe
+Hide a number | Ховають число | often, weight, attend, money+3
+
+== 3
+Things with teeth | Те, що має зубці | comb, saw, zip, rake
+Things with legs | Те, що має ніжки | table, stool, tripod, desk
+Things with arms | Те, що має руки або підлокітники | sofa, starfish, octopus+2, chair+2
+Things with a face | Те, що має «обличчя» | clock, watch, cliff, dice
+
+== 3
+Go with “fast” | Ідуть з «fast» | food, lane, asleep, track
+Go with “heavy” | Ідуть з «heavy» | traffic, smoker, metal, rain+4
+Go with “strong” | Ідуть з «strong» | coffee, wind, smell, accent+2
+Go with “hard” | Ідуть з «hard» | drive, luck, copy, disk
+
+== 3
+Go before “board” | Стоять перед «board» | skate, card, white, key+3
+Go before “mark” | Стоять перед «mark» | book, land, trade, birth
+Go before “note” | Стоять перед «note» | bank, side, sick, foot+4
+Go before “print” | Стоять перед «print» | finger, blue, paw, hand
+
+== 3
+Parts of a book | Частини книжки | cover, page, chapter, spine
+Parts of a shoe | Частини черевика | sole, lace, heel, tongue
+Parts of a mountain | Частини гори | peak, summit, slope, foot
+Parts of a river | Частини річки | bank, bed, mouth, source
+
+== 3
+Things that ring | Те, що дзвонить | bell, phone, alarm, ears
+Things that fly | Те, що летить | kite, flag, bird, time+3
+Things that run | Те, що тече або працює | tap, river, engine, nose+4
+Things that blow | Те, що дме або перегорає | wind, whistle, fuse, horn
+
+== 3
+Sports kit | Спортивне спорядження | racket, helmet, glove, bat+4
+Insects | Комахи | ant, wasp, fly, moth
+Birds | Птахи | eagle, parrot, swan, crow
+Animals in “as … as” sayings | Тварини в порівняннях «as … as» | mouse, mule, bee+2, owl+3
+
+== 3
+Go before “side” | Стоять перед «side» | sea, out, country, road+3
+Go before “fall” | Стоять перед «fall» | rain, snow, water+1+3, down+1
+Go before “way” | Стоять перед «way» | motor, rail, door, high+4
+Go before “land” | Стоять перед «land» | main, home, wonder, farm
+
+== 3
+People in court | Люди в суді | judge, jury, lawyer, witness
+Crimes | Злочини | theft, robbery, fraud, burglary
+Punishments | Покарання | prison, jail, ban, sentence
+Ways to say “all right” | Як сказати «нормально» | okay, alright, not bad, fine+3
+
+== 3
+Things in a classroom | Речі в класі | desk, poster, chalk, ruler
+Parts of a ship | Частини корабля | deck, mast, sail, anchor
+Cold or wet weather | Холодна чи мокра погода | breeze, drizzle, frost, sleet
+Hide an animal | Ховають тварину | category, pirate, toxic, when
+
+== 3
+Mean “very happy” | Означають «дуже щасливий» | delighted, thrilled, overjoyed, ecstatic
+Mean “very angry” | Означають «дуже сердитий» | furious, fuming, livid, outraged
+Mean “very sad” | Означають «дуже сумний» | miserable, gloomy, devastated, depressed
+Mean “very surprised” | Означають «дуже здивований» | amazed, stunned, astonished, speechless
+
+== 3
+Go after “water” | Стоять після «water» | fall, proof, melon, colour
+Go after “life” | Стоять після «life» | style, boat, saver, jacket
+Go after “head” | Стоять після «head» | phones, quarters, light, line+1+2
+Go after “book” | Стоять після «book» | shop, case, worm, mark+1
+
+== 3
+Reptiles | Плазуни | lizard, crocodile, turtle, tortoise
+Sea creatures | Морські істоти | shark, whale, octopus, dolphin
+Help you find your way | Допомагають знайти дорогу | compass, signpost, satnav, guidebook
+Things with scales | Те, що має луску або шкалу | dragon, fish+2, snake+1, map+3
+
+== 3
+Go after “draw” | Стоять після «draw» | curtains, conclusion, picture+4, line+2
+Go after “hold” | Стоять після «hold» | hands, meeting, party, record
+Go after “pay” | Стоять після «pay» | attention, visit, compliment, bill
+Go after “take” | Стоять після «take» | photo, break, chance, notice

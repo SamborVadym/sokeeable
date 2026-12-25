@@ -1,4 +1,4 @@
-import type { DataExport, DataReport, DiceTotals, GuessTotals, IrregularTotals, ListenTotals, MemoryTotals, MistakeTotals, PhrasalTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals } from '../types/accountData';
+import type { DataExport, DataReport, DiceTotals, GroupTotals, GuessTotals, IrregularTotals, ListenTotals, MemoryTotals, MistakeTotals, PhrasalTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals } from '../types/accountData';
 import type { Language } from '../types/i18n';
 import { personalRecords } from './activity';
 import { parseLanguage } from './i18n';
@@ -97,6 +97,17 @@ const irregularTotals = (rows: readonly unknown[]): IrregularTotals => {
   return { rounds: finished.length, right };
 };
 
+/** Word Groups: rounds finished (not left early), puzzles solved (every group found) and groups found. */
+const groupTotals = (rows: readonly unknown[]): GroupTotals => {
+  const finished = records(rows).filter((row) => typeof row['finished_at'] === 'string' && row['ended'] !== true);
+  const sizes = finished.map((row) => ({ size: row['size'], found: Array.isArray(row['found']) ? row['found'].length : 0 }));
+  return {
+    rounds: finished.length,
+    solved: sizes.filter(({ size, found }) => found === size).length,
+    found: sizes.reduce((total, { found }) => total + found, 0),
+  };
+};
+
 const mistakeTotals = (runs: readonly unknown[], left: readonly unknown[]): MistakeTotals => {
   const finished = records(runs).filter((row) => typeof row['finished_at'] === 'string' && row['ended'] !== true);
   const fixed = finished.reduce((total, row) => total + (typeof row['marks'] === 'string' ? row['marks'].replace(/w/g, '').length : 0), 0);
@@ -127,6 +138,7 @@ export const buildReport = (data: DataExport): DataReport => {
     listen: listenTotals(data.listenRuns),
     phrasal: phrasalTotals(data.phrasalRuns),
     irregular: irregularTotals(data.irregularRuns),
+    groups: groupTotals(data.groupRuns),
     mistakes: mistakeTotals(data.mistakeRuns, data.mistakes),
     recentTests: newestFirst(tests).slice(0, RECENT_LIMIT),
     recentRounds: newestFirst(rounds).slice(0, RECENT_LIMIT),

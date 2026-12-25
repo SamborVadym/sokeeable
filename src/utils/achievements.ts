@@ -49,6 +49,9 @@ const FIELDS: Readonly<Record<Exclude<keyof AchievementProgress, 'memoryFastestM
   irregularRounds: 'irregular_rounds',
   irregularPerfect: 'irregular_perfect',
   irregularVerbs: 'irregular_verbs',
+  groupsRounds: 'groups_rounds',
+  groupsPerfect: 'groups_perfect',
+  groupsFound: 'groups_found',
 };
 
 /** The counts from `my_achievements`, or null when anything is missing or not a whole count. */

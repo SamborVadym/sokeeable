@@ -20,5 +20,6 @@ export const ACCENT_CLASSES: Readonly<Record<Accent, { badge: string; label: str
   indigo: { badge: 'bg-indigo-400/15 text-indigo-300 ring-indigo-400/30', label: 'text-indigo-300' },
   blue: { badge: 'bg-blue-400/15 text-blue-300 ring-blue-400/30', label: 'text-blue-300' },
   pink: { badge: 'bg-pink-400/15 text-pink-300 ring-pink-400/30', label: 'text-pink-300' },
+  green: { badge: 'bg-green-400/15 text-green-300 ring-green-400/30', label: 'text-green-300' },
   purple: { badge: 'bg-purple-400/15 text-purple-300 ring-purple-400/30', label: 'text-purple-300' },
 };

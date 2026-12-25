@@ -83,6 +83,8 @@ export const home = {
   'game.phrasal-verbs.description': 'Фразові дієслова в реченнях',
   'game.irregular-verbs.title': 'Irregular Verbs',
   'game.irregular-verbs.description': 'Go, went, gone за 15 секунд',
+  'game.word-groups.title': 'Word Groups',
+  'game.word-groups.description': 'Розклади слова на групи',
   'game.my-mistakes.title': 'My Mistakes',
   'game.my-mistakes.description': 'Ще раз питання з помилками',
   'homeStats.title': 'Sokeeable у цифрах',

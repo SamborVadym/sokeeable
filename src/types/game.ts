@@ -1,7 +1,7 @@
 import type { ComponentType, LazyExoticComponent } from 'react';
 
 /** Colour family of a game card. Each one has its classes in `src/utils/games.ts`. */
-export type Accent = 'amber' | 'emerald' | 'violet' | 'rose' | 'sky' | 'fuchsia' | 'lime' | 'teal' | 'orange' | 'cyan' | 'indigo' | 'blue' | 'pink' | 'purple';
+export type Accent = 'amber' | 'emerald' | 'violet' | 'rose' | 'sky' | 'fuchsia' | 'lime' | 'teal' | 'orange' | 'cyan' | 'indigo' | 'blue' | 'pink' | 'purple' | 'green';
 
 /** Every game's id, also its route and the key of its texts (`game.<id>.title`). */
 export type GameId =
@@ -18,6 +18,7 @@ export type GameId =
   | 'listen-and-type'
   | 'phrasal-verbs'
   | 'irregular-verbs'
+  | 'word-groups'
   | 'my-mistakes';
 
 /** One game on the home page. Its texts are `game.<id>.title` and `game.<id>.description` (one short line for its card) in the locale files. */

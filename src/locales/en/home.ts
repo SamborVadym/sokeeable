@@ -81,6 +81,8 @@ export const home = {
   'game.phrasal-verbs.description': 'Give up, look after, run out of',
   'game.irregular-verbs.title': 'Irregular Verbs',
   'game.irregular-verbs.description': 'Go, went, gone in 15 seconds',
+  'game.word-groups.title': 'Word Groups',
+  'game.word-groups.description': 'Sort the words into groups',
   'game.my-mistakes.title': 'My Mistakes',
   'game.my-mistakes.description': 'Answer your wrong ones again',
   'homeStats.title': 'Sokeeable in numbers',

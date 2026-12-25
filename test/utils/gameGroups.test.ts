@@ -19,7 +19,7 @@ describe('the Games page shelves', () => {
   it('show the pinned games first and never a game twice', () => {
     expect(ids(gameSections(GAMES, ['picture-match', 'grammar-quiz'], 'all'))).toEqual([
       ['pinned', ['picture-match', 'grammar-quiz']],
-      ['words', ['word-builder', 'word-dice', 'guess-the-word', 'memory-match', 'swipe-cards']],
+      ['words', ['word-builder', 'word-dice', 'guess-the-word', 'memory-match', 'swipe-cards', 'word-groups']],
       ['grammar', ['english-traps', 'sentence-builder', 'phrasal-verbs', 'irregular-verbs', 'my-mistakes']],
       ['typing', ['typing-speed-test', 'listen-and-type']],
     ]);

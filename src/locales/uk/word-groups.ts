@@ -1,0 +1,62 @@
+import type { Message } from '../../types/i18n';
+import type { wordGroups as en } from '../en/word-groups';
+
+/** Українські тексти Word Groups: ті самі ключі, що й в англійському файлі. */
+export const wordGroups = {
+  'intro.text':
+    'Слова на полі ховають кілька груп. У слів однієї групи є щось спільне: це можуть бути речі одного виду, слова, що йдуть з тим самим словом, або слова з однаковим звучанням. Обери слова однієї групи й перевір їх. Можна помилитися чотири рази.',
+  'intro.example': 'Наприклад:',
+  'intro.exampleWords': 'apple, pear, plum, lemon',
+  'intro.exampleGroup': '— це фрукти.',
+  'intro.size': 'Складність',
+  'intro.size.3': 'Легко',
+  'intro.size.4': 'Складно',
+  'intro.sizeNote.3': '9 слів у 3 групах по 3.',
+  'intro.sizeNote.4': '16 слів у 4 групах по 4.',
+  'intro.counts': 'Кожна знайдена група дає бали в лізі.',
+  'intro.signIn': 'Увійди, щоб отримувати бали в лізі та нагороди.',
+  'intro.start': 'Почати',
+  'intro.loading': 'Готуємо…',
+
+  'round.label': 'Раунд',
+  'round.tries': 'Можна помилитися:',
+  'round.groups': 'Знайдені групи',
+  'round.board': 'Обери {count} слова, що пасують одне до одного',
+  'round.checking': 'Перевіряємо…',
+  'round.right': 'Це група!',
+  'round.near': 'Майже: одне слово з іншої групи.',
+  'round.wrong': 'Ці слова не з однієї групи.',
+  'round.repeat': 'Ці слова вже були.',
+  'round.solved': 'Усі групи знайдено!',
+  'round.outOfTries': 'Помилок більше не можна. Ось групи, яких не знайдено.',
+  'round.shuffle': 'Перемішати',
+  'round.clear': 'Скинути',
+  'round.check': 'Перевірити',
+  'round.seeResults': 'Результати',
+  'round.failed': 'Зʼєднання втрачено, тож цей раунд не може тривати.',
+  'round.newRound': 'Новий раунд',
+
+  'group.found': 'Знайдено:',
+  'group.missed': 'Не знайдено:',
+
+  'end.text': 'Раунд зупиниться зараз і не зарахується. Ти побачиш групи, які вже знайдено.',
+
+  'share.title': 'Word Groups 🗂️',
+  'results.title': 'Раунд завершено',
+  'results.won': 'Розгадано!',
+  'results.lost': 'Помилки закінчилися',
+  'results.ended': 'Раунд завершено раніше, тож він не зараховується.',
+  'results.score': '{found} з {total} груп',
+  'results.mistakes': { one: '{count} помилка', few: '{count} помилки', many: '{count} помилок', other: '{count} помилки' },
+  'results.perfect': 'Усі групи без жодної помилки. Блискуче!',
+  'results.solved': 'Усі групи знайдено. Молодець!',
+  'results.good': 'Гарна спроба! Подивись на групи, яких не знайдено.',
+  'results.practice': 'Ця була складна. Подивись на групи й спробуй іншу.',
+  'results.points': { one: '+{count} бал у тижневій лізі', few: '+{count} бали у тижневій лізі', many: '+{count} балів у тижневій лізі', other: '+{count} бала у тижневій лізі' },
+  'results.counts': 'Цей раунд зараховується для нагород.',
+  'results.notCounted': 'Цей раунд зіграно занадто швидко, щоб зарахувати.',
+  'results.signIn': 'Увійди, щоб отримувати бали в лізі та нагороди.',
+  'results.offline': 'Цей раунд зіграно без зʼєднання, тому він не зараховується.',
+  'results.groups': 'Групи',
+  'results.playAgain': 'Грати ще',
+} as const satisfies Record<keyof typeof en, Message>;

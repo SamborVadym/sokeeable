@@ -14,6 +14,7 @@ const guessTheWord = () => import('../games/guess-the-word');
 const listenAndType = () => import('../games/listen-and-type');
 const phrasalVerbs = () => import('../games/phrasal-verbs');
 const irregularVerbs = () => import('../games/irregular-verbs');
+const wordGroups = () => import('../games/word-groups');
 const myMistakes = () => import('../games/my-mistakes');
 
 /** The games on the home page, in order. To add one: an entry here (its route) plus its two texts in both locale files. */
@@ -31,6 +32,7 @@ export const GAMES = [
   { id: 'listen-and-type', path: '/listen-and-type', load: listenAndType, component: lazy(listenAndType), emoji: '🎧', accent: 'indigo' },
   { id: 'phrasal-verbs', path: '/phrasal-verbs', load: phrasalVerbs, component: lazy(phrasalVerbs), emoji: '🔗', accent: 'pink' },
   { id: 'irregular-verbs', path: '/irregular-verbs', load: irregularVerbs, component: lazy(irregularVerbs), emoji: '🕰️', accent: 'purple' },
+  { id: 'word-groups', path: '/word-groups', load: wordGroups, component: lazy(wordGroups), emoji: '🗂️', accent: 'green' },
   // Shown only to a signed-in player with mistakes to put right (`visibleGames`); the page itself always opens.
   { id: 'my-mistakes', path: '/my-mistakes', load: myMistakes, component: lazy(myMistakes), emoji: '🔁', accent: 'blue' },
 ] as const satisfies readonly Game[];

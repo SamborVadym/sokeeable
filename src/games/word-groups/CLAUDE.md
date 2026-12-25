@@ -1,0 +1,40 @@
+# Word Groups module
+
+Sort the words on the board into hidden groups (four words that are all fruits, that all go before "ball", that all
+sound like letters…), picking a group at a time and checking it. Two sizes: Easy, 3 groups of 3 words, and Hard, 4
+groups of 4. A module of Sokeeable (`src/games/word-groups`, route `/word-groups`). The repo-wide conventions are in the
+root `CLAUDE.md`.
+
+## Product decisions
+
+- Vadym asked for a game like a well-known daily word-grouping puzzle (2026-12-25) and picked the name "Word Groups".
+  Everything is our own: name, look, colours and puzzles. Never copy that game's name, puzzles, texts, colours or design.
+  Solo, with no leaderboard or duels.
+- His asks: a choice of size (Easy 3×3, Hard 4×4; `preferences.wordGroups`, Hard by default), the same kinds of themes
+  (things of one kind, words that go with the same word, words that sound alike or have two meanings), simpler for
+  Easy, and only everyday words. 4 mistakes in both sizes; a right guess costs nothing and you can lose ("Out of
+  mistakes", the groups not found are shown in grey with ✗). A guess one word away from a group says so ("So close");
+  the same wrong guess twice costs nothing.
+- Animation (his ask): the tiles of a found group hop one after another (`group-hop`, `--hop` = its place in the pick),
+  then the group becomes one bar with its theme (`group-in`); a wrong guess shakes (`group-shake`). The hop waits
+  `HOP_MS` only when motion is allowed (`motionAllowed`); with reduced motion nothing moves and nothing waits. Found
+  groups are green with ✓ (the game's accent), never a state shown by colour alone.
+- The bank (`scripts/word-groups/puzzles.txt`, written for Sokeeable) has three tiers: 1 beginner and elementary, 2
+  pre-intermediate and intermediate, 3 the levels above (signed-out visitors play tier 3). Each puzzle is four groups
+  of four, easiest first; the Easy puzzle is the first three groups with their first three words, so one bank serves
+  both sizes and the first three words of each group must make the theme clear. `word+N` marks a word that could also
+  fit group N; `npm run build:word-groups -- <migration name>` counts the solutions of every puzzle at both sizes and
+  fails unless there is exactly one, then writes the bundled copy (`data/puzzles.json`) and a migration loading
+  `group_puzzles`; a test keeps them equal. Add puzzles at the end of a tier; a change needs a new migration.
+- A round is a server run (`group_runs`): `start_group_run(size, level, recent)` deals a puzzle the account hasn't had
+  (else the one had longest ago; the tab's recent ones last, `word-groups:recent`) with its words mixed and no groups;
+  `guess_group` checks each guess, and the groups reach the browser only when found or when the round is over. A guess
+  within 1.5 s of the last one marks the run not paced. End game asks first, closes the run (`end_group_run`) and shows
+  what was found; that round doesn't count. Without a server (or when it gives no round) the browser plays from the
+  bundled bank, which counts nowhere.
+- Counting: an account's round played to the end at a person's pace gives 2 league points per group found in Easy and 3
+  in Hard (`group_points`) and counts for badges (`groupsRounds` solved, `groupsPerfect` solved with no mistake,
+  `groupsFound` from `group_progress`); with at least one group found it is a played result (`played_results`).
+- Strings: `src/locales/en/word-groups.ts` is the reference, `src/locales/uk/word-groups.ts` has the same keys. Themes
+  and words are always English (`lang="en"`); a theme's Ukrainian goes inside `UkrainianHelp`. A test fails on
+  hard-coded visible text in `components/`.
