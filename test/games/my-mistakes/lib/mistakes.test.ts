@@ -4,6 +4,9 @@ import { endRun, parseItem, parseReply, parseStart, sendAnswer, startRun } from 
 const CHOICE = { pos: 1, game: 'english-traps', kind: 'choice', level: 'A2', prompt: 'I want to ___ a photo.', options: ['make', 'take'] };
 const ORDER = { pos: 2, game: 'sentence-builder', kind: 'order', level: 'A1', tiles: ['she', 'here'], ending: '.', translation_uk: 'Вона тут.' };
 
+const SWIPE = { pos: 3, game: 'swipe-cards', kind: 'choice', level: '1', prompt: 'brave', options: ['Not afraid.', 'Very small.', 'Quite old.'] };
+const LISTEN = { pos: 4, game: 'listen-and-type', kind: 'listen', level: '1', text: 'apple', sentence: false, meaning: 'A fruit.', uk: 'яблуко' };
+
 const client = (rpc: jest.Mock) => ({ rpc }) as unknown as SupabaseClient;
 
 describe('My mistakes from the server', () => {
@@ -17,6 +20,26 @@ describe('My mistakes from the server', () => {
     expect(parseItem({ ...CHOICE, pos: 0 })).toBeNull();
     expect(parseItem({ ...CHOICE, level: null })).toBeNull();
     expect(parseItem('junk')).toBeNull();
+  });
+
+  it('reads Swipe Cards words and Listen & Type items', () => {
+    expect(parseItem(SWIPE)).toMatchObject({ game: 'swipe-cards', kind: 'choice', prompt: 'brave' });
+    expect(parseItem(LISTEN)).toEqual({ pos: 4, game: 'listen-and-type', kind: 'listen', level: '1', text: 'apple', sentence: false, meaning: 'A fruit.', uk: 'яблуко' });
+    expect(parseItem({ ...LISTEN, sentence: true, meaning: null, uk: null })).toMatchObject({ sentence: true, meaning: null, uk: null });
+    expect(parseItem({ ...LISTEN, text: '' })).toBeNull();
+    expect(parseItem({ ...LISTEN, sentence: 'no' })).toBeNull();
+    expect(parseItem({ ...LISTEN, game: 'swipe-cards' })).toBeNull();
+  });
+
+  it('reads replies to a Swipe Cards word (no explanation) and a listen, with its mark', () => {
+    const swipe = { correct: true, mark: 'r', answer: 'Not afraid.', explanation_uk: null, explanation_en: null, example_en: null, right: 1, over: false, next: LISTEN };
+    expect(parseReply(swipe)).toMatchObject({ mark: 'r', reveal: { kind: 'choice', answer: 'Not afraid.', explanationUk: null } });
+    const listen = { correct: true, mark: 'c', text: 'colour', accept: ['color'], meaning: 'Red or blue.', uk: 'колір', right: 2, over: true, counted: true, points: 1, left: 0 };
+    expect(parseReply(listen)).toMatchObject({ mark: 'c', reveal: { kind: 'listen', text: 'colour', accept: ['color'], meaning: 'Red or blue.', uk: 'колір' } });
+    expect(parseReply({ ...listen, accept: [1] })).toBeNull();
+    // A server that sends no mark: right or wrong is all it says.
+    expect(parseReply({ ...listen, mark: undefined })?.mark).toBe('r');
+    expect(parseReply({ ...listen, correct: false, mark: 'x' })?.mark).toBe('w');
   });
 
   it('reads a start: a round, nothing to fix, or not a reply', () => {
@@ -42,6 +65,8 @@ describe('My mistakes from the server', () => {
     expect(await startRun(client(rpc))).toBeNull();
     expect(await sendAnswer(client(rpc), 'r', ['she', 'here'])).toBeNull();
     expect(rpc).toHaveBeenCalledWith('answer_mistake', { p_run: 'r', p_words: ['she', 'here'] });
+    await sendAnswer(client(rpc), 'r', { typed: 'aple', clue: true });
+    expect(rpc).toHaveBeenCalledWith('answer_mistake', { p_run: 'r', p_answer: 'aple', p_clue: true });
     await endRun(client(rpc), 'r');
     expect(rpc).toHaveBeenCalledWith('end_mistake_run', { p_run: 'r' });
     expect(await startRun(client(jest.fn(async () => ({ data: null, error: { message: 'no' } }))))).toBeUndefined();

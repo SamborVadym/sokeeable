@@ -16,5 +16,5 @@ export const seo = {
   'seo.guess-the-word.description': 'Guess the hidden five-letter English word in six tries, with a new word of the day for everyone and colour hints after each try.',
   'seo.irregular-verbs.description': 'See an English irregular verb and type its past simple and past participle in 15 seconds. Ten verbs a round, at your level.',
   'seo.listen-and-type.description': 'Listen to an English word or sentence and type what you hear. Practise listening and spelling at your level, with clues when you need them.',
-  'seo.my-mistakes.description': 'Answer again the English questions you got wrong in Sokeeable’s grammar, traps and sentence games, until you get them right.',
+  'seo.my-mistakes.description': 'Answer again the English questions, words and dictations you got wrong in Sokeeable’s games, until you get them right.',
 } as const;

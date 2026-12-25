@@ -8,8 +8,7 @@ import { cheerMood, goodShare } from '../../../utils/mascot';
 import { gameShareUrl } from '../../../utils/resultShare';
 import type { MyMistakesGame } from '../hooks/useMyMistakes';
 import { useI18n } from '../hooks/useI18n';
-import { countNote, praiseKey } from '../utils/results';
-import { sentenceText } from '../utils/sentence';
+import { answerText, countNote, praiseKey } from '../utils/results';
 
 type Props = { game: MyMistakesGame };
 
@@ -62,11 +61,11 @@ export const MistakesResults = ({ game }: Props) => {
         <div className="flex flex-col gap-2">
           <h3 className="font-semibold text-slate-100">{t('results.answers')}</h3>
           <ul className="flex flex-col gap-2">
-            {answered.map(({ item, correct, reveal, given }) => (
+            {answered.map(({ item, correct, mark, reveal, given }) => (
               <li key={item.pos} className={`${cardClass('stat')} flex items-start gap-3 px-3 py-2`}>
                 <span className={`mt-0.5 font-black ${correct ? 'text-emerald-400' : 'text-rose-300'}`}>
                   <span aria-hidden="true">{correct ? '✓' : '✗'}</span>
-                  <span className="sr-only">{t(correct ? 'results.mark.r' : 'results.mark.w')}</span>
+                  <span className="sr-only">{t(`results.mark.${mark}`)}</span>
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
                   {item.kind === 'choice' && (
@@ -75,7 +74,7 @@ export const MistakesResults = ({ game }: Props) => {
                     </span>
                   )}
                   <span lang="en" className="font-semibold break-words text-slate-100">
-                    {reveal.kind === 'choice' ? reveal.answer : sentenceText(reveal.words, reveal.ending)}
+                    {answerText(reveal)}
                   </span>
                   {!correct && (
                     <span className="text-sm break-words text-slate-400">

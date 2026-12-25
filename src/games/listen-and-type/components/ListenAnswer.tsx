@@ -5,7 +5,7 @@ import { cardClass } from '../../../utils/cardClass';
 import type { ListenGame } from '../hooks/useListenAndType';
 import { useI18n } from '../hooks/useI18n';
 import type { ListenReply } from '../types/listen';
-import { CheckedText } from './CheckedText';
+import { CheckedText } from '../../../components/CheckedText';
 
 type Props = { game: ListenGame; reply: ListenReply; typed: string };
 

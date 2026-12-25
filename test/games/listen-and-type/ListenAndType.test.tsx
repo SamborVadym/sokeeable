@@ -118,7 +118,7 @@ describe('Listen & Type without a server', () => {
 
     await answer('acommodation');
     expect(screen.getByTestId('listen-verdict')).toHaveTextContent('✗ Not quite.');
-    expect(screen.getByTestId('listen-checked')).toHaveTextContent('✗accommodation (missed or misspelt)');
+    expect(screen.getByTestId('dictation-checked')).toHaveTextContent('✗accommodation (missed or misspelt)');
     expect(screen.getByText('acommodation')).toBeInTheDocument();
     expect(screen.getByText(words[0]?.meaning ?? '')).toBeInTheDocument();
     // Signed out sees no Ukrainian.
@@ -132,8 +132,8 @@ describe('Listen & Type without a server', () => {
     expect(speech.spoken().at(-1)).toBe(words[1]?.text);
 
     await click('Clue');
-    expect(screen.getByTestId('listen-clue')).toHaveTextContent('a··········');
-    expect(screen.getByTestId('listen-clue')).toHaveTextContent('First letters: a, 11 letters');
+    expect(screen.getByTestId('dictation-clue')).toHaveTextContent('a··········');
+    expect(screen.getByTestId('dictation-clue')).toHaveTextContent('First letters: a, letters: 11');
     expect(screen.getByRole('button', { name: 'Clue' })).toBeDisabled();
     await answer(`  ${words[1]?.text.toUpperCase()}! `);
     expect(screen.getByTestId('listen-verdict')).toHaveTextContent('✓ Right, with a clue (no points).');
@@ -185,7 +185,7 @@ describe('Listen & Type without a server', () => {
     expect(screen.getByTestId('listen-verdict')).toHaveTextContent('Right!');
     await click('Next sentence');
     await answer('If I knew about the problem I would help you');
-    expect(screen.getByTestId('listen-checked')).toHaveTextContent(
+    expect(screen.getByTestId('dictation-checked')).toHaveTextContent(
       'If I ✗had (missed or misspelt) ✗known (missed or misspelt) about the problem, I would ✗have (missed or misspelt) ✗helped (missed or misspelt) you.',
     );
     // Typing more than any sentence is cut.
@@ -224,7 +224,7 @@ describe('Listen & Type without a server', () => {
     expect(speech.said).toEqual([]);
     expect(screen.getByText('No English voice here, so use the clue.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Listen' })).not.toBeInTheDocument();
-    expect(screen.getByTestId('listen-clue')).toBeInTheDocument();
+    expect(screen.getByTestId('dictation-clue')).toBeInTheDocument();
     expect(screen.getByLabelText('Type the word or sentence')).toBeInTheDocument();
     await answer(bank('word', 3)[0]?.text ?? '');
     expect(screen.getByTestId('listen-verdict')).toHaveTextContent('Right, with a clue');
@@ -247,11 +247,11 @@ describe('Listen & Type without a server', () => {
     expect(sessionStorage.getItem('listen-and-type:settings')).toBe(JSON.stringify({ kind: 'word', clues: true }));
     await click('Start');
     expect(speech.spoken()).toEqual([]);
-    expect(screen.getByTestId('listen-clue')).toBeInTheDocument();
+    expect(screen.getByTestId('dictation-clue')).toBeInTheDocument();
     await answer('nope');
     await click('Next word');
     // The next item opens its clue too, and isn't read aloud.
-    expect(screen.getByTestId('listen-clue')).toBeInTheDocument();
+    expect(screen.getByTestId('dictation-clue')).toBeInTheDocument();
     expect(speech.spoken()).toEqual([]);
     // Listen still reads on request.
     await click('Listen');
@@ -278,7 +278,7 @@ describe('Listen & Type without a server', () => {
     await click('Почати');
     await click('Підказка');
     const first = bank('word', 1)[0];
-    expect(screen.getByTestId('listen-clue')).toHaveTextContent(`Українською: ${first?.uk}`);
+    expect(screen.getByTestId('dictation-clue')).toHaveTextContent(`Українською: ${first?.uk}`);
     await answer('xyz');
     expect(screen.getByText('Не зовсім.', { exact: false })).toBeInTheDocument();
     expect(screen.getAllByText(first?.uk ?? '').length).toBeGreaterThan(0);

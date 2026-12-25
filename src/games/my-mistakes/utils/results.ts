@@ -1,4 +1,13 @@
 import type { MessageKey } from '../types/i18n';
+import type { MistakeReveal } from '../types/mistakes';
+import { sentenceText } from './sentence';
+
+/** The right answer as one line for the end screen: the option, the sentence, or the text to type. */
+export const answerText = (reveal: MistakeReveal): string => {
+  if (reveal.kind === 'choice') return reveal.answer;
+  if (reveal.kind === 'listen') return reveal.text;
+  return sentenceText(reveal.words, reveal.ending);
+};
 
 /** The line under the score: more praise for more put right. */
 export const praiseKey = (right: number, total: number): MessageKey => {
