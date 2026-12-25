@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import verbs from '../../../../src/games/irregular-verbs/data/verbs.json';
 import { loadVerbs } from '../../../../src/games/irregular-verbs/data/verbs';
 
-const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261225130100_irregular_verbs_items.sql'), 'utf8');
+const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261225150100_irregular_verbs_items.sql'), 'utf8');
 const list = (text: string | undefined) => [...(text ?? '').matchAll(/'([a-z]+)'/g)].map((match) => match[1]);
 
 describe('Irregular Verbs’ bank', () => {

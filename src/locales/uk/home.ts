@@ -79,6 +79,8 @@ export const home = {
   'game.guess-the-word.description': 'Слово з 5 літер за 6 спроб',
   'game.listen-and-type.title': 'Listen & Type',
   'game.listen-and-type.description': 'Послухай слово й напиши його',
+  'game.phrasal-verbs.title': 'Phrasal Verbs',
+  'game.phrasal-verbs.description': 'Фразові дієслова в реченнях',
   'game.irregular-verbs.title': 'Irregular Verbs',
   'game.irregular-verbs.description': 'Go, went, gone за 15 секунд',
   'game.my-mistakes.title': 'My Mistakes',

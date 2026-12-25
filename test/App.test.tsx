@@ -32,7 +32,7 @@ describe('the home page', () => {
     expect(links[1]).toHaveTextContent('Typing Speed Test');
     expect(links[2]).toHaveAttribute('href', '/grammar-quiz');
     expect(links[2]).toHaveTextContent('English Grammar Quiz');
-    expect(screen.getByRole('link', { name: 'Показати всі ігри (12)' })).toHaveAttribute('href', '/games');
+    expect(screen.getByRole('link', { name: 'Показати всі ігри (13)' })).toHaveAttribute('href', '/games');
     expect(document.documentElement.lang).toBe('uk');
   });
 
@@ -66,7 +66,7 @@ describe('the home page', () => {
 describe('the Games page', () => {
   it('opens from the home page and lists every game, with a way back', async () => {
     renderAt();
-    await userEvent.click(screen.getByRole('link', { name: 'Показати всі ігри (12)' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Показати всі ігри (13)' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Усі ігри' })).toBeInTheDocument();
     const links = screen.getAllByRole('link', { name: /Грати/ });
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
@@ -78,6 +78,7 @@ describe('the Games page', () => {
       '/grammar-quiz',
       '/english-traps',
       '/sentence-builder',
+      '/phrasal-verbs',
       '/irregular-verbs',
       '/typing-speed-test',
       '/listen-and-type',
@@ -97,13 +98,13 @@ describe('the Games page', () => {
     expect(screen.queryByRole('button', { name: 'Pinned' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Grammar' }));
     expect(screen.getByRole('button', { name: 'Grammar' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual(['Grammar 4']);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual(['Grammar 5']);
     await userEvent.click(screen.getByRole('button', { name: 'Pin English Traps' }));
     await userEvent.click(screen.getByRole('button', { name: 'All' }));
     expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
       'Pinned 1',
       'Words 5',
-      'Grammar 3',
+      'Grammar 4',
       'Typing and listening 2',
       'For kids 1',
     ]);
@@ -112,14 +113,14 @@ describe('the Games page', () => {
     // Unpinning the last game takes the Pinned chip away and shows every game again.
     await userEvent.click(screen.getByRole('button', { name: 'Unpin English Traps' }));
     expect(screen.queryByRole('button', { name: 'Pinned' })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /Play/ })).toHaveLength(12);
+    expect(screen.getAllByRole('link', { name: /Play/ })).toHaveLength(13);
   });
 
   it('opens from its own address, in English too', () => {
     useAppStore.getState().adoptSettings({ language: 'en' });
     renderAt('/games');
     expect(screen.getByRole('heading', { level: 1, name: 'All games' })).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /Play/ })).toHaveLength(12);
+    expect(screen.getAllByRole('link', { name: /Play/ })).toHaveLength(13);
   });
 });
 

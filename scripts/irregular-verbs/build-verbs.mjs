@@ -1,7 +1,7 @@
 // Builds Irregular Verbs' bank from scripts/irregular-verbs/verbs.txt: the bundled copy
 // (src/games/irregular-verbs/data/verbs.json, used only without the database) and, with a migration name, a migration
 // that loads the same verbs into `irregular_verbs`. A test keeps them equal.
-// Usage: npm run build:irregular-verbs -- <migration name, e.g. 20261225130100_irregular_verbs_items>
+// Usage: npm run build:irregular-verbs -- <migration name, e.g. 20261225150100_irregular_verbs_items>
 import fs from 'node:fs';
 
 const fail = (message) => {

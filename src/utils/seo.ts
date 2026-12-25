@@ -27,6 +27,7 @@ export const INDEXED_GAMES = [
   'swipe-cards',
   'guess-the-word',
   'listen-and-type',
+  'phrasal-verbs',
   'irregular-verbs',
 ] as const;
 

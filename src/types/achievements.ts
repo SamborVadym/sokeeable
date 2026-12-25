@@ -43,6 +43,12 @@ export type AchievementProgress = {
   listenPerfect: number;
   /** Listen & Type sentences typed right without a clue. */
   listenSentences: number;
+  /** Phrasal Verbs rounds played to the end at a person's pace, with a right answer. */
+  phrasalRounds: number;
+  /** Phrasal Verbs rounds with all ten right. */
+  phrasalPerfect: number;
+  /** Phrasal Verbs right answers in counted rounds. */
+  phrasalRight: number;
   /** My mistakes put right in rounds played to the end at a person's pace. */
   mistakesFixed: number;
   /** Irregular Verbs rounds played to the end at a person's pace, with a verb right. */
@@ -91,6 +97,9 @@ export type AchievementId =
   | 'listenRounds'
   | 'listenPerfect'
   | 'listenSentences'
+  | 'phrasalRounds'
+  | 'phrasalPerfect'
+  | 'phrasalRight'
   | 'mistakesFixed'
   | 'irregularRounds'
   | 'irregularPerfect'

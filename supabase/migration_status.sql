@@ -94,8 +94,10 @@ with files (version, name) as (
     ('20261224120000', '20261224120000_visit_people'),
     ('20261224130000', '20261224130000_memory_spanish'),
     ('20261225120000', '20261225120000_more_mistakes'),
-    ('20261225130000', '20261225130000_irregular_verbs'),
-    ('20261225130100', '20261225130100_irregular_verbs_items')
+    ('20261225140000', '20261225140000_phrasal_verbs'),
+    ('20261225140100', '20261225140100_phrasal_verbs_items'),
+    ('20261225150000', '20261225150000_irregular_verbs'),
+    ('20261225150100', '20261225150100_irregular_verbs_items')
 )
 select
   coalesce(f.version, a.version) as version,

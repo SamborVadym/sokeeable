@@ -159,4 +159,4 @@ insert into public.irregular_verbs (base, tier, past, participle, meaning, uk, e
 ('shed', 3, array['shed'], array['shed'], 'To let leaves, hair or tears fall.', 'скидати, проливати', 'mudar, derramar'),
 ('speed', 3, array['sped', 'speeded'], array['sped', 'speeded'], 'To move very fast.', 'мчати', 'ir a toda velocidad');
 
-select private.record_migration('20261225130100_irregular_verbs_items');
+select private.record_migration('20261225150100_irregular_verbs_items');

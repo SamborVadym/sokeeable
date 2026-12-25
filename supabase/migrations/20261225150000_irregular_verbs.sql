@@ -359,6 +359,10 @@ as $$
   where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.finished_at is not null and not r.ended
     and r.marks ~ '[rc]'
   union all
+  select r.finished_at, 'phrasal-verbs' from public.phrasal_runs r
+  where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.finished_at is not null and not r.ended
+    and r.marks like '%r%'
+  union all
   select r.finished_at, 'my-mistakes' from public.mistake_runs r
   where (p_user is null or r.user_id = p_user) and r.finished_at is not null and not r.ended and r.marks ~ '[rc]'
   union all
@@ -406,9 +410,11 @@ as $$
         union all
         select user_id from public.listen_runs where last_at >= now() - interval '1 day' and marks <> ''
         union all
-        select user_id from public.mistake_runs where last_at >= now() - interval '1 day' and marks <> ''
+        select user_id from public.phrasal_runs where last_at >= now() - interval '1 day' and marks <> ''
         union all
         select user_id from public.irregular_runs where last_at >= now() - interval '1 day' and marks <> ''
+        union all
+        select user_id from public.mistake_runs where last_at >= now() - interval '1 day' and marks <> ''
       ) recent
     ),
     updated_at = now()
@@ -480,15 +486,20 @@ as $$
     from public.listen_runs l, bounds b
     where l.user_id = p_user and public.listen_counted(l) and l.finished_at >= b.since and l.finished_at < b.until
     union all
-    -- My mistakes: each mistake put right, in a round played to the end at a person's pace.
-    select (m.finished_at at time zone 'Europe/Kyiv')::date, public.mistake_points(m)
-    from public.mistake_runs m, bounds b
-    where m.user_id = p_user and public.mistake_counted(m) and m.finished_at >= b.since and m.finished_at < b.until
-    union all
     -- Irregular Verbs: each verb with both forms right, in a round played to the end at a person's pace.
     select (v.finished_at at time zone 'Europe/Kyiv')::date, public.irregular_points(v.marks)
     from public.irregular_runs v, bounds b
     where v.user_id = p_user and public.irregular_counted(v) and v.finished_at >= b.since and v.finished_at < b.until
+    union all
+    -- Phrasal Verbs: each right answer, in a round played to the end at a person's pace.
+    select (v.finished_at at time zone 'Europe/Kyiv')::date, public.phrasal_points(v.marks)
+    from public.phrasal_runs v, bounds b
+    where v.user_id = p_user and public.phrasal_counted(v) and v.finished_at >= b.since and v.finished_at < b.until
+    union all
+    -- My mistakes: each mistake put right, in a round played to the end at a person's pace.
+    select (m.finished_at at time zone 'Europe/Kyiv')::date, public.mistake_points(m)
+    from public.mistake_runs m, bounds b
+    where m.user_id = p_user and public.mistake_counted(m) and m.finished_at >= b.since and m.finished_at < b.until
   )
   select coalesce(sum(least(300, daily)), 0)::int
   from (select sum(points) as daily from scored group by day) as days;
@@ -509,6 +520,7 @@ declare
   swipe jsonb;
   guess jsonb;
   listen jsonb;
+  phrasal jsonb;
   irregular jsonb;
 begin
   if me is null then
@@ -519,6 +531,7 @@ begin
   swipe := public.swipe_progress(me);
   guess := public.guess_progress(me);
   listen := public.listen_progress(me);
+  phrasal := public.phrasal_progress(me);
   irregular := public.irregular_progress(me);
   return (
     with activity as (
@@ -572,11 +585,14 @@ begin
       'listen_rounds', listen -> 'rounds',
       'listen_perfect', listen -> 'perfect',
       'listen_sentences', listen -> 'sentences',
-      'mistakes_fixed', (select coalesce(sum(public.mistake_points(r)), 0) from public.mistake_runs r
-        where r.user_id = me and public.mistake_counted(r)),
+      'phrasal_rounds', phrasal -> 'rounds',
+      'phrasal_perfect', phrasal -> 'perfect',
+      'phrasal_right', phrasal -> 'right',
       'irregular_rounds', irregular -> 'rounds',
       'irregular_perfect', irregular -> 'perfect',
-      'irregular_verbs', irregular -> 'verbs'
+      'irregular_verbs', irregular -> 'verbs',
+      'mistakes_fixed', (select coalesce(sum(public.mistake_points(r)), 0) from public.mistake_runs r
+        where r.user_id = me and public.mistake_counted(r))
     )
   );
 end;
@@ -595,9 +611,10 @@ begin
   if me is null then
     raise exception 'not signed in' using errcode = '42501';
   end if;
-  delete from public.irregular_runs where user_id = me;
   delete from public.mistake_runs where user_id = me;
   delete from public.mistakes where user_id = me;
+  delete from public.phrasal_runs where user_id = me;
+  delete from public.irregular_runs where user_id = me;
   delete from public.listen_runs where user_id = me;
   delete from public.guess_runs where user_id = me;
   delete from public.swipe_runs where user_id = me;
@@ -622,4 +639,4 @@ $$;
 revoke execute on function public.played_results(uuid) from public, anon, authenticated;
 revoke execute on function public.refresh_platform_stats() from public, anon, authenticated;
 
-select private.record_migration('20261225130000_irregular_verbs');
+select private.record_migration('20261225150000_irregular_verbs');

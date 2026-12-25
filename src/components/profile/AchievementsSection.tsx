@@ -10,7 +10,7 @@ import { Avatar } from '../Avatar';
 import { Mascot } from '../Mascot';
 import { ProfileSection } from './ProfileSection';
 
-const GROUPS: readonly AchievementGroup[] = ['platform', 'word-builder', 'typing-speed-test', 'english-traps', 'grammar-quiz', 'sentence-builder', 'memory-match', 'picture-match', 'word-dice', 'swipe-cards', 'guess-the-word', 'listen-and-type', 'irregular-verbs', 'my-mistakes'];
+const GROUPS: readonly AchievementGroup[] = ['platform', 'word-builder', 'typing-speed-test', 'english-traps', 'grammar-quiz', 'sentence-builder', 'memory-match', 'picture-match', 'word-dice', 'swipe-cards', 'guess-the-word', 'listen-and-type', 'phrasal-verbs', 'irregular-verbs', 'my-mistakes'];
 
 /**
  * One badge: its emoji (grey until the first level), name, goal, levels as dots, and the bar towards the next level.
