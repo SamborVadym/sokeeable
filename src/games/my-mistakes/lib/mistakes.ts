@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Mark, MistakeItem, MistakeReply, MistakeReveal, MistakeStart } from '../types/mistakes';
+import type { Mark, MistakeItem, MistakeReply, MistakeReveal, MistakeStart, PhraseHelp } from '../types/mistakes';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim() !== '';
@@ -16,7 +16,7 @@ export const parseItem = (raw: unknown): MistakeItem | null => {
   const level = isText(raw['level']) ? raw['level'] : null;
   if (pos === null || pos < 1 || level === null) return null;
   const { game, kind } = raw;
-  if (kind === 'choice' && (game === 'grammar-quiz' || game === 'english-traps' || game === 'swipe-cards')) {
+  if (kind === 'choice' && (game === 'grammar-quiz' || game === 'english-traps' || game === 'phrasal-verbs')) {
     const options = texts(raw['options']);
     return isText(raw['prompt']) && options ? { pos, game, kind, level, prompt: raw['prompt'], options } : null;
   }
@@ -31,8 +31,17 @@ export const parseItem = (raw: unknown): MistakeItem | null => {
       ? { pos, game, kind, level, text: raw['text'], sentence: raw['sentence'], meaning: textOrNull(raw['meaning']), uk: textOrNull(raw['uk']) }
       : null;
   }
+  if (kind === 'forms' && game === 'irregular-verbs') {
+    return isText(raw['base']) && isText(raw['meaning'])
+      ? { pos, game, kind, level, base: raw['base'], meaning: raw['meaning'], translation: textOrNull(raw['translation']) }
+      : null;
+  }
   return null;
 };
+
+/** A Phrasal Verbs answer's whole verb with its meaning and translation; null for the other games. */
+const parsePhrase = (raw: Record<string, unknown>): PhraseHelp | null =>
+  isText(raw['phrase']) && isText(raw['meaning']) && isText(raw['uk']) ? { phrase: raw['phrase'], meaning: raw['meaning'], uk: raw['uk'] } : null;
 
 /** A round from `start_mistake_run`: null when there is nothing to put right, undefined when the reply isn't one. */
 export const parseStart = (raw: unknown): MistakeStart | null | undefined => {
@@ -52,7 +61,13 @@ const parseReveal = (raw: Record<string, unknown>): MistakeReveal | null => {
       explanationUk: textOrNull(raw['explanation_uk']),
       explanationEn: textOrNull(raw['explanation_en']),
       example: textOrNull(raw['example_en']),
+      phrase: parsePhrase(raw),
     };
+  }
+  const past = texts(raw['past']);
+  const participle = texts(raw['participle']);
+  if (past && participle && typeof raw['past_right'] === 'boolean' && typeof raw['participle_right'] === 'boolean') {
+    return { kind: 'forms', past, participle, pastRight: raw['past_right'], participleRight: raw['participle_right'] };
   }
   const accept = maybeTexts(raw['accept']);
   if (isText(raw['text']) && accept) {
@@ -102,7 +117,7 @@ export const startRun = async (client: SupabaseClient): Promise<MistakeStart | n
   return data === undefined ? undefined : parseStart(data);
 };
 
-/** An answer: an option's text, a sentence's words in the order built, or what was typed with whether the clue was open. */
+/** An answer: an option's text, a sentence's words in the order built (or a verb's two forms), or what was typed with whether the clue was open. */
 export type MistakeAnswer = string | readonly string[] | { typed: string; clue: boolean };
 
 const answerArgs = (run: string, answer: MistakeAnswer): Record<string, unknown> => {

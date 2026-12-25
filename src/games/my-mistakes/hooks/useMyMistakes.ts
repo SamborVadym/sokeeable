@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState, type KeyboardEvent } from 'react';
 import { useSpeech } from '../../../hooks/useSpeech';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { useMistakeCount } from '../../../hooks/useMistakeCount';
@@ -20,7 +20,7 @@ const SLOW_RATE = 0.55;
 
 /**
  * A round of My mistakes: up to ten questions the player got wrong in Grammar Quiz, English Traps, Sentence Builder,
- * Swipe Cards and Listen & Type, dealt and checked by the server (signed in only). A right answer puts the mistake right;
+ * Phrasal Verbs, Irregular Verbs and Listen & Type, dealt and checked by the server (signed in only). A right answer puts the mistake right;
  * a wrong one keeps it for later. End game closes the round (it doesn't count) and shows the answers so far; leaving the
  * page ends it too. A Listen & Type mistake is read aloud as it comes up (or opens its clue when the browser has no
  * English voice), as in that game.
@@ -35,6 +35,7 @@ export const useMyMistakes = () => {
   const speech = useSpeech();
   const noVoice = speech.voice === 'no';
   const inputRef = useRef<HTMLInputElement>(null);
+  const participleRef = useRef<HTMLInputElement>(null);
   /** Reads a listen aloud as it comes up (not when there is no voice: its clue is open instead). */
   const readOut = useCallback(
     (item: MistakeItem | null) => {
@@ -125,6 +126,14 @@ export const useMyMistakes = () => {
     listenSlowly: (text: string) => speech.say(text, SLOW_RATE),
     openClue: () => dispatch({ type: 'clue' }),
     type: (text: string) => dispatch({ type: 'type', text }),
+    typeParticiple: (text: string) => dispatch({ type: 'typeParticiple', text }),
+    participleRef,
+    /** Enter in a verb's past simple box moves on to the past participle while that one is empty (as in Irregular Verbs). */
+    onPastKey: (event: KeyboardEvent<HTMLInputElement>) => {
+      if (event.key !== 'Enter' || state.participle.trim() !== '') return;
+      event.preventDefault();
+      participleRef.current?.focus();
+    },
     /** The sentence's Ukrainian translation is open: from the start up to elementary, else after the button. */
     translationOpen: translationShown || translationOpenAt(level),
     toggleTranslation: () => setTranslationShown((shown) => !shown),
@@ -142,9 +151,13 @@ export const useMyMistakes = () => {
     clear: () => dispatch({ type: 'clear' }),
     /** Checks the sentence once every tile is placed, or what was typed once there is something. */
     check: () => {
-      const { item, placed, typed, clue } = state;
+      const { item, placed, typed, participle, clue } = state;
       if (item?.kind === 'listen') {
         if (typed.trim() !== '') void submit({ typed, clue });
+        return;
+      }
+      if (item?.kind === 'forms') {
+        if (typed.trim() !== '' && participle.trim() !== '') void submit([typed, participle]);
         return;
       }
       if (item?.kind !== 'order' || placed.length !== item.tiles.length) return;

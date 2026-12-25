@@ -6,7 +6,7 @@ import type { MistakeItem, MistakeReveal } from '../types/mistakes';
 /**
  * The explanation shown after a choice, by its game's own rule. Grammar Quiz: Ukrainian up to intermediate (B1), English
  * above, whatever the interface language. English Traps: the interface language (Ukrainian when there is no English one).
- * Swipe Cards has none (the right definition is the answer): null.
+ * Phrasal Verbs has none (its whole verb shows instead): null.
  */
 export const explanationOf = (
   item: MistakeItem,

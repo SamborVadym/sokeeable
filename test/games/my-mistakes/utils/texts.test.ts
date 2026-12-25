@@ -13,7 +13,7 @@ describe('My mistakes texts and rules', () => {
   });
 
   it('explains a trap in the interface language, falling back to Ukrainian', () => {
-    const reveal = { kind: 'choice', answer: 'a', explanationUk: 'Укр.', explanationEn: null, example: null } as const;
+    const reveal = { kind: 'choice', answer: 'a', explanationUk: 'Укр.', explanationEn: null, example: null, phrase: null } as const;
     expect(explanationOf(TRAP, reveal, 'advanced', 'en')).toEqual({ lang: 'uk', text: 'Укр.' });
     expect(explanationOf(TRAP, { ...reveal, explanationEn: 'Eng.' }, 'beginner', 'en')).toEqual({ lang: 'en', text: 'Eng.' });
     expect(explanationOf(TRAP, { ...reveal, explanationEn: 'Eng.' }, 'advanced', 'uk')).toEqual({ lang: 'uk', text: 'Укр.' });

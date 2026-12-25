@@ -6,11 +6,12 @@ export const myMistakes = {
   'game.grammar-quiz': 'English Grammar Quiz',
   'game.english-traps': 'English Traps',
   'game.sentence-builder': 'Sentence Builder',
-  'game.swipe-cards': 'Swipe Cards',
+  'game.phrasal-verbs': 'Phrasal Verbs',
+  'game.irregular-verbs': 'Irregular Verbs',
   'game.listen-and-type': 'Listen & Type',
 
   'intro.text':
-    'Сюди повертаються питання з English Grammar Quiz, English Traps і Sentence Builder, де була помилка, слова, які ти сплутав у Swipe Cards, і те, що ти написав з помилкою в Listen & Type. Дай правильну відповідь, і питання зникне зі списку; помилишся знову, і воно повернеться пізніше.',
+    'Сюди повертаються питання з English Grammar Quiz, English Traps, Sentence Builder і Phrasal Verbs, де була помилка, неправильні дієслова, яких ти не знав, і те, що ти написав з помилкою в Listen & Type. Дай правильну відповідь, і питання зникне зі списку; помилишся знову, і воно повернеться пізніше.',
   'intro.count': {
     one: 'Треба виправити {count} помилку:',
     few: 'Треба виправити {count} помилки:',
@@ -21,7 +22,7 @@ export const myMistakes = {
   'intro.start': 'Почати',
   'intro.loading': 'Готуємо…',
   'intro.signIn':
-    'Увійди, і те, у чому ти помилишся в English Grammar Quiz, English Traps, Sentence Builder, Swipe Cards і Listen & Type, повертатиметься сюди для практики.',
+    'Увійди, і те, у чому ти помилишся в English Grammar Quiz, English Traps, Sentence Builder, Phrasal Verbs, Irregular Verbs і Listen & Type, повертатиметься сюди для практики.',
   'intro.none': 'Зараз немає помилок, які треба виправити. Чудово! Питання з помилками в цих іграх повертаються сюди:',
   'intro.failed': 'Зараз не вдається завантажити твої помилки. Спробуй ще раз за хвилину.',
 
@@ -36,7 +37,11 @@ export const myMistakes = {
   'round.check': 'Перевірити',
   'round.clear': 'Очистити',
   'round.checking': 'Перевіряємо…',
-  'round.pickMeaning': 'Яке визначення цього слова?',
+  'round.phrase': 'Фразове дієслово:',
+  'round.past': 'Past simple',
+  'round.participle': 'Past participle',
+  'round.formRight': 'правильно',
+  'round.formWrong': 'неправильно',
   'round.listen': 'Слухати',
   'round.slower': 'Повільніше',
   'round.clue': 'Підказка',

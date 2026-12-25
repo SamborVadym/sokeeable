@@ -14,7 +14,7 @@ const optionClass = (option: string, picked: string | null, correct: string | nu
   return `${base}border-slate-700 bg-slate-800 text-slate-400`;
 };
 
-/** A Grammar Quiz or English Traps question (the prompt and its four answers) or a Swipe Cards word (its three definitions); picking one answers it. */
+/** A Grammar Quiz, English Traps or Phrasal Verbs question: the prompt and its four answers; picking one answers it. */
 export const ChoiceQuestion = ({ game, item }: Props) => {
   const { t } = useI18n();
   const { picked, reply } = game.state;
@@ -23,7 +23,6 @@ export const ChoiceQuestion = ({ game, item }: Props) => {
   const correctIndex = correct === null ? null : item.options.indexOf(correct);
   return (
     <div className="flex flex-col gap-4">
-      {item.game === 'swipe-cards' && <p className="text-slate-300">{t('round.pickMeaning')}</p>}
       <h2 lang="en" className="text-2xl font-bold text-slate-100">
         {item.prompt}
       </h2>

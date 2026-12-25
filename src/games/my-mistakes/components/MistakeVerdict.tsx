@@ -77,6 +77,22 @@ export const MistakeVerdict = ({ game, item, reply }: Props) => {
               <span lang={explanation.lang}>{explanation.text}</span>
             </p>
           )}
+          {reveal.phrase !== null && (
+            <>
+              <p className="text-slate-300">
+                <span className="font-semibold text-slate-100">{t('round.phrase')} </span>
+                <span lang="en">
+                  <span className="font-semibold text-slate-100">{reveal.phrase.phrase}</span>: {reveal.phrase.meaning}
+                </span>
+              </p>
+              <UkrainianHelp>
+                <p className="text-slate-300">
+                  <span className="font-semibold text-slate-100">{t('round.inUkrainian')} </span>
+                  <span lang="uk">{reveal.phrase.uk}</span>
+                </p>
+              </UkrainianHelp>
+            </>
+          )}
           {reveal.example !== null && (
             <p className="text-slate-300">
               <span className="font-semibold text-slate-100">{t('round.example')} </span>

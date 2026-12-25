@@ -8,6 +8,7 @@ export const initialRound: RoundState = {
   picked: null,
   placed: [],
   typed: '',
+  participle: '',
   clue: false,
   autoClue: false,
   checking: false,
@@ -23,6 +24,7 @@ const open = (state: RoundState): boolean => state.phase === 'playing' && state.
 const givenText = (item: MistakeItem, state: RoundState): string => {
   if (item.kind === 'choice') return state.picked ?? '';
   if (item.kind === 'listen') return state.typed;
+  if (item.kind === 'forms') return `${state.typed.trim()} / ${state.participle.trim()}`;
   return sentenceText(state.placed.map((index) => item.tiles[index] as string), item.ending);
 };
 
@@ -55,7 +57,9 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
     case 'clear':
       return open(state) ? { ...state, placed: [] } : state;
     case 'type':
-      return open(state) && state.item?.kind === 'listen' ? { ...state, typed: action.text.slice(0, 200) } : state;
+      return open(state) && (state.item?.kind === 'listen' || state.item?.kind === 'forms') ? { ...state, typed: action.text.slice(0, 200) } : state;
+    case 'typeParticiple':
+      return open(state) && state.item?.kind === 'forms' ? { ...state, participle: action.text.slice(0, 40) } : state;
     case 'clue':
       return open(state) && state.item?.kind === 'listen' ? { ...state, clue: true } : state;
     case 'checking':
@@ -71,7 +75,7 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
     case 'next':
       if (!state.reply) return state;
       if (state.reply.over || !state.reply.next) return { ...state, phase: 'finished' };
-      return { ...state, item: state.reply.next, reply: null, picked: null, placed: [], typed: '', clue: clueFor(state.reply.next, state.autoClue) };
+      return { ...state, item: state.reply.next, reply: null, picked: null, placed: [], typed: '', participle: '', clue: clueFor(state.reply.next, state.autoClue) };
     case 'ended':
       return { ...state, phase: 'finished', checking: false, ended: true };
   }
