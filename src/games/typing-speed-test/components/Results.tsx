@@ -20,9 +20,11 @@ interface ResultsProps {
   onPlayAgain: () => void;
   /** A real test (not a practice text of your mistakes): its result can be shared. */
   shareable: boolean;
+  /** Stopped with End game: how far it got, not saved or shared. */
+  ended: boolean;
 }
 
-export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain, shareable }: ResultsProps) => {
+export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain, shareable, ended }: ResultsProps) => {
   const { t } = useI18n();
   const shownWpm = useCountUp(stats.wpm);
   const shownAccuracy = useCountUp(stats.accuracy);
@@ -30,6 +32,11 @@ export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain, shar
     <section aria-label={t('results.title')} className="flex flex-col gap-6">
       <MascotCheer mood={cheerMood(isNewBest || stats.accuracy >= 90)} seed={stats.wpm} align="start" />
       {isNewBest && <p className="text-lg font-semibold text-emerald-400">{t('results.newBest')}</p>}
+      {ended && (
+        <p data-testid="result-ended" className="text-slate-400">
+          {t('results.ended')}
+        </p>
+      )}
       <div className="flex flex-wrap items-end gap-10">
         <div>
           <p className="text-sm uppercase tracking-wide text-slate-500">{t('results.wpm')}</p>
@@ -71,7 +78,7 @@ export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain, shar
         </Button>
         <HomeButton />
       </div>
-      {shareable && <ResultShare lines={[t('share.title'), t('share.line', { wpm: stats.wpm, accuracy: stats.accuracy, seconds: Math.round(stats.elapsedMs / 1000) })]} url={gameShareUrl('/typing-speed-test')} />}
+      {shareable && !ended && <ResultShare lines={[t('share.title'), t('share.line', { wpm: stats.wpm, accuracy: stats.accuracy, seconds: Math.round(stats.elapsedMs / 1000) })]} url={gameShareUrl('/typing-speed-test')} />}
     </section>
   );
 };

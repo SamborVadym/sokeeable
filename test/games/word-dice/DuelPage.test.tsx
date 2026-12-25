@@ -162,7 +162,7 @@ describe('a dice duel', () => {
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You won!');
     expect(screen.getByText('Petro')).toBeInTheDocument();
     expect(screen.getByText('9 points · 6 words')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/word-dice');
+    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/word-dice?play=round');
   });
 
   it('picks up a turn with the words found before', async () => {

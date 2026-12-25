@@ -31,7 +31,7 @@ export const DuelPage = ({ id }: Props) => {
 
   const footer = (
     <div className="flex flex-wrap gap-3">
-      <ButtonLink to="/word-dice" variant={duel?.status === 'done' ? 'primary' : 'secondary'}>
+      <ButtonLink to="/word-dice?play=round" variant={duel?.status === 'done' ? 'primary' : 'secondary'}>
         {t('duel.solo')}
       </ButtonLink>
       <HomeButton />

@@ -1,4 +1,5 @@
 import { Alert } from '../components/Alert';
+import { BackButton } from '../components/BackButton';
 import { Button, ButtonLink } from '../components/Button';
 import { TextArea, TextInput } from '../components/Field';
 import { ScreenshotThumb } from '../components/report/ScreenshotThumb';
@@ -46,6 +47,7 @@ export const BugReportPage = () => {
   const { errors } = report;
   return (
     <article className="flex max-w-2xl flex-col gap-6 py-8">
+      <BackButton />
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-extrabold text-slate-100">{t('bugReport.title')}</h1>
         <p className="text-slate-300">{t('bugReport.intro')}</p>

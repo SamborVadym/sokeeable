@@ -42,6 +42,9 @@ export const wordBuilder = {
   'words.all': 'All possible words',
 
   'end.text': 'The timer is paused. If you leave, the round ends and you see your results.',
+  'end.checkedText': 'The timer keeps running. If you end it, the round stops and you see your results.',
+  'end.duelText': 'Your turn ends now with the words you have, and you go back to the duel page.',
+  'end.duelLeaveText': 'If you leave now, your turn ends with the words you have.',
 
   'results.roundOver': 'Round over!',
   'results.timesUp': "Time's up!",
@@ -182,7 +185,7 @@ export const wordBuilder = {
   'duel.bothFound': { one: 'Grey: {count} word you both found.', other: 'Grey: {count} words you both found.' },
   'duel.inviteMore': 'Invite a player or share the link',
   'duel.refresh': 'Refresh',
-  'duel.back': 'Back to Word Builder',
+  'duel.solo': 'Play a round',
   'duel.inviteTitle': 'Send this link to a friend',
   'duel.linkLabel': 'Duel link',
   'duel.copy': 'Copy link',

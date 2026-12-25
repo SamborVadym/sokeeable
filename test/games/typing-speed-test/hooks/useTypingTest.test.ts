@@ -256,6 +256,67 @@ describe('useTypingTest', () => {
     expect(result.current.typed).toBe(text[0]);
   });
 
+  it('ends early with End game: the end screen shows how far it got, and nothing is saved', () => {
+    const { result } = renderHook(() => useTypingTest());
+    const text = result.current.text;
+    startTest(result);
+    typeText(result, text.slice(0, 10));
+    act(() => jest.advanceTimersByTime(12_000));
+    act(() => result.current.endEarly());
+    expect(result.current.status).toBe('finished');
+    expect(result.current.endedEarly).toBe(true);
+    expect(result.current.stats.elapsedMs).toBe(12_000);
+    expect(result.current.history).toHaveLength(0);
+    expect(result.current.lastResult).toBeNull();
+    expect(result.current.isNewBest).toBe(false);
+    // Ending twice changes nothing; Play again starts a fresh test that counts.
+    act(() => result.current.endEarly());
+    expect(result.current.stats.elapsedMs).toBe(12_000);
+    act(() => result.current.playAgain());
+    expect(result.current.endedEarly).toBe(false);
+    expect(result.current.status).toBe('countdown');
+  });
+
+  it('ends early during the countdown with nothing typed', () => {
+    const { result } = renderHook(() => useTypingTest());
+    act(() => result.current.start());
+    act(() => result.current.endEarly());
+    expect(result.current.status).toBe('finished');
+    expect(result.current.stats.elapsedMs).toBe(0);
+    act(() => jest.advanceTimersByTime(COUNTDOWN_MS));
+    expect(result.current.status).toBe('finished');
+    act(() => result.current.restart());
+    expect(result.current.status).toBe('idle');
+    expect(result.current.endedEarly).toBe(false);
+  });
+
+  it('holds the clock while the End game question is open, for the countdown and the test', () => {
+    const { result } = renderHook(() => useTypingTest());
+    const text = result.current.text;
+    act(() => result.current.start());
+    act(() => jest.advanceTimersByTime(1000));
+    act(() => result.current.pause(true));
+    act(() => jest.advanceTimersByTime(10_000));
+    expect(result.current.status).toBe('countdown');
+    act(() => result.current.pause(false));
+    act(() => jest.advanceTimersByTime(COUNTDOWN_MS - 1000 - TICK_MS));
+    expect(result.current.status).toBe('countdown');
+    act(() => jest.advanceTimersByTime(2 * TICK_MS));
+    expect(result.current.status).toBe('running');
+
+    typeText(result, text.slice(0, 5));
+    act(() => jest.advanceTimersByTime(10_000));
+    act(() => result.current.pause(true));
+    act(() => result.current.pause(true));
+    act(() => jest.advanceTimersByTime(120_000));
+    expect(result.current.status).toBe('running');
+    act(() => result.current.pause(false));
+    act(() => result.current.pause(false));
+    expect(result.current.remainingSeconds).toBe(50);
+    act(() => jest.advanceTimersByTime(50_000 + TICK_MS));
+    expect(result.current.status).toBe('finished');
+  });
+
   it('starts with Enter and cancels the countdown with a restart', () => {
     const { result } = renderHook(() => useTypingTest());
     const enter = { key: 'Enter', preventDefault: jest.fn() };
@@ -305,6 +366,31 @@ describe('useTypingTest', () => {
       act(() => result.current.playAgain());
       expect(rpc).toHaveBeenCalledWith('start_typing_run', expect.objectContaining({ p_text: result.current.text }));
       expect(result.current.text).not.toBe(text);
+    });
+
+    it('keeps a checked test running while the question is open (the database keeps its clock), and End game drops it', async () => {
+      jest.useRealTimers();
+      jest.useFakeTimers();
+      const rpc = jest.fn(async () => ({ data: 'x', error: null }));
+      const { result } = run(rpc);
+      startTest(result);
+      act(() => result.current.pause(true));
+      act(() => jest.advanceTimersByTime(60_000 + TICK_MS));
+      expect(result.current.status).toBe('finished');
+      act(() => result.current.pause(false));
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(rpc).toHaveBeenCalledWith('finish_typing_run', expect.anything());
+
+      rpc.mockClear();
+      act(() => result.current.playAgain());
+      act(() => jest.advanceTimersByTime(COUNTDOWN_MS));
+      act(() => result.current.endEarly());
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(rpc).not.toHaveBeenCalledWith('finish_typing_run', expect.anything());
     });
 
     it('cancels the run with the countdown, and makes none for practice', async () => {

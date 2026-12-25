@@ -208,18 +208,25 @@ describe('Picture Match', () => {
     expect(rpc.mock.calls.filter(([name]) => name === 'start_picture_run')).toHaveLength(2);
   });
 
-  it('asks before ending the round, then goes home and ends the round on the server', async () => {
+  it('asks before ending the round, then ends it on the server and shows the end screen', async () => {
     const { client, rpc } = server();
     renderGame(client);
     await click(screen.getByRole('button', { name: 'Play' }));
     await click(screen.getByRole('button', { name: 'End game' }));
-    expect(screen.getByRole('dialog')).toHaveTextContent('Pictures named so far don’t count.');
+    expect(screen.getByRole('dialog')).toHaveTextContent('They don’t count.');
     await click(screen.getByRole('button', { name: 'Keep playing' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     await click(screen.getByRole('button', { name: 'End game' }));
     await click(screen.getByRole('button', { name: 'End it' }));
-    expect(screen.getByText('Home page')).toBeInTheDocument();
     expect(rpc).toHaveBeenCalledWith('end_picture_run', { p_run: 'run-1' });
+    expect(screen.getByTestId('picture-ended')).toHaveTextContent('You stopped early');
+    expect(screen.getByTestId('picture-score')).toHaveTextContent('0 of 0');
+    expect(screen.queryByText('Your words')).not.toBeInTheDocument();
+    expect(screen.queryByText('Your stars count in your weekly league.')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('result-share')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    await click(screen.getByRole('button', { name: 'Play again' }));
+    expect(rpc.mock.calls.filter(([name]) => name === 'start_picture_run')).toHaveLength(2);
   });
 
   it('reads words aloud and plays tones when the sound is on', async () => {

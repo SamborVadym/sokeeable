@@ -5,7 +5,7 @@ export const TRAP_COUNT = 10;
 
 export const TRAP_TOPICS: readonly TrapTopic[] = ['false-friend', 'calque', 'preposition', 'confused-pair', 'grammar'];
 
-export const initialTrapsState: TrapsState = { phase: 'intro', seed: 0, traps: [], step: 0, picks: [], reveals: [], streak: 0, best: 0, failed: false };
+export const initialTrapsState: TrapsState = { phase: 'intro', seed: 0, traps: [], step: 0, picks: [], reveals: [], streak: 0, best: 0, failed: false, ended: false };
 
 export const isFinished = (state: TrapsState): boolean => state.phase === 'playing' && state.step >= state.traps.length;
 
@@ -15,8 +15,8 @@ export const isChecking = (state: TrapsState): boolean => state.picks.length > s
 export const reduceTraps = (state: TrapsState, action: TrapsAction): TrapsState => {
   switch (action.type) {
     case 'loading':
-      // The streak carries over into the next round.
-      return { ...state, phase: 'loading', traps: [], step: 0, picks: [], reveals: [], failed: false };
+      // The streak carries over into the next round (End game stopped the run, so it starts again).
+      return { ...state, phase: 'loading', traps: [], step: 0, picks: [], reveals: [], failed: false, streak: state.ended ? 0 : state.streak, ended: false };
     case 'restart':
       return initialTrapsState;
     case 'loaded':
@@ -32,6 +32,12 @@ export const reduceTraps = (state: TrapsState, action: TrapsAction): TrapsState 
       return isChecking(state) ? { ...state, picks: state.picks.slice(0, state.step), failed: true } : state;
     case 'next':
       return state.reveals.length <= state.step || isFinished(state) ? state : { ...state, step: state.step + 1 };
+    case 'end': {
+      // End game: the round keeps only the traps answered, so it is finished and its end screen shows them.
+      if (state.phase !== 'playing' || isFinished(state)) return state;
+      const answered = state.reveals.length;
+      return { ...state, traps: state.traps.slice(0, answered), picks: state.picks.slice(0, answered), step: answered, failed: false, ended: true };
+    }
   }
 };
 
@@ -73,5 +79,6 @@ export const summarizeTraps = (state: TrapsState): TrapsSummary => {
     missed,
     streak: state.streak,
     best: state.best,
+    ended: state.ended,
   };
 };

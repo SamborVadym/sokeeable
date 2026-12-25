@@ -15,10 +15,12 @@ type Props = {
   stars: number;
   /** Signed in with the server: the round counts. Signed out with the server: say what signing in adds. */
   account: 'counts' | 'signIn' | null;
+  /** Stopped with End game: the pictures named so far, no praise or sharing, and it doesn't count. */
+  ended: boolean;
   onPlayAgain: () => void;
 };
 
-export const PictureResults = ({ named, stars, account, onPlayAgain }: Props) => {
+export const PictureResults = ({ named, stars, account, ended, onPlayAgain }: Props) => {
   const { t } = useI18n();
   const total = named.length;
   return (
@@ -35,8 +37,15 @@ export const PictureResults = ({ named, stars, account, onPlayAgain }: Props) =>
         <p data-testid="picture-score" className="text-xl font-bold text-amber-300">
           {t('results.stars', { stars, total })}
         </p>
-        <p className="text-slate-300">{t(praiseKey(stars, total))}</p>
+        {ended ? (
+          <p data-testid="picture-ended" className="text-slate-300">
+            {t('results.ended')}
+          </p>
+        ) : (
+          <p className="text-slate-300">{t(praiseKey(stars, total))}</p>
+        )}
       </div>
+      {total > 0 && (
       <div className="flex flex-col gap-2">
         <h3 className="font-semibold text-slate-100">{t('results.words')}</h3>
         <ul className="grid grid-cols-2 gap-2">
@@ -63,15 +72,16 @@ export const PictureResults = ({ named, stars, account, onPlayAgain }: Props) =>
           ))}
         </ul>
       </div>
-      {account === 'counts' && <p className="text-sm text-slate-400">{t('results.counts')}</p>}
-      {account === 'signIn' && <p className="text-sm text-slate-400">{t('results.signIn')}</p>}
+      )}
+      {!ended && account === 'counts' && <p className="text-sm text-slate-400">{t('results.counts')}</p>}
+      {!ended && account === 'signIn' && <p className="text-sm text-slate-400">{t('results.signIn')}</p>}
       <div className="flex flex-wrap gap-3">
         <Button size="lg" onClick={onPlayAgain}>
           {t('results.playAgain')}
         </Button>
         <HomeButton size="lg" />
       </div>
-      <ResultShare lines={[t('share.title'), t('results.stars', { stars, total })]} url={gameShareUrl('/picture-match')} />
+      {!ended && <ResultShare lines={[t('share.title'), t('results.stars', { stars, total })]} url={gameShareUrl('/picture-match')} />}
     </section>
   );
 };

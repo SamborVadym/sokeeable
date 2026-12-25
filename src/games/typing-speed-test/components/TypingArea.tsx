@@ -95,7 +95,8 @@ export const TypingArea = ({
           />
           <StartOverlay status={status} countdown={countdown} onStart={start} />
         </div>
-        <p className="mt-2 hidden text-center text-sm text-slate-500 peer-[:not(:focus)]:block">
+        {/* Its room is kept while hidden, so the buttons below never move when the text loses focus (a first click on End game was lost). */}
+        <p className="mt-2 invisible text-center text-sm text-slate-500 peer-[:not(:focus)]:visible">
           {isTouch ? t('typing.tapToKeep') : t('typing.clickToKeep')}
         </p>
       </div>

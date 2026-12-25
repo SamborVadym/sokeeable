@@ -11,7 +11,7 @@ import { Button } from '../../../components/Button';
 
 type Props = { summary: TrapsSummary; /** Explain in English rather than Ukrainian. */ inEnglish: boolean; onAgain: () => void };
 
-/** The score, how each kind of trap went, and the traps to review. */
+/** The score, how each kind of trap went, and the traps to review; after End game only the traps answered, without sharing. */
 export const TrapsResults = ({ summary, inEnglish, onAgain }: Props) => {
   const { t } = useI18n();
   const shownScore = useCountUp(summary.score);
@@ -21,12 +21,21 @@ export const TrapsResults = ({ summary, inEnglish, onAgain }: Props) => {
       <p data-testid="traps-score" className="text-4xl font-bold text-rose-300">
         {t('results.score', { score: shownScore, total: summary.total })}
       </p>
-      <p data-testid="traps-run-streak" className="font-semibold text-amber-300">
-        {t('streak.now', { count: summary.streak })} · {t('streak.best', { count: summary.best })}
-      </p>
-      <p className="text-sm text-slate-400">{t('streak.carry')}</p>
+      {summary.ended ? (
+        <p data-testid="traps-ended" className="text-sm text-slate-400">
+          {t('results.ended')}
+        </p>
+      ) : (
+        <>
+          <p data-testid="traps-run-streak" className="font-semibold text-amber-300">
+            {t('streak.now', { count: summary.streak })} · {t('streak.best', { count: summary.best })}
+          </p>
+          <p className="text-sm text-slate-400">{t('streak.carry')}</p>
+        </>
+      )}
       {summary.missed.length === 0 ? (
-        <p className="text-lg font-semibold text-emerald-400">{t('results.perfect')}</p>
+        !summary.ended && 
+<p className="text-lg font-semibold text-emerald-400">{t('results.perfect')}</p>
       ) : (
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-slate-100">{t('results.missed')}</h2>
@@ -48,6 +57,7 @@ export const TrapsResults = ({ summary, inEnglish, onAgain }: Props) => {
           </ul>
         </div>
       )}
+      {summary.topics.length > 0 && (
       <div className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold text-slate-100">{t('results.topics')}</h2>
         <ul className="flex flex-wrap gap-2">
@@ -58,13 +68,14 @@ export const TrapsResults = ({ summary, inEnglish, onAgain }: Props) => {
           ))}
         </ul>
       </div>
+      )}
       <div className="flex flex-wrap gap-3">
         <Button type="button" onClick={onAgain}>
           {t('results.again')}
         </Button>
         <HomeButton />
       </div>
-      <ResultShare lines={[t('share.title'), t('results.score', { score: summary.score, total: summary.total })]} url={gameShareUrl('/english-traps')} />
+      {!summary.ended && <ResultShare lines={[t('share.title'), t('results.score', { score: summary.score, total: summary.total })]} url={gameShareUrl('/english-traps')} />}
     </section>
   );
 };

@@ -49,7 +49,7 @@ export const PictureMatch = () => {
           </div>
         </>
       )}
-      {game.phase === 'finished' && <PictureResults named={game.named} stars={game.stars} account={game.account} onPlayAgain={game.start} />}
+      {game.phase === 'finished' && <PictureResults named={game.named} stars={game.stars} account={game.account} ended={game.ended} onPlayAgain={game.start} />}
     </div>
   );
 };

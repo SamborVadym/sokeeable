@@ -52,6 +52,12 @@ export const useTypingTest = () => {
   /** When the countdown after pressing Start ends; null when there is no countdown. */
   const [countdownEndsAt, setCountdownEndsAt] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  /** The test was stopped with End game: its end screen shows how far it got, and it isn't saved. */
+  const [endedEarly, setEndedEarly] = useState(false);
+  /** The End game question is open on a test the browser times (signed out, or practice): its clock stands still. */
+  const [paused, setPaused] = useState(false);
+  /** When that pause began. */
+  const pausedAt = useRef<number | null>(null);
   const { history, best, isNewBest, record } = useHistory();
   const typingRun = useTypingRun();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -80,7 +86,7 @@ export const useTypingTest = () => {
   );
 
   useEffect(() => {
-    if (!isRunning) {
+    if (!isRunning || paused) {
       return undefined;
     }
 
@@ -91,10 +97,10 @@ export const useTypingTest = () => {
     }, TICK_MS);
 
     return () => clearInterval(timer);
-  }, [isRunning, durationMs]);
+  }, [isRunning, durationMs, paused]);
 
   useEffect(() => {
-    if (countdownEndsAt === null) {
+    if (countdownEndsAt === null || paused) {
       return undefined;
     }
 
@@ -110,7 +116,7 @@ export const useTypingTest = () => {
     }, TICK_MS);
 
     return () => clearInterval(timer);
-  }, [countdownEndsAt]);
+  }, [countdownEndsAt, paused]);
 
   const stats = useMemo(
     () => computeStats(text, session.typing, getElapsedMs(session, now)),
@@ -123,8 +129,8 @@ export const useTypingTest = () => {
   );
 
   useEffect(() => {
-    // Practice texts are made of your own mistakes, so they don't count as results.
-    if (!isFinished || isPractice || recordedRef.current === session) {
+    // Practice texts are made of your own mistakes, so they don't count as results; nor does a test stopped with End game.
+    if (!isFinished || isPractice || endedEarly || recordedRef.current === session) {
       return;
     }
 
@@ -143,7 +149,7 @@ export const useTypingTest = () => {
       typed: session.typing.typed,
       keystrokes: session.typing.keystrokes,
     });
-  }, [isFinished, isPractice, session, stats, settings, record, typingRun, text, paragraphStarts]);
+  }, [isFinished, isPractice, endedEarly, session, stats, settings, record, typingRun, text, paragraphStarts]);
 
   useEffect(() => {
     if (session.status === 'idle') {
@@ -170,6 +176,9 @@ export const useTypingTest = () => {
   const reset = useCallback(() => {
     setSession(createSession());
     setCountdownEndsAt(null);
+    setEndedEarly(false);
+    setPaused(false);
+    pausedAt.current = null;
     typingRun.cancel();
     inputRef.current?.focus();
   }, [typingRun]);
@@ -210,6 +219,9 @@ export const useTypingTest = () => {
       setPracticeWords(words);
       setDeal(next);
       setSession(createSession());
+      setEndedEarly(false);
+      setPaused(false);
+      pausedAt.current = null;
       beginCountdown(nextText, words !== null);
     },
     [settings.variant, beginCountdown],
@@ -299,6 +311,43 @@ export const useTypingTest = () => {
     launch(missed.words.map(({ word }) => word));
   }, [missed.words, launch]);
 
+  /**
+   * While the End game question is open, a test the browser times stands still, like Word Builder's round. A checked
+   * test (signed in) keeps running: the database keeps its clock.
+   */
+  const pause = useCallback(
+    (on: boolean) => {
+      const time = Date.now();
+      if (on) {
+        if (typingRun.checked() || pausedAt.current !== null) return;
+        pausedAt.current = time;
+        setPaused(true);
+        return;
+      }
+      const since = pausedAt.current;
+      if (since === null) return;
+      pausedAt.current = null;
+      const gap = time - since;
+      setPaused(false);
+      setSession((current) => (current.status === 'running' && current.startedAt !== null ? { ...current, startedAt: current.startedAt + gap } : current));
+      setCountdownEndsAt((endsAt) => (endsAt === null ? null : endsAt + gap));
+      setNow(time);
+    },
+    [typingRun],
+  );
+
+  /** End game: the test stops where it is and shows its end screen; it isn't saved and its checked run is dropped. */
+  const endEarly = useCallback(() => {
+    const time = Date.now();
+    typingRun.cancel();
+    setCountdownEndsAt(null);
+    setPaused(false);
+    pausedAt.current = null;
+    setEndedEarly(true);
+    setNow(time);
+    setSession((current) => (current.status === 'finished' ? current : { ...current, status: 'finished', endedAt: current.startedAt === null ? null : time }));
+  }, [typingRun]);
+
   /** "Play again" on the results: a new text (leaving practice), its countdown starting at once. */
   const playAgain = useCallback(() => launch(null), [launch]);
 
@@ -322,8 +371,11 @@ export const useTypingTest = () => {
     remainingSeconds: getRemainingSeconds(session, now, durationMs),
     history,
     best,
-    isNewBest: isNewBest && !isPractice,
-    lastResult: isFinished && !isPractice ? (history[0] ?? null) : null,
+    isNewBest: isNewBest && !isPractice && !endedEarly,
+    lastResult: isFinished && !isPractice && !endedEarly ? (history[0] ?? null) : null,
+    endedEarly,
+    pause,
+    endEarly,
     inputRef,
     onChange,
     onKeyDown,

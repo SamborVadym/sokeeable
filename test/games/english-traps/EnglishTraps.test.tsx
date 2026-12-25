@@ -87,5 +87,30 @@ describe('English Traps', () => {
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('This run stops here');
     fireEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByTestId('traps-ended')).toHaveTextContent('You ended this round early');
+    expect(screen.getByTestId('traps-score')).toHaveTextContent('0 of 0 right');
+    expect(screen.queryByText('No trap caught you. Great work!')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'By kind of trap' })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('result-share')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+  });
+
+  it('ends with the traps answered, and Play again starts a new run with a new streak', async () => {
+    renderGame();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await screen.findByRole('heading', { level: 2 });
+    answer(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Next trap' }));
+    answer(true);
+    expect(screen.getByText(/Streak: 2/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    fireEvent.click(screen.getByRole('button', { name: 'End it' }));
+    expect(screen.getByTestId('traps-score')).toHaveTextContent('2 of 2 right');
+    expect(screen.queryByTestId('traps-run-streak')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
+    expect(await screen.findByText(/^Trap 1 of 10 · /)).toBeInTheDocument();
+    answer(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Next trap' }));
+    expect(screen.getByText(/Streak: 1/)).toBeInTheDocument();
   });
 });

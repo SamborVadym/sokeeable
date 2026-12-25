@@ -34,7 +34,7 @@ export const memoryMatch = {
   'board.sameLanguage': 'Both cards are in one language, so they can’t be a pair. Not a mistake: a pair is an EN card and its translation.',
 
   'end.text': 'The board ends now and its time doesn’t count.',
-  'end.duelText': 'Your turn ends unfinished, and you go to the home page. An unfinished turn loses to a finished one.',
+  'end.duelText': 'Your turn ends unfinished, and you go back to the duel page. An unfinished turn loses to a finished one.',
   'end.duelLeaveText': 'If you leave now, your turn ends unfinished. An unfinished turn loses to a finished one.',
   'ended.title': 'Board ended',
   'ended.text': 'You found {found} of {total} pairs.',

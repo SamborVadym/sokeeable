@@ -1,4 +1,3 @@
-import { useEndGame } from '../../hooks/useEndGame';
 import { AppearanceBar } from './components/AppearanceBar';
 import { CertificatePanel } from './components/CertificatePanel';
 import { Controls } from './components/Controls';
@@ -12,6 +11,7 @@ import { TypingArea } from './components/TypingArea';
 import { useI18n } from './hooks/useI18n';
 import { useAppearance } from './hooks/useAppearance';
 import { useCertificate } from './hooks/useCertificate';
+import { useEndTest } from './hooks/useEndTest';
 import { useKeyboardFocus } from './hooks/useKeyboardFocus';
 import { TOUCH_QUERY, useMediaQuery } from './hooks/useMediaQuery';
 import { useTypingTest } from './hooks/useTypingTest';
@@ -21,8 +21,8 @@ import { GameTitle } from '../../components/GameTitle';
 /** Typing Speed Test as a Sokeeable module: the theme is Sokeeable's. */
 export const TypingSpeedTest = () => {
   const test = useTypingTest();
-  // "End game" during the countdown or the test: asks, then goes to the home page (the test doesn't count).
-  const end = useEndGame();
+  // "End game" during the countdown or the test: asks, then shows the end screen (the test doesn't count).
+  const end = useEndTest(test);
   const certificate = useCertificate(test.lastResult);
   const { t } = useI18n();
   useGameStart(test.status === 'idle');
@@ -53,6 +53,7 @@ export const TypingSpeedTest = () => {
             chart={test.chart}
             onPlayAgain={test.playAgain}
             shareable={test.lastResult !== null}
+            ended={test.endedEarly}
           />
           <MistakesBreakdown
             missedWords={test.missedWords}

@@ -19,8 +19,10 @@ duels. Compare the finished game with them: a feature that several games have mu
 - Title: the page's `h1` is `<GameTitle>Game name</GameTitle>` (shared): it shows the card's icon and colour, and
   `GameShell` adds the colour's glow behind the whole page and header (a new accent also needs its `--game-accent` rule in `src/index.css`). Pick an `accent` no other game uses (see section 2).
 - Start screen: `useGameStart(atStart)` and `<PlayFromAddress onStart={...} />` (`?play=round` starts a round at once).
-- During a round: `EndGameButton` + `useEndGame` with the game's own sentence and `onLeave` (back link, menu and
-  browser Back then ask the same question).
+- During a round: `EndGameButton` + `useEndGame(onEnd)` with the game's own sentence and `onLeave` (back link, menu and
+  browser Back then ask the same question). End game shows the game's end screen with what was played so far, marked as
+  not counted (`results.ended`), with the replay button and Home; never straight home. A duel turn ends on the duel page,
+  which ends with "Play a round" (`?play=round`) and Home. A clock the browser keeps stands still while the question is open.
 - End screen: replay button that starts the next round at once, plus `HomeButton` next to it. It starts with the shared `MascotCheer` (Kee happy after a good round, encouraging otherwise; pick the rule with `cheerMood` / `goodShare` from `src/utils/mascot.ts`). `MascotCheer` also shows what the round earned (points, streak, goal, new badges) with no code from the game, as long as its round shows `EndGameButton`. The main score counts up with `useCountUp(score)`. Under the buttons goes the shared `ResultShare` (lines: `share.title` with the game's name and emoji, then the score from the game's own result texts, never an answer; url: `gameShareUrl('/<path>')`); leave it out after End game and in practice runs.
 - After an answer: the shared `NextButton`. Right/wrong shown with a sign too (`AnswerMark` or ✓/✗), news in an `<output>`.
 - Level from `usePlayLevel()`, never `settings.level`; Ukrainian next to English words inside `UkrainianHelp`.

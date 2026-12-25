@@ -229,6 +229,7 @@ describe('WordBuilder end game', () => {
     act(() => jest.advanceTimersByTime(10_000));
     expect(screen.getByRole('timer')).toHaveTextContent('2:50');
     await user.click(screen.getByRole('button', { name: 'End game' }));
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('The timer is paused');
     act(() => jest.advanceTimersByTime(60_000));
     expect(screen.getByRole('timer')).toHaveTextContent('2:50');
     await user.click(screen.getByRole('button', { name: 'Keep playing' }));

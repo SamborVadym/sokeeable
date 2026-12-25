@@ -139,6 +139,17 @@ export const useSentenceBuilder = () => {
 
   const next = useCallback(() => dispatch({ type: 'next', now: Date.now() }), []);
 
+  /** End game: the run stops on the server (the next set starts a new one) and the end screen shows the sentences finished. */
+  const endSet = useCallback(() => {
+    request.current += 1;
+    const current = source.current;
+    if (current?.kind === 'server') {
+      void endRun(current.client, current.run);
+      source.current = null;
+    }
+    dispatch({ type: 'end', now: Date.now() });
+  }, []);
+
   useEffect(() => {
     if (!puzzle) return undefined;
     const onKey = (event: KeyboardEvent) => {
@@ -221,8 +232,8 @@ export const useSentenceBuilder = () => {
     canPractice: signedIn && online,
     translationOpen: openChoice ?? translationOpenAt(level),
     toggleTranslation: () => setOpenChoice((choice) => !(choice ?? translationOpenAt(level))),
-    /** "End game": asks, then goes to the home page (leaving ends the run). */
-    end: useEndGame(),
+    /** "End game": asks, then stops the run and shows the end screen (the set doesn't count). */
+    end: useEndGame(endSet),
     start: () => void start(false),
     practiseTricky: () => void start(true),
     place: (tile: number) => dispatch({ type: 'place', tile }),
