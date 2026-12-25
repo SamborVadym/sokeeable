@@ -32,7 +32,8 @@ export const pictureMatch = {
   'round.next': 'Next picture',
   'round.finish': 'See my stars',
 
-  'end.text': 'The round stops now and you go to the home page. Pictures named so far don’t count.',
+  'end.text': 'The round stops now and you see the pictures you named. They don’t count.',
+  'results.ended': 'You stopped early, so this round doesn’t count.',
 
   'share.title': 'Picture Match 🐱',
   'results.title': 'Round finished',

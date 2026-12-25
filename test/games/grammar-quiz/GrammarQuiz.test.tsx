@@ -120,6 +120,26 @@ describe('GrammarQuiz (bundled questions, checked in the browser)', () => {
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('This run stops here');
     fireEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-ended')).toHaveTextContent('You ended this round early');
+    expect(screen.getByTestId('quiz-score')).toHaveTextContent('0 of 0');
+    expect(screen.queryByTestId('result-share')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+  });
+
+  it('ends with the questions answered, and New questions starts a new run with a new streak', async () => {
+    renderQuiz();
+    await start();
+    answerRight();
+    fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
+    answerWrong();
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    fireEvent.click(screen.getByRole('button', { name: 'End it' }));
+    expect(screen.getByTestId('quiz-score')).toHaveTextContent('1 of 2');
+    expect(screen.getByRole('heading', { name: /Review/ })).toBeInTheDocument();
+    expect(screen.queryByTestId('quiz-run-streak')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'New questions' }));
+    expect(await screen.findByRole('heading', { level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'End game' })).toBeInTheDocument();
   });
 });
 

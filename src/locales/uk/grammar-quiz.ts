@@ -2,7 +2,8 @@ import type { Message } from '../../types/i18n';
 import type { grammarQuiz as en } from '../en/grammar-quiz';
 
 export const grammarQuiz = {
-  'end.text': 'Гра зупиниться тут, і ти перейдеш на головну сторінку.',
+  'end.text': 'Гра зупиниться тут. Ти побачиш свої відповіді, але раунд не зарахується як завершений.',
+  'results.ended': 'Раунд завершено раніше, тож він не зараховується як завершений.',
   'intro.level': 'Твій рівень: {level}',
   'intro.levelSignedOut': 'Рівень: {level}',
   'intro.text': '{count} запитань з англійської граматики, підібраних за твоїм рівнем. Обери правильну відповідь, а після кожної побачиш правило.',

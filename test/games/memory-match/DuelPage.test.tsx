@@ -150,7 +150,7 @@ describe('a memory duel', () => {
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You won!');
     expect(screen.getByText('Petro')).toBeInTheDocument();
     expect(screen.getByText('31.2 s · 0 wrong pairs')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/memory-match');
+    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/memory-match?play=round');
   });
 
   it('picks up a turn with the cards found before', async () => {

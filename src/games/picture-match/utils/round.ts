@@ -4,7 +4,7 @@ import type { LocalPicture, NamedPicture, Picture, RoundAction, RoundState, TapR
 /** Pictures in a round. */
 export const ROUND_LENGTH = 10;
 
-export const initialRound: RoundState = { phase: 'intro', pictures: [], step: 0, wrong: [], named: [], checking: false, failed: false };
+export const initialRound: RoundState = { phase: 'intro', pictures: [], step: 0, wrong: [], named: [], checking: false, failed: false, ended: false };
 
 /** The current picture has been named (its right word was tapped). */
 export const isNamed = (state: RoundState): boolean => state.named.length > state.step;
@@ -29,6 +29,9 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
       const { word, uk, firstTry } = action.reply;
       return { ...state, checking: false, named: [...state.named, { emoji: picture.emoji, word, uk, firstTry }] };
     }
+    case 'end':
+      // End game: the round is over with the pictures named so far, and it doesn't count.
+      return state.phase === 'playing' ? { ...state, phase: 'finished', wrong: [], checking: false, failed: false, ended: true } : state;
     case 'next':
       if (!isNamed(state)) return state;
       if (state.step + 1 >= state.pictures.length) return { ...state, phase: 'finished', wrong: [] };

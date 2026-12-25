@@ -163,7 +163,7 @@ describe('a swipe duel', () => {
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You won!');
     expect(screen.getByText('Petro')).toBeInTheDocument();
     expect(screen.getByText('9 right · 6 wrong')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/swipe-cards');
+    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/swipe-cards?play=round');
   });
 
   it('picks up a turn where it was left', async () => {

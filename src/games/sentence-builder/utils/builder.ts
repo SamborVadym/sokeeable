@@ -20,6 +20,7 @@ export const initialBuilderState: BuilderState = {
   shownAt: 0,
   startedAt: 0,
   finishedAt: null,
+  ended: false,
 };
 
 /** `count` bundled sentences for a level: from its window first, then from the nearest other levels. */
@@ -82,8 +83,22 @@ const finish = (state: BuilderState, reply: CheckReply, now: number): BuilderSta
 export const reduceBuilder = (state: BuilderState, action: BuilderAction): BuilderState => {
   switch (action.type) {
     case 'loading':
-      // The streak carries over into the next set.
-      return { ...state, phase: 'loading', puzzles: [], step: 0, placed: [], tries: 0, checking: false, failed: false, reveal: null, results: [], finishedAt: null };
+      // The streak carries over into the next set (End game stopped the run, so it starts again).
+      return {
+        ...state,
+        phase: 'loading',
+        puzzles: [],
+        step: 0,
+        placed: [],
+        tries: 0,
+        checking: false,
+        failed: false,
+        reveal: null,
+        results: [],
+        streak: state.ended ? 0 : state.streak,
+        finishedAt: null,
+        ended: false,
+      };
     case 'restart':
       return initialBuilderState;
     case 'loaded':
@@ -127,6 +142,12 @@ export const reduceBuilder = (state: BuilderState, action: BuilderAction): Build
       const step = state.step + 1;
       return { ...state, step, placed: [], tries: 0, reveal: null, shownAt: action.now, finishedAt: step >= state.puzzles.length ? action.now : null };
     }
+    case 'end': {
+      // End game: the set keeps only the sentences finished, so it is finished and its end screen shows them.
+      if (state.phase !== 'playing' || isFinished(state)) return state;
+      const done = state.results.length;
+      return { ...state, puzzles: state.puzzles.slice(0, done), step: done, placed: [], tries: 0, checking: false, failed: false, reveal: null, finishedAt: action.now, ended: true };
+    }
   }
 };
 
@@ -163,6 +184,7 @@ export const summarize = (state: BuilderState): BuilderSummary => {
     streak: state.streak,
     best: state.best,
     practice: state.practice,
+    ended: state.ended,
   };
 };
 

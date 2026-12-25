@@ -54,6 +54,8 @@ export type TrapsState = {
   best: number;
   /** The last answer couldn't be checked. */
   failed: boolean;
+  /** The round was stopped with End game: it holds only the traps answered, and it doesn't count. */
+  ended: boolean;
 };
 
 export type TrapsAction =
@@ -63,6 +65,7 @@ export type TrapsAction =
   | { type: 'revealed'; reveal: TrapReveal }
   | { type: 'failed' }
   | { type: 'next' }
+  | { type: 'end' }
   | { type: 'restart' };
 
 export type TopicScore = { topic: TrapTopic; correct: number; total: number };
@@ -74,4 +77,6 @@ export type TrapsSummary = {
   missed: readonly { presented: PresentedTrap; picked: number }[];
   streak: number;
   best: number;
+  /** Stopped with End game: only the traps answered, and it doesn't count. */
+  ended: boolean;
 };

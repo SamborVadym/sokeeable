@@ -108,6 +108,15 @@ export const usePictureMatch = () => {
     dispatch({ type: 'next' });
   }, [named, sound, state.pictures.length, state.step]);
 
+  /** End game: the round stops on the server and the end screen shows the pictures named so far (it doesn't count). */
+  const endRound = useCallback(() => {
+    request.current += 1;
+    const current = source.current;
+    if (current?.kind === 'server') void endRun(current.client, current.run);
+    source.current = null;
+    dispatch({ type: 'end' });
+  }, []);
+
   return {
     phase: state.phase,
     topRef,
@@ -127,8 +136,9 @@ export const usePictureMatch = () => {
     failed: state.failed,
     named: state.named,
     stars: starsOf(state.named),
-    /** "End game": asks first, then goes to the home page (leaving ends the round, and it doesn't count). */
-    end: useEndGame(),
+    ended: state.ended,
+    /** "End game": asks first, then stops the round and shows the end screen (it doesn't count). */
+    end: useEndGame(endRound),
     start: () => void start(),
     pick: (option: string) => void pick(option),
     next,

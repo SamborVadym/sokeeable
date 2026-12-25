@@ -31,6 +31,8 @@ export type RoundState = {
   checking: boolean;
   /** The last tap couldn't be checked (the connection was lost). */
   failed: boolean;
+  /** The round was stopped with End game: it shows the pictures named so far, and it doesn't count. */
+  ended: boolean;
 };
 
 export type RoundAction =
@@ -39,7 +41,8 @@ export type RoundAction =
   | { type: 'checking' }
   | { type: 'replied'; option: string; reply: TapReply }
   | { type: 'failed' }
-  | { type: 'next' };
+  | { type: 'next' }
+  | { type: 'end' };
 
 /** The player's choices on the start screen: the group of pictures and whether words are read aloud. */
 export type PictureSettings = { group: PictureGroup; sound: boolean };

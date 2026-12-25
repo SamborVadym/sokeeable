@@ -14,6 +14,7 @@ export const initialQuizState: QuizState = {
   streak: 0,
   best: 0,
   failed: false,
+  ended: false,
   startedAt: 0,
   finishedAt: null,
 };
@@ -37,8 +38,8 @@ export const isChecking = (state: QuizState): boolean => state.picks.length > st
 export const reduceQuiz = (state: QuizState, action: QuizAction): QuizState => {
   switch (action.type) {
     case 'loading':
-      // The streak carries over into the next set.
-      return { ...state, phase: 'loading', questions: [], step: 0, picks: [], reveals: [], failed: false, finishedAt: null };
+      // The streak carries over into the next set (End game stopped the run, so it starts again).
+      return { ...state, phase: 'loading', questions: [], step: 0, picks: [], reveals: [], failed: false, streak: state.ended ? 0 : state.streak, ended: false, finishedAt: null };
     case 'restart':
       return initialQuizState;
     case 'loaded':
@@ -56,6 +57,12 @@ export const reduceQuiz = (state: QuizState, action: QuizAction): QuizState => {
       if (state.reveals.length <= state.step || isFinished(state)) return state;
       const step = state.step + 1;
       return { ...state, step, finishedAt: step >= state.questions.length ? action.now : null };
+    }
+    case 'end': {
+      // End game: the set keeps only the questions answered, so it is finished and its end screen shows them.
+      if (state.phase !== 'playing' || isFinished(state)) return state;
+      const answered = state.reveals.length;
+      return { ...state, questions: state.questions.slice(0, answered), picks: state.picks.slice(0, answered), step: answered, failed: false, ended: true, finishedAt: action.now };
     }
   }
 };
@@ -95,6 +102,7 @@ export const summarize = (state: QuizState): QuizSummary => {
     missed,
     streak: state.streak,
     best: state.best,
+    ended: state.ended,
   };
 };
 

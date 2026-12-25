@@ -444,6 +444,12 @@ describe('EndGameButton', () => {
     expect(end.onConfirm).toHaveBeenCalled();
   });
 
+  it('says that a round the database times keeps its timer running', () => {
+    const end = { confirming: true, onAsk: jest.fn(), onConfirm: jest.fn(), onCancel: jest.fn(), onLeave: jest.fn() };
+    render(<GameScreen {...gameProps} end={end} endKind="checked" />);
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('The timer keeps running');
+  });
+
   it('cancels on Esc and gives focus back', () => {
     const onCancel = jest.fn();
     const end = { confirming: false, onAsk: jest.fn(), onConfirm: jest.fn(), onCancel, onLeave: jest.fn() };

@@ -57,6 +57,8 @@ export type BuilderState = {
   shownAt: number;
   startedAt: number;
   finishedAt: number | null;
+  /** The set was stopped with End game: it holds only the sentences finished, and it doesn't count. */
+  ended: boolean;
 };
 
 export type BuilderAction =
@@ -69,6 +71,7 @@ export type BuilderAction =
   | { type: 'checked'; reply: CheckReply; now: number }
   | { type: 'failed' }
   | { type: 'next'; now: number }
+  | { type: 'end'; now: number }
   | { type: 'restart' };
 
 export type TopicResult = { topic: string; firstTry: number; total: number };
@@ -85,4 +88,6 @@ export type BuilderSummary = {
   streak: number;
   best: number;
   practice: boolean;
+  /** Stopped with End game: only the sentences finished, and it doesn't count. */
+  ended: boolean;
 };

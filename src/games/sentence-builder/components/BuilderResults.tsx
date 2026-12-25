@@ -28,12 +28,20 @@ export const BuilderResults = ({ summary, canPractice, onAgain, onPractise }: Pr
         </p>
         <p className="text-slate-400">{t('results.average', { seconds: toSeconds(summary.averageMs).toLocaleString(language) })}</p>
       </div>
-      <p data-testid="builder-run-streak" className="font-semibold text-amber-300">
-        {t('streak.now', { count: summary.streak })} · {t('streak.best', { count: summary.best })}
-      </p>
-      <p className="text-sm text-slate-400">{summary.practice ? t('results.practiceDone') : t('streak.carry')}</p>
+      {summary.ended ? (
+        <p data-testid="builder-ended" className="text-sm text-slate-400">
+          {t('results.ended')}
+        </p>
+      ) : (
+        <>
+          <p data-testid="builder-run-streak" className="font-semibold text-amber-300">
+            {t('streak.now', { count: summary.streak })} · {t('streak.best', { count: summary.best })}
+          </p>
+          <p className="text-sm text-slate-400">{summary.practice ? t('results.practiceDone') : t('streak.carry')}</p>
+        </>
+      )}
       {summary.missed.length === 0 ? (
-        <p className="text-lg font-semibold text-emerald-400">{t('results.perfect')}</p>
+        !summary.ended && <p className="text-lg font-semibold text-emerald-400">{t('results.perfect')}</p>
       ) : (
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-slate-100">{t('results.missed')}</h2>
@@ -53,6 +61,7 @@ export const BuilderResults = ({ summary, canPractice, onAgain, onPractise }: Pr
           </ul>
         </div>
       )}
+      {summary.topics.length > 0 && (
       <div className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold text-slate-100">{t('results.topics')}</h2>
         <ul className="flex flex-wrap gap-2">
@@ -63,6 +72,7 @@ export const BuilderResults = ({ summary, canPractice, onAgain, onPractise }: Pr
           ))}
         </ul>
       </div>
+      )}
       <div className="flex flex-wrap gap-3">
         <Button type="button" onClick={onAgain}>
           {t('results.again')}
@@ -74,7 +84,7 @@ export const BuilderResults = ({ summary, canPractice, onAgain, onPractise }: Pr
         )}
         <HomeButton />
       </div>
-      {!summary.practice && <ResultShare lines={[t('share.title'), t('results.solved', { solved: summary.solved, total: summary.total }), t('results.firstTry', { count: summary.firstTry })]} url={gameShareUrl('/sentence-builder')} />}
+      {!summary.practice && !summary.ended && <ResultShare lines={[t('share.title'), t('results.solved', { solved: summary.solved, total: summary.total }), t('results.firstTry', { count: summary.firstTry })]} url={gameShareUrl('/sentence-builder')} />}
     </section>
   );
 };

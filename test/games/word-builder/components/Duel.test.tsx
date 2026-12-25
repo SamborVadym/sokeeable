@@ -69,6 +69,7 @@ describe('duels in Word Builder', () => {
     await waitFor(() => expect(rpc).toHaveBeenCalledWith('submit_word', { p_session: 's-1', p_word: 'rot' }));
     duel = { ...DUEL, mine: { turn: 'done', score: 1, words: ['rot'], longest: 3 }, theirs: { turn: 'ready' } };
     await user.click(screen.getByRole('button', { name: 'End game' }));
+    expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('you go back to the duel page');
     await user.click(screen.getByRole('button', { name: 'End it' }));
     await waitFor(() => expect(rpc).toHaveBeenCalledWith('finish_session', { p_session: 's-1' }));
     expect(screen.queryByTestId('challenge')).not.toBeInTheDocument();
@@ -85,9 +86,9 @@ describe('duels in Word Builder', () => {
     expect(mine).toHaveTextContent('1');
     expect(screen.getByRole('region', { name: 'Ann_A' })).toHaveTextContent('3');
     expect(screen.queryByRole('button', { name: 'Settings' })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: 'Back to Word Builder' }));
-    expect(screen.getByTestId('where')).toHaveTextContent(/^\/word-builder$/);
-    expect(screen.getByRole('button', { name: 'Settings' })).toBeInTheDocument();
+    // The same way out as every duel page: a round of the game at once, and Home.
+    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/word-builder?play=round');
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
   });
 
   it('has no settings on a duel’s pages, even when they were left open', async () => {
@@ -357,7 +358,7 @@ describe('duels in Word Builder', () => {
     expect(within(screen.getByRole('region', { name: 'Ann_A' })).getByRole('listitem')).toHaveTextContent('rot');
     expect(screen.getByText('Grey: 1 word you both found.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Rematch|Refresh/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to Word Builder' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Play a round' })).toBeInTheDocument();
   });
 
   it('says when the other player didn’t play in time', async () => {

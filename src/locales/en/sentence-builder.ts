@@ -2,7 +2,8 @@ import type { Message } from '../../types/i18n';
 
 /** All text of the game's interface. The keys here are the reference: every other language has exactly the same ones. The sentences and the title stay English; the translations are Ukrainian. */
 export const sentenceBuilder = {
-  'end.text': 'This run stops here and you go to the home page.',
+  'end.text': 'This run stops here. You’ll see the sentences you built, but the set won’t count as finished.',
+  'results.ended': 'You ended this round early, so it doesn’t count as a finished round.',
   'intro.level': 'Your level: {level}',
   'intro.levelSignedOut': 'Level: {level}',
   'intro.text': '{count} sentences with their words mixed up. Tap the words in the right order (or drag them) and check. Each sentence has two tries.',

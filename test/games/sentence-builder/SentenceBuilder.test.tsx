@@ -185,6 +185,23 @@ describe('Sentence Builder (bundled sentences, checked in the browser)', () => {
     expect(screen.getByRole('dialog', { name: 'End the game?' })).toHaveTextContent('This run stops here');
     fireEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByTestId('builder-ended')).toHaveTextContent('You ended this round early');
+    expect(screen.queryByTestId('result-share')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+  });
+
+  it('ends with the sentences finished, and New sentences starts the next set at once', async () => {
+    renderGame();
+    await start();
+    build(current().answers[0]?.split(' ') ?? []);
+    check();
+    goOn();
+    fireEvent.click(screen.getByRole('button', { name: 'End game' }));
+    fireEvent.click(screen.getByRole('button', { name: 'End it' }));
+    expect(screen.getByTestId('builder-score')).toHaveTextContent('1 of 1');
+    expect(screen.queryByTestId('builder-run-streak')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'New sentences' }));
+    expect(await screen.findByText('Sentence 1 of 10')).toBeInTheDocument();
   });
 });
 

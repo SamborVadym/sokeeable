@@ -31,11 +31,14 @@ export const useTypingRun = () => {
     current.current = null;
   }, []);
 
+  /** A checked run is on: the database keeps its clock, so it can't be paused. */
+  const checked = useCallback(() => current.current !== null, []);
+
   const take = useCallback((): TypingRun | null => {
     const run = current.current;
     current.current = null;
     return run;
   }, []);
 
-  return useMemo(() => ({ begin, cancel, take }), [begin, cancel, take]);
+  return useMemo(() => ({ begin, cancel, take, checked }), [begin, cancel, take, checked]);
 };

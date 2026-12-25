@@ -43,6 +43,9 @@ export const wordBuilder: Record<keyof typeof en, Message> = {
   'words.all': 'Усі можливі слова',
 
   'end.text': 'Таймер на паузі. Якщо вийдеш, раунд завершиться, і ти побачиш результати.',
+  'end.checkedText': 'Таймер не зупиняється. Якщо завершиш, раунд закінчиться і ти побачиш результати.',
+  'end.duelText': 'Твій хід закінчиться зараз із тими словами, що є, і ти повернешся на сторінку дуелі.',
+  'end.duelLeaveText': 'Якщо підеш зараз, твій хід закінчиться з тими словами, що є.',
 
   'results.roundOver': 'Раунд завершено!',
   'results.timesUp': 'Час вийшов!',
@@ -198,7 +201,7 @@ export const wordBuilder: Record<keyof typeof en, Message> = {
   },
   'duel.inviteMore': 'Запросити гравця або поділитися посиланням',
   'duel.refresh': 'Оновити',
-  'duel.back': 'Назад до Word Builder',
+  'duel.solo': 'Зіграти раунд',
   'duel.inviteTitle': 'Надішли це посилання другові',
   'duel.linkLabel': 'Посилання на дуель',
   'duel.copy': 'Скопіювати посилання',

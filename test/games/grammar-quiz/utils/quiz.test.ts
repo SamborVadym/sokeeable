@@ -133,7 +133,7 @@ describe('summarize', () => {
   });
 
   it('is empty without questions', () => {
-    expect(summarize(initialQuizState)).toEqual({ score: 0, total: 0, elapsedMs: 0, topics: [], missed: [], streak: 0, best: 0 });
+    expect(summarize(initialQuizState)).toEqual({ score: 0, total: 0, elapsedMs: 0, topics: [], missed: [], streak: 0, best: 0, ended: false });
   });
 
   it('adds up questions of the same topic', () => {

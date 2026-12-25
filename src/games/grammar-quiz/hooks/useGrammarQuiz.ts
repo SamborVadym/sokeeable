@@ -105,6 +105,17 @@ export const useGrammarQuiz = () => {
     [presented, state],
   );
 
+  /** End game: the run stops on the server (the next set starts a new one) and the end screen shows what was answered. */
+  const endSet = useCallback(() => {
+    request.current += 1;
+    const current = source.current;
+    if (current?.kind === 'server') {
+      void endRun(current.client, current.run);
+      source.current = null;
+    }
+    dispatch({ type: 'end', now: Date.now() });
+  }, []);
+
   return {
     phase: state.phase,
     level,
@@ -119,8 +130,8 @@ export const useGrammarQuiz = () => {
     streak: state.streak,
     best: state.best,
     summary,
-    /** "End game": asks, then goes to the home page (leaving ends the run). */
-    end: useEndGame(),
+    /** "End game": asks, then stops the run and shows the end screen (the set doesn't count). */
+    end: useEndGame(endSet),
     start: () => void start(),
     pick: (index: number) => void pick(index),
     next: () => dispatch({ type: 'next', now: Date.now() }),

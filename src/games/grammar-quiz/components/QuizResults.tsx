@@ -29,12 +29,20 @@ export const QuizResults = ({ summary, explainIn, onNewQuestions }: Props) => {
           {t('results.time')}: {formatDuration(summary.elapsedMs)}
         </p>
       </div>
-      <p data-testid="quiz-run-streak" className="font-semibold text-amber-300">
-        {t('streak.now', { count: summary.streak })} · {t('streak.best', { count: summary.best })}
-      </p>
-      <p className="text-sm text-slate-400">{t('streak.carry')}</p>
+      {summary.ended ? (
+        <p data-testid="quiz-ended" className="text-sm text-slate-400">
+          {t('results.ended')}
+        </p>
+      ) : (
+        <>
+          <p data-testid="quiz-run-streak" className="font-semibold text-amber-300">
+            {t('streak.now', { count: summary.streak })} · {t('streak.best', { count: summary.best })}
+          </p>
+          <p className="text-sm text-slate-400">{t('streak.carry')}</p>
+        </>
+      )}
       {summary.missed.length === 0 ? (
-        <p className="text-lg font-semibold text-emerald-400">{t('results.perfect')}</p>
+        !summary.ended && <p className="text-lg font-semibold text-emerald-400">{t('results.perfect')}</p>
       ) : (
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-slate-100">{t('results.missed')}</h2>
@@ -56,6 +64,7 @@ export const QuizResults = ({ summary, explainIn, onNewQuestions }: Props) => {
           </ul>
         </div>
       )}
+      {summary.topics.length > 0 && (
       <div className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold text-slate-100">{t('results.topics')}</h2>
         <ul className="flex flex-wrap gap-2">
@@ -66,13 +75,14 @@ export const QuizResults = ({ summary, explainIn, onNewQuestions }: Props) => {
           ))}
         </ul>
       </div>
+      )}
       <div className="flex flex-wrap gap-3">
         <Button type="button" onClick={onNewQuestions}>
           {t('results.newQuestions')}
         </Button>
         <HomeButton />
       </div>
-      <ResultShare lines={[t('share.title'), t('results.score', { score: summary.score, total: summary.total })]} url={gameShareUrl('/grammar-quiz')} />
+      {!summary.ended && <ResultShare lines={[t('share.title'), t('results.score', { score: summary.score, total: summary.total })]} url={gameShareUrl('/grammar-quiz')} />}
     </section>
   );
 };

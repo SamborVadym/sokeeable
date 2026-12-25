@@ -13,6 +13,10 @@ import { useI18n } from '../hooks/useI18n';
 import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
 
+type EndKind = 'round' | 'checked' | 'duel';
+
+const END_TEXT = { round: 'end.text', checked: 'end.checkedText', duel: 'end.duelText' } as const;
+
 type Props = {
   bigWord: string;
   minLength: number;
@@ -33,6 +37,8 @@ type Props = {
   shakeRef?: Ref<HTMLDivElement>;
   /** "End game": finish the round early, after a confirm. */
   end?: EndGame | undefined;
+  /** What End game says: a plain round (its timer waits), a round the database times, or a duel turn. */
+  endKind?: EndKind;
 };
 
 const LOW_TIME_SECONDS = 30;
@@ -56,6 +62,7 @@ export const GameScreen = ({
   onClear,
   shakeRef,
   end,
+  endKind = 'round',
 }: Props) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const note = useTranslationNote(words);
@@ -158,7 +165,7 @@ export const GameScreen = ({
 
       <WordList words={words} emptyText={t('game.empty')} />
 
-      {end && <EndGameButton {...end} text={t('end.text')} />}
+      {end && <EndGameButton {...end} text={t(END_TEXT[endKind])} leaveText={endKind === 'duel' ? t('end.duelLeaveText') : undefined} />}
     </section>
   );
 };

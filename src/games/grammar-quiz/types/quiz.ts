@@ -42,6 +42,8 @@ export type QuizState = {
   best: number;
   /** The last answer couldn't be checked. */
   failed: boolean;
+  /** The set was stopped with End game: it holds only the questions answered, and it doesn't count. */
+  ended: boolean;
   startedAt: number;
   finishedAt: number | null;
 };
@@ -53,6 +55,7 @@ export type QuizAction =
   | { type: 'revealed'; reveal: QuizReveal }
   | { type: 'failed' }
   | { type: 'next'; now: number }
+  | { type: 'end'; now: number }
   | { type: 'restart' };
 
 export type TopicResult = { topic: string; correct: number; total: number };
@@ -66,4 +69,6 @@ export type QuizSummary = {
   missed: readonly { presented: PresentedQuestion; picked: number }[];
   streak: number;
   best: number;
+  /** Stopped with End game: only the questions answered, and it doesn't count. */
+  ended: boolean;
 };

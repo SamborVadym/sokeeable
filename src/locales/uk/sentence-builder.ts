@@ -2,7 +2,8 @@ import type { Message } from '../../types/i18n';
 import type { sentenceBuilder as en } from '../en/sentence-builder';
 
 export const sentenceBuilder = {
-  'end.text': 'Гра зупиниться тут, і ти перейдеш на головну сторінку.',
+  'end.text': 'Гра зупиниться тут. Ти побачиш складені речення, але набір не зарахується як завершений.',
+  'results.ended': 'Раунд завершено раніше, тож він не зараховується як завершений.',
   'intro.level': 'Твій рівень: {level}',
   'intro.levelSignedOut': 'Рівень: {level}',
   'intro.text': '{count} речень із переплутаними словами. Натискай слова в правильному порядку (або перетягуй їх) і перевіряй. На кожне речення є дві спроби.',

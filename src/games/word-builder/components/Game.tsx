@@ -98,6 +98,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
         onClear={game.clear}
         shakeRef={feedback.shakeRef}
         end={{ confirming: game.confirmingEnd, onAsk: game.askEnd, onConfirm: game.endNow, onCancel: game.cancelEnd, onLeave: game.endNow }}
+        endKind={duelId ? 'duel' : game.checked ? 'checked' : 'round'}
       />
     );
   }

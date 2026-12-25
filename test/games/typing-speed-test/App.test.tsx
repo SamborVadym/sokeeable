@@ -41,6 +41,11 @@ describe('TypingSpeedTest', () => {
     fireEvent.click(screen.getByRole('button', { name: 'End game' }));
     fireEvent.click(screen.getByRole('button', { name: 'End it' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByTestId('result-ended')).toHaveTextContent('You ended this test early');
+    expect(screen.queryByTestId('result-share')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /certificate/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(screen.queryByRole('button', { name: 'End game' })).not.toBeInTheDocument();
   });
 
   it('shows the settings, the text and a focused input', () => {

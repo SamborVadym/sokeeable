@@ -1,5 +1,4 @@
 import { MascotLoading } from '../../../components/MascotLoading';
-import { Link } from 'react-router';
 import { Avatar } from '../../../components/Avatar';
 import { useDuel } from '../hooks/useDuel';
 import { useI18n } from '../hooks/useI18n';
@@ -12,7 +11,7 @@ import { DuelResult } from './DuelResult';
 import { DuelInvite } from './DuelInvite';
 import { GuestPlay } from '../../../components/GuestPlay';
 import { InviteByName } from './InviteByName';
-import { Button } from '../../../components/Button';
+import { Button, ButtonLink } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
 
 const OUTCOME_KEY = {
@@ -103,12 +102,9 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
             {waitingText}
           </p>
           <DuelResult duel={duel} avatarOf={lobby.avatarOf} />
-          <div className="flex flex-wrap justify-center gap-3">
-            <Button type="button" onClick={lobby.reload}>
-              {t('duel.refresh')}
-            </Button>
-            <HomeButton />
-          </div>
+          <Button type="button" onClick={lobby.reload}>
+            {t('duel.refresh')}
+          </Button>
         </>
       )}
 
@@ -174,10 +170,13 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
         </div>
       )}
 
-      {stage === 'done' && <HomeButton />}
-      <Link to="/word-builder" className="text-amber-400 underline-offset-4 hover:underline">
-        {t('duel.back')}
-      </Link>
+      {/* The same way out as every duel page: a round of the game, and Home. */}
+      <div className="flex flex-wrap justify-center gap-3">
+        <ButtonLink to="/word-builder?play=round" variant={stage === 'done' ? 'primary' : 'secondary'}>
+          {t('duel.solo')}
+        </ButtonLink>
+        <HomeButton />
+      </div>
     </section>
   );
 };
