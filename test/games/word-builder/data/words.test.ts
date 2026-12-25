@@ -22,6 +22,13 @@ describe('loadDictionary', () => {
     }
   });
 
+  it('contains everyday words the frequency lists miss (include.txt)', async () => {
+    const dictionary = await loadDictionary();
+    for (const word of ['threw', 'slept', 'sang', 'canoe', 'acorn', 'via', 'hey', 'flu']) {
+      expect(dictionary.has(word)).toBe(true);
+    }
+  });
+
   it('has no word that is just another listed word plus s or ed', async () => {
     const dictionary = await loadDictionary();
     for (const word of ['games', 'gems', 'seams', 'seems', 'rats', 'rated', 'owned', 'hated']) {
@@ -34,7 +41,7 @@ describe('loadDictionary', () => {
 
   it('leaves out obscure Scrabble words, names and abbreviations', async () => {
     const dictionary = await loadDictionary();
-    for (const word of ['gae', 'egma', 'sessa', 'smee', 'ames', 'mae', 'sam', 'qzx']) {
+    for (const word of ['gae', 'egma', 'sessa', 'smee', 'ames', 'mae', 'sam', 'qzx', 'lev', 'rit', 'guarani', 'degas', 'rhea']) {
       expect(dictionary.has(word)).toBe(false);
     }
   });
