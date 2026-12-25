@@ -49,6 +49,8 @@ export type DataExport = {
   guessRuns: unknown[];
   /** Listen & Type rounds: words or sentences, the level's tier, how each answer went, when, left early or counted. */
   listenRuns: unknown[];
+  /** Phrasal Verbs rounds: the level's tier, how each answer went, when, left early or counted. */
+  phrasalRuns: unknown[];
   /** My mistakes still to put right: which game and question, how often missed and when. */
   mistakes: unknown[];
   /** My mistakes rounds: the questions dealt, how each answer went, when, left early or counted. */
@@ -82,6 +84,9 @@ export type GuessTotals = { rounds: number; solved: number; daily: number };
 
 /** Listen & Type: rounds finished, and items typed right (with or without a clue). */
 export type ListenTotals = { rounds: number; right: number };
+
+/** Phrasal Verbs: rounds finished, and gaps filled right. */
+export type PhrasalTotals = { rounds: number; right: number };
 
 /** My mistakes: rounds played to the end, mistakes put right in them, and mistakes still to put right. */
 export type MistakeTotals = { rounds: number; fixed: number; left: number };
@@ -118,6 +123,7 @@ export type DataReport = {
   swipe: SwipeTotals;
   guess: GuessTotals;
   listen: ListenTotals;
+  phrasal: PhrasalTotals;
   /** My mistakes: rounds played to the end, mistakes put right, and mistakes still to put right. */
   mistakes: MistakeTotals;
   /** The latest tests and rounds, newest first. */

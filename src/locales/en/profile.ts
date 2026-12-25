@@ -195,6 +195,8 @@ export const profile = {
   'report.guessDaily': 'Words of the day found',
   'report.listenRounds': 'Rounds played',
   'report.listenRight': 'Typed right',
+  'report.phrasalRounds': 'Rounds played',
+  'report.phrasalRight': 'Gaps filled right',
   'report.mistakeRounds': 'Rounds played',
   'report.mistakesFixed': 'Mistakes fixed',
   'report.mistakesLeft': 'Mistakes to fix',

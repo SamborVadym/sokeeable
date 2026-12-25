@@ -1,0 +1,163 @@
+# Phrasal Verbs' bank: a sentence with a gap, the word (or words) that fill it, and three that don't. Written for
+# Sokeeable (never copied from a book, a course or a site).
+# tier | sentence with ___ | answer | three wrong options (/-separated) | the phrasal verb | its meaning (English, ends with a full stop) | Ukrainian
+# Tiers: 1 beginner and elementary, 2 pre-intermediate and intermediate, 3 upper-intermediate and advanced.
+# Rules (the build script checks the form): exactly one gap; three wrong options that differ from the answer and from
+# each other, with as many words as the answer; the phrasal verb holds the answer. By hand: no wrong option may also fit
+# the sentence (turn off/on the light, throw away/out, fill in/out are never offered together), and each sentence says
+# enough for only one answer to make sense. Add lines at the end of a tier; a change needs a new migration.
+1 | My alarm rings at seven, but I don't wake ___ until half past. | up | off / on / away | wake up | Stop sleeping. | прокинутися
+1 | Please sit ___ and open your books. | down | off / out / away | sit down | Move from standing to sitting on a chair. | сісти
+1 | Everyone stood ___ when the head teacher came in. | up | off / away / out | stand up | Move from sitting to standing. | встати
+1 | Don't stand at the door. Come ___ and have some tea! | in | off / away / apart | come in | Enter a room or a building. | зайти, увійти
+1 | It's cold outside, so put ___ your coat. | on | off / up / out | put on | Start wearing clothes. | вдягнути
+1 | Please take ___ your shoes before you come into the house. | off | on / up / down | take off | Remove clothes or shoes from your body. | зняти (одяг, взуття)
+1 | It's dark in here. Can you turn ___ the light? | on | off / away / over | turn on | Make a machine or a light start working. | увімкнути
+1 | Turn ___ the TV, please. Nobody is watching it. | off | on / up / in | turn off | Make a machine or a light stop working. | вимкнути
+1 | Look ___ the board and read the first sentence. | at | for / after / up | look at | Turn your eyes towards something. | дивитися на
+1 | I can't find my keys. Can you help me look ___ them? | for | at / after / up | look for | Try to find something. | шукати
+1 | Can you look ___ my cat while I'm on holiday? | after | for / at / up | look after | Take care of someone or something. | доглядати
+1 | We went to the shop and came ___ an hour later. | back | off / apart / across | come back | Return to a place. | повернутися
+1 | Can you give ___ my book? I need it for the lesson. | back | up / off / away | give back | Return something to its owner. | повернути (річ)
+1 | Your bag is on the floor. Please pick it ___. | up | off / out / on | pick up | Lift something from a surface. | підняти
+1 | This milk is old. Throw it ___. | away | up / on / off | throw away | Put something in the bin. | викинути
+1 | Hurry ___! The bus leaves in two minutes. | up | down / off / on | hurry up | Do something faster. | поспішати, швидше
+1 | Slow ___! You're driving too fast. | down | up / off / out | slow down | Go less fast. | пригальмувати, повільніше
+1 | I'm tired, so I'm going to lie ___ for an hour. | down | up / off / out | lie down | Put your body flat to rest. | прилягти
+1 | The bus is here. Let's get ___! | on | off / out / down | get on | Go into a bus, a train or a plane. | сісти (в автобус, потяг)
+1 | This is my stop. I need to get ___ the bus here. | off | on / in / up | get off | Leave a bus, a train or a plane. | вийти (з автобуса, потяга)
+1 | Can I try ___ these jeans? Where's the changing room? | on | in / out / up | try on | Put on clothes to see if they fit. | приміряти
+1 | Please fill ___ this form with your name and address. | in | on / at / off | fill in | Write the information a form asks for. | заповнити (бланк)
+1 | Write ___ the new words in your notebook. | down | off / away / over | write down | Write something so you don't forget it. | записати
+1 | I grew ___ in a small village near the sea. | up | out / on / off | grow up | Change from a child into an adult. | вирости
+1 | Go ___! I don't want to talk to you. | away | up / in / off | go away | Leave a place or a person. | піти геть
+1 | Let's eat ___ tonight. I don't want to cook. | out | up / off / away | eat out | Have a meal in a restaurant. | поїсти в ресторані
+1 | I'm busy now. Can I call you ___ later? | back | off / over / away | call back | Phone someone who phoned you before. | передзвонити
+1 | Wait ___ me! I'm coming. | for | at / to / with | wait for | Stay until someone comes or something happens. | чекати на
+1 | Your room is a mess. Please clean it ___. | up | on / off / over | clean up | Make a place clean and tidy. | прибрати
+1 | We arrived at the hotel and checked ___ at the desk. | in | on / up / at | check in | Say you have arrived at a hotel or an airport. | зареєструватися (в готелі)
+1 | Type your name and password to log ___. | in | down / up / away | log in | Start using a website or a computer with your password. | увійти (в акаунт)
+1 | After dinner, I wash ___ and my brother dries the plates. | up | off / out / on | wash up | Wash the plates and cups after a meal. | помити посуд
+1 | When you finish playing, put your toys ___. | away | off / on / over | put away | Put something back in its place. | прибрати на місце
+1 | It's your turn to take ___ the rubbish. | out | off / up / on | take out | Carry something outside. | винести
+1 | Hold ___, please. I'll get my pen. | on | in / off / at | hold on | Wait for a short time. | зачекати
+1 | Look ___! A car is coming! | out | in / off / after | look out | Be careful because of danger. | обережно, стережись
+1 | Calm ___. Everything is going to be fine. | down | up / off / out | calm down | Stop being angry, upset or excited. | заспокоїтися
+1 | My little brother fell ___ in the playground and hurt his knee. | down | up / in / away | fall down | Drop to the ground by accident. | впасти
+1 | Get ___ the car. We're going now! | in | on / up / at | get in | Go into a car. | сісти (в машину)
+1 | Come ___, you can do it! | on | off / down / away | come on | Words that tell someone to try or to hurry. | давай, ну ж бо
+1 | My sister feels better. She's getting ___ of bed today. | out | off / up / down | get out of | Leave a place, a car or a bed. | вилізти, вийти
+1 | I'm going ___ with my friends tonight. I'll be home at ten. | out | off / down / under | go out | Leave home to have fun. | піти розважитися
+1 | Turn ___ and look at me. | around | off / on / in | turn around | Move so you face the other way. | обернутися
+1 | Can you turn the music ___? It's too loud. | down | up / in / over | turn down | Make a sound quieter. | зробити тихіше
+1 | Put your hand ___ if you know the answer. | up | down / off / out | put up | Lift your hand or arm. | підняти (руку)
+1 | Take your books ___ of your bags. | out | off / up / down | take out | Remove something from a bag, a box or a pocket. | дістати
+1 | Please plug ___ the phone. It needs charging. | in | out / off / at | plug in | Connect a machine to the electricity. | увімкнути в розетку
+1 | My grandparents live with us now. They moved ___ last year. | in | off / through / at | move in | Start living in a new home. | вселитися, переїхати (до)
+1 | Can you switch ___ the computer? I want to check my email. | on | off / up / out | switch on | Make a machine start working. | увімкнути
+1 | Breathe ___ slowly, then breathe out. | in | on / up / off | breathe in | Take air into your body. | вдихнути
+2 | I'm trying to give ___ smoking. | up | in / off / out | give up | Stop doing something you did often. | кинути (звичку)
+2 | Did you find ___ what time the film starts? | out | up / over / off | find out | Learn a fact or some news. | дізнатися
+2 | I'm really looking ___ the holidays. | forward to | up to / round to / down on | look forward to | Feel happy about something that is going to happen. | з нетерпінням чекати
+2 | We've run ___ milk. Can you buy some? | out of | up with / away from / down on | run out of | Have none of something left. | закінчитися (про запаси)
+2 | Don't put ___ your homework until Sunday night. | off | up / on / out | put off | Do something later than you should. | відкладати
+2 | We set ___ early to avoid the traffic. | off | up / in / down | set off | Start a journey. | вирушити
+2 | If you don't know a word, look it ___ in a dictionary. | up | for / at / after | look up | Find information in a book or online. | знайти (у словнику)
+2 | I came ___ an old photo of my parents while I was cleaning. | across | over / off / along | come across | Find something by chance. | випадково натрапити
+2 | Do you get ___ with your new neighbours? | on | in / up / off | get on with | Have a friendly relationship with someone. | ладнати з
+2 | She takes ___ her mother. They have the same smile. | after | up / over / on | take after | Look or behave like an older family member. | бути схожим на (родича)
+2 | My parents brought me ___ in Lviv. | up | out / over / on | bring up | Look after a child until it is an adult. | виховувати
+2 | Our car broke ___ on the motorway. | down | up / off / out | break down | Stop working (a car or a machine). | зламатися
+2 | Carry ___ reading. I'll be back in a minute. | on | up / out / off | carry on | Continue doing something. | продовжувати
+2 | Anna and her best friend fell ___ and haven't spoken for weeks. | out | off / down / over | fall out | Stop being friends after an argument. | посваритися
+2 | It took me a month to get ___ the flu. | over | across / along / up | get over | Become well again after an illness or a bad time. | одужати, оговтатися
+2 | He made ___ a story about a dog eating his homework. | up | out / over / off | make up | Invent a story or an excuse. | вигадати
+2 | I picked ___ some Spanish when I lived in Madrid. | up | out / on / off | pick up | Learn something without trying hard. | підхопити, навчитися
+2 | I can't put ___ this noise any longer! | up with | out with / off with / down with | put up with | Accept something bad without complaining. | терпіти
+2 | We set ___ a new company last year. | up | off / out / down | set up | Start a business or an organisation. | заснувати
+2 | Stop showing ___! Nobody cares about your new phone. | off | up / out / in | show off | Try to make people admire you. | хизуватися
+2 | Don't worry, I'll sort ___ the problem. | out | up / off / over | sort out | Deal with a problem successfully. | розв'язати, владнати
+2 | I've taken ___ yoga. I go twice a week. | up | on / in / over | take up | Start a new hobby or activity. | почати займатися
+2 | He said he would come, but he didn't turn ___. | up | out / on / down | turn up | Arrive or appear somewhere. | з'явитися, прийти
+2 | I work ___ at the gym three times a week. | out | off / up / on | work out | Do exercise to keep fit. | тренуватися
+2 | The doctor told me to cut ___ on sugar. | down | off / out / up | cut down on | Eat, drink or use less of something. | скоротити, менше вживати
+2 | We got lost and ended ___ in a tiny village. | up | off / out / in | end up | Be in a place or situation in the end, without planning it. | опинитися
+2 | I can't figure ___ how this machine works. | out | up / over / off | figure out | Understand something after thinking about it. | розібратися, зрозуміти
+2 | The children hang ___ at the park after school. | out | up / on / off | hang out | Spend free time with friends. | тусуватися, проводити час
+2 | You promised to help me, and you let me ___. | down | off / out / up | let down | Disappoint someone by not doing what you promised. | підвести
+2 | The police are looking ___ the robbery. | into | after / up / over | look into | Try to find out the facts about something. | розслідувати
+2 | Thanks for pointing ___ my mistake. | out | up / over / off | point out | Tell someone about something they didn't notice. | вказати на
+2 | I ran ___ my old teacher at the supermarket. | into | over / out / off | run into | Meet someone by chance. | випадково зустріти
+2 | I've signed ___ for a cooking course. | up | in / off / out | sign up | Put your name on a list to join something. | записатися
+2 | We stayed ___ until two in the morning watching films. | up | off / down / away | stay up | Go to bed later than usual. | не лягати спати
+2 | The football match was called ___ because of the snow. | off | out / up / down | call off | Decide that a planned event will not happen. | скасувати
+2 | This song always cheers me ___. | up | on / off / out | cheer up | Make someone feel happier. | підбадьорити
+2 | She came ___ with a great idea for the party. | up | out / in / over | come up with | Think of an idea or a plan. | придумати
+2 | Always back ___ your files in case your computer breaks. | up | off / out / down | back up | Make a copy of computer files. | зробити резервну копію
+2 | Could you speak ___? I can't hear you. | up | down / off / over | speak up | Speak more loudly. | говорити голосніше
+2 | Our flight is at six, so we need to get ___ really early tomorrow. | up | in / on / over | get up | Get out of bed. | вставати (з ліжка)
+2 | I'm going to drop ___ at Max's on my way home. | by | up / off / out | drop by | Visit someone for a short time without planning it. | заскочити, зайти
+2 | The plane took ___ an hour late. | off | up / out / over | take off | Leave the ground and start flying. | злетіти
+2 | Can you fill ___ for me at work tomorrow? I'm sick. | in | out / up / on | fill in | Do someone's work while they are away. | підмінити
+2 | Please hand ___ your homework by Friday. | in | out / up / off | hand in | Give your work to a teacher. | здати (роботу)
+2 | I'll pick you ___ from the station at six. | up | in / on / off | pick up | Collect someone in a car. | забрати (когось)
+2 | He's very kind and always looks ___ for his little sister. | out | up / in / over | look out for | Protect someone and make sure they are safe. | піклуватися, наглядати за
+2 | Can you turn ___ the heating? It's freezing in here. | up | down / off / out | turn up | Make a machine give more heat or sound. | зробити сильніше
+2 | The film was so boring that I nodded ___. | off | out / away / up | nod off | Start to sleep without wanting to. | задрімати
+2 | I don't get ___ well with my brother. | along | across / over / through | get along | Have a friendly relationship. | ладнати
+2 | Watch ___! The floor is wet. | out | over / for / up | watch out | Be careful. | обережно
+2 | I'll think it ___ and tell you tomorrow. | over | off / down / in | think over | Think about something carefully before you decide. | обміркувати
+2 | He gave ___ and told us the secret. | in | over / out / off | give in | Stop arguing and agree to what others want. | здатися, поступитися
+3 | The new manager brought ___ a lot of changes. | about | over / off / across | bring about | Make something happen. | спричинити, здійснити
+3 | The scientists carried ___ a series of experiments. | out | off / over / away | carry out | Do a task, a plan or a test. | провести, виконати
+3 | I think I'm coming ___ a cold. | down with | up with / out with / in for | come down with | Start to have an illness. | захворіти на
+3 | The school did ___ uniforms years ago. | away with | out of / up with / down on | do away with | Get rid of something. | скасувати, позбутися
+3 | Our lawyer will draw ___ the contract. | up | out / on / off | draw up | Write a plan or a document. | скласти (документ)
+3 | Our holiday plans fell ___ when the airline went bankrupt. | through | off / over / down | fall through | Fail to happen. | зірватися
+3 | He's clever, but he can't get his ideas ___ to the class. | across | along / around / up | get across | Make people understand an idea. | донести (думку)
+3 | I'll get round ___ fixing the bike at the weekend. | to | for / in / at | get round to | Finally do something you have wanted to do. | нарешті взятися за
+3 | She held ___ her tears until she got home. | back | off / out / down | hold back | Stop yourself from showing a feeling. | стримати
+3 | We still need to iron ___ a few details before we sign. | out | off / over / up | iron out | Solve the last small problems. | залагодити
+3 | The concert kicks ___ at eight with a local band. | off | in / out / up | kick off | Begin. | розпочатися
+3 | The factory laid ___ two hundred workers. | off | out / down / away | lay off | Stop employing someone because there is no work. | звільнити (через скорочення)
+3 | The hotel didn't live ___ to its photos online. | up | on / out / in | live up to | Be as good as expected. | виправдати (очікування)
+3 | He looks ___ on anyone who didn't go to university. | down | up / over / out | look down on | Think you are better than someone. | дивитися зверхньо
+3 | I couldn't make ___ what he was saying because of the noise. | out | up / off / over | make out | Manage to hear, see or understand something. | розібрати
+3 | Nobody thought she could win, but she pulled it ___. | off | out / over / up | pull off | Succeed in doing something difficult. | впоратися, провернути
+3 | She put ___ a plan to save money. | forward | off / down / away | put forward | Suggest an idea or a plan. | запропонувати
+3 | The police have ruled ___ an accident. | out | off / over / down | rule out | Decide that something is not possible. | виключити
+3 | What does EU stand ___? | for | by / up / in | stand for | Be a short form of a name or words. | означати, розшифровуватися
+3 | Her bright red coat made her stand ___ in the crowd. | out | up / off / over | stand out | Be easy to see or notice. | виділятися
+3 | After ten years as director, he stepped ___ last month. | down | off / in / over | step down | Leave an important job. | піти у відставку
+3 | Don't be taken ___ by his charm. He only wants your money. | in | up / on / over | take in | Make someone believe something false. | обдурити
+3 | It turned ___ that she had known the truth all along. | out | up / over / off | turn out | Be found to be true in the end. | виявитися
+3 | You should weigh ___ the pros and cons before you decide. | up | out / down / off | weigh up | Think about the good and bad sides of something. | зважити
+3 | I like to wind ___ with a book before bed. | down | up / off / out | wind down | Relax after a busy time. | розслабитися
+3 | The car was so badly damaged that it was written ___. | off | out / down / up | write off | Say that something is too damaged to repair. | списати (як непридатне)
+3 | I need to brush ___ on my French before the trip. | up | over / off / out | brush up on | Practise something to get better at it again. | освіжити (знання)
+3 | How do you account ___ the missing money? | for | to / with / on | account for | Explain why something happened. | пояснити
+3 | After hours of arguing, he finally backed ___. | down | up / over / in | back down | Stop saying you are right. | відступити, поступитися
+3 | In the end, it all boils ___ to money. | down | up / out / over | boil down to | Have something as its main point. | зводитися до
+3 | Someone broke ___ our house while we were away. | into | over / across / through | break into | Enter a building by force to steal. | вломитися
+3 | The roof caved ___ under the weight of the snow. | in | down / off / out | cave in | Fall inwards. | обвалитися
+3 | If we all chip ___, we can buy her a nice present. | in | out / off / up | chip in | Give some money towards a shared cost. | скинутися (грошима)
+3 | The meeting dragged ___ for three hours. | on | up / off / over | drag on | Last longer than it should. | затягнутися
+3 | The government is cracking ___ on tax fraud. | down | up / out / off | crack down on | Deal with something wrong more strictly. | вжити жорстких заходів
+3 | She fended ___ the dog with a stick. | off | out / up / away | fend off | Keep something away from you. | відбитися, відігнати
+3 | The report glossed ___ the most serious problems. | over | up / out / off | gloss over | Avoid talking about something properly. | замовчати, обійти
+3 | Let me jot ___ your number before I forget it. | down | up / out / off | jot down | Write something quickly. | швидко записати
+3 | Nobody owned ___ to breaking the window. | up | down / out / off | own up | Admit that you did something wrong. | зізнатися
+3 | The old trains will be phased ___ by next year. | out | off / down / away | phase out | Stop using something step by step. | поступово вивести з ужитку
+3 | The minister tried to play ___ the problem. | down | off / out / over | play down | Make something seem less important. | применшити
+3 | I saw ___ his excuse immediately. | through | over / into / across | see through | Understand that something is not true. | розкусити
+3 | It took a while for the news to sink ___. | in | down / out / up | sink in | Become fully understood. | дійти (до свідомості)
+3 | The teacher singled ___ my essay for praise. | out | up / off / down | single out | Choose one person or thing from a group. | виділити
+3 | Don't decide now. Sleep ___ it and tell me tomorrow. | on | over / off / in | sleep on | Wait until the next day to decide. | переспати з думкою
+3 | My brother always sticks ___ for me. | up | out / in / by | stick up for | Defend someone. | заступатися за
+3 | Can you lend me fifty euros to tide me ___ until payday? | over | up / out / on | tide over | Help someone for a short time. | допомогти протриматися
+3 | In her talk, she touched ___ the history of the city. | on | in / up / over | touch on | Talk about something briefly. | торкнутися (теми)
+3 | The painkillers are starting to wear ___. | off | out / down / away | wear off | Slowly stop having an effect. | минати (про дію)
+3 | He's been passed ___ for promotion three times. | over | off / by / out | pass over | Not choose someone who deserves it. | обійти (при підвищенні)
+3 | We'll have to work late to make ___ for lost time. | up | out / off / over | make up for | Do something good to balance something bad. | надолужити
+3 | The company is trying to branch ___ into new markets. | out | off / up / over | branch out | Start doing something new. | розширити діяльність
+3 | I wanted a new car, but they talked me ___ buying one. | out of | up with / away from / off from | talk out of | Persuade someone not to do something. | відмовити (переконати не робити)
