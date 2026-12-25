@@ -9,6 +9,8 @@
 //     words (`popular-english-words`) that is also a lowercase WordNet word (`wordnet-db`: this keeps
 //     real dictionary words like "mustard" or "garment" and drops names, places and abbreviations),
 //     minus scripts/word-builder/exclude.txt (leftover names, abbreviations), or
+//   - a word from scripts/word-builder/include.txt (hand-picked everyday words the frequency lists miss, such as
+//     irregular past forms like "threw" or "slept" and words like "canoe" or "acorn"), or
 //   - a regular inflection (plural, past tense, -ing, -er, -est, -ly) of such a word that is also in the
 //     50,000 most popular words of `popular-english-words` (this filters out forms like "hads" or "feer"
 //     that only exist in Scrabble lists);
@@ -66,10 +68,12 @@ for (const kind of ['noun', 'verb', 'adj', 'adv']) {
 }
 const shortWords = new Set(tokens(new URL('./short-words.txt', import.meta.url)));
 const excluded = new Set(tokens(new URL('./exclude.txt', import.meta.url)));
+const included = new Set(tokens(new URL('./include.txt', import.meta.url)));
 const candidates = tokens(new URL('./candidates.txt', import.meta.url));
 
 const bases = new Set([
   ...[...shortWords].filter((w) => scrabble.has(w)),
+  ...[...included].filter((w) => scrabble.has(w)),
   ...frequent.filter((w) => w.length >= 4 && scrabble.has(w) && !excluded.has(w)),
   ...popularRanked
     .slice(0, BASE_POPULAR_LIMIT)

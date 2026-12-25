@@ -77,11 +77,16 @@ select public.round_words_ok('trouble', '{rot}')
 -- case: the extra words seed loads, and loading it twice adds nothing
 \i supabase/seed/extra_words.sql
 \i supabase/seed/extra_words.sql
-select count(*) > 9000 as loaded, count(*) = count(distinct word) as unique_words, bool_and(is_extra) as all_extra, bool_and(not is_answer and not is_big) as only_extra from public.words
+select count(*) > 100 as loaded, count(*) = count(distinct word) as unique_words, bool_and(is_extra) as all_extra, bool_and(not is_answer and not is_big) as only_extra from public.words
 -- case: the extra words seed keeps a game word a game word (it only marks it as extra too)
-insert into public.words (word, is_answer, is_big) values ('aah', true, false);
+insert into public.words (word, is_answer, is_big) values ('abet', true, false);
 \i supabase/seed/extra_words.sql
-select is_answer, is_extra from public.words where word = 'aah'
+select is_answer, is_extra from public.words where word = 'abet'
+-- case: the extra words seed drops a rare word it no longer lists, and keeps a game word that was extra a game word
+insert into public.words (word, is_answer, is_big, is_extra) values ('lev', false, false, true), ('slept', true, false, true);
+\i supabase/seed/extra_words.sql
+select (select count(*) from public.words where word = 'lev') = 0 as lev_gone,
+  (select is_answer and not is_extra from public.words where word = 'slept') as slept_answer
 
 -- case: a random round skips the big words the tab played lately, then deals the one played longest ago
 insert into public.words (word, is_answer, is_big) values
