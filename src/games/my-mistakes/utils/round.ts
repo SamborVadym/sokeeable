@@ -7,6 +7,9 @@ export const initialRound: RoundState = {
   item: null,
   picked: null,
   placed: [],
+  typed: '',
+  clue: false,
+  autoClue: false,
   checking: false,
   reply: null,
   answered: [],
@@ -16,9 +19,15 @@ export const initialRound: RoundState = {
 /** The question can still be answered: shown, not being checked, not answered yet. */
 const open = (state: RoundState): boolean => state.phase === 'playing' && state.item !== null && !state.checking && state.reply === null;
 
-/** What the player gave, as text for the end screen: the option, or the sentence they built. */
-const givenText = (item: MistakeItem, state: RoundState): string =>
-  item.kind === 'choice' ? (state.picked ?? '') : sentenceText(state.placed.map((index) => item.tiles[index] as string), item.ending);
+/** What the player gave, as text for the end screen: the option, the sentence they built, or what they typed. */
+const givenText = (item: MistakeItem, state: RoundState): string => {
+  if (item.kind === 'choice') return state.picked ?? '';
+  if (item.kind === 'listen') return state.typed;
+  return sentenceText(state.placed.map((index) => item.tiles[index] as string), item.ending);
+};
+
+/** A new question's clue: open from the start on a listen when the browser can't read it aloud. */
+const clueFor = (item: MistakeItem, autoClue: boolean): boolean => autoClue && item.kind === 'listen';
 
 export const reduceRound = (state: RoundState, action: RoundAction): RoundState => {
   switch (action.type) {
@@ -27,7 +36,14 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
     case 'empty':
       return { ...initialRound, phase: 'empty' };
     case 'loaded':
-      return { ...initialRound, phase: 'playing', total: action.start.total, item: action.start.item };
+      return {
+        ...initialRound,
+        phase: 'playing',
+        total: action.start.total,
+        item: action.start.item,
+        autoClue: action.autoClue,
+        clue: clueFor(action.start.item, action.autoClue),
+      };
     case 'pick':
       return open(state) && state.item?.kind === 'choice' ? { ...state, picked: action.option } : state;
     case 'place':
@@ -38,6 +54,10 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
       return open(state) ? { ...state, placed: state.placed.filter((_, position) => position !== action.position) } : state;
     case 'clear':
       return open(state) ? { ...state, placed: [] } : state;
+    case 'type':
+      return open(state) && state.item?.kind === 'listen' ? { ...state, typed: action.text.slice(0, 200) } : state;
+    case 'clue':
+      return open(state) && state.item?.kind === 'listen' ? { ...state, clue: true } : state;
     case 'checking':
       return { ...state, checking: true };
     case 'failed':
@@ -45,13 +65,13 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
     case 'replied': {
       if (state.phase !== 'playing' || state.reply || !state.item) return { ...state, checking: false };
       const { reply } = action;
-      const answered: Answered = { item: state.item, correct: reply.correct, reveal: reply.reveal, given: givenText(state.item, state) };
+      const answered: Answered = { item: state.item, correct: reply.correct, mark: reply.mark, reveal: reply.reveal, given: givenText(state.item, state) };
       return { ...state, checking: false, reply, answered: [...state.answered, answered] };
     }
     case 'next':
       if (!state.reply) return state;
       if (state.reply.over || !state.reply.next) return { ...state, phase: 'finished' };
-      return { ...state, item: state.reply.next, reply: null, picked: null, placed: [] };
+      return { ...state, item: state.reply.next, reply: null, picked: null, placed: [], typed: '', clue: clueFor(state.reply.next, state.autoClue) };
     case 'ended':
       return { ...state, phase: 'finished', checking: false, ended: true };
   }

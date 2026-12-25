@@ -3,7 +3,7 @@ import type { Accent } from '../types/game';
 /**
  * Full class names (Tailwind only sees complete strings) for a game's colour: the badge and the "Play" label of its
  * card and the title on its page. The glow that tints the game's page in the same colour is in `src/index.css`
- * (`.game-stage`, one `--game-accent` rule per accent: add one there with a new accent). The light theme maps these shades to darker ones there, so the text passes
+ * (`.game-stage`, one `--game-accent` rule per accent: add one there with a new accent; amber is the default every page has). The light theme maps these shades to darker ones there, so the text passes
  * AA in both themes. Buttons and the focus ring stay amber in every game: the colour is an accent, not a new palette.
  */
 export const ACCENT_CLASSES: Readonly<Record<Accent, { badge: string; label: string }>> = {

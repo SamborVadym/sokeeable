@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import items from '../../../../src/games/listen-and-type/data/items.json';
 import { loadItems } from '../../../../src/games/listen-and-type/data/items';
-import { normalize } from '../../../../src/games/listen-and-type/utils/check';
+import { normalize } from '../../../../src/utils/dictation';
 
 const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261223150100_listen_and_type_items.sql'), 'utf8');
 

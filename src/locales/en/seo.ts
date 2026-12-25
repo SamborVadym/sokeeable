@@ -16,5 +16,5 @@ export const seo = {
   'seo.guess-the-word.description': 'Guess the hidden five-letter English word in six tries, with a new word of the day for everyone and colour hints after each try.',
   'seo.listen-and-type.description': 'Listen to an English word or sentence and type what you hear. Practise listening and spelling at your level, with clues when you need them.',
   'seo.phrasal-verbs.description': 'Practise English phrasal verbs like give up, look after and run out of: pick the word that fills the gap and learn what each verb means, at your level.',
-  'seo.my-mistakes.description': 'Answer again the English questions you got wrong in Sokeeable’s grammar, traps and sentence games, until you get them right.',
+  'seo.my-mistakes.description': 'Answer again the English questions, words and dictations you got wrong in Sokeeable’s games, until you get them right.',
 } as const;

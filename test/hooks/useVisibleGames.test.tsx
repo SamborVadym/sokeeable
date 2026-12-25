@@ -6,7 +6,7 @@ import { SupabaseContext } from '../../src/hooks/useSupabase';
 import { useVisibleGames } from '../../src/hooks/useVisibleGames';
 import { useAppStore } from '../../src/store/appStore';
 
-const COUNT = { total: 4, 'grammar-quiz': 1, 'english-traps': 0, 'sentence-builder': 3 };
+const COUNT = { total: 6, 'grammar-quiz': 1, 'english-traps': 0, 'sentence-builder': 3, 'swipe-cards': 1, 'listen-and-type': 1 };
 
 const wrap = (rpc: jest.Mock | null) => ({ children }: { children: ReactNode }) => (
   <SupabaseContext value={rpc ? ({ rpc } as unknown as SupabaseClient) : null}>{children}</SupabaseContext>

@@ -5,6 +5,7 @@ import type { MyMistakesGame } from '../hooks/useMyMistakes';
 import { useI18n } from '../hooks/useI18n';
 import type { MistakeItem } from '../types/mistakes';
 import { ChoiceQuestion } from './ChoiceQuestion';
+import { ListenQuestion } from './ListenQuestion';
 import { OrderQuestion } from './OrderQuestion';
 import { MistakeVerdict } from './MistakeVerdict';
 
@@ -37,7 +38,9 @@ export const MistakeRound = ({ game, item }: Props) => {
         )}
       </div>
       <p className="text-sm text-slate-400">{t('round.from', { game: t(`game.${item.game}`) })}</p>
-      {item.kind === 'choice' ? <ChoiceQuestion game={game} item={item} /> : <OrderQuestion game={game} item={item} />}
+      {item.kind === 'choice' && <ChoiceQuestion game={game} item={item} />}
+      {item.kind === 'order' && <OrderQuestion game={game} item={item} />}
+      {item.kind === 'listen' && <ListenQuestion game={game} item={item} />}
       {state.checking && <output className="text-slate-400">{t('round.checking')}</output>}
       {failed && (
         <div className="flex flex-col items-start gap-3">
