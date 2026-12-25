@@ -242,6 +242,8 @@ grant execute on function public.start_phrasal_run(text, text[]), public.answer_
   public.end_phrasal_run(uuid) to anon, authenticated;
 
 -- A finished Phrasal Verbs round with a right answer counts like any other game's result.
+-- (The My mistakes line already takes PR 210's rule, a round with a mistake put right after a clue too, so the order
+-- in which the two migrations run doesn't matter for it.)
 create or replace function public.played_results(p_user uuid)
 returns table (played_at timestamptz, game text)
 language sql
@@ -290,7 +292,7 @@ as $$
     and r.marks like '%r%'
   union all
   select r.finished_at, 'my-mistakes' from public.mistake_runs r
-  where (p_user is null or r.user_id = p_user) and r.finished_at is not null and not r.ended and r.marks like '%r%';
+  where (p_user is null or r.user_id = p_user) and r.finished_at is not null and not r.ended and r.marks ~ '[rc]';
 $$;
 
 -- Who played in the last day includes Phrasal Verbs.
@@ -548,4 +550,4 @@ $$;
 revoke execute on function public.played_results(uuid) from public, anon, authenticated;
 revoke execute on function public.refresh_platform_stats() from public, anon, authenticated;
 
-select private.record_migration('20261225120000_phrasal_verbs');
+select private.record_migration('20261225140000_phrasal_verbs');

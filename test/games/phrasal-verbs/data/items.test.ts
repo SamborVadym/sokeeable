@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import items from '../../../../src/games/phrasal-verbs/data/items.json';
 import { loadItems } from '../../../../src/games/phrasal-verbs/data/items';
 
-const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261225120100_phrasal_verbs_items.sql'), 'utf8');
+const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261225140100_phrasal_verbs_items.sql'), 'utf8');
 
 describe('Phrasal Verbs’ bank', () => {
   it('is the same in the bundle and in the database', () => {
