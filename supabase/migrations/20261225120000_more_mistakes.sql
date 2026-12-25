@@ -13,7 +13,9 @@
 --
 -- Swipe Cards' ids are numbers and Listen & Type's items are their text, so a mistake's `item_id` (and a round's
 -- `items`) is now text. The functions that took a uuid are replaced. Like the Grammar Quiz and Traps mistakes, these
--- start with this migration (no history was kept). Run once in the SQL Editor.
+-- start with this migration (no history was kept). `played_results` is left as it is (a round counts there with a mistake
+-- put right without a clue), so this migration can run before or after another one that redefines it. Run once in the
+-- SQL Editor.
 
 drop function public.note_mistake(uuid, text, uuid, boolean);
 drop function public.mistake_live(text, uuid);
@@ -365,59 +367,10 @@ begin
 end;
 $$;
 
--- A round with a mistake put right (after a clue too) is a played result.
-create or replace function public.played_results(p_user uuid)
-returns table (played_at timestamptz, game text)
-language sql
-stable
-set search_path = ''
-as $$
-  select r.played_at, 'word-builder' from public.word_builder_rounds r
-  where (p_user is null or r.user_id = p_user) and public.round_played(r)
-  union all
-  select t.played_at, 'typing-speed-test' from public.typing_tests t
-  where (p_user is null or t.user_id = p_user) and t.wpm > 0
-  union all
-  select r.last_at, 'english-traps' from public.traps_runs r
-  where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.answered >= 10 and r.correct > 0
-  union all
-  select r.last_at, 'grammar-quiz' from public.grammar_runs r
-  where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.answered >= 10 and r.correct > 0
-  union all
-  select r.last_at, 'sentence-builder' from public.sentence_runs r
-  where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.answered >= 10 and r.solved > 0
-    and not r.practice
-  union all
-  select r.finished_at, 'memory-match' from public.memory_runs r
-  where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.finished_at is not null
-  union all
-  select r.finished_at, 'picture-match' from public.picture_runs r
-  where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.finished_at is not null and r.correct > 0
-  union all
-  select r.started_at, 'word-dice' from public.dice_runs r
-  where r.user_id is not null and (p_user is null or r.user_id = p_user) and cardinality(r.found) > 0
-    and not r.ended and r.started_at <= now() - make_interval(secs => public.dice_seconds())
-  union all
-  select r.started_at, 'swipe-cards' from public.swipe_runs r
-  where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.correct > 0
-    and not r.ended and public.swipe_over(r)
-  union all
-  select r.finished_at, 'guess-the-word' from public.guess_runs r
-  where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.solved and not r.ended
-  union all
-  select r.finished_at, 'listen-and-type' from public.listen_runs r
-  where r.user_id is not null and (p_user is null or r.user_id = p_user) and r.finished_at is not null and not r.ended
-    and r.marks ~ '[rc]'
-  union all
-  select r.finished_at, 'my-mistakes' from public.mistake_runs r
-  where (p_user is null or r.user_id = p_user) and r.finished_at is not null and not r.ended and r.marks ~ '[rc]';
-$$;
-
 revoke execute on function public.note_mistake(uuid, text, text, boolean), public.swipe_answer_mistake(),
   public.listen_answer_mistake(), public.mistake_live(text, text), public.mistake_item(text, text, int)
   from public, anon, authenticated;
 revoke execute on function public.answer_mistake(uuid, text, text[], boolean) from public, anon;
 grant execute on function public.answer_mistake(uuid, text, text[], boolean) to authenticated;
-revoke execute on function public.played_results(uuid) from public, anon, authenticated;
 
 select private.record_migration('20261225120000_more_mistakes');
