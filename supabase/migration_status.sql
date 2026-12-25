@@ -97,7 +97,8 @@ with files (version, name) as (
     ('20261225140000', '20261225140000_phrasal_verbs'),
     ('20261225140100', '20261225140100_phrasal_verbs_items'),
     ('20261225150000', '20261225150000_irregular_verbs'),
-    ('20261225150100', '20261225150100_irregular_verbs_items')
+    ('20261225150100', '20261225150100_irregular_verbs_items'),
+    ('20261225160000', '20261225160000_mistakes_verbs')
 )
 select
   coalesce(f.version, a.version) as version,

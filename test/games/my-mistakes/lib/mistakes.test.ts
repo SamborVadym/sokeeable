@@ -4,7 +4,8 @@ import { endRun, parseItem, parseReply, parseStart, sendAnswer, startRun } from 
 const CHOICE = { pos: 1, game: 'english-traps', kind: 'choice', level: 'A2', prompt: 'I want to ___ a photo.', options: ['make', 'take'] };
 const ORDER = { pos: 2, game: 'sentence-builder', kind: 'order', level: 'A1', tiles: ['she', 'here'], ending: '.', translation_uk: 'Вона тут.' };
 
-const SWIPE = { pos: 3, game: 'swipe-cards', kind: 'choice', level: '1', prompt: 'brave', options: ['Not afraid.', 'Very small.', 'Quite old.'] };
+const PHRASAL = { pos: 3, game: 'phrasal-verbs', kind: 'choice', level: '1', prompt: 'Give ___ smoking.', options: ['up', 'in', 'off', 'out'] };
+const VERB = { pos: 5, game: 'irregular-verbs', kind: 'forms', level: '1', base: 'go', meaning: 'To move.', translation: 'ir' };
 const LISTEN = { pos: 4, game: 'listen-and-type', kind: 'listen', level: '1', text: 'apple', sentence: false, meaning: 'A fruit.', uk: 'яблуко' };
 
 const client = (rpc: jest.Mock) => ({ rpc }) as unknown as SupabaseClient;
@@ -22,18 +23,27 @@ describe('My mistakes from the server', () => {
     expect(parseItem('junk')).toBeNull();
   });
 
-  it('reads Swipe Cards words and Listen & Type items', () => {
-    expect(parseItem(SWIPE)).toMatchObject({ game: 'swipe-cards', kind: 'choice', prompt: 'brave' });
+  it('reads Phrasal Verbs sentences, Irregular Verbs verbs and Listen & Type items', () => {
+    expect(parseItem(PHRASAL)).toMatchObject({ game: 'phrasal-verbs', kind: 'choice', prompt: 'Give ___ smoking.' });
+    expect(parseItem({ ...PHRASAL, game: 'swipe-cards' })).toBeNull();
+    expect(parseItem(VERB)).toEqual(VERB);
+    expect(parseItem({ ...VERB, translation: null })).toMatchObject({ translation: null });
+    expect(parseItem({ ...VERB, meaning: '' })).toBeNull();
+    expect(parseItem({ ...VERB, game: 'phrasal-verbs' })).toBeNull();
     expect(parseItem(LISTEN)).toEqual({ pos: 4, game: 'listen-and-type', kind: 'listen', level: '1', text: 'apple', sentence: false, meaning: 'A fruit.', uk: 'яблуко' });
     expect(parseItem({ ...LISTEN, sentence: true, meaning: null, uk: null })).toMatchObject({ sentence: true, meaning: null, uk: null });
     expect(parseItem({ ...LISTEN, text: '' })).toBeNull();
     expect(parseItem({ ...LISTEN, sentence: 'no' })).toBeNull();
-    expect(parseItem({ ...LISTEN, game: 'swipe-cards' })).toBeNull();
+    expect(parseItem({ ...LISTEN, game: 'phrasal-verbs' })).toBeNull();
   });
 
-  it('reads replies to a Swipe Cards word (no explanation) and a listen, with its mark', () => {
-    const swipe = { correct: true, mark: 'r', answer: 'Not afraid.', explanation_uk: null, explanation_en: null, example_en: null, right: 1, over: false, next: LISTEN };
-    expect(parseReply(swipe)).toMatchObject({ mark: 'r', reveal: { kind: 'choice', answer: 'Not afraid.', explanationUk: null } });
+  it('reads replies to a phrasal verb (with the whole verb), an irregular verb and a listen, with its mark', () => {
+    const phrasal = { correct: true, mark: 'r', answer: 'up', explanation_uk: null, explanation_en: null, example_en: null, phrase: 'give up', meaning: 'To stop.', uk: 'кинути', right: 1, over: false, next: LISTEN };
+    expect(parseReply(phrasal)).toMatchObject({ mark: 'r', reveal: { kind: 'choice', answer: 'up', explanationUk: null, phrase: { phrase: 'give up', meaning: 'To stop.', uk: 'кинути' } } });
+    expect(parseReply({ ...phrasal, phrase: undefined })?.reveal).toMatchObject({ phrase: null });
+    const verb = { correct: false, mark: 'w', past: ['went'], participle: ['gone'], past_right: true, participle_right: false, right: 1, over: false, next: VERB };
+    expect(parseReply(verb)).toMatchObject({ reveal: { kind: 'forms', past: ['went'], pastRight: true, participleRight: false }, next: { kind: 'forms' } });
+    expect(parseReply({ ...verb, past_right: 'yes' })).toBeNull();
     const listen = { correct: true, mark: 'c', text: 'colour', accept: ['color'], meaning: 'Red or blue.', uk: 'колір', right: 2, over: true, counted: true, points: 1, left: 0 };
     expect(parseReply(listen)).toMatchObject({ mark: 'c', reveal: { kind: 'listen', text: 'colour', accept: ['color'], meaning: 'Red or blue.', uk: 'колір' } });
     expect(parseReply({ ...listen, accept: [1] })).toBeNull();

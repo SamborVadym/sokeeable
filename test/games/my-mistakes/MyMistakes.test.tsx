@@ -73,11 +73,27 @@ const removeSpeech = () => {
   }
 };
 
-const SWIPE = { pos: 1, game: 'swipe-cards', kind: 'choice', level: '1', prompt: 'brave', options: ['Very small.', 'Not afraid.', 'Quite old.'] };
-const WORD = { pos: 2, game: 'listen-and-type', kind: 'listen', level: '1', text: 'colour', sentence: false, meaning: 'Red, blue or green.', uk: 'колір' };
-const SENTENCE_TO_HEAR = { pos: 3, game: 'listen-and-type', kind: 'listen', level: '1', text: 'I like green apples.', sentence: true, meaning: null, uk: null };
-const SWIPE_START = { run: 'run-2', total: 3, item: SWIPE, left: 3 };
-const SWIPE_REPLY = { correct: false, mark: 'w', game: 'swipe-cards', answer: 'Not afraid.', explanation_uk: null, explanation_en: null, example_en: null, right: 0, over: false, next: WORD };
+const PHRASAL = { pos: 1, game: 'phrasal-verbs', kind: 'choice', level: '1', prompt: 'I’m trying to give ___ smoking.', options: ['in', 'up', 'off', 'out'] };
+const VERB = { pos: 2, game: 'irregular-verbs', kind: 'forms', level: '1', base: 'go', meaning: 'To move from one place to another.', translation: 'ir' };
+const WORD = { pos: 3, game: 'listen-and-type', kind: 'listen', level: '1', text: 'colour', sentence: false, meaning: 'Red, blue or green.', uk: 'колір' };
+const SENTENCE_TO_HEAR = { pos: 4, game: 'listen-and-type', kind: 'listen', level: '1', text: 'I like green apples.', sentence: true, meaning: null, uk: null };
+const VERBS_START = { run: 'run-2', total: 4, item: PHRASAL, left: 4 };
+const PHRASAL_REPLY = {
+  correct: false,
+  mark: 'w',
+  game: 'phrasal-verbs',
+  answer: 'up',
+  explanation_uk: null,
+  explanation_en: null,
+  example_en: null,
+  phrase: 'give up',
+  meaning: 'To stop doing something.',
+  uk: 'кинути',
+  right: 0,
+  over: false,
+  next: VERB,
+};
+const VERB_REPLY = { correct: false, mark: 'w', game: 'irregular-verbs', past: ['went'], participle: ['gone'], past_right: true, participle_right: false, right: 0, over: false, next: WORD };
 const WORD_REPLY = { correct: true, mark: 'c', game: 'listen-and-type', text: 'colour', accept: ['color'], meaning: 'Red, blue or green.', uk: 'колір', right: 1, over: false, next: SENTENCE_TO_HEAR };
 const SENTENCE_HEARD = {
   correct: false,
@@ -239,26 +255,50 @@ describe('My Mistakes', () => {
     expect(screen.getByTestId('mistakes-none')).toBeInTheDocument();
   });
 
-  it('asks a Swipe Cards word’s meaning, and reads a Listen & Type item aloud to be typed, with Slower and the clue', async () => {
+  it('asks a phrasal verb and an irregular verb’s forms, and reads a Listen & Type item aloud to be typed, with Slower and the clue', async () => {
     const speech = installSpeech();
     signIn('elementary');
     const { client, rpc } = fakeClient({
-      my_mistakes: [{ ...COUNT, total: 3, 'swipe-cards': 1, 'listen-and-type': 2 }],
-      start_mistake_run: [SWIPE_START],
-      answer_mistake: [SWIPE_REPLY, WORD_REPLY, SENTENCE_HEARD],
+      my_mistakes: [{ ...COUNT, total: 4, 'phrasal-verbs': 1, 'irregular-verbs': 1, 'listen-and-type': 2 }],
+      start_mistake_run: [VERBS_START],
+      answer_mistake: [PHRASAL_REPLY, VERB_REPLY, WORD_REPLY, SENTENCE_HEARD],
     });
     renderGame(client);
     await flush();
     expect(screen.getByText('Listen & Type:')).toBeInTheDocument();
+    expect(screen.getByText('Irregular Verbs:')).toBeInTheDocument();
     await click('Start');
 
-    expect(screen.getByText('From Swipe Cards')).toBeInTheDocument();
-    expect(screen.getByText('Which definition is this word’s?')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'brave' })).toBeInTheDocument();
-    await click('Very small.');
+    expect(screen.getByText('From Phrasal Verbs')).toBeInTheDocument();
+    await click('in');
     expect(screen.getByText('The right answer:')).toBeInTheDocument();
     expect(screen.queryByText('Why:')).not.toBeInTheDocument();
+    expect(screen.getByText('Phrasal verb:')).toBeInTheDocument();
+    expect(screen.getByText('give up')).toBeInTheDocument();
+    expect(screen.getByText('кинути')).toHaveAttribute('lang', 'uk');
     expect(speech.spoken()).toEqual([]);
+    await click('Next question');
+
+    // An irregular verb: two boxes, no clock; Enter in the first moves on to the second while it is empty.
+    expect(screen.getByText('From Irregular Verbs')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'go' })).toBeInTheDocument();
+    expect(screen.getByText('ir')).toBeInTheDocument();
+    const past = screen.getByLabelText('Past simple');
+    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+    await act(async () => fireEvent.change(past, { target: { value: 'went' } }));
+    await act(async () => fireEvent.keyDown(past, { key: 'Enter' }));
+    expect(screen.getByLabelText('Past participle')).toHaveFocus();
+    // Other keys do nothing.
+    await act(async () => fireEvent.keyDown(past, { key: 'a' }));
+    await act(async () => fireEvent.change(screen.getByLabelText('Past participle'), { target: { value: 'goed' } }));
+    // Enter in the first box once both are filled submits as usual.
+    await act(async () => fireEvent.keyDown(past, { key: 'Enter' }));
+    expect(screen.getByLabelText('Past participle')).toHaveFocus();
+    await click('Check');
+    expect(rpc).toHaveBeenCalledWith('answer_mistake', { p_run: 'run-2', p_words: ['went', 'goed'] });
+    const forms = screen.getAllByTestId('mistakes-form');
+    expect(forms[0]).toHaveTextContent('✓ right: went');
+    expect(forms[1]).toHaveTextContent('✗ wrong: gone');
     await click('Next question');
 
     // The word is read as it comes up, in the tap on Next.
@@ -293,7 +333,8 @@ describe('My Mistakes', () => {
     await click('See results');
 
     expect(screen.getByText('fixed with a clue')).toBeInTheDocument();
-    expect(screen.getByText('Not afraid.')).toBeInTheDocument();
+    expect(screen.getByText('went · gone')).toBeInTheDocument();
+    expect(screen.getByText('went / goed', { selector: '.text-rose-300' })).toBeInTheDocument();
     expect(screen.getByText('i like apples', { selector: '.text-rose-300' })).toBeInTheDocument();
     expect(screen.getByTestId('mistakes-note')).toHaveTextContent('This round counts for your badges.');
   });
@@ -302,7 +343,7 @@ describe('My Mistakes', () => {
     signIn('advanced');
     const { client, rpc } = fakeClient({
       my_mistakes: [COUNT],
-      start_mistake_run: [{ ...SWIPE_START, total: 1, item: { ...WORD, pos: 1 } }],
+      start_mistake_run: [{ ...VERBS_START, total: 1, item: { ...WORD, pos: 1 } }],
       answer_mistake: [{ ...WORD_REPLY, correct: false, mark: 'w', over: true, next: null, counted: true, points: 0, left: 1 }],
     });
     renderGame(client);

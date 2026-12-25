@@ -2,10 +2,11 @@ import type { MessageKey } from '../types/i18n';
 import type { MistakeReveal } from '../types/mistakes';
 import { sentenceText } from './sentence';
 
-/** The right answer as one line for the end screen: the option, the sentence, or the text to type. */
+/** The right answer as one line for the end screen: the option, the sentence, the text to type, or a verb's forms. */
 export const answerText = (reveal: MistakeReveal): string => {
   if (reveal.kind === 'choice') return reveal.answer;
   if (reveal.kind === 'listen') return reveal.text;
+  if (reveal.kind === 'forms') return `${reveal.past.join(' / ')} · ${reveal.participle.join(' / ')}`;
   return sentenceText(reveal.words, reveal.ending);
 };
 
