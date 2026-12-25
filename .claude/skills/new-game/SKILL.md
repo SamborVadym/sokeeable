@@ -67,6 +67,7 @@ duels. Compare the finished game with them: a feature that several games have mu
 - `create or replace` each shared function with the new game added: `played_results`, `refresh_platform_stats`,
   `league_points`, `my_achievements`, `delete_my_results` (`my_totals` and `my_activity` read `played_results`, so
   they follow). Copy the latest version of each from the newest migration that defines it, never an older one.
+  `played_results` stays `language plpgsql` with `set plan_cache_mode = force_custom_plan`, or it reads every player's rows.
 - A round goes into `played_results` (and the game's round badges) only when it was played to the end, not left with
   End game, and scored above zero.
 - SQL tests in `supabase/tests/<id>.sql`, including what a player must not be able to do.
