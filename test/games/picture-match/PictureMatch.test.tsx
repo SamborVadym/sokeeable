@@ -83,6 +83,9 @@ const signIn = () => {
 };
 
 describe('Picture Match', () => {
+  // Ukrainian help shows at pre-intermediate and below (every game follows the profile's level).
+  beforeEach(() => act(() => useAppStore.getState().setLevel('pre-intermediate')));
+
   it('starts with the groups and the sound switch, and keeps the choice in the tab', async () => {
     renderGame();
     expect(screen.getByRole('heading', { level: 1, name: 'Picture Match' })).toBeInTheDocument();

@@ -1,4 +1,5 @@
 import type { AuthStatus } from '../types/auth';
+import type { Language } from '../types/i18n';
 import type { EnglishLevel } from '../types/learner';
 
 /** In order, lowest first. */
@@ -36,3 +37,10 @@ const LAST_TRANSLATED_LEVEL: EnglishLevel = 'pre-intermediate';
 
 /** At pre-intermediate and below a word's Ukrainian translation comes first, so people learn; above it, its English meaning. */
 export const wantsTranslation = (level: EnglishLevel): boolean => LEVELS.indexOf(level) <= LEVELS.indexOf(LAST_TRANSLATED_LEVEL);
+
+/**
+ * English Traps' explanations: English when the interface is English or the level is above pre-intermediate (signed-out
+ * visitors play above it), Ukrainian otherwise.
+ */
+export const explainsTrapsInEnglish = (level: EnglishLevel, language: Language): boolean =>
+  language === 'en' || !wantsTranslation(level);

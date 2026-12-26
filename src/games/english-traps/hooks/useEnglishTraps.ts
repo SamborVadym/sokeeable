@@ -1,7 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useEndGame } from '../../../hooks/useEndGame';
-import { usePlayLevel, useSignedOut } from '../../../hooks/usePlayLevel';
+import { usePlayLevel } from '../../../hooks/usePlayLevel';
+import { explainsTrapsInEnglish } from '../../../utils/learner';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { toSeed } from '../../../utils/seededRandom';
 import { answerTrap, endRun, localTraps, nextTraps, startRun } from '../lib/traps';
@@ -26,8 +27,7 @@ type Source = { kind: 'server'; client: SupabaseClient; run: string } | { kind: 
 export const useEnglishTraps = () => {
   const client = useSupabase();
   const { language } = useI18n();
-  const signedOut = useSignedOut();
-  const playLevel = usePlayLevel();
+  const level = usePlayLevel();
   const [state, dispatch] = useReducer(reduceTraps, initialTrapsState);
   const source = useRef<Source | null>(null);
   const touched = useRef(0);
@@ -47,17 +47,17 @@ export const useEnglishTraps = () => {
     if (!client) return null;
     const current = source.current;
     if (current?.kind === 'server') {
-      const traps = await nextTraps(client, current.run, TRAP_COUNT, playLevel);
+      const traps = await nextTraps(client, current.run, TRAP_COUNT, level);
       if (traps) return traps;
     }
     // No run yet, or it went quiet for too long: a new run (and a new streak).
     const run = await startRun(client);
-    const traps = run ? await nextTraps(client, run, TRAP_COUNT, playLevel) : null;
+    const traps = run ? await nextTraps(client, run, TRAP_COUNT, level) : null;
     if (!run || !traps) return null;
     if (current) dispatch({ type: 'restart' });
     source.current = { kind: 'server', client, run };
     return traps;
-  }, [client, playLevel]);
+  }, [client, level]);
 
   const start = useCallback(async () => {
     request.current += 1;
@@ -124,8 +124,8 @@ export const useEnglishTraps = () => {
     streak: state.streak,
     best: state.best,
     summary,
-    /** Explanations follow the interface language; signed out they are always English (Vadym). */
-    inEnglish: signedOut || language === 'en',
+    /** English in the English interface and above pre-intermediate (signed out too), else Ukrainian. */
+    inEnglish: explainsTrapsInEnglish(level, language),
     /** "End game": asks, then stops the run and shows the end screen (the round doesn't count). */
     end: useEndGame(endRound),
     start: () => void start(),

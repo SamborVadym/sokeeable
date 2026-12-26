@@ -25,7 +25,7 @@ duels. Compare the finished game with them: a feature that several games have mu
   which ends with "Play a round" (`?play=round`) and Home. A clock the browser keeps stands still while the question is open.
 - End screen: replay button that starts the next round at once, plus `HomeButton` next to it. It starts with the shared `MascotCheer` (Kee happy after a good round, encouraging otherwise; pick the rule with `cheerMood` / `goodShare` from `src/utils/mascot.ts`). `MascotCheer` also shows what the round earned (points, streak, goal, new badges) with no code from the game, as long as its round shows `EndGameButton`. The main score counts up with `useCountUp(score)`. Under the buttons goes the shared `ResultShare` (lines: `share.title` with the game's name and emoji, then the score from the game's own result texts, never an answer; url: `gameShareUrl('/<path>')`); leave it out after End game and in practice runs.
 - After an answer: the shared `NextButton`. Right/wrong shown with a sign too (`AnswerMark` or ✓/✗), news in an `<output>`.
-- Level from `usePlayLevel()`, never `settings.level`; Ukrainian next to English words inside `UkrainianHelp`.
+- Level from `usePlayLevel()`, never `settings.level`; Ukrainian next to English words inside `UkrainianHelp` (shown only at pre-intermediate and below; `wantsTranslation(level)` for anything else that picks Ukrainian or English help).
   Signed out must work (and without Supabase at all, from a bundled bank that counts nowhere).
 - No repeats: deal unseen items first (`src/utils/recentPicks.ts`, key `<id>:recent`; signed in, the server orders by
   the account's own rows).

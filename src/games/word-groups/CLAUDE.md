@@ -15,10 +15,14 @@ root `CLAUDE.md`.
   Easy, and only everyday words. 4 mistakes in both sizes; a right guess costs nothing and you can lose ("Out of
   mistakes", the groups not found are shown in grey with ✗). A guess one word away from a group says so ("So close");
   the same wrong guess twice costs nothing.
-- Animation (his ask): the tiles of a found group hop one after another (`group-hop`, `--hop` = its place in the pick),
-  then the group becomes one bar with its theme (`group-in`); a wrong guess shakes (`group-shake`). The hop waits
-  `HOP_MS` only when motion is allowed (`motionAllowed`); with reduced motion nothing moves and nothing waits. Found
-  groups are green with ✓ (the game's accent), never a state shown by colour alone.
+- Animation (his ask; 2026-12-26 he asked for the cards to move and gather into the bar): the tiles of a found group
+  hop one after another (`group-hop`, `--hop` = its place in the pick), then slide into the top row in the order picked,
+  turning green (`gather`: the reducer moves them to the front and `useTileFlip` slides every tile from its old place to
+  the new one, FLIP with the Web Animations API), merge (`group-merge`: they widen into each other and their words fade)
+  and the group's bar takes their place (`group-in`); the other tiles slide up too, and a shuffle slides as well. A
+  wrong guess shakes (`group-shake`). The steps wait `HOP_MS`, `GATHER_MS` and `MERGE_MS` only when motion is allowed
+  (`motionAllowed`); with reduced motion nothing moves and nothing waits. Found groups are green with ✓ (the game's
+  accent), never a state shown by colour alone.
 - The bank (`scripts/word-groups/puzzles.txt`, written for Sokeeable) has three tiers: 1 beginner and elementary, 2
   pre-intermediate and intermediate, 3 the levels above (signed-out visitors play tier 3). Each puzzle is four groups
   of four, easiest first; the Easy puzzle is the first three groups with their first three words, so one bank serves

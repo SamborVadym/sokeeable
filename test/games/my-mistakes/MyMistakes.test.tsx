@@ -185,7 +185,7 @@ describe('My Mistakes', () => {
   });
 
   it('plays a round of choices and a sentence, explains each answer, and ends with the score and what is left', async () => {
-    signIn('intermediate');
+    signIn('pre-intermediate');
     const { client, rpc } = fakeClient({
       my_mistakes: [COUNT],
       start_mistake_run: [START, null],
@@ -204,13 +204,13 @@ describe('My Mistakes', () => {
     expect(rpc).toHaveBeenCalledWith('answer_mistake', { p_run: 'run-1', p_answer: 'a' });
     expect(screen.getByTestId('mistakes-verdict')).toHaveTextContent('✗ Not quite.');
     expect(screen.getByText('The right answer:')).toBeInTheDocument();
-    // Grammar Quiz explains in Ukrainian up to intermediate.
+    // Grammar Quiz explains in Ukrainian at pre-intermediate and below.
     expect(screen.getByText('Перед голосним — an.')).toHaveAttribute('lang', 'uk');
     expect(screen.getByRole('button', { name: /^an$/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Next question' })).toHaveFocus();
     await click('Next question');
 
-    // Intermediate is above elementary: the translation waits behind its button.
+    // Pre-intermediate is above elementary: the translation waits behind its button.
     expect(screen.queryByText('Вона живе тут.')).not.toBeInTheDocument();
     await click('Show the translation');
     expect(screen.getByText('Вона живе тут.')).toBeInTheDocument();

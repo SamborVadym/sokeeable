@@ -191,6 +191,9 @@ describe('Word Dice without a server', () => {
 });
 
 describe('Word Dice on the server', () => {
+  // Ukrainian help shows at pre-intermediate and below (every game follows the profile's level).
+  beforeEach(() => act(() => useAppStore.getState().setLevel('pre-intermediate')));
+
   it('checks every word on the server and shows the score, a new best and the translations', async () => {
     jest.useFakeTimers();
     const { client, rpc } = server();
