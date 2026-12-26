@@ -24,6 +24,7 @@ const source = (start: CheckedStart | null = START, replies: Record<string, Chec
   ({
     startDaily: jest.fn(async () => start),
     startDuel: jest.fn(async () => (start ? { ...start, day: null, number: null, counted: false } : null)),
+    startClass: jest.fn(async () => (start ? { ...start, day: null, number: null, counted: false } : null)),
     submit: jest.fn(async (_session: string, word: string) => replies[word] ?? 'not_word'),
     finish: jest.fn(async () => RESULT),
   }) satisfies CheckedSource;

@@ -2,8 +2,8 @@ import type { ClassGame, ClassGameEntry, ClassGameName, ClassPlayer, ClassStatus
 import type { Translate } from '../types/i18n';
 
 /** The games a teacher can play with a class, and their routes (the shell can't import the games' registry). */
-const CLASS_GAMES: readonly ClassGameName[] = ['word-dice', 'swipe-cards'];
-const CLASS_GAME_PATH: Record<ClassGameName, string> = { 'word-dice': '/word-dice', 'swipe-cards': '/swipe-cards' };
+const CLASS_GAMES: readonly ClassGameName[] = ['word-dice', 'swipe-cards', 'word-builder'];
+const CLASS_GAME_PATH: Record<ClassGameName, string> = { 'word-dice': '/word-dice', 'swipe-cards': '/swipe-cards', 'word-builder': '/word-builder' };
 
 /** How often an open class page reads the game again while students join or play. */
 export const CLASS_POLL_MS = 4000;

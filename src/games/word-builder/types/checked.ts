@@ -46,6 +46,8 @@ export type CheckedSource = {
   startDaily: () => Promise<CheckedStart | null>;
   /** Starts (or resumes) the player's turn of a duel. */
   startDuel: (duel: string) => Promise<CheckedStart | null>;
+  /** The player's one turn in a class game, on the class's big word. */
+  startClass: (classId: string) => Promise<CheckedStart | null>;
   submit: (session: string, word: string) => Promise<CheckedReply>;
   finish: (session: string) => Promise<CheckedResult | null>;
 };

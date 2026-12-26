@@ -97,7 +97,7 @@ export const useGame = ({
   // A server-checked round (the daily challenge): its session, its own length and, once over, its result.
   const [session, setSession] = useState<CheckedStart | null>(null);
   const [checkedResult, setCheckedResult] = useState<CheckedResult | null>(null);
-  // The running checked round is a duel turn: once the database has it, the duel page shows how the duel stands.
+  // The running checked round is a duel or class turn: once the database has it, the duel or class page shows how it stands.
   const [duelTurn, setDuelTurn] = useState(false);
   // The daily word has fixed rules for everyone; other rounds follow the player's settings.
   const [fixedSeconds, setFixedSeconds] = useState<number | null>(null);
@@ -234,6 +234,15 @@ export const useGame = ({
     if (!started) setStartFailed(true);
   };
 
+  /** Plays the player's one turn of a class game (checked by the database, like a duel turn). */
+  const startClass = async (classId: string) => {
+    if (starting || !checked) return;
+    setSession(null);
+    const started = await startChecked(() => checked.startClass(classId));
+    setDuelTurn(started);
+    if (!started) setStartFailed(true);
+  };
+
   const reset = useCallback(() => {
     setSession(null);
     setDuelTurn(false);
@@ -366,6 +375,7 @@ export const useGame = ({
     startWith: (rules: RoundRules) => start(rules),
     startDaily: () => void startDaily(),
     startDuel: (duel: string) => void startDuel(duel),
+    startClass: (classId: string) => void startClass(classId),
     starting,
     startFailed,
     reset,
