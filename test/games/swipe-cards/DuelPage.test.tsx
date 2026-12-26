@@ -153,6 +153,15 @@ describe('a swipe duel', () => {
     expect(screen.getByText(/Couldn’t copy/)).toBeInTheDocument();
   });
 
+  it('says why a student whose duels for today are used up didn’t join', async () => {
+    as('signedIn');
+    const open = () => ({ id: ID, status: 'open', me: null, creator: olena, opponent: null });
+    const { client } = server(open, { join_swipe_duel: () => ({ ...open(), daily_limit: 10 }) });
+    await renderDuel(client);
+    expect(screen.getByRole('alert')).toHaveTextContent('students can play up to 10 new duels a day');
+    expect(screen.queryByRole('button', { name: 'Play your turn' })).not.toBeInTheDocument();
+  });
+
   it('joins a friend who opens the link signed in, and shows the winner once both have played', async () => {
     as('signedIn');
     const { client, rpc } = server(() => ({ id: ID, status: 'open', me: null, creator: olena, opponent: null }), {

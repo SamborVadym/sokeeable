@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useDuelCreation } from '../../../hooks/useDuelCreation';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { createDuel } from '../lib/duels';
@@ -16,18 +16,19 @@ export const useCanChallenge = (): boolean => {
 export const useChallengeFriend = () => {
   const client = useSupabase();
   const navigate = useNavigate();
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const { state, limit, create } = useDuelCreation();
+  const busy = state === 'creating';
 
   const challenge = async () => {
     if (!client || busy) return;
-    setBusy(true);
-    setFailed(false);
-    const id = await createDuel(client);
-    setBusy(false);
-    if (id) void navigate(duelPath(id));
-    else setFailed(true);
+    await create(() => createDuel(client), (id) => void navigate(duelPath(id)));
   };
 
-  return { busy, failed, challenge: () => void challenge() };
+  return {
+    busy,
+    failed: state === 'failed',
+    /** Duels a day for a student, once today's are used up; null otherwise. */
+    limit: state === 'limit' ? limit : null,
+    challenge: () => void challenge(),
+  };
 };

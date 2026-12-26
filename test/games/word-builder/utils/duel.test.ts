@@ -45,7 +45,9 @@ describe('duels', () => {
       winner: null,
       invited: null,
       reserved: false,
+      dailyLimit: null,
     });
+    expect(parseDuel({ ...RAW, me: null, daily_limit: 10 })).toMatchObject({ dailyLimit: 10 });
     expect(parseDuel({ ...RAW, me: null, opponent: null, mine: null, theirs: { turn: 'x' }, winner: 'draw', big_word: 'trouble' })).toMatchObject({
       me: null,
       opponent: null,
@@ -65,6 +67,7 @@ describe('duels', () => {
     expect(duelStage(view({ me: null }), true)).toBe('taken');
     expect(duelStage(view({ me: null, reserved: true }), true)).toBe('reserved');
     expect(duelStage(view({ me: null, reserved: true }), false)).toBe('signIn');
+    expect(duelStage(view({ me: null, dailyLimit: 10 }), true)).toBe('limit');
     expect(duelStage(view({ me: null, status: 'expired' }), false)).toBe('expired');
     expect(duelStage(view({ mine: { turn: 'playing', score: null, words: [], longest: null }, status: 'expired' }), true)).toBe('resume');
     expect(duelStage(view({ status: 'expired' }), true)).toBe('expired');
@@ -87,7 +90,7 @@ describe('duels', () => {
       error: null,
     }));
     const client = { rpc } as unknown as SupabaseClient;
-    expect(await createDuel(client)).toBe(ID);
+    expect(await createDuel(client)).toEqual({ id: ID });
     expect(await openDuel(client, ID, true)).toMatchObject({ id: ID });
     expect(rpc).toHaveBeenLastCalledWith('join_duel', { p_duel: ID });
     await openDuel(client, ID, false);

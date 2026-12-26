@@ -71,7 +71,9 @@ describe('parseTurn and parseDuel', () => {
       theirs: null,
       sides: [{ turn: 'done', finished: true, ms: 30000, wrong: 1 }, { turn: 'done', finished: false, ms: null, wrong: null }],
       winner: 'creator',
+      dailyLimit: null,
     });
+    expect(parseDuel({ ...raw, daily_limit: 10 })).toEqual(expect.objectContaining({ dailyLimit: 10 }));
     expect(parseDuel({ ...raw, me: 'opponent', sides: [{ turn: 'odd' }, null], winner: 'nobody', mine: { turn: 'ready' } })).toMatchObject({
       me: 'opponent',
       sides: null,
@@ -110,7 +112,7 @@ describe('the calls', () => {
       if (name === 'join_memory_duel') return { ...duel, status: 'ready', me: 'opponent' };
       return duel;
     });
-    await expect(createDuel(ok, 'medium', 'uk')).resolves.toBe(ID);
+    await expect(createDuel(ok, 'medium', 'uk')).resolves.toEqual({ id: ID });
     await expect(fetchDuel(ok, ID)).resolves.toMatchObject({ status: 'open' });
     await expect(joinDuel(ok, ID)).resolves.toMatchObject({ me: 'opponent' });
     await expect(startTurn(ok, ID)).resolves.toEqual({ run: 'run-2', found: [] });

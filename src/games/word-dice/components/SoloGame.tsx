@@ -12,7 +12,7 @@ export const SoloGame = () => {
   const game = useWordDice();
   const { phase, finish, score, found } = game.round.state;
   useGameStart(phase === 'intro');
-  const challenge = { can: game.canChallenge, state: game.duel, onChallenge: game.challenge };
+  const challenge = { can: game.canChallenge, state: game.duel, limit: game.duelLimit, onChallenge: game.challenge };
   if (phase === 'intro') {
     return (
       <>

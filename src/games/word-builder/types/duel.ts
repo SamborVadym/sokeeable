@@ -31,6 +31,8 @@ export type DuelView = {
   invited: DuelPerson | null;
   /** The duel is waiting for another, invited player: the signed-in viewer can't join it. */
   reserved: boolean;
+  /** The viewer didn't join: today's duels for a student are used up (this many a day). */
+  dailyLimit: number | null;
 };
 
 /** One player's column in a duel's result. */

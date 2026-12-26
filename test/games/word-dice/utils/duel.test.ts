@@ -4,7 +4,7 @@ import { duelIdFrom, duelLink, duelSides, winnerKey } from '../../../../src/game
 const ID = '0f8b2c3d-1234-4abc-9def-0123456789ab';
 const side = (score: number): DuelSide => ({ turn: 'done', score, words: 1 });
 const duel = (overrides: Partial<DiceDuel>): DiceDuel => ({
-  id: ID, status: 'done', me: null, creator: null, opponent: null, mine: null, theirs: null, sides: null, winner: null, ...overrides,
+  id: ID, status: 'done', me: null, creator: null, opponent: null, mine: null, theirs: null, sides: null, winner: null, dailyLimit: null, ...overrides,
 });
 
 describe('duel links', () => {

@@ -104,6 +104,7 @@ export const common = {
   'duelNotice.more': 'Ще дуелей для тебе: {count}',
   'duelNotice.all': 'Усі дуелі',
   'duelNotice.close': 'Закрити сповіщення',
+  'duelLimit.reached': 'На сьогодні дуелей досить: учні можуть грати до {count} нових дуелей на день. Уже розпочаті дуелі можна дограти, а нові відкриються завтра.',
   'menu.duelsWaiting': '(чекають на тебе: {count})',
   'menu.openWaiting': 'Відкрити меню (дуелей чекають на тебе: {count})',
 } as const satisfies Record<keyof typeof english, string>;
