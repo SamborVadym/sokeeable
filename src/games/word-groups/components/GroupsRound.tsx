@@ -13,12 +13,12 @@ type Props = { game: WordGroupsGame };
 
 /** A picked tile is amber; once its group is found it turns the green of the group's bar while it gathers and merges. */
 const tileColours = (picked: boolean, found: boolean): string => {
-  if (found) return 'border-green-400 bg-green-400/20 text-slate-100';
+  if (found) return 'border-green-400/60 bg-green-400/10 text-slate-100';
   return picked ? 'border-amber-300 bg-amber-400 text-slate-900' : 'border-slate-600 bg-slate-800 text-slate-100 hover:border-amber-400';
 };
 
 const tileClass = (picked: boolean, found: boolean): string =>
-  `flex min-h-14 min-w-0 items-center justify-center rounded-xl border-2 px-0.5 py-2 text-center min-[360px]:px-1 text-sm leading-tight font-bold uppercase tracking-tight [overflow-wrap:anywhere] sm:tracking-wide transition-colors sm:min-h-20 sm:text-base disabled:cursor-default ${tileColours(picked, found)}`;
+  `flex min-h-14 min-w-0 items-center justify-center rounded-xl border-2 px-0.5 py-2 text-center min-[360px]:px-1 text-sm leading-tight font-bold uppercase tracking-tight [overflow-wrap:anywhere] sm:tracking-wide sm:min-h-20 sm:text-base disabled:cursor-default ${tileColours(picked, found)}`;
 
 /**
  * A round: groups found, mistakes left and End game; the found groups in rows, then the board of words, then Shuffle,

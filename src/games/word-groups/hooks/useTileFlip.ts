@@ -25,7 +25,7 @@ export const useTileFlip = (words: readonly string[]) => {
         if (shift && typeof tile.animate === 'function') {
           tile.animate([{ transform: `translate(${shift.x}px, ${shift.y}px)` }, { transform: 'none' }], {
             duration: GATHER_MS,
-            easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+            easing: 'cubic-bezier(0.45, 0, 0.25, 1)',
           });
         }
       }

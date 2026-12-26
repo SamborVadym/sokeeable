@@ -2,13 +2,13 @@ import { shuffle } from '../../../utils/seededRandom';
 import type { RoundAction, RoundState } from '../types/groups';
 
 /** How long the picked tiles of a found group hop, one after another (the last tile's hop ends by then). */
-export const HOP_MS = 700;
+export const HOP_MS = 650;
 
 /** How long the tiles slide to their new places (a found group to the top row, the others around it, a shuffle). */
-export const GATHER_MS = 450;
+export const GATHER_MS = 600;
 
-/** How long the gathered tiles merge before the group's bar takes their place. */
-export const MERGE_MS = 300;
+/** How long the gathered tiles close up and their words fade before the group's bar takes their place. */
+export const MERGE_MS = 200;
 
 /** How long the picked tiles shake after a mistake. */
 export const SHAKE_MS = 450;
