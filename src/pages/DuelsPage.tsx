@@ -1,6 +1,7 @@
 import { MascotLoading } from '../components/MascotLoading';
 import { BackButton } from '../components/BackButton';
 import { DuelList } from '../components/DuelList';
+import { ClassGamesSection } from '../components/class/ClassGamesSection';
 import { useDuelsPage } from '../hooks/useDuelsPage';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
@@ -93,6 +94,7 @@ export const DuelsPage = () => {
           </Button>
         </nav>
       )}
+      <ClassGamesSection />
     </article>
   );
 };

@@ -1,0 +1,32 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { ClassGame, ClassGameEntry, ClassGameName } from '../types/classGame';
+import { parseClassGame, parseClassGames } from '../utils/classGame';
+
+const call = async (client: SupabaseClient, name: string, args?: Record<string, unknown>): Promise<unknown> => {
+  try {
+    const { data, error } = await client.rpc(name, args);
+    return error ? null : data;
+  } catch {
+    return null;
+  }
+};
+
+/** Makes a class game of a game (teachers only); its id, or null. */
+export const createClassGame = async (client: SupabaseClient, game: ClassGameName): Promise<string | null> => {
+  const id = await call(client, 'create_class_game', { p_game: game });
+  return typeof id === 'string' && id !== '' ? id : null;
+};
+
+/** A class game for its page: a signed-in viewer (or guest) who isn't in a joining class joins it on the way. */
+export const loadClassGame = async (client: SupabaseClient, id: string, signedIn: boolean): Promise<ClassGame | null> => {
+  const game = parseClassGame(await call(client, 'get_class_game', { p_class: id }));
+  if (game && game.status === 'lobby' && game.me === null && signedIn) return parseClassGame(await call(client, 'join_class_game', { p_class: id })) ?? game;
+  return game;
+};
+
+/** The teacher's Start; the game read again, or null when it couldn't start. */
+export const startClassGame = async (client: SupabaseClient, id: string): Promise<ClassGame | null> =>
+  parseClassGame(await call(client, 'start_class_game', { p_class: id }));
+
+/** The viewer's class games (made as a teacher or played as a student), newest first; null when they can't be read. */
+export const fetchMyClassGames = async (client: SupabaseClient): Promise<ClassGameEntry[] | null> => parseClassGames(await call(client, 'my_class_games', { p_limit: 20 }));

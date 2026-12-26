@@ -95,4 +95,9 @@ export const wordDice = {
   'duel.creatorWon': 'The first player won.',
   'duel.opponentWon': 'The second player won.',
   'duel.solo': 'Play a round',
+  'class.rules': 'Everyone gets the same 16 dice and 3 minutes. Make as many words as you can; points decide the places, and more words break a tie. You play once.',
+  'class.points': 'Points',
+  'class.words': 'Words',
+  'class.endText': 'Your turn ends now with the score you have, and you go back to the class game.',
+  'class.leaveText': 'If you leave now, your turn ends with the score you have.',
 } as const satisfies Record<string, Message>;

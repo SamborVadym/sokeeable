@@ -58,6 +58,10 @@ export type DataExport = {
   mistakes: unknown[];
   /** My mistakes rounds: the questions dealt, how each answer went, when, left early or counted. */
   mistakeRuns: unknown[];
+  /** Class games made as a teacher: which game, when made and started (never the board). */
+  classGames: unknown[];
+  /** Turns in class games as a student: which class game, when joined and played, the score. */
+  classTurns: unknown[];
   /** Bug reports sent while signed in: the text, the email for a reply, the page and browser (the screenshots stay private). */
   bugReports: unknown[];
   /** Devices with push notifications on: the push service's address, the time zone and when (never the keys). */
