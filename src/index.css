@@ -635,8 +635,9 @@ html {
   50% { opacity: 0.35; }
 }
 /* Word Groups: the tiles of a found group hop one after another (--hop is their place in the guess), slide into the top
-   row (useTileFlip), merge (they widen into each other and their words fade) and the group's bar appears in their
-   place; the tiles of a wrong guess shake. */
+   row (useTileFlip) taking the bar's colours, close up while their words fade, and the group's bar takes their place
+   with its words fading in (the bar itself shows at once, so it looks like the tiles became it); the tiles of a wrong
+   guess shake. Every step eases in and out, and each starts as the one before ends. */
 /* A word's letters get smaller on a narrow tile so that a long word stays on one line (--chars is its length), down
    to 8px (only a 10-letter word on a 320px screen gets that small; phones also set the letters tight). */
 .group-tile {
@@ -645,36 +646,43 @@ html {
 .group-tile > span {
   font-size: clamp(8px, calc((100cqi - 2px) / (var(--chars, 6) * 0.8)), 1em);
 }
+.group-tile {
+  transition:
+    background-color 0.3s ease-in-out,
+    border-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+.group-tile > span {
+  transition: opacity 0.2s ease-in-out;
+}
 .group-tile[data-motion='hop'] {
-  animation: group-hop 0.32s ease-out both;
-  animation-delay: calc(var(--hop, 0) * 90ms);
+  animation: group-hop 0.42s cubic-bezier(0.45, 0, 0.55, 1) both;
+  animation-delay: calc(var(--hop, 0) * 70ms);
 }
 .group-tile[data-motion='merge'] {
-  animation: group-merge 0.3s ease-in both;
+  animation: group-merge 0.2s ease-in-out both;
 }
 .group-tile[data-motion='merge'] > span {
   opacity: 0;
-  transition: opacity 0.2s;
 }
 .group-tile[data-motion='shake'] {
   animation: group-shake 0.4s ease-in-out;
 }
-.group-card {
-  animation: group-in 0.4s ease-out both;
+.group-card > * {
+  animation: group-in 0.35s ease-out both;
 }
 @keyframes group-hop {
   0%,
   100% {
     transform: none;
   }
-  45% {
-    transform: translateY(-12px) scale(1.04);
+  50% {
+    transform: translateY(-10px) scale(1.03);
   }
 }
 @keyframes group-merge {
   100% {
-    transform: scale(1.08, 0.9);
-    opacity: 0.5;
+    transform: scaleX(1.05);
   }
 }
 @keyframes group-shake {
@@ -695,7 +703,7 @@ html {
 @keyframes group-in {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.96);
+    transform: translateY(3px);
   }
   100% {
     transform: none;

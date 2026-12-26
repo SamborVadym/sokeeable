@@ -18,8 +18,9 @@ root `CLAUDE.md`.
 - Animation (his ask; 2026-12-26 he asked for the cards to move and gather into the bar): the tiles of a found group
   hop one after another (`group-hop`, `--hop` = its place in the pick), then slide into the top row in the order picked,
   turning green (`gather`: the reducer moves them to the front and `useTileFlip` slides every tile from its old place to
-  the new one, FLIP with the Web Animations API), merge (`group-merge`: they widen into each other and their words fade)
-  and the group's bar takes their place (`group-in`); the other tiles slide up too, and a shuffle slides as well. A
+  the new one, FLIP with the Web Animations API), close up while their words fade (`group-merge`) and the group's bar
+  takes their place: the bar shows at once in the tiles' colours and only its words fade in (`group-in`), so the tiles
+  seem to become it (2026-12-26, Vadym: smoother; every step eases in and out and starts as the last one ends); the other tiles slide up too, and a shuffle slides as well. A
   wrong guess shakes (`group-shake`). The steps wait `HOP_MS`, `GATHER_MS` and `MERGE_MS` only when motion is allowed
   (`motionAllowed`); with reduced motion nothing moves and nothing waits. Found groups are green with ✓ (the game's
   accent), never a state shown by colour alone.

@@ -390,7 +390,7 @@ describe('Word Groups motion', () => {
     await click('Check');
     expect(board().getByRole('button', { name: a?.words[0] ?? '' })).toHaveAttribute('data-motion', 'hop');
     await act(async () => {
-      jest.advanceTimersByTime(700);
+      jest.advanceTimersByTime(650);
     });
     // The group gathers in the top row, in the order picked, and the tiles slide there.
     expect(tiles().slice(0, 4).map((tile) => tile.textContent)).toEqual(a?.words);
@@ -398,12 +398,12 @@ describe('Word Groups motion', () => {
     expect(animate).toHaveBeenCalled();
     expect(animate.mock.calls[0]?.[0]).toEqual([{ transform: expect.stringMatching(/^translate\(-?\d+px, -?\d+px\)$/) }, { transform: 'none' }]);
     await act(async () => {
-      jest.advanceTimersByTime(450);
+      jest.advanceTimersByTime(600);
     });
     expect(board().getByRole('button', { name: a?.words[0] ?? '' })).toHaveAttribute('data-motion', 'merge');
     expect(screen.queryByRole('list', { name: 'Groups found' })).not.toBeInTheDocument();
     await act(async () => {
-      jest.advanceTimersByTime(300);
+      jest.advanceTimersByTime(200);
     });
     expect(screen.getByRole('list', { name: 'Groups found' })).toBeInTheDocument();
     await guess([...(b?.words.slice(0, 2) ?? []), ...(c?.words.slice(0, 2) ?? [])]);
