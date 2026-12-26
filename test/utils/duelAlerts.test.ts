@@ -1,5 +1,5 @@
 import type { DuelRecordItem } from '../../src/types/duelRecord';
-import { acceptedDuels, addSeen, duelAlertKey, duelAlertKind, duelAlertList, firstSeen, loadSeenAlerts, saveSeenAlerts, unseenAlerts } from '../../src/utils/duelAlerts';
+import { acceptedDuels, addSeen, duelAlertKey, duelAlertKind, duelAlertList, firstSeen, loadSeenAlerts, needsFinishedRead, saveSeenAlerts, unseenAlerts } from '../../src/utils/duelAlerts';
 
 const item = (id: string, values: Partial<DuelRecordItem> = {}): DuelRecordItem => ({
   id,
@@ -89,5 +89,13 @@ describe('duel alerts', () => {
   it('carries on when storage is blocked', () => {
     const blocked = { getItem: () => null, setItem: () => { throw new Error('full'); }, removeItem: () => undefined } as unknown as Storage;
     expect(() => saveSeenAlerts({ userId: 'u', keys: [] }, blocked)).not.toThrow();
+  });
+
+  it('reads the decided duels only when a duel waited, on the first check and after a round', () => {
+    expect(needsFinishedRead(null, 0, false)).toBe(true);
+    expect(needsFinishedRead(0, 0, false)).toBe(false);
+    expect(needsFinishedRead(1, 0, false)).toBe(true);
+    expect(needsFinishedRead(0, 2, false)).toBe(true);
+    expect(needsFinishedRead(0, 0, true)).toBe(true);
   });
 });

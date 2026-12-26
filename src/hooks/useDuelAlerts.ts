@@ -1,30 +1,43 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { avatarUrl } from '../lib/avatars';
 import { fetchMyDuels } from '../lib/duelRecord';
 import { useAppStore } from '../store/appStore';
 import type { DuelAlert } from '../types/duelAlerts';
-import { DUEL_ALERTS_POLL_MS, FINISHED_ALERTS_QUERY, acceptedDuels, duelAlertList, unseenAlerts } from '../utils/duelAlerts';
+import { DUEL_ALERTS_POLL_MS, FINISHED_ALERTS_QUERY, acceptedDuels, duelAlertList, needsFinishedRead, unseenAlerts } from '../utils/duelAlerts';
 import { INCOMING_QUERY, duelRecordPath, incomingDuels } from '../utils/duelRecord';
 import { useSupabase } from './useSupabase';
+
+/** The duel alerts in the store when they are this player's: what is kept of a list that isn't read again. */
+const ownAlerts = (userId: string) => {
+  const alerts = useAppStore.getState().duelAlerts;
+  return alerts?.userId === userId ? alerts : null;
+};
 
 /**
  * Vadym: an invited player must not find out only by opening the duel list. While the site is open and signed in, the
  * duels that want the player are read again every half minute (only while the tab is visible), when the tab comes back
  * into view, on every new page and after a duel was declined; the menu, the home page and the pop-up notice all show
- * this one copy.
+ * this one copy. Nothing is read while a round is on (the notice waits for its end anyway, Vadym: no requests a solo
+ * round doesn't need); the round's end reads once. The decided duels are read only when a duel was or is waiting
+ * (one can't end without having waited), on the first read and after a round.
  */
 export const useDuelAlertsSync = (client: SupabaseClient | null): void => {
   const userId = useAppStore((state) => (state.auth.status === 'signedIn' ? (state.auth.account?.id ?? null) : null));
   const version = useAppStore((state) => state.duelAlertsVersion);
+  const roundOn = useAppStore((state) => state.roundOn);
   const setDuelAlerts = useAppStore((state) => state.setDuelAlerts);
   const { pathname } = useLocation();
   // Bumped by the clock and by the tab coming back into view.
   const [tick, setTick] = useState(0);
+  /** How many duels waited at the last read, and whose; null: not read yet. */
+  const lastWaiting = useRef<{ userId: string; count: number } | null>(null);
+  /** A round was on since the last read: the next read takes the decided duels too. */
+  const afterRound = useRef(false);
 
   useEffect(() => {
-    if (!client || !userId) return undefined;
+    if (!client || !userId || roundOn) return undefined;
     const bump = () => {
       if (document.visibilityState === 'visible') setTick((n) => n + 1);
     };
@@ -34,22 +47,39 @@ export const useDuelAlertsSync = (client: SupabaseClient | null): void => {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', bump);
     };
-  }, [client, userId]);
+  }, [client, userId, roundOn]);
 
   useEffect(() => {
     if (!client || !userId) return undefined;
+    if (roundOn) {
+      afterRound.current = true;
+      return undefined;
+    }
     let current = true;
-    void Promise.all([fetchMyDuels(client, INCOMING_QUERY), fetchMyDuels(client, FINISHED_ALERTS_QUERY)]).then(([waiting, finished]) => {
+    const before = lastWaiting.current?.userId === userId ? lastWaiting.current.count : null;
+    const read = async () => {
+      const waiting = await fetchMyDuels(client, INCOMING_QUERY);
       // Offline or not there: what was shown stays as it was.
-      if (!current || !waiting || !finished) return;
-      setDuelAlerts({ userId, incoming: incomingDuels(waiting.items), accepted: acceptedDuels(waiting.items), finished: finished.items });
-    });
+      if (!current || !waiting) return;
+      const readFinished = needsFinishedRead(before, waiting.items.length, afterRound.current);
+      const finished = readFinished ? await fetchMyDuels(client, FINISHED_ALERTS_QUERY) : null;
+      if (!current || (readFinished && !finished)) return;
+      lastWaiting.current = { userId, count: waiting.items.length };
+      afterRound.current = false;
+      setDuelAlerts({
+        userId,
+        incoming: incomingDuels(waiting.items),
+        accepted: acceptedDuels(waiting.items),
+        finished: finished ? finished.items : (ownAlerts(userId)?.finished ?? []),
+      });
+    };
+    void read();
     return () => {
       current = false;
     };
     // A new page, a version or a tick only asks for a fresh read.
     // oxlint-disable-next-line react/exhaustive-effect-dependencies
-  }, [client, userId, pathname, version, tick, setDuelAlerts]);
+  }, [client, userId, pathname, version, tick, roundOn, setDuelAlerts]);
 };
 
 /** The duels another player waits on (invitations and the player's turn), newest first; empty when signed out or not read yet. */

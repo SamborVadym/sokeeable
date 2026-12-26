@@ -81,6 +81,8 @@ export type AppState = {
   roundOn: boolean;
   /** Where the signed-in player stood when the round began, so its end screen can show what it earned; null = not read. */
   roundStart: RoundProgress | null;
+  /** What the last end screen read once its round was counted, and when (ms): the next round starts from it. */
+  roundEnd: { progress: RoundProgress; at: number } | null;
   /** The tab's history of pages as far as the app saw it (oldest first), so back links can step back to the page before. */
   pageTrail: readonly TrailEntry[];
 
@@ -130,6 +132,7 @@ export type AppState = {
   refreshDuelAlerts: () => void;
   setRoundOn: (on: boolean) => void;
   setRoundStart: (progress: RoundProgress | null) => void;
+  setRoundEnd: (end: { progress: RoundProgress; at: number } | null) => void;
   /** A page was opened (pushed, replaced, or reached by Back or Forward): the trail follows. */
   notePage: (entry: TrailEntry, how: string) => void;
 };
@@ -178,6 +181,7 @@ export const useAppStore = create<AppState>()(
       duelAlertsVersion: 0,
       roundOn: false,
       roundStart: null,
+      roundEnd: null,
       pageTrail: [],
 
       toggleTheme: () =>
@@ -252,6 +256,7 @@ export const useAppStore = create<AppState>()(
       refreshDuelAlerts: () => set(({ duelAlertsVersion }) => ({ duelAlertsVersion: duelAlertsVersion + 1 })),
       setRoundOn: (roundOn) => set({ roundOn }),
       setRoundStart: (roundStart) => set({ roundStart }),
+      setRoundEnd: (roundEnd) => set({ roundEnd }),
       notePage: (entry, how) => set(({ pageTrail }) => ({ pageTrail: moveTrail(pageTrail, entry, how) })),
     }),
     { name: 'sokeeable:settings', storage: settingsStorage, partialize: ({ settings }) => ({ settings }) },

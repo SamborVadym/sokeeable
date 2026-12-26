@@ -23,7 +23,15 @@ describe('useMyTotals', () => {
 
     act(() => useAppStore.getState().setAuth('signedIn', { id: 'u1', email: 'me@example.com' }));
     const { result } = renderHook(() => useMyTotals(), { wrapper: wrap(rpc) });
+    // Not before the account's rounds and tests are loaded (the stats wait for them anyway).
+    await act(async () => {});
+    expect(rpc).not.toHaveBeenCalled();
+    act(() => useAppStore.getState().setRounds([]));
+    await act(async () => {});
+    expect(rpc).not.toHaveBeenCalled();
+    act(() => useAppStore.getState().setTests([]));
     await waitFor(() => expect(result.current).toMatchObject({ rounds: 600, wordsFound: 9000 }));
+    expect(rpc).toHaveBeenCalledTimes(1);
     expect(rpc).toHaveBeenCalledWith('my_totals');
 
     const failing = renderHook(() => useMyTotals(), { wrapper: wrap(jest.fn(async () => ({ data: null, error: { message: 'no' } }))) });

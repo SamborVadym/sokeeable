@@ -11,9 +11,10 @@ import { useSupabase } from './useSupabase';
 export const useMyTotals = (): PersonalRecords | null => {
   const client = useSupabase();
   const userId = useAppStore((state) => state.auth.account?.id ?? null);
-  const results = useAppStore((state) => (state.rounds?.length ?? 0) + (state.tests?.length ?? 0));
+  // Null until both lists are loaded: the stats wait for them anyway, and reading before would be thrown away.
+  const results = useAppStore((state) => (state.rounds && state.tests ? state.rounds.length + state.tests.length : null));
   const version = useAppStore((state) => state.resultsVersion);
-  const key = userId === null ? null : `${userId}:${results}:${version}`;
+  const key = userId === null || results === null ? null : `${userId}:${results}:${version}`;
   const [loaded, setLoaded] = useState<{ key: string; totals: PersonalRecords | null } | null>(null);
 
   useEffect(() => {

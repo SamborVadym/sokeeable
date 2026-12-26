@@ -16,12 +16,23 @@ export const parseMistakeCount = (raw: unknown): MistakeCount | null => {
   return { total, ...(Object.fromEntries(games) as Record<MistakeGame, number>) };
 };
 
-/** How many mistakes the signed-in player still has to put right; null when it can't be read. */
-export const fetchMistakeCount = async (client: SupabaseClient): Promise<MistakeCount | null> => {
+const readMistakeCount = async (client: SupabaseClient): Promise<MistakeCount | null> => {
   try {
     const { data, error } = await client.rpc('my_mistakes');
     return error ? null : parseMistakeCount(data);
   } catch {
     return null;
   }
+};
+
+/** The read that is on its way, per client: the home page asks for the count twice at once (its top and its games). */
+const pending = new WeakMap<SupabaseClient, Promise<MistakeCount | null>>();
+
+/** How many mistakes the signed-in player still has to put right; null when it can't be read. Asking while a read is on its way shares it. */
+export const fetchMistakeCount = (client: SupabaseClient): Promise<MistakeCount | null> => {
+  const shared = pending.get(client);
+  if (shared) return shared;
+  const read = readMistakeCount(client).finally(() => pending.delete(client));
+  pending.set(client, read);
+  return read;
 };

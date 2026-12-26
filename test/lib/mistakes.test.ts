@@ -20,4 +20,19 @@ describe('the mistakes count', () => {
     expect(await fetchMistakeCount(client(jest.fn(async () => ({ data: null, error: { message: 'no' } }))))).toBeNull();
     expect(await fetchMistakeCount(client(jest.fn(async () => Promise.reject(new Error('offline')))))).toBeNull();
   });
+
+  it('shares a read that is on its way, and reads afresh after it', async () => {
+    let answer: (value: unknown) => void = () => undefined;
+    const rpc = jest.fn(() => new Promise((resolve) => (answer = resolve)));
+    const shared = client(rpc);
+    const first = fetchMistakeCount(shared);
+    const second = fetchMistakeCount(shared);
+    expect(rpc).toHaveBeenCalledTimes(1);
+    answer({ data: { total: 2 }, error: null });
+    expect(await first).toMatchObject({ total: 2 });
+    expect(await second).toMatchObject({ total: 2 });
+    rpc.mockResolvedValueOnce({ data: { total: 1 }, error: null });
+    expect(await fetchMistakeCount(shared)).toMatchObject({ total: 1 });
+    expect(rpc).toHaveBeenCalledTimes(2);
+  });
 });

@@ -24,3 +24,10 @@ export const roundRewards = (before: RoundProgress, after: RoundProgress, goal: 
 /** Nothing to show (yet): the round's result may still be on its way to the database. */
 export const noRewards = ({ points, streak, goal, badges }: RoundRewards): boolean =>
   points === 0 && streak === null && !goal && badges.length === 0;
+
+/** How long what an end screen read stays the start of the next round (Play again, or another game straight after). */
+export const ROUND_END_REUSE_MS = 60_000;
+
+/** Whether what an end screen read at `at` can stand for where `userId` starts a round now: theirs, recent and the same local day. */
+export const reusableRoundEnd = (end: { progress: RoundProgress; at: number }, userId: string, now: number): boolean =>
+  end.progress.userId === userId && now - end.at >= 0 && now - end.at < ROUND_END_REUSE_MS && new Date(end.at).toDateString() === new Date(now).toDateString();
