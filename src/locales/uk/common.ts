@@ -143,7 +143,6 @@ export const common = {
   'classGame.expired': 'Цю гру класу так і не почали.',
   'classGame.signIn': 'Введи своє ім’я, щоб приєднатися, або увійди.',
   'classGame.signInButton': 'Увійти',
-  'classGame.refresh': 'Оновити',
   'classGame.place': 'Місце',
   'classGame.student': 'Учень',
   'classGame.status': 'Стан',

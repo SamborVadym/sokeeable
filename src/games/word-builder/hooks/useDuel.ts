@@ -41,11 +41,12 @@ export const useDuel = (id: string) => {
     };
   }, [client, id, signedIn, key]);
 
-  // The other player joined, played or declined: the lobby shows it at once.
-  useDuelPing(id, () => void load());
-
   const fresh = loaded?.key === key ? loaded.duel : undefined;
   const duel = fresh && fresh !== 'missing' ? fresh : null;
+  const stage = duel ? duelStage(duel, signedIn) : null;
+  // The other player joined, played or declined: the lobby shows it at once (and reads again on a clock while it waits).
+  useDuelPing(id, () => void load(), false, stage === 'waitingJoin' || stage === 'waitingTurn');
+
   return {
     available: client !== null,
     signedIn,
@@ -54,7 +55,7 @@ export const useDuel = (id: string) => {
     missing: fresh === 'missing',
     failed: fresh === null,
     duel,
-    stage: duel ? duelStage(duel, signedIn) : null,
+    stage,
     avatarOf: (path: string | null) => (client && path ? avatarUrl(client, path) : null),
     signIn: () => openSignIn('signIn'),
     reload: () => void load(),

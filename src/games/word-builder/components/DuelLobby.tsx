@@ -104,9 +104,6 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
             {waitingText}
           </p>
           <DuelResult duel={duel} avatarOf={lobby.avatarOf} />
-          <Button type="button" onClick={lobby.reload}>
-            {t('duel.refresh')}
-          </Button>
         </>
       )}
 

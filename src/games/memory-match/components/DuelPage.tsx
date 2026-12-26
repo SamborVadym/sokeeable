@@ -84,9 +84,6 @@ export const DuelPage = ({ id }: Props) => {
         {waiting && (
           <div className="flex flex-col items-start gap-3">
             <p data-testid="duel-waiting" className="text-slate-300">{t('duel.waiting')}</p>
-            <Button type="button" variant="secondary" onClick={page.refresh}>
-              {t('duel.refresh')}
-            </Button>
           </div>
         )}
         {page.guest && mine === 'done' && (

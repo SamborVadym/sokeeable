@@ -79,7 +79,6 @@ export const wordDice = {
   'duel.copy': 'Копіювати посилання',
   'duel.copied': 'Посилання скопійовано.',
   'duel.copyFailed': 'Не вдалося скопіювати. Виділи посилання й скопіюй сам.',
-  'duel.refresh': 'Оновити',
   'duel.linkLabel': 'Посилання на дуель',
   'duel.inviteText': '{name} викликає тебе на дуель у Word Dice! 🎲',
   'duel.inviteTextAnonymous': 'Тебе викликають на дуель у Word Dice! 🎲',

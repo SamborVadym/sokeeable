@@ -96,7 +96,9 @@ describe('a memory duel', () => {
     }
     expect(await screen.findByTestId('duel-waiting')).toBeInTheDocument();
     const reads = rpc.mock.calls.length;
-    await click('Refresh');
+    // No Refresh button: the server's signal that the duel changed reads it again.
+    expect(screen.queryByRole('button', { name: 'Refresh' })).not.toBeInTheDocument();
+    await act(async () => useAppStore.getState().pingDuel('memory-match', ID));
     expect(rpc.mock.calls.length).toBeGreaterThan(reads);
     expect(screen.getByText('25.0 s · 1 wrong pair')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Words on this board' })).toBeInTheDocument();

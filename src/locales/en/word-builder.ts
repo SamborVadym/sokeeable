@@ -189,7 +189,6 @@ export const wordBuilder = {
   'duel.notYet': 'Hasn’t played yet',
   'duel.bothFound': { one: 'Grey: {count} word you both found.', other: 'Grey: {count} words you both found.' },
   'duel.inviteMore': 'Invite a player or share the link',
-  'duel.refresh': 'Refresh',
   'duel.solo': 'Play a round',
   'duel.inviteTitle': 'Send this link to a friend',
   'duel.linkLabel': 'Duel link',

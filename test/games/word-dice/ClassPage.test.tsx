@@ -147,7 +147,10 @@ describe('Word Dice with a class', () => {
     const live = screen.getByTestId('class-live');
     expect(within(live).getByRole('rowheader', { name: 'Olena' }).closest('tr')).toHaveTextContent('Olenaplaying35');
     const reads = rpc.mock.calls.length;
-    await click('Refresh');
+    expect(screen.queryByRole('button', { name: 'Refresh' })).not.toBeInTheDocument();
+    await act(async () => {
+      jest.advanceTimersByTime(4000);
+    });
     expect(rpc.mock.calls.length).toBeGreaterThan(reads);
   });
 

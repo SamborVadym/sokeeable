@@ -141,7 +141,6 @@ export const common = {
   'classGame.expired': 'This class game was never started.',
   'classGame.signIn': 'Type your name to join, or sign in.',
   'classGame.signInButton': 'Sign in',
-  'classGame.refresh': 'Refresh',
   'classGame.place': 'Place',
   'classGame.student': 'Student',
   'classGame.status': 'Status',
