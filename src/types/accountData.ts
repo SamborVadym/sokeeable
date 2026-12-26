@@ -53,6 +53,7 @@ export type DataExport = {
   phrasalRuns: unknown[];
   /** Irregular Verbs rounds: the level's tier, the translation language, how each verb went, when, left early or counted. */
   irregularRuns: unknown[];
+  groupRuns: unknown[];
   /** My mistakes still to put right: which game and question, how often missed and when. */
   mistakes: unknown[];
   /** My mistakes rounds: the questions dealt, how each answer went, when, left early or counted. */
@@ -93,6 +94,9 @@ export type PhrasalTotals = { rounds: number; right: number };
 /** Irregular Verbs: rounds finished, and verbs with both forms right. */
 export type IrregularTotals = { rounds: number; right: number };
 
+/** Word Groups: rounds played to the end, puzzles solved and groups found. */
+export type GroupTotals = { rounds: number; solved: number; found: number };
+
 /** My mistakes: rounds played to the end, mistakes put right in them, and mistakes still to put right. */
 export type MistakeTotals = { rounds: number; fixed: number; left: number };
 
@@ -130,6 +134,7 @@ export type DataReport = {
   listen: ListenTotals;
   phrasal: PhrasalTotals;
   irregular: IrregularTotals;
+  groups: GroupTotals;
   /** My mistakes: rounds played to the end, mistakes put right, and mistakes still to put right. */
   mistakes: MistakeTotals;
   /** The latest tests and rounds, newest first. */

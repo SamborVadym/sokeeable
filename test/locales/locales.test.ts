@@ -9,6 +9,7 @@ import { wordDice as wordDiceEn } from '../../src/locales/en/word-dice';
 import { swipeCards as swipeCardsEn } from '../../src/locales/en/swipe-cards';
 import { guessTheWord as guessTheWordEn } from '../../src/locales/en/guess-the-word';
 import { listenAndType as listenAndTypeEn } from '../../src/locales/en/listen-and-type';
+import { wordGroups as wordGroupsEn } from '../../src/locales/en/word-groups';
 import { phrasalVerbs as phrasalVerbsEn } from '../../src/locales/en/phrasal-verbs';
 import { irregularVerbs as irregularVerbsEn } from '../../src/locales/en/irregular-verbs';
 import { myMistakes as myMistakesEn } from '../../src/locales/en/my-mistakes';
@@ -26,6 +27,7 @@ import { wordDice as wordDiceUk } from '../../src/locales/uk/word-dice';
 import { swipeCards as swipeCardsUk } from '../../src/locales/uk/swipe-cards';
 import { guessTheWord as guessTheWordUk } from '../../src/locales/uk/guess-the-word';
 import { listenAndType as listenAndTypeUk } from '../../src/locales/uk/listen-and-type';
+import { wordGroups as wordGroupsUk } from '../../src/locales/uk/word-groups';
 import { phrasalVerbs as phrasalVerbsUk } from '../../src/locales/uk/phrasal-verbs';
 import { irregularVerbs as irregularVerbsUk } from '../../src/locales/uk/irregular-verbs';
 import { myMistakes as myMistakesUk } from '../../src/locales/uk/my-mistakes';
@@ -62,6 +64,7 @@ const CATALOGS: readonly (readonly [string, Catalog, Catalog])[] = [
   ['guess-the-word', guessTheWordEn, guessTheWordUk],
   ['listen-and-type', listenAndTypeEn, listenAndTypeUk],
   ['phrasal-verbs', phrasalVerbsEn, phrasalVerbsUk],
+  ['word-groups', wordGroupsEn, wordGroupsUk],
   ['irregular-verbs', irregularVerbsEn, irregularVerbsUk],
   ['my-mistakes', myMistakesEn, myMistakesUk],
   ['push', pushEn, pushUk],

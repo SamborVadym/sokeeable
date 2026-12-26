@@ -19,6 +19,7 @@
     "build:guess-words": "node scripts/guess-the-word/build-words.mjs",
     "build:listen-items": "node scripts/listen-and-type/build-items.mjs",
     "build:phrasal-items": "node scripts/phrasal-verbs/build-items.mjs",
+    "build:word-groups": "node scripts/word-groups/build-puzzles.mjs",
     "build:irregular-verbs": "node scripts/irregular-verbs/build-verbs.mjs",
     "knip": "knip",
     "deps": "depcruise src --config .dependency-cruiser.cjs --ignore-known",

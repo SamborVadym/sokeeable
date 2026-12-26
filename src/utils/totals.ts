@@ -16,6 +16,7 @@ export const GAME_IDS: readonly GameId[] = [
   'listen-and-type',
   'phrasal-verbs',
   'irregular-verbs',
+  'word-groups',
   'my-mistakes',
 ];
 

@@ -57,6 +57,12 @@ export type AchievementProgress = {
   irregularPerfect: number;
   /** Irregular Verbs verbs with both forms right. */
   irregularVerbs: number;
+  /** Word Groups puzzles solved (every group found) at a person's pace. */
+  groupsRounds: number;
+  /** Word Groups puzzles solved without a mistake. */
+  groupsPerfect: number;
+  /** Word Groups groups found in counted rounds. */
+  groupsFound: number;
 };
 
 type AchievementMetric = keyof AchievementProgress;
@@ -103,7 +109,10 @@ export type AchievementId =
   | 'mistakesFixed'
   | 'irregularRounds'
   | 'irregularPerfect'
-  | 'irregularVerbs';
+  | 'irregularVerbs'
+  | 'groupsRounds'
+  | 'groupsPerfect'
+  | 'groupsFound';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
 export type AchievementGroup = 'platform' | GameId;

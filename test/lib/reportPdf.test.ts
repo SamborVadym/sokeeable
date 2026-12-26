@@ -56,6 +56,7 @@ const EMPTY: DataReport = {
   listen: { rounds: 0, right: 0 },
   phrasal: { rounds: 0, right: 0 },
   irregular: { rounds: 0, right: 0 },
+  groups: { rounds: 0, solved: 0, found: 0 },
   mistakes: { rounds: 0, fixed: 0, left: 0 },
   recentTests: [],
   recentRounds: [],
@@ -73,6 +74,7 @@ const FULL: DataReport = {
   listen: { rounds: 4, right: 31 },
   phrasal: { rounds: 7, right: 58 },
   irregular: { rounds: 2, right: 15 },
+  groups: { rounds: 5, solved: 3, found: 17 },
   mistakes: { rounds: 3, fixed: 22, left: 5 },
   profile: {
     email: 'olena@example.com',
@@ -129,7 +131,7 @@ describe('the PDF report', () => {
     const blob = await makeReportPdf(EMPTY, translator('en'), 'en');
     expect(blob.type).toBe('application/pdf');
     expect((await read(blob)).startsWith('%PDF-')).toBe(true);
-    expect(mockTexts).toEqual(expect.arrayContaining(['Sokeeable', 'Your data report', 'Made on 19 Dec 2026', 'No (hidden)', 'Latest typing tests (0)', 'Saved words (0)', 'Sokeeable · page 1 of 2']));
+    expect(mockTexts).toEqual(expect.arrayContaining(['Sokeeable', 'Your data report', 'Made on 19 Dec 2026', 'No (hidden)', 'Latest typing tests (0)', 'Saved words (0)', 'Sokeeable · page 1 of 3']));
     expect(mockTexts.filter((text) => text === 'Nothing yet.')).toHaveLength(3);
     expect(mockTexts).not.toContain('Weekly leagues');
   });

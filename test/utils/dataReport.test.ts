@@ -28,6 +28,7 @@ const EMPTY: DataExport = {
   listenRuns: [],
   phrasalRuns: [],
   irregularRuns: [],
+  groupRuns: [],
   mistakes: [],
   mistakeRuns: [],
   bugReports: [],
@@ -95,6 +96,7 @@ describe('the data report', () => {
     expect(report.listen).toEqual({ rounds: 0, right: 0 });
     expect(report.phrasal).toEqual({ rounds: 0, right: 0 });
     expect(report.irregular).toEqual({ rounds: 0, right: 0 });
+    expect(report.groups).toEqual({ rounds: 0, solved: 0, found: 0 });
     expect(report.mistakes).toEqual({ rounds: 0, fixed: 0, left: 0 });
     expect(report.recentTests).toEqual([]);
     expect(report.leagueWeeks).toEqual([]);
@@ -183,6 +185,14 @@ describe('the data report', () => {
         { finished_at: '2026-12-25T13:00:00Z', ended: false },
         'junk',
       ],
+      groupRuns: [
+        { finished_at: '2026-12-25T10:00:00Z', size: 4, found: [0, 1, 2, 3], ended: false },
+        { finished_at: '2026-12-25T11:00:00Z', size: 3, found: [0], ended: false },
+        { finished_at: '2026-12-25T12:00:00Z', size: 4, found: [0, 1], ended: true },
+        { finished_at: null, size: 4, found: [], ended: false },
+        { finished_at: '2026-12-25T13:00:00Z', size: 3, ended: false },
+        'junk',
+      ],
       mistakes: [{ game: 'grammar-quiz' }, { game: 'sentence-builder' }],
       mistakeRuns: [
         { finished_at: '2026-12-24T10:00:00Z', marks: 'rrrwr', ended: false },
@@ -221,6 +231,8 @@ describe('the data report', () => {
     // Phrasal Verbs: rounds left early or still on are not rounds played.
     expect(report.phrasal).toEqual({ rounds: 3, right: 16 });
     expect(report.irregular).toEqual({ rounds: 3, right: 16 });
+    // Word Groups: rounds left early or still on are not rounds played; a puzzle is solved when every group is found.
+    expect(report.groups).toEqual({ rounds: 3, solved: 1, found: 5 });
     // My mistakes: rounds played to the end, the mistakes put right in them, and the ones still to put right.
     expect(report.mistakes).toEqual({ rounds: 2, fixed: 4, left: 2 });
   });

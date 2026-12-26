@@ -40,7 +40,7 @@ describe('My mistakes on the home and Games pages', () => {
     const ids = (games: readonly { id: string }[]) => games.map(({ id }) => id);
     const signedOut = renderHook(() => useVisibleGames(), { wrapper: wrap(jest.fn(async () => ({ data: COUNT, error: null }))) });
     expect(ids(signedOut.result.current)).not.toContain('my-mistakes');
-    expect(signedOut.result.current).toHaveLength(13);
+    expect(signedOut.result.current).toHaveLength(14);
 
     signIn();
     const none = renderHook(() => useVisibleGames(), { wrapper: wrap(jest.fn(async () => ({ data: { ...COUNT, total: 0 }, error: null }))) });
@@ -49,6 +49,6 @@ describe('My mistakes on the home and Games pages', () => {
 
     const some = renderHook(() => useVisibleGames(), { wrapper: wrap(jest.fn(async () => ({ data: COUNT, error: null }))) });
     await waitFor(() => expect(ids(some.result.current)).toContain('my-mistakes'));
-    expect(some.result.current).toHaveLength(14);
+    expect(some.result.current).toHaveLength(15);
   });
 });
