@@ -1,4 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { CreatedDuel } from '../../../types/duelLimit';
+import { createDuelWith } from '../../../lib/duelLimit';
+import { dailyLimitOf } from '../../../utils/duelLimit';
 import type { FoundWord, DiceDuel, DiceRound, DuelPlayer, DuelSide, Finish, Rejection, WordReply } from '../types/dice';
 import { TILES } from '../utils/grid';
 
@@ -75,6 +78,7 @@ export const parseDuel = (raw: unknown): DiceDuel | null => {
     theirs: parseSide(raw['theirs']),
     sides: sides && sides.length === 2 && sides[0] && sides[1] ? [sides[0], sides[1]] : null,
     winner: WINNERS.includes(raw['winner'] as DiceDuel['winner'] & string) ? (raw['winner'] as DiceDuel['winner']) : null,
+    dailyLimit: dailyLimitOf(raw),
   };
 };
 
@@ -102,11 +106,8 @@ export const endRun = async (client: SupabaseClient, run: string): Promise<void>
   await call(client, 'end_dice_run', { p_run: run });
 };
 
-/** Makes a duel on a new board; its id, or null. */
-export const createDuel = async (client: SupabaseClient): Promise<string | null> => {
-  const id = await call(client, 'create_dice_duel');
-  return isText(id) ? id : null;
-};
+/** Makes a duel on a new board; its id, today's duels for a student used up, or null. */
+export const createDuel = (client: SupabaseClient): Promise<CreatedDuel> => createDuelWith(client, 'create_dice_duel');
 
 /** A duel for its page: a signed-in viewer who isn't a player of an open duel joins it on the way. */
 export const loadDuel = async (client: SupabaseClient, id: string, signedIn: boolean): Promise<DiceDuel | null> => {

@@ -13,6 +13,7 @@ import { GuestPlay } from '../../../components/GuestPlay';
 import { InviteByName } from './InviteByName';
 import { Button, ButtonLink } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
+import { DuelLimitNotice } from '../../../components/DuelLimitNotice';
 
 const OUTCOME_KEY = {
   me: 'duel.won',
@@ -78,6 +79,7 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
         </>
       )}
       {stage === 'reserved' && <p className="text-slate-400">{t('duel.reserved')}</p>}
+      {stage === 'limit' && duel?.dailyLimit && <DuelLimitNotice limit={duel.dailyLimit} />}
       {stage === 'taken' && <p className="text-slate-400">{t('duel.taken')}</p>}
       {stage === 'expired' && <p className="text-slate-400">{t('duel.expired')}</p>}
 

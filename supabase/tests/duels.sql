@@ -72,9 +72,10 @@ insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
 select public.create_duel();
 select big_word from public.duels
--- case: FAIL more than 20 duels a day
+-- case: FAIL more than 20 duels a day (a teacher, who has no daily duel limit)
 insert into public.words (word, is_answer, is_big) values ('trouble', false, true);
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+update public.profiles set role = 'teacher' where id = '11111111-1111-1111-1111-111111111111';
 set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
 select public.create_duel() from generate_series(1, 21)
 -- case: past the deadline, a player who played beats one who didn't

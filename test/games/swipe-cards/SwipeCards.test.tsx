@@ -309,6 +309,15 @@ describe('Swipe Cards on the server', () => {
     expect(await screen.findByText('This duel doesn’t exist.')).toBeInTheDocument();
   });
 
+  it('says when today’s duels for a student are used up', async () => {
+    const { client, rpc } = server();
+    rpc.mockImplementation(async () => ({ data: null, error: { message: 'daily duel limit', details: '10' } }));
+    signIn();
+    renderGame(client);
+    await click('Challenge a friend');
+    expect(screen.getByRole('alert')).toHaveTextContent('students can play up to 10 new duels a day');
+  });
+
   it('says when a duel couldn’t be made', async () => {
     const { client } = server({ create_swipe_duel: () => undefined });
     signIn();

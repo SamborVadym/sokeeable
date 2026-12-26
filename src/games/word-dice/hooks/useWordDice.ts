@@ -1,5 +1,6 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router';
+import { useDuelCreation } from '../../../hooks/useDuelCreation';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
@@ -19,7 +20,8 @@ export const useWordDice = () => {
   const navigate = useNavigate();
   const round = useDiceRound();
   const { loading, begin, end } = round;
-  const [duel, setDuel] = useState<'idle' | 'creating' | 'failed'>('idle');
+  const creation = useDuelCreation();
+  const { create } = creation;
   const request = useRef(0);
 
   const start = useCallback(async () => {
@@ -38,17 +40,16 @@ export const useWordDice = () => {
 
   const challenge = useCallback(async () => {
     if (!client) return;
-    setDuel('creating');
-    const id = await createDuel(client);
-    if (id) void navigate(`?duel=${id}`);
-    else setDuel('failed');
-  }, [client, navigate]);
+    await create(() => createDuel(client), (id) => void navigate(`?duel=${id}`));
+  }, [client, create, navigate]);
 
   return {
     round,
     signedIn: member,
     canChallenge: member && client !== null,
-    duel,
+    duel: creation.state,
+    /** Duels a day for a student, once today's are used up. */
+    duelLimit: creation.limit,
     /** "End game": asks first, then ends the round (it doesn't count) and shows the words found. */
     end: useEndGame(end),
     start: () => void start(),

@@ -1,5 +1,6 @@
 import { MascotLoading } from '../../../components/MascotLoading';
 import { Alert } from '../../../components/Alert';
+import { DuelLimitNotice } from '../../../components/DuelLimitNotice';
 import { Button, ButtonLink } from '../../../components/Button';
 import { GuestPlay } from '../../../components/GuestPlay';
 import { HomeButton } from '../../../components/HomeButton';
@@ -69,6 +70,7 @@ export const DuelPage = ({ id }: Props) => {
           </div>
         )}
         {page.signedIn && duel.me === null && duel.status === 'ready' && <p className="text-slate-400">{t('duel.full')}</p>}
+        {page.signedIn && duel.me === null && duel.dailyLimit !== null && <DuelLimitNotice limit={duel.dailyLimit} />}
         {canPlay && (
           <div className="flex flex-col items-start gap-3">
             <p className="max-w-xl text-slate-300">{t('duel.rules')}</p>

@@ -2,7 +2,7 @@ import type { SwipeDuel } from '../../../../src/games/swipe-cards/types/swipe';
 import { duelIdFrom, duelLink, duelSides, winnerKey } from '../../../../src/games/swipe-cards/utils/duel';
 
 const side = (score: number) => ({ turn: 'done' as const, score, wrong: 0 });
-const duel: SwipeDuel = { id: 'd', status: 'done', me: null, creator: null, opponent: null, mine: null, theirs: null, sides: [side(1), side(2)], winner: 'opponent' };
+const duel: SwipeDuel = { id: 'd', status: 'done', me: null, creator: null, opponent: null, mine: null, theirs: null, sides: [side(1), side(2)], winner: 'opponent', dailyLimit: null };
 
 describe('swipe duels', () => {
   it('makes a link to the duel on this page', () => {
