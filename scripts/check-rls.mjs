@@ -51,6 +51,8 @@ const ANON_FUNCTIONS = new Set([
   'finish_dice_run',
   'end_dice_run',
   'get_dice_duel',
+  // Class games: a signed-out student opening the teacher's link sees the teacher's name and who joined (never the board).
+  'get_class_game',
   // Swipe Cards: signed-out rounds (every answer is checked on the server), and a shared swipe duel link.
   'start_swipe_run',
   'answer_swipe_card',

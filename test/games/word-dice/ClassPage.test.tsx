@@ -1,0 +1,266 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import { WordDice } from '../../../src/games/word-dice/WordDice';
+import { LanguageContext } from '../../../src/hooks/useI18n';
+import { SupabaseContext } from '../../../src/hooks/useSupabase';
+import { useAppStore } from '../../../src/store/appStore';
+
+const ID = '0f8b2c3d-1234-4abc-9def-0123456789ab';
+const TILES = ['c', 'a', 't', 's', 'qu', 'i', 'e', 'a', 'r', 'n', 'o', 'd', 'l', 'p', 'm', 'b'];
+
+type Handlers = Record<string, (args: Record<string, unknown>) => unknown>;
+type Player = { name: string; turn: string; me?: boolean; guest?: boolean; score?: number | null; detail?: number | null; place?: number | null };
+
+const player = ({ name, turn, me = false, guest = false, score = null, detail = null, place = null }: Player) => ({ name, avatar: null, guest, me, turn, score, detail, place });
+
+const classGame = (status: string, me: string | null, players: Player[], extra: Record<string, unknown> = {}) => ({
+  id: ID,
+  game: 'word-dice',
+  status,
+  me,
+  teacher: { name: 'Ms K', avatar: null },
+  created_at: '2026-12-26T10:00:00Z',
+  started_at: status === 'lobby' ? null : '2026-12-26T10:05:00Z',
+  start_until: status === 'lobby' ? null : '2999-01-01T00:00:00Z',
+  max: 30,
+  count: players.length,
+  players: players.map(player),
+  ...extra,
+});
+
+const server = (game: () => unknown, overrides: Handlers = {}) => {
+  const found: string[] = [];
+  const handlers: Handlers = {
+    get_class_game: () => game(),
+    join_class_game: () => game(),
+    start_class_game: () => game(),
+    start_class_dice_turn: () => ({ run: 'turn-1', tiles: TILES, seconds_left: 180, found: [], score: 0 }),
+    submit_dice_word: ({ p_path }) => {
+      const word = (p_path as number[]).map((i) => TILES[i]).join('');
+      found.push(word);
+      return { ok: true, word, points: word.length - 2, score: found.length };
+    },
+    finish_dice_run: () => ({ score: found.length, words: found.map((word) => ({ word, uk: null })), counted: false, best: null }),
+    end_dice_run: () => null,
+    ...overrides,
+  };
+  const rpc = jest.fn(async (name: string, args: Record<string, unknown> = {}) => {
+    const data = await handlers[name]?.(args);
+    return data === undefined ? { data: null, error: { message: 'no' } } : { data, error: null };
+  });
+  return { client: { rpc } as unknown as SupabaseClient, rpc };
+};
+
+const renderClass = async (client: SupabaseClient | null, entry = `/word-dice?class=${ID}`) => {
+  render(
+    <LanguageContext value="en">
+      <SupabaseContext value={client}>
+        <MemoryRouter initialEntries={[entry]}>
+          <Routes>
+            <Route path="/word-dice" element={<WordDice />} />
+            <Route path="/" element={<p>Home page</p>} />
+          </Routes>
+        </MemoryRouter>
+      </SupabaseContext>
+    </LanguageContext>,
+  );
+  await act(async () => {});
+};
+
+const as = (status: 'signedIn' | 'signedOut', role: 'student' | 'teacher' | null = null) => {
+  useAppStore.setState({
+    auth: { status, account: status === 'signedIn' ? { id: 'u1', email: 'a@b.c' } : null },
+    profile: { ...useAppStore.getState().profile, role },
+  } as never);
+};
+
+const click = async (name: string) => {
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name }));
+  });
+};
+
+const type = async (word: string) => {
+  for (const key of [...word, 'Enter']) {
+    await act(async () => {
+      fireEvent.keyDown(window, { key });
+    });
+  }
+};
+
+afterEach(() => {
+  jest.useRealTimers();
+});
+
+describe('Word Dice with a class', () => {
+  it('shows "Play with class" only to a signed-in teacher, and opens the new class game', async () => {
+    as('signedIn', 'teacher');
+    const { client, rpc } = server(() => classGame('lobby', 'teacher', []), { create_class_game: () => ID });
+    await renderClass(client, '/word-dice');
+    await click('Play with class');
+    expect(rpc).toHaveBeenCalledWith('create_class_game', { p_game: 'word-dice' });
+    expect(await screen.findByRole('heading', { name: 'Class game' })).toBeInTheDocument();
+  });
+
+  it('says so when the class game can’t be made', async () => {
+    as('signedIn', 'teacher');
+    const { client } = server(() => null);
+    await renderClass(client, '/word-dice');
+    await click('Play with class');
+    expect(screen.getByRole('alert')).toHaveTextContent('couldn’t be made');
+  });
+
+  it('hides "Play with class" from students', async () => {
+    as('signedIn', 'student');
+    const { client } = server(() => null);
+    await renderClass(client, '/word-dice');
+    expect(screen.queryByRole('button', { name: 'Play with class' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Challenge a friend' })).toBeInTheDocument();
+  });
+
+  it('gives the teacher the link and who has joined, starts for everyone, then shows the live table', async () => {
+    jest.useFakeTimers();
+    as('signedIn', 'teacher');
+    let state = classGame('lobby', 'teacher', []);
+    const { client, rpc } = server(() => state);
+    await renderClass(client);
+
+    expect(screen.getByTestId('duel-link')).toHaveValue(`http://localhost/?class=${ID}`);
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining('class%20game%20of%20Word%20Dice'));
+    expect(screen.getByText('Nobody has joined yet. The list fills in by itself.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Start for everyone' })).toBeDisabled();
+
+    // Students join while the page is open: it reads the class again by itself.
+    state = classGame('lobby', 'teacher', [{ name: 'Olena', turn: 'ready', score: 0, detail: 0 }, { name: 'Max', turn: 'ready', guest: true, score: 0, detail: 0 }]);
+    await act(async () => {
+      jest.advanceTimersByTime(4000);
+    });
+    expect(screen.getByText('Students in: 2 of 30')).toBeInTheDocument();
+    expect(within(screen.getByTestId('class-names')).getByText('Max (guest)')).toBeInTheDocument();
+
+    state = classGame('playing', 'teacher', [{ name: 'Olena', turn: 'playing', score: 5, detail: 3 }, { name: 'Max', turn: 'done', guest: true, score: 2, detail: 1 }]);
+    await click('Start for everyone');
+    expect(rpc).toHaveBeenCalledWith('start_class_game', { p_class: ID });
+    expect(screen.getByText('Finished: 1 of 2')).toBeInTheDocument();
+    const live = screen.getByTestId('class-live');
+    expect(within(live).getByRole('rowheader', { name: 'Olena' }).closest('tr')).toHaveTextContent('Olenaplaying35');
+    const reads = rpc.mock.calls.length;
+    await click('Refresh');
+    expect(rpc.mock.calls.length).toBeGreaterThan(reads);
+  });
+
+  it('tells the teacher when the start failed', async () => {
+    as('signedIn', 'teacher');
+    const { client } = server(() => classGame('lobby', 'teacher', [{ name: 'Olena', turn: 'ready' }]), { start_class_game: () => undefined });
+    await renderClass(client);
+    await click('Start for everyone');
+    expect(screen.getByRole('alert')).toHaveTextContent('couldn’t start');
+  });
+
+  it('lets a student join, wait for the start, play one turn on the class dice, wait for the others, and see the table', async () => {
+    jest.useFakeTimers();
+    as('signedIn', 'student');
+    let state = classGame('lobby', null, [{ name: 'Olena', turn: 'ready' }]);
+    const { client, rpc } = server(() => state, {
+      join_class_game: () => {
+        state = classGame('lobby', 'player', [{ name: 'Olena', turn: 'ready' }, { name: 'Taras', turn: 'ready', me: true }]);
+        return state;
+      },
+    });
+    await renderClass(client);
+    expect(rpc).toHaveBeenCalledWith('join_class_game', { p_class: ID });
+    expect(screen.getByText(/You’re in!/)).toBeInTheDocument();
+    expect(screen.getByText('Taras (you)')).toBeInTheDocument();
+
+    state = classGame('playing', 'player', [{ name: 'Olena', turn: 'playing' }, { name: 'Taras', turn: 'ready', me: true }]);
+    await act(async () => {
+      jest.advanceTimersByTime(4000);
+    });
+    expect(screen.getByText('The game has started!')).toBeInTheDocument();
+    await click('Play now');
+    expect(rpc).toHaveBeenCalledWith('start_class_dice_turn', { p_class: ID });
+    await type('cat');
+    expect(rpc).toHaveBeenCalledWith('submit_dice_word', { p_run: 'turn-1', p_path: [0, 1, 2] });
+
+    state = classGame('playing', 'player', [{ name: 'Olena', turn: 'playing' }, { name: 'Taras', turn: 'done', me: true }]);
+    await act(async () => {
+      jest.advanceTimersByTime(181_000);
+    });
+    await act(async () => {});
+    expect(screen.getByTestId('class-waiting')).toBeInTheDocument();
+    expect(screen.getByTestId('dice-word-list')).toHaveTextContent('cat');
+
+    state = classGame('done', 'player', [
+      { name: 'Olena', turn: 'done', score: 9, detail: 4, place: 1 },
+      { name: 'Taras', turn: 'done', me: true, score: 1, detail: 1, place: 2 },
+    ]);
+    await act(async () => {
+      jest.advanceTimersByTime(4000);
+    });
+    expect(screen.getByRole('heading', { name: 'Class results' })).toBeInTheDocument();
+    const table = screen.getByTestId('class-results');
+    expect(within(table).getByRole('rowheader', { name: 'Taras (you)' }).closest('tr')).toHaveTextContent('🥈 2Taras (you)11');
+    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/word-dice?play=round');
+  });
+
+  it('ends a student’s turn after asking: the server closes it with the score it has', async () => {
+    as('signedIn', 'student');
+    let state = classGame('playing', 'player', [{ name: 'Taras', turn: 'ready', me: true }, { name: 'Olena', turn: 'ready' }]);
+    const { client, rpc } = server(() => state);
+    await renderClass(client);
+    await click('Play now');
+    state = classGame('playing', 'player', [{ name: 'Taras', turn: 'done', me: true }, { name: 'Olena', turn: 'ready' }]);
+    await click('End game');
+    expect(screen.getByText(/back to the class game/)).toBeInTheDocument();
+    await click('End it');
+    await act(async () => {});
+    expect(rpc).toHaveBeenCalledWith('end_dice_run', { p_run: 'turn-1' });
+    expect(screen.getByTestId('class-waiting')).toBeInTheDocument();
+  });
+
+  it('says so when a turn can’t start', async () => {
+    as('signedIn', 'student');
+    const { client } = server(() => classGame('playing', 'player', [{ name: 'Taras', turn: 'ready', me: true }]), { start_class_dice_turn: () => undefined });
+    await renderClass(client);
+    await click('Play now');
+    expect(screen.getByRole('alert')).toHaveTextContent('couldn’t start');
+  });
+
+  it('offers a signed-out visitor a guest name or signing in while the class joins', async () => {
+    as('signedOut');
+    const { client, rpc } = server(() => classGame('lobby', null, [{ name: 'Olena', turn: 'ready' }]));
+    await renderClass(client);
+    expect(rpc).not.toHaveBeenCalledWith('join_class_game', expect.anything());
+    expect(screen.getByTestId('guest-play')).toBeInTheDocument();
+    expect(screen.getByText('Teacher: Ms K')).toBeInTheDocument();
+    await click('Sign in');
+    expect(useAppStore.getState().dialog).toBe('signIn');
+  });
+
+  it.each([
+    ['closed', classGame('playing', null, []), 'already started or is full'],
+    ['expired', classGame('expired', null, []), 'never started'],
+    ['missed', classGame('done', 'player', [{ name: 'Taras', turn: 'missed', me: true }]), 'Class results'],
+    ['too late', classGame('playing', 'player', [{ name: 'Taras', turn: 'ready', me: true }], { start_until: '2000-01-01T00:00:00Z' }), 'too late to begin'],
+    ['missed while still playing', classGame('playing', 'player', [{ name: 'Taras', turn: 'missed', me: true }]), 'didn’t play in time'],
+  ])('explains a class game the viewer can’t play (%s)', async (_name, state, text) => {
+    as('signedIn', 'student');
+    const { client } = server(() => state);
+    await renderClass(client);
+    expect(screen.getByText(new RegExp(text))).toBeInTheDocument();
+  });
+
+  it('says when there is no such class game', async () => {
+    as('signedIn', 'student');
+    const { client } = server(() => null);
+    await renderClass(client);
+    expect(screen.getByText('This class game doesn’t exist.')).toBeInTheDocument();
+  });
+
+  it('shows a missing class game without a server', async () => {
+    as('signedOut');
+    await renderClass(null);
+    expect(screen.getByText('This class game doesn’t exist.')).toBeInTheDocument();
+  });
+});

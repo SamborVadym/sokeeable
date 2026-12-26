@@ -1,2 +1,2 @@
-/** How someone uses Sokeeable. Teacher features come later; for now the role is only stored and shown. */
+/** How someone uses Sokeeable. A teacher can run class games; the role is chosen by the person, so nothing privileged depends on it. */
 export type Role = 'student' | 'teacher';

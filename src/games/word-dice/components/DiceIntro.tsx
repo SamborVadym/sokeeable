@@ -1,4 +1,5 @@
 import { Button } from '../../../components/Button';
+import { PlayWithClassButton } from '../../../components/class/PlayWithClassButton';
 import { cardClass } from '../../../utils/cardClass';
 import { useI18n } from '../hooks/useI18n';
 import { POINT_ROWS } from '../utils/format';
@@ -44,6 +45,7 @@ export const DiceIntro = ({ signedIn, challenge, onStart }: Props) => {
           {t('intro.start')}
         </Button>
         <ChallengeButton challenge={challenge} />
+        <PlayWithClassButton game="word-dice" />
       </div>
     </section>
   );

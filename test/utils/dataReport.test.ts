@@ -31,6 +31,8 @@ const EMPTY: DataExport = {
   groupRuns: [],
   mistakes: [],
   mistakeRuns: [],
+  classGames: [],
+  classTurns: [],
   bugReports: [],
   pushDevices: [],
 };
