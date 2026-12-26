@@ -372,3 +372,183 @@ Birds of prey | Хижі птахи | hawk, falcon, eagle, vulture
 Politics | Політика | vote, election, minister, president
 Kitchen tools | Кухонне приладдя | whisk, grater, ladle, peeler
 Organs of the body | Органи тіла | heart, lungs, liver, brain
+
+== 1
+Days of the week | Дні тижня | monday, friday, sunday, tuesday
+Months | Місяці | january, april, october, july
+Things you wear on your feet | Що взувають на ноги | sock, boot, sandal, slipper
+Things in a lunch box | Що кладуть у ланчбокс | sandwich, crisps, yogurt, biscuit
+
+== 1
+Zoo animals | Тварини в зоопарку | lion, monkey, zebra, giraffe
+Things you drink from | З чого п'ють | cup, glass, mug, bottle
+Things that give light | Що дає світло | lamp, torch, bulb, lantern
+Things in a playground | Що є на дитячому майданчику | swing, slide, seesaw, sandpit
+
+== 1
+Things you can ride | На чому катаються | bike, horse, scooter, skateboard
+Things you clean with | Чим прибирають | mop, sponge, cloth, brush
+Things on a pizza | Що кладуть на піцу | cheese, tomato, mushroom, olive
+Cold things | Холодні речі | ice, snow, fridge, freezer
+
+== 1
+Things you do in water | Що роблять у воді | swim, dive, splash, float
+Things you do with your mouth | Що роблять ротом | eat, talk, sing, smile
+Things you do with your hands | Що роблять руками | clap, draw, catch, point
+Things you do with your feet | Що роблять ногами | kick, run, hop, skip
+
+== 1
+Things made of paper | Речі з паперу | book, ticket, envelope, newspaper
+Things made of glass | Речі зі скла | window, mirror, vase, bottle
+Things made of metal | Речі з металу | coin, key, nail, spoon
+Things in a bakery | Що продають у пекарні | bread, cake, pie, cookie
+
+== 1
+Things at a swimming pool | Що є в басейні | swimsuit, goggles, lifeguard, flippers
+Things at a train station | Що є на вокзалі | train, ticket, platform, timetable
+Things at a supermarket | Що є в супермаркеті | trolley, basket, till, shelf
+Things at a hairdresser | Що є в перукарні | comb, scissors, hairdryer, mirror
+
+== 1
+Things you eat with a spoon | Що їдять ложкою | soup, cereal, yogurt, porridge
+Things you eat with your hands | Що їдять руками | sandwich, burger, crisps, pizza
+Cold drinks | Холодні напої | lemonade, milkshake, juice, cola
+Garden animals | Тварини в саду | worm, snail, hedgehog, ladybird
+
+== 1
+Animals that hop | Тварини, що стрибають | kangaroo, rabbit, frog, wallaby
+Animals with shells | Тварини з панциром | tortoise, crab, turtle, oyster
+Animals with horns | Тварини з рогами | goat, rhino, bull, deer
+Animals that live in trees | Тварини, що живуть на деревах | monkey, squirrel, koala, sloth
+
+== 1
+Things with pages | Що має сторінки | book, magazine, comic, diary
+Things with handles | Що має ручку | cup, door, umbrella, suitcase
+Things with legs | Що має ніжки чи ноги | table, chair, spider, stool
+Things with strings | Що має струни чи мотузки | guitar, kite, puppet, violin
+
+== 1
+Places to live | Де живуть люди | house, flat, tent, caravan
+Places to eat | Де їдять | cafe, restaurant, canteen, diner
+Places to learn | Де навчаються | school, college, university, nursery
+Places to play sport | Де займаються спортом | stadium, gym, pool, court
+
+== 2
+Kinds of trousers | Види штанів | jeans, shorts, leggings, overalls
+Tops | Легкий верхній одяг | blouse, vest, hoodie, jumper
+Things you wear at night | Що вдягають на ніч | pyjamas, nightdress, slippers, robe
+Things that fasten clothes | Застібки на одязі | button, zip, buckle, popper
+
+== 2
+Ways to jump | Як стрибати | hop, leap, bounce, spring
+Ways to fall | Як падати | trip, slip, tumble, stumble
+Ways to hold | Як тримати | grip, grab, clutch, seize
+Ways to throw | Як кидати | toss, fling, hurl, chuck
+
+== 2
+Words for a small piece | Слова на позначення шматочка | crumb, scrap, bit, fragment
+Ways to cut | Як різати | chop, slice, carve, dice
+Ways to clean | Як чистити | wipe, scrub, rinse, polish
+Ways to mix | Як змішувати | stir, whisk, blend, beat
+
+== 2
+Kinds of cheese | Види сиру | cheddar, brie, feta, mozzarella
+Kinds of tea | Види чаю | green, black, herbal, iced
+Sauces | Соуси | ketchup, mustard, mayonnaise, gravy
+Kinds of juice | Види соку | orange, apple, grape, pineapple
+
+== 2
+People in a film | Люди у фільмі | actor, director, extra, stuntman
+People in a shop | Люди в магазині | cashier, customer, shopper, shopkeeper
+People in a school | Люди в школі | teacher, pupil, caretaker, headmaster
+People at a match | Люди на матчі | referee, fan, player, goalkeeper
+
+== 2
+Things in a desert | Що є в пустелі | cactus, camel, dune, oasis
+Things in the Arctic | Що є в Арктиці | iceberg, igloo, walrus, husky
+Things in a jungle | Що є в джунглях | parrot, vine, jaguar, gorilla
+Things in a big city | Що є у великому місті | skyscraper, traffic, pavement, subway
+
+== 2
+Ways to speak loudly | Як говорити голосно | shout, yell, scream, bellow
+Ways to speak quietly | Як говорити тихо | whisper, mutter, mumble, murmur
+Ways to laugh | Як сміятися | giggle, chuckle, cackle, snigger
+Ways to cry | Як плакати | sob, weep, sniffle, whimper
+
+== 2
+Places to watch something | Де щось дивляться | cinema, theatre, stadium, circus
+Places to keep money | Де тримають гроші | wallet, purse, safe, piggybank
+Places to sleep | Де сплять | bed, cot, hammock, bunk
+Places to keep food | Де зберігають їжу | fridge, freezer, larder, lunchbox
+
+== 2
+Kinds of hat | Види капелюхів | cap, beret, beanie, bowler
+Kinds of coat | Види пальт і курток | raincoat, anorak, parka, blazer
+Things you wear on your wrist | Що носять на зап'ясті | watch, bracelet, bangle, wristband
+Things you wear around your neck | Що носять на шиї | scarf, tie, necklace, locket
+
+== 2
+Water sports | Водні види спорту | surfing, rowing, sailing, diving
+Winter sports | Зимові види спорту | skiing, skating, sledging, curling
+Ball games | Ігри з м'ячем | football, tennis, rugby, cricket
+Combat sports | Бойові види спорту | boxing, karate, judo, wrestling
+
+== 3
+Words that mean “clever” | Слова зі значенням «розумний» | smart, bright, wise, gifted
+Words that mean “stupid” | Слова зі значенням «дурний» | silly, foolish, daft, dim
+Words that mean “brave” | Слова зі значенням «сміливий» | bold, fearless, daring, heroic
+Words that mean “lazy” | Слова зі значенням «лінивий» | idle, sluggish, slack, lethargic
+
+== 3
+Words that mean “strange” | Слова зі значенням «дивний» | odd, weird, bizarre, peculiar
+Words that mean “rude” | Слова зі значенням «грубий» | impolite, cheeky, insolent, vulgar
+Words that mean “calm” | Слова зі значенням «спокійний» | peaceful, serene, relaxed, tranquil
+Words that mean “busy” | Слова зі значенням «зайнятий» | hectic, occupied, engaged, swamped
+
+== 3
+Words that mean “begin” | Слова зі значенням «почати» | start, launch, commence, initiate
+Words that mean “stop” | Слова зі значенням «зупинити» | halt, cease, quit, pause
+Words that mean “help” | Слова зі значенням «допомогти» | assist, aid, support, back
+Words that mean “try” | Слова зі значенням «намагатися» | attempt, strive, endeavour, seek
+
+== 3
+Kinds of rain | Види дощу | drizzle, shower, downpour, deluge
+Kinds of wind | Види вітру | breeze, gale, gust, draught
+Kinds of light | Види світла | glow, flash, glimmer, beam
+Loud noises | Гучні звуки | bang, crash, boom, thud
+
+== 3
+Jobs making things | Ремісники | carpenter, potter, tailor, blacksmith
+Jobs with animals | Робота з тваринами | vet, zookeeper, shepherd, groom
+Jobs on a ship | Робота на кораблі | captain, sailor, navigator, deckhand
+Jobs in law | Професії у праві | lawyer, judge, solicitor, barrister
+
+== 3
+Bones | Кістки | skull, rib, spine, pelvis
+Things in your mouth | Що є в роті | tongue, teeth, gums, tonsils
+Parts of the leg | Частини ноги | thigh, calf, shin, ankle
+Parts of the arm | Частини руки | elbow, wrist, forearm, shoulder
+
+== 3
+Branches of science | Галузі науки | biology, physics, chemistry, geology
+Kinds of book | Жанри книжок | thriller, fantasy, romance, biography
+Kinds of art | Види мистецтва | painting, sculpture, pottery, drawing
+Branches of maths | Розділи математики | algebra, geometry, calculus, statistics
+
+== 3
+Words for an argument | Слова на позначення сварки | quarrel, row, dispute, squabble
+Words for a mistake | Слова на позначення помилки | error, blunder, slip, fault
+Words for a journey | Слова на позначення подорожі | trip, voyage, tour, expedition
+Words for a crowd | Слова на позначення натовпу | mob, throng, horde, mass
+
+== 3
+Ways to drink | Як пити | sip, gulp, slurp, swig
+Ways to sleep | Як спати | nap, doze, snooze, slumber
+Ways to breathe | Як дихати | pant, gasp, wheeze, sigh
+Ways to touch | Як торкатися | stroke, pat, poke, tickle
+
+== 3
+Things on a coast | Що є на узбережжі | cliff, bay, harbour, lighthouse
+Things in a volcano | Що пов'язане з вулканом | lava, crater, magma, eruption
+Things in a forest | Що є в лісі | moss, fern, acorn, mushroom
+Things in a pond | Що є в ставку | tadpole, duck, lily, reed
