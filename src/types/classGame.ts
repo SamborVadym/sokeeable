@@ -1,5 +1,5 @@
 /** The games a teacher can play with a class. */
-export type ClassGameName = 'word-dice';
+export type ClassGameName = 'word-dice' | 'swipe-cards';
 
 /** `lobby`: students are joining; `playing`: the teacher pressed Start; `expired`: never started within a day. */
 export type ClassStatus = 'lobby' | 'playing' | 'done' | 'expired';
