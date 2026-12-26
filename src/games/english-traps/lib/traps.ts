@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { EnglishLevel } from '../../../types/learner';
 import { shuffle } from '../../../utils/seededRandom';
 import { FALLBACK_TRAPS } from '../data/fallbackTraps';
 import type { Trap, TrapLevel, TrapQuestion, TrapReveal } from '../types/traps';
@@ -49,9 +50,9 @@ export const startRun = async (client: SupabaseClient): Promise<string | null> =
   return isText(id) ? id : null;
 };
 
-/** The run's next traps, without answers; null when the server can't give a full round. */
-export const nextTraps = async (client: SupabaseClient, run: string, total: number): Promise<TrapQuestion[] | null> => {
-  const data = await call(client, 'next_traps', { p_run: run, p_count: total });
+/** The run's next traps for the player's English level, without answers; null when the server can't give a full round. */
+export const nextTraps = async (client: SupabaseClient, run: string, total: number, level: EnglishLevel): Promise<TrapQuestion[] | null> => {
+  const data = await call(client, 'next_traps', { p_run: run, p_count: total, p_level: level });
   if (!Array.isArray(data)) return null;
   const traps = data.map(fromRow).filter((trap): trap is TrapQuestion => trap !== null);
   return traps.length === total ? traps : null;

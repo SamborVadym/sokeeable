@@ -47,17 +47,17 @@ export const useEnglishTraps = () => {
     if (!client) return null;
     const current = source.current;
     if (current?.kind === 'server') {
-      const traps = await nextTraps(client, current.run, TRAP_COUNT);
+      const traps = await nextTraps(client, current.run, TRAP_COUNT, level);
       if (traps) return traps;
     }
     // No run yet, or it went quiet for too long: a new run (and a new streak).
     const run = await startRun(client);
-    const traps = run ? await nextTraps(client, run, TRAP_COUNT) : null;
+    const traps = run ? await nextTraps(client, run, TRAP_COUNT, level) : null;
     if (!run || !traps) return null;
     if (current) dispatch({ type: 'restart' });
     source.current = { kind: 'server', client, run };
     return traps;
-  }, [client]);
+  }, [client, level]);
 
   const start = useCallback(async () => {
     request.current += 1;
