@@ -45,8 +45,20 @@ export const saveSettings = (settings: Settings, storage: Storage = sessionStora
 /** The `theme-color` of the browser bar for each theme (the page background). */
 const THEME_COLORS: Readonly<Record<Settings['theme'], string>> = { dark: '#0f172a', light: '#f8fafc' };
 
+/**
+ * iPhone Safari keeps the colour it took for the strip behind its address bar (see `.browser-bar-sample` in
+ * `index.css`), so after a theme change the sample is made a pixel taller for two frames, which makes Safari read it again.
+ */
+const refreshBrowserBarSample = (root: HTMLElement): void => {
+  if (root.dataset['theme'] === undefined) return;
+  root.dataset['barSample'] = 'refresh';
+  requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset['barSample']));
+};
+
 /** Puts the settings on the page: theme attribute, browser bar colour and the document language. */
 export const applySettings = (settings: Settings, root: HTMLElement = document.documentElement): void => {
+  const themeChanged = root.dataset['theme'] !== settings.theme;
+  if (themeChanged) refreshBrowserBarSample(root);
   root.dataset['theme'] = settings.theme;
   root.lang = settings.language;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[settings.theme]);

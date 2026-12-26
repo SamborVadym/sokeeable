@@ -286,6 +286,36 @@ html:has(.game-stage[data-at-start]) {
   background-repeat: no-repeat;
 }
 
+/* The strip behind iPhone Safari's address bar (iOS 26 and later). Safari lets the page show through the status bar and
+   the address pill unless a fixed element at the very top gives it a colour, and the sticky header alone wasn't always
+   picked up, so on a friend's iPhone the page scrolled visibly above the header (Vadym, 2026-12-26). This empty fixed
+   bar, on top of everything and never taking a tap, is what Safari reads: its background colour is the header's (the
+   light theme's too, through the slate remap), and `background-clip: text` with no text means it paints nothing. Safari
+   only reads boxes taller than 10px, so it is 11px on touch screens in Safari and 0 everywhere else;
+   `data-bar-sample` makes it 12px for two frames after a theme change so Safari reads the new colour. */
+.browser-bar-sample {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2147483647;
+  height: 0;
+  pointer-events: none;
+  background-color: var(--color-slate-900);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@supports (-webkit-touch-callout: none) {
+  @media (hover: none) and (pointer: coarse) {
+    .browser-bar-sample {
+      height: 11px;
+    }
+    html[data-bar-sample] .browser-bar-sample {
+      height: 12px;
+    }
+  }
+}
+
 /* The page loader: Kee bobs gently while a page or a game downloads (still with less motion). */
 .kee-bob {
   animation: kee-bob 1.6s ease-in-out infinite;
