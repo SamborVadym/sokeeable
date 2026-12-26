@@ -227,4 +227,4 @@ begin
 end;
 $live$;
 
-select private.record_migration('20261226210000_live_updates');
+select private.record_migration('20261226220000_live_updates');

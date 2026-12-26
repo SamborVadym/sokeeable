@@ -117,3 +117,6 @@ export const loadDuel = async (client: SupabaseClient, id: string, signedIn: boo
 
 /** Starts (or picks up) the viewer's duel turn; null when they can't play. */
 export const startTurn = async (client: SupabaseClient, id: string): Promise<SwipeRound | null> => parseRound(await call(client, 'start_swipe_duel_turn', { p_duel: id }));
+
+/** Starts (or picks up) the viewer's turn in a class game; null when they can't play. */
+export const startClassTurn = async (client: SupabaseClient, id: string): Promise<SwipeRound | null> => parseRound(await call(client, 'start_class_swipe_turn', { p_class: id }));

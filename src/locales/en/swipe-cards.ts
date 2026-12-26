@@ -87,4 +87,9 @@ export const swipeCards = {
   'duel.creatorWon': 'The first player won.',
   'duel.opponentWon': 'The second player won.',
   'duel.solo': 'Play a round',
+  'class.rules': 'Everyone gets the same cards and 60 seconds; a wrong answer takes 3 seconds off. Right answers decide the places, and fewer wrong ones break a tie. You play once.',
+  'class.right': 'Right',
+  'class.wrong': 'Wrong',
+  'class.endText': 'Your turn ends now with the score you have, and you go back to the class game.',
+  'class.leaveText': 'If you leave now, your turn ends with the score you have.',
 } as const satisfies Record<string, Message>;

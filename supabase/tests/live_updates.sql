@@ -1,4 +1,4 @@
--- Cases for 20261226210000_live_updates: duels and class games signal the people in them, never the one acting, never
+-- Cases for 20261226220000_live_updates: duels and class games signal the people in them, never the one acting, never
 -- for news the other side can't see yet, and nobody can listen to someone else's topic. The test database has no
 -- Realtime: the cases that look at signals put a stand-in `realtime.send` in place, which writes what it was given.
 
