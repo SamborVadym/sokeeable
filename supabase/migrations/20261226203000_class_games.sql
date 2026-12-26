@@ -327,7 +327,7 @@ begin
     raise exception 'too late to start' using errcode = 'P0001';
   end if;
   insert into public.dice_runs (user_id, duel, class_id, tiles)
-  values (me, true, c.id, array(select jsonb_array_elements_text(c.board)))
+  values (me, true, c.id, array(select e.x from jsonb_array_elements_text(c.board) with ordinality as e(x, n) order by e.n))
   returning * into run;
   update public.class_players set started_at = run.started_at where class_id = c.id and user_id = me;
   return public.dice_run_view(run);
