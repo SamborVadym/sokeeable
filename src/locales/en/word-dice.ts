@@ -79,7 +79,6 @@ export const wordDice = {
   'duel.copy': 'Copy link',
   'duel.copied': 'Link copied.',
   'duel.copyFailed': 'Couldn’t copy. Select the link and copy it yourself.',
-  'duel.refresh': 'Refresh',
   'duel.linkLabel': 'Duel link',
   'duel.inviteText': '{name} challenges you to a Word Dice duel! 🎲',
   'duel.inviteTextAnonymous': 'You are challenged to a Word Dice duel! 🎲',

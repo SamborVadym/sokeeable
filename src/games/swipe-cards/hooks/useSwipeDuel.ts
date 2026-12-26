@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { useDuelPing } from '../../../hooks/useLive';
+import { waitsForOther } from '../../../utils/live';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { loadBank } from '../data/bank';
@@ -75,7 +76,7 @@ export const useSwipeDuel = (id: string) => {
   const phase = round.state.phase;
   const playing = phase === 'loading' || phase === 'playing' || phase === 'finishing' || phase === 'failed';
   // The other player joined, played or declined: the page shows it at once (after the viewer's own turn, if one is on).
-  useDuelPing(id, () => setReload((count) => count + 1), playing);
+  useDuelPing(id, () => setReload((count) => count + 1), playing, waitsForOther(duel));
 
   return {
     duel,
@@ -91,8 +92,6 @@ export const useSwipeDuel = (id: string) => {
     turnFailed,
     link,
     play: () => void play(),
-    /** Reads the duel again (while waiting for the other player, as in Word Builder). */
-    refresh: () => setReload((count) => count + 1),
     signIn: () => openDialog('signIn'),
   };
 };

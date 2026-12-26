@@ -71,7 +71,6 @@ export const swipeCards = {
   'duel.copy': 'Копіювати посилання',
   'duel.copied': 'Посилання скопійовано.',
   'duel.copyFailed': 'Не вдалося скопіювати. Виділи посилання і скопіюй сам.',
-  'duel.refresh': 'Оновити',
   'duel.linkLabel': 'Посилання на дуель',
   'duel.inviteText': '{name} викликає тебе на дуель у Swipe Cards! 👆',
   'duel.inviteTextAnonymous': 'Тебе викликають на дуель у Swipe Cards! 👆',

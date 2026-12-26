@@ -205,7 +205,6 @@ export const wordBuilder: Record<keyof typeof en, Message> = {
     other: 'Сірим: {count} слова, які знайшли ви обоє.',
   },
   'duel.inviteMore': 'Запросити гравця або поділитися посиланням',
-  'duel.refresh': 'Оновити',
   'duel.solo': 'Зіграти раунд',
   'duel.inviteTitle': 'Надішли це посилання другові',
   'duel.linkLabel': 'Посилання на дуель',

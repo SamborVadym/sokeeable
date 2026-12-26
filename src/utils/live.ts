@@ -9,6 +9,14 @@ export const userTopic = (userId: string): string => `user:${userId}`;
 /** A class game's topic: the teacher's (with the scores while students play) or the students'. */
 export const classTopic = (classId: string, teacher: boolean): string => `class:${classId}${teacher ? ':teacher' : ''}`;
 
+/** How often a duel page waiting for the other player reads the duel again: while live signals are down, and while they are up (a backup). */
+export const DUEL_PAGE_POLL_MS = 15_000;
+export const DUEL_PAGE_LIVE_POLL_MS = 120_000;
+
+/** Whether a duel page waits for the other player: the viewer's turn is played and the duel isn't decided yet. */
+export const waitsForOther = (duel: { mine: { turn: string } | null; status: string } | null): boolean =>
+  duel?.mine?.turn === 'done' && duel.status !== 'done' && duel.status !== 'expired';
+
 /** Signals that come close together lead to one read at most this often. */
 export const LIVE_MIN_GAP_MS = 1000;
 

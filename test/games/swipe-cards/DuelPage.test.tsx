@@ -108,7 +108,10 @@ describe('a swipe duel', () => {
     await act(async () => {});
     expect(screen.getByTestId('duel-waiting')).toBeInTheDocument();
     const reads = rpc.mock.calls.length;
-    await click('Refresh');
+    // No Refresh button: while it waits, the page reads the duel again by itself.
+    await act(async () => {
+      jest.advanceTimersByTime(15_000);
+    });
     expect(rpc.mock.calls.length).toBeGreaterThan(reads);
     expect(screen.getByText('1 right · 0 wrong')).toBeInTheDocument();
     expect(screen.getByText('No mistakes. Well done!')).toBeInTheDocument();

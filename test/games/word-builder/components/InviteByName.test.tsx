@@ -70,7 +70,7 @@ describe('inviting a player to a duel by nickname', () => {
     expect(await screen.findByTestId('duel-waiting')).toHaveTextContent('Waiting for Olena_K to accept your invitation.');
     expect(screen.queryByTestId('duel-invite-more')).not.toBeInTheDocument();
     expect(screen.queryByTestId('duel-invite')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Refresh' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Refresh' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('button', { name: 'Delete' })).toBeInTheDocument();
   });

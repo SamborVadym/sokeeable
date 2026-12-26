@@ -108,4 +108,43 @@ describe('useDuelPing', () => {
     rerender({ paused: false });
     expect(onChange).toHaveBeenCalledTimes(2);
   });
+
+  it('reads again on a clock while waiting: every 15 s with live signals down, every 2 min with them up, and when the tab comes back', () => {
+    jest.useFakeTimers();
+    try {
+      const onChange = jest.fn();
+      const { rerender } = renderHook(({ paused, waiting }) => useDuelPing('d1', onChange, paused, waiting), {
+        initialProps: { paused: false, waiting: false },
+      });
+      act(() => jest.advanceTimersByTime(60_000));
+      expect(onChange).not.toHaveBeenCalled();
+
+      rerender({ paused: false, waiting: true });
+      act(() => jest.advanceTimersByTime(15_000));
+      expect(onChange).toHaveBeenCalledTimes(1);
+
+      act(() => useAppStore.getState().setLiveOn(true));
+      act(() => jest.advanceTimersByTime(60_000));
+      expect(onChange).toHaveBeenCalledTimes(1);
+      act(() => jest.advanceTimersByTime(60_000));
+      expect(onChange).toHaveBeenCalledTimes(2);
+
+      Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+      act(() => {
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      expect(onChange).toHaveBeenCalledTimes(2);
+      Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
+      act(() => {
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      expect(onChange).toHaveBeenCalledTimes(3);
+
+      rerender({ paused: true, waiting: true });
+      act(() => jest.advanceTimersByTime(240_000));
+      expect(onChange).toHaveBeenCalledTimes(3);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
 });

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useDuelPing } from '../../../hooks/useLive';
+import { waitsForOther } from '../../../utils/live';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { loadDuel, startTurn } from '../lib/memory';
@@ -77,7 +78,7 @@ export const useMemoryDuel = (id: string) => {
   const phase = board.state.phase;
   const playing = phase === 'loading' || phase === 'playing' || phase === 'failed';
   // The other player joined, played or declined: the page shows it at once (after the viewer's own turn, if one is on).
-  useDuelPing(id, () => setReload((count) => count + 1), playing);
+  useDuelPing(id, () => setReload((count) => count + 1), playing, waitsForOther(duel));
 
   return {
     duel,
@@ -94,8 +95,6 @@ export const useMemoryDuel = (id: string) => {
     turnFailed,
     link,
     play: () => void play(),
-    /** Reads the duel again (while waiting for the other player, as in Word Builder). */
-    refresh: () => setReload((count) => count + 1),
     signIn: () => openDialog('signIn'),
   };
 };

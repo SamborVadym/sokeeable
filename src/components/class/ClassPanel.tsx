@@ -70,11 +70,6 @@ export const ClassPanel = ({ page, game, gameName, columns, rules, turn }: Props
           <p className="max-w-xl text-slate-300">{t('classGame.playing')}</p>
           <output className="font-semibold text-slate-100">{t('classGame.finished', { done: finishedCount(game), count: game.count })}</output>
           <ClassTable players={game.players} kind="live" columns={columns} />
-          <div className="flex">
-            <Button type="button" variant="secondary" onClick={page.reload}>
-              {t('classGame.refresh')}
-            </Button>
-          </div>
         </>
       )}
 
@@ -118,9 +113,6 @@ export const ClassPanel = ({ page, game, gameName, columns, rules, turn }: Props
             {t('classGame.waitingOthers')}
           </p>
           <output className="text-slate-400">{t('classGame.finished', { done: finishedCount(game), count: game.count })}</output>
-          <Button type="button" variant="secondary" onClick={page.reload}>
-            {t('classGame.refresh')}
-          </Button>
         </div>
       )}
 

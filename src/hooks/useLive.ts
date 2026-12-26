@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { listenLive } from '../lib/live';
 import { useAppStore } from '../store/appStore';
 import type { LiveSignal } from '../types/live';
-import { duelSignal, userTopic } from '../utils/live';
+import { DUEL_PAGE_LIVE_POLL_MS, DUEL_PAGE_POLL_MS, duelSignal, userTopic } from '../utils/live';
 
 /**
  * Listens to a live topic while `topic` is set and says whether the connection is up. Signals closer together than
@@ -89,10 +89,13 @@ export const useLiveSync = (client: SupabaseClient | null): void => {
 
 /**
  * Reads a duel's page again when the server says that duel changed (the other player joined, played, declined...).
- * While `paused` (the viewer's own turn is on the page) it waits, and reads once the turn is over.
+ * While `paused` (the viewer's own turn is on the page) it waits, and reads once the turn is over. While `waiting` for
+ * the other player (Vadym, 2026-12-26: no Refresh button now that results come by themselves) it also reads again on a
+ * clock (visible tab only) and when the tab comes back: every 15 s while live signals are down, every 2 min while up.
  */
-export const useDuelPing = (id: string, onChange: () => void, paused = false): void => {
+export const useDuelPing = (id: string, onChange: () => void, paused = false, waiting = false): void => {
   const ping = useAppStore((state) => (state.duelPing?.id === id ? state.duelPing.seq : null));
+  const liveOn = useAppStore((state) => state.liveOn);
   const handler = useRef(onChange);
   const handled = useRef(ping);
   useEffect(() => {
@@ -104,4 +107,17 @@ export const useDuelPing = (id: string, onChange: () => void, paused = false): v
     handled.current = ping;
     handler.current();
   }, [ping, paused]);
+
+  useEffect(() => {
+    if (!waiting || paused) return undefined;
+    const read = () => {
+      if (document.visibilityState === 'visible') handler.current();
+    };
+    const timer = window.setInterval(read, liveOn ? DUEL_PAGE_LIVE_POLL_MS : DUEL_PAGE_POLL_MS);
+    document.addEventListener('visibilitychange', read);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', read);
+    };
+  }, [waiting, paused, liveOn]);
 };
