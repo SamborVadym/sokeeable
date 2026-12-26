@@ -1,5 +1,5 @@
 import type { DailyBoard } from '../types/dailyBoard';
-import type { Board, BoardEntry, BoardGame, BoardMe, BoardPeriod, BoardQuery, BoardStatus } from '../types/leaderboard';
+import type { Board, BoardEntry, BoardGame, BoardMe, BoardPeriod, BoardQuery, BoardStatus, PointsBoard } from '../types/leaderboard';
 
 export const BOARD_PERIODS: readonly BoardPeriod[] = ['today', 'week', 'all'];
 
@@ -17,7 +17,17 @@ export const BOARD_GAMES: Readonly<Record<BoardGame, { path: string; a: readonly
   'word-dice': { path: '/word-dice', a: [0], b: [0] },
   // One board: the most right answers in a round.
   'swipe-cards': { path: '/swipe-cards', a: [0], b: [0] },
+  // One board: the game's points added up over the period (the same points as the weekly league).
+  'guess-the-word': { path: '/guess-the-word', a: [0], b: [0] },
+  'listen-and-type': { path: '/listen-and-type', a: [0], b: [0] },
+  'phrasal-verbs': { path: '/phrasal-verbs', a: [0], b: [0] },
+  'irregular-verbs': { path: '/irregular-verbs', a: [0], b: [0] },
+  'word-groups': { path: '/word-groups', a: [0], b: [0] },
 };
+
+/** The boards that add up a game's points over the period (their card says how the points are earned). */
+const POINTS_BOARDS: readonly BoardGame[] = ['guess-the-word', 'listen-and-type', 'phrasal-verbs', 'irregular-verbs', 'word-groups'];
+export const isPointsBoard = (game: BoardGame): game is PointsBoard => POINTS_BOARDS.includes(game);
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const num = (value: unknown): number | null => {

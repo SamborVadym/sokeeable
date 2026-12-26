@@ -68,3 +68,42 @@ values ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), 60, 'paragrap
        ('22222222-2222-2222-2222-222222222222', gen_random_uuid(), 60, 'paragraphs', false, 249, 250, 100),
        ('33333333-3333-3333-3333-333333333333', gen_random_uuid(), 60, 'paragraphs', false, 120, 130, 60);
 select public.leaderboard('typing-test', 'all', 60, 0) -> 'top' as board
+
+-- case: the points boards add up each player's points in that game, with the league rules (no End game, no fast round)
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
+update public.profiles set nickname = 'Olena_K' where id = '11111111-1111-1111-1111-111111111111';
+update public.profiles set nickname = 'Petro_P' where id = '22222222-2222-2222-2222-222222222222';
+-- Word Groups: Olena 12 + 6 (and an ended and a fast round that count nowhere), Petro 3 today and 12 ten days ago.
+insert into public.group_runs (user_id, puzzle, size, found, finished_at, ended, paced) values
+  ('11111111-1111-1111-1111-111111111111', 'p001', 4, '{0,1,2,3}', now() - interval '1 hour', false, true),
+  ('11111111-1111-1111-1111-111111111111', 'p002', 3, '{0,1,2}', now() - interval '1 hour', false, true),
+  ('11111111-1111-1111-1111-111111111111', 'p003', 4, '{0,1,2,3}', now(), true, true),
+  ('11111111-1111-1111-1111-111111111111', 'p004', 4, '{0,1,2,3}', now(), false, false),
+  ('22222222-2222-2222-2222-222222222222', 'p001', 4, '{0}', now(), false, true),
+  ('22222222-2222-2222-2222-222222222222', 'p002', 4, '{0,1,2,3}', now() - interval '10 days', false, true);
+-- Guess the Word: Olena found a word on the 2nd try (10) and missed one (0); Petro on the 1st try (12).
+insert into public.guess_runs (user_id, word, guesses, finished_at, solved) values
+  ('11111111-1111-1111-1111-111111111111', 'apple', '{grape,apple}', now(), true),
+  ('11111111-1111-1111-1111-111111111111', 'lemon', '{aaaaa,bbbbb,ccccc,ddddd,eeeee,fffff}', now(), false),
+  ('22222222-2222-2222-2222-222222222222', 'apple', '{apple}', now(), true);
+-- Listen & Type: Olena 3 words right (a clue doesn't count), Petro 2 sentences right (4).
+insert into public.listen_runs (user_id, kind, tier, items, marks, finished_at) values
+  ('11111111-1111-1111-1111-111111111111', 'word', 1, array_fill('x'::text, array[10]), 'rrrcwwwwww', now()),
+  ('22222222-2222-2222-2222-222222222222', 'sentence', 1, array_fill('x'::text, array[10]), 'rrwwwwwwww', now());
+-- Phrasal Verbs: Olena 7, Petro none right (not on the board).
+insert into public.phrasal_runs (user_id, tier, items, marks, finished_at) values
+  ('11111111-1111-1111-1111-111111111111', 1, array_fill('x'::text, array[10]), 'rrrrrrrwww', now()),
+  ('22222222-2222-2222-2222-222222222222', 1, array_fill('x'::text, array[10]), 'wwwwwwwwww', now());
+-- Irregular Verbs: Olena 2 + 1, Petro 5.
+insert into public.irregular_runs (user_id, tier, lang, verbs, shown, marks, finished_at) values
+  ('11111111-1111-1111-1111-111111111111', 1, 'uk', array_fill('x'::text, array[10]), 10, 'rrhwttwwww', now()),
+  ('11111111-1111-1111-1111-111111111111', 1, 'uk', array_fill('x'::text, array[10]), 10, 'rhhhhhhhhh', now()),
+  ('22222222-2222-2222-2222-222222222222', 1, 'uk', array_fill('x'::text, array[10]), 10, 'rrrrrwwwww', now());
+set local role anon;
+select
+  public.leaderboard('word-groups', 'all', 0, 0) -> 'top' as groups_all,
+  public.leaderboard('word-groups', 'week', 0, 0) -> 'top' -> 1 ->> 'score' as groups_week_petro,
+  public.leaderboard('guess-the-word', 'today', 0, 0) -> 'top' -> 0 ->> 'name' as guess_first,
+  public.leaderboard('listen-and-type', 'all', 0, 0) -> 'top' -> 0 ->> 'score' as listen_top,
+  public.leaderboard('phrasal-verbs', 'all', 0, 0) ->> 'total' as phrasal_players,
+  public.leaderboard('irregular-verbs', 'all', 0, 0) -> 'top' -> 1 ->> 'score' as irregular_second

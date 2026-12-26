@@ -2,7 +2,7 @@ import { MascotLoading } from '../MascotLoading';
 import { useI18n } from '../../hooks/useI18n';
 import { useLeaderboard } from '../../hooks/useLeaderboard';
 import type { BoardGame } from '../../types/leaderboard';
-import { BOARD_PERIODS, boardPlayLink, climbKey } from '../../utils/leaderboard';
+import { BOARD_PERIODS, boardPlayLink, climbKey, isPointsBoard } from '../../utils/leaderboard';
 import { BoardRows } from './BoardRows';
 import { ButtonLink } from '../Button';
 import { Alert } from '../Alert';
@@ -26,6 +26,7 @@ export const LeaderboardCard = ({ game }: Props) => {
       <h2 id={titleId} className="text-xl font-extrabold text-slate-100">
         {t(`stats.board.${game}`)}
       </h2>
+      {isPointsBoard(game) && <p className="-mt-2 text-sm text-slate-400">{t(`stats.hint.${game}`)}</p>}
 
       <fieldset className="flex flex-wrap gap-2">
         <legend className="sr-only">{t('stats.periods')}</legend>

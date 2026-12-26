@@ -127,14 +127,26 @@ describe('the Statistics page', () => {
   it('says when a signed-in player has no result, and when a board fails', async () => {
     const { client } = withRpc((args) => (args.p_game === 'typing-test' ? new Error('offline') : { total: 0, top: [], me: null }), true);
     renderStats(client);
-    expect(await screen.findAllByText('You have no result on this board yet.')).toHaveLength(7);
+    expect(await screen.findAllByText('You have no result on this board yet.')).toHaveLength(12);
     const traps = screen.getByRole('region', { name: 'English Traps: longest streak without mistakes' });
     expect(within(traps).queryByRole('combobox')).not.toBeInTheDocument();
     expect(within(traps).getByRole('link', { name: 'Play to get on the board' })).toHaveAttribute('href', '/english-traps?play=round');
     const quiz = screen.getByRole('region', { name: 'Grammar Quiz: longest streak without mistakes' });
     expect(within(quiz).queryByRole('combobox')).not.toBeInTheDocument();
     expect(within(quiz).getByRole('link', { name: 'Play to get on the board' })).toHaveAttribute('href', '/grammar-quiz?play=round');
+    const groups = screen.getByRole('region', { name: 'Word Groups: most points' });
+    expect(within(groups).getByText('Each group found is 2 points on Easy and 3 on Hard.')).toBeInTheDocument();
+    expect(within(groups).getByRole('link', { name: 'Play to get on the board' })).toHaveAttribute('href', '/word-groups?play=round');
+    expect(within(traps).queryByText(/points/)).not.toBeInTheDocument();
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not load the board.');
+  });
+
+  it('shows a points board’s scores in points', async () => {
+    const { client } = withRpc(() => BOARD, true);
+    renderStats(client);
+    const guess = await screen.findByRole('region', { name: 'Guess the Word: most points' });
+    expect(await within(guess).findByText('Olena_K')).toBeInTheDocument();
+    expect(within(guess).getAllByText(/\d+ points/).length).toBeGreaterThan(0);
   });
 
   describe('today’s challenge', () => {
@@ -165,7 +177,7 @@ describe('the Statistics page', () => {
     it('is left out when it can’t be read', async () => {
       const { client } = withRpc((args) => ('p_day' in args ? new Error('offline') : BOARD), true);
       renderStats(client);
-      expect(await screen.findAllByText('Olena_K')).toHaveLength(8);
+      expect(await screen.findAllByText('Olena_K')).toHaveLength(13);
       expect(screen.queryByRole('region', { name: /Today’s challenge/ })).not.toBeInTheDocument();
     });
   });

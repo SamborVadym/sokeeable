@@ -9,7 +9,7 @@ root `CLAUDE.md`.
 
 - Vadym asked for a game like a well-known daily word-grouping puzzle (2026-12-25) and picked the name "Word Groups".
   Everything is our own: name, look, colours and puzzles. Never copy that game's name, puzzles, texts, colours or design.
-  Solo, with no leaderboard or duels.
+  Solo, with no duels. Its board adds up points over the period (Vadym, 2026-12-26), the same as the league.
 - His asks: a choice of size (Easy 3×3, Hard 4×4; `preferences.wordGroups`, Hard by default), the same kinds of themes
   (things of one kind, words that go with the same word, words that sound alike or have two meanings), simpler for
   Easy, and only everyday words. 4 mistakes in both sizes; a right guess costs nothing and you can lose ("Out of
