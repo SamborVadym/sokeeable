@@ -39,7 +39,9 @@ describe('reading the server’s replies', () => {
       theirs: null,
       sides: null,
       winner: null,
+      dailyLimit: null,
     });
+    expect(parseDuel({ id: 'd', status: 'open', daily_limit: 10 })).toEqual(expect.objectContaining({ dailyLimit: 10 }));
     expect(parseDuel({ id: 'd', status: 'odd' })).toBeNull();
   });
 });

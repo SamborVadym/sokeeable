@@ -40,4 +40,6 @@ export type DiceDuel = {
   /** For a visitor once both have played: the creator's side, then the opponent's. */
   sides: readonly [DuelSide, DuelSide] | null;
   winner: DuelWinner | null;
+  /** The viewer didn't join: today's duels for a student are used up (this many a day). */
+  dailyLimit: number | null;
 };

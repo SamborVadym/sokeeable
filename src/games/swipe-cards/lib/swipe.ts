@@ -1,4 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { CreatedDuel } from '../../../types/duelLimit';
+import { createDuelWith } from '../../../lib/duelLimit';
+import { dailyLimitOf } from '../../../utils/duelLimit';
 import type { EnglishLevel } from '../../../types/learner';
 import type { AnswerReply, Card, DuelPlayer, DuelSide, Finish, Mistake, SwipeDuel, SwipeRound } from '../types/swipe';
 
@@ -73,6 +76,7 @@ export const parseDuel = (raw: unknown): SwipeDuel | null => {
     theirs: parseSide(raw['theirs']),
     sides: sides && sides.length === 2 && sides[0] && sides[1] ? [sides[0], sides[1]] : null,
     winner: WINNERS.includes(raw['winner'] as SwipeDuel['winner'] & string) ? (raw['winner'] as SwipeDuel['winner']) : null,
+    dailyLimit: dailyLimitOf(raw),
   };
 };
 
@@ -101,11 +105,8 @@ export const endRun = async (client: SupabaseClient, run: string): Promise<void>
   await call(client, 'end_swipe_run', { p_run: run });
 };
 
-/** Makes a duel on a new deck; its id, or null. */
-export const createDuel = async (client: SupabaseClient): Promise<string | null> => {
-  const id = await call(client, 'create_swipe_duel');
-  return isText(id) ? id : null;
-};
+/** Makes a duel on a new deck; its id, today's duels for a student used up, or null. */
+export const createDuel = (client: SupabaseClient): Promise<CreatedDuel> => createDuelWith(client, 'create_swipe_duel');
 
 /** A duel for its page: a signed-in viewer who isn't a player of an open duel joins it on the way. */
 export const loadDuel = async (client: SupabaseClient, id: string, signedIn: boolean): Promise<SwipeDuel | null> => {

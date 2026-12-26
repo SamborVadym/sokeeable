@@ -71,7 +71,9 @@ describe('reading the server’s replies', () => {
       theirs: { turn: 'done', score: 9, words: 5 },
       sides: null,
       winner: 'me',
+      dailyLimit: null,
     });
+    expect(parseDuel({ ...raw, me: null, daily_limit: 10 })).toEqual(expect.objectContaining({ me: null, dailyLimit: 10 }));
     const visitor = parseDuel({ ...raw, me: null, mine: null, theirs: null, sides: [{ turn: 'done', score: 1, words: 1 }, { turn: 'odd' }], winner: 'creator', creator: null });
     expect(visitor).toEqual(expect.objectContaining({ me: null, sides: null, winner: 'creator', creator: null, mine: null }));
     expect(parseDuel({ ...raw, sides: [{ turn: 'done' }, { turn: 'ready' }], winner: 'x' })).toEqual(
@@ -115,7 +117,7 @@ describe('calling the server', () => {
       if (name === 'start_dice_duel_turn') return ROUND;
       return undefined;
     });
-    await expect(createDuel(client)).resolves.toBe(ID);
+    await expect(createDuel(client)).resolves.toEqual({ id: ID });
     await expect(loadDuel(client, ID, false)).resolves.toEqual(expect.objectContaining({ status: 'open' }));
     expect(rpc).not.toHaveBeenCalledWith('join_dice_duel', expect.anything());
     await expect(loadDuel(client, ID, true)).resolves.toEqual(expect.objectContaining({ me: 'opponent' }));
