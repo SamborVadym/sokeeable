@@ -103,7 +103,8 @@ with files (version, name) as (
     ('20261226100000', '20261226100000_word_groups'),
     ('20261226100100', '20261226100100_word_groups_puzzles'),
     ('20261226120000', '20261226120000_points_boards'),
-    ('20261226150000', '20261226150000_level_difficulty')
+    ('20261226150000', '20261226150000_level_difficulty'),
+    ('20261226160000', '20261226160000_word_groups_puzzles_02')
 )
 select
   coalesce(f.version, a.version) as version,

@@ -3,7 +3,7 @@ import type { Message } from '../../types/i18n';
 /** All text of Word Groups' interface. The keys here are the reference: every other language has exactly the same ones. */
 export const wordGroups = {
   'intro.text':
-    'The words on the board hide a few groups. The words of a group share something: they can be things of one kind, words that go with the same word, or words with the same sound. Pick the words of one group and check them. You can make four mistakes.',
+    'The words on the board hide a few groups. The words of a group share something: they can be things of one kind, parts of one thing, or words that mean the same. Pick the words of one group and check them. You can make four mistakes.',
   'intro.example': 'For example:',
   'intro.exampleWords': 'apple, pear, plum, lemon',
   'intro.exampleGroup': 'are all fruit.',

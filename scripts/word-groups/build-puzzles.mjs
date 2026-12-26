@@ -1,8 +1,9 @@
 // Builds Word Groups' bank from scripts/word-groups/puzzles.txt: the bundled copy
 // (src/games/word-groups/data/puzzles.json, used only without the database) and, with a migration name, a migration that
 // loads the same puzzles into `group_puzzles`. A test keeps them equal.
-// It checks the form of every puzzle and that each one, at both sizes, can be sorted into groups in only one way.
-// Usage: npm run build:word-groups -- <migration name, e.g. 20261226100100_word_groups_puzzles>
+// It checks the form of every puzzle, that no word is marked as fitting another group (Vadym, 2026-12-26: every word fits
+// one group only), and that no word sits in a group whose title another group of its puzzle has anywhere in the bank.
+// Usage: npm run build:word-groups -- <migration name, e.g. 20261226160000_word_groups_puzzles_02>
 import fs from 'node:fs';
 
 const fail = (message) => {
@@ -45,6 +46,7 @@ const parseGroup = (line, groupIndex) => {
   const also = [];
   for (const entry of entries) {
     const [word, ...marks] = entry.split('+');
+    if (marks.length > 0) fail(`"${entry}" is marked as fitting another group: every word must fit one group only (find another word): ${line}`);
     if (!WORD.test(word) || word.length > MAX_LENGTH) fail(`Bad word "${word}" (lower case, at most ${MAX_LENGTH} letters): ${line}`);
     const others = marks.map((mark) => Number(mark) - 1);
     if (others.some((other) => !Number.isInteger(other) || other < 0 || other > 3 || other === groupIndex)) fail(`Bad "+group" mark: ${line}`);
@@ -85,6 +87,22 @@ const bank = puzzles.map(({ tier, lines }, index) => {
   }
   return { id, tier, groups: groups.map(({ title, uk, words }) => ({ title, uk, words })) };
 });
+
+// A word that the bank puts in a group with some title must not appear next to a group with that title: "bee" in
+// "Animals with stripes" can't share a puzzle with an "Insects" group, since some puzzle lists bee among Insects.
+const byTitle = new Map();
+for (const { groups } of bank) {
+  for (const { title, words } of groups) byTitle.set(title, new Set([...(byTitle.get(title) ?? []), ...words]));
+}
+for (const { id, groups } of bank) {
+  for (const group of groups) {
+    for (const other of groups) {
+      if (other === group) continue;
+      const fits = group.words.filter((word) => byTitle.get(other.title).has(word));
+      if (fits.length > 0) fail(`Puzzle ${id}: "${fits.join('", "')}" (${group.title}) also fits "${other.title}" elsewhere in the bank.`);
+    }
+  }
+}
 
 const data = new URL('../../src/games/word-groups/data/', import.meta.url);
 fs.mkdirSync(data, { recursive: true });
