@@ -120,7 +120,7 @@ export const useGrammarQuiz = () => {
     phase: state.phase,
     level,
     ownLevel,
-    explainIn: explanationLanguage(level),
+    explainIn: explanationLanguage(profileLevel),
     step: state.step,
     total: state.questions.length || QUESTION_COUNT,
     presented,

@@ -3,7 +3,7 @@ export const auth = {
   'account.signIn': 'Sign in',
   'account.open': 'Your profile ({email})',
   'account.level': 'Your English level',
-  'account.levelHint': 'At pre-intermediate and below, "?" in Word Builder shows a Ukrainian translation instead of a definition.',
+  'account.levelHint': 'Most games pick words and questions for your level. At pre-intermediate and below, games also show Ukrainian translations and explanations; from intermediate up, everything is in English.',
   'account.synced': 'Your level and interface language are saved to your account.',
   'account.signOut': 'Sign out',
   'password.title': 'Change password',

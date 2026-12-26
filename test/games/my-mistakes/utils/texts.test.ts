@@ -12,11 +12,12 @@ describe('My mistakes texts and rules', () => {
     expect(translator('uk')('intro.count', { count: 2 })).toBe('Треба виправити 2 помилки:');
   });
 
-  it('explains a trap in the interface language, falling back to Ukrainian', () => {
+  it('explains a trap in English in the English interface or above pre-intermediate, falling back to Ukrainian', () => {
     const reveal = { kind: 'choice', answer: 'a', explanationUk: 'Укр.', explanationEn: null, example: null, phrase: null } as const;
     expect(explanationOf(TRAP, reveal, 'advanced', 'en')).toEqual({ lang: 'uk', text: 'Укр.' });
     expect(explanationOf(TRAP, { ...reveal, explanationEn: 'Eng.' }, 'beginner', 'en')).toEqual({ lang: 'en', text: 'Eng.' });
-    expect(explanationOf(TRAP, { ...reveal, explanationEn: 'Eng.' }, 'advanced', 'uk')).toEqual({ lang: 'uk', text: 'Укр.' });
+    expect(explanationOf(TRAP, { ...reveal, explanationEn: 'Eng.' }, 'advanced', 'uk')).toEqual({ lang: 'en', text: 'Eng.' });
+    expect(explanationOf(TRAP, { ...reveal, explanationEn: 'Eng.' }, 'pre-intermediate', 'uk')).toEqual({ lang: 'uk', text: 'Укр.' });
     expect(translationOpenAt('elementary')).toBe(true);
     expect(translationOpenAt('pre-intermediate')).toBe(false);
   });
