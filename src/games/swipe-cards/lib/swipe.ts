@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { EnglishLevel } from '../../../types/learner';
 import type { AnswerReply, Card, DuelPlayer, DuelSide, Finish, Mistake, SwipeDuel, SwipeRound } from '../types/swipe';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
@@ -84,8 +85,9 @@ const call = async (client: SupabaseClient, name: string, args?: Record<string, 
   }
 };
 
-/** Starts a round on a new deck; null when the server can't. */
-export const startRun = async (client: SupabaseClient): Promise<SwipeRound | null> => parseRound(await call(client, 'start_swipe_run'));
+/** Starts a round on a new deck for the player's English level; null when the server can't. */
+export const startRun = async (client: SupabaseClient, level: EnglishLevel): Promise<SwipeRound | null> =>
+  parseRound(await call(client, 'start_swipe_run', { p_level: level }));
 
 /** Sends the answer to card number `index` (true = "it matches"); null when the server didn't answer. */
 export const answerCard = async (client: SupabaseClient, run: string, index: number, yes: boolean): Promise<AnswerReply | null> =>

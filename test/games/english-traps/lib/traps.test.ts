@@ -35,10 +35,10 @@ describe('traps from the server', () => {
     expect(await startRun(client(ok('run-1')).client)).toBe('run-1');
     expect(await startRun(client(ok(null)).client)).toBeNull();
     const round = client(ok(rows));
-    expect(await nextTraps(round.client, 'run-1', 10)).toHaveLength(10);
-    expect(round.rpc).toHaveBeenCalledWith('next_traps', { p_run: 'run-1', p_count: 10 });
-    expect(await nextTraps(client(ok(rows.slice(0, 3))).client, 'run-1', 10)).toBeNull();
-    expect(await nextTraps(client(ok(null)).client, 'run-1', 10)).toBeNull();
+    expect(await nextTraps(round.client, 'run-1', 10, 'beginner')).toHaveLength(10);
+    expect(round.rpc).toHaveBeenCalledWith('next_traps', { p_run: 'run-1', p_count: 10, p_level: 'beginner' });
+    expect(await nextTraps(client(ok(rows.slice(0, 3))).client, 'run-1', 10, 'beginner')).toBeNull();
+    expect(await nextTraps(client(ok(null)).client, 'run-1', 10, 'beginner')).toBeNull();
     const answer = client(ok(REVEAL));
     expect(await answerTrap(answer.client, 'run-1', 't1', 'on')).toMatchObject({ streak: 3 });
     expect(answer.rpc).toHaveBeenCalledWith('answer_trap', { p_run: 'run-1', p_trap: 't1', p_answer: 'on' });

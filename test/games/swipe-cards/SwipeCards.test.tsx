@@ -218,6 +218,8 @@ describe('Swipe Cards on the server', () => {
     expect(screen.getByText(/counts on the leaderboard/)).toBeInTheDocument();
     await click('Start');
     await screen.findByRole('group', { name: 'Card 1' });
+    // The deck follows the profile's English level.
+    expect(rpc).toHaveBeenCalledWith('start_swipe_run', { p_level: 'intermediate' });
     expect(screen.getByText('apple')).toBeInTheDocument();
     await press('ArrowRight');
     await press('ArrowRight');

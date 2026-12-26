@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useEndGame } from '../../../hooks/useEndGame';
+import { usePlayLevel } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { loadBank } from '../data/bank';
@@ -16,6 +17,7 @@ import { useSwipeRound } from './useSwipeRound';
 export const useSwipeCards = () => {
   const client = useSupabase();
   const member = useAppStore((state) => state.auth.status === 'signedIn');
+  const level = usePlayLevel();
   const navigate = useNavigate();
   const round = useSwipeRound();
   const { loading, begin, end } = round;
@@ -26,12 +28,12 @@ export const useSwipeCards = () => {
     request.current += 1;
     const id = request.current;
     loading();
-    const [run, cards] = await Promise.all([client ? startRun(client) : null, loadBank()]);
+    const [run, cards] = await Promise.all([client ? startRun(client, level) : null, loadBank()]);
     if (id !== request.current) return;
     const bank = definitions(cards);
     if (client && run) begin({ kind: 'server', client, round: run, bank });
     else begin({ kind: 'local', cards: dealDeck(cards, Math.random), bank });
-  }, [begin, client, loading]);
+  }, [begin, client, level, loading]);
 
   const challenge = useCallback(async () => {
     if (!client) return;

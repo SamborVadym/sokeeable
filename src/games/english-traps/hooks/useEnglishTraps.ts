@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useEndGame } from '../../../hooks/useEndGame';
-import { useSignedOut } from '../../../hooks/usePlayLevel';
+import { usePlayLevel, useSignedOut } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { toSeed } from '../../../utils/seededRandom';
 import { answerTrap, endRun, localTraps, nextTraps, startRun } from '../lib/traps';
@@ -27,6 +27,7 @@ export const useEnglishTraps = () => {
   const client = useSupabase();
   const { language } = useI18n();
   const signedOut = useSignedOut();
+  const playLevel = usePlayLevel();
   const [state, dispatch] = useReducer(reduceTraps, initialTrapsState);
   const source = useRef<Source | null>(null);
   const touched = useRef(0);
@@ -46,17 +47,17 @@ export const useEnglishTraps = () => {
     if (!client) return null;
     const current = source.current;
     if (current?.kind === 'server') {
-      const traps = await nextTraps(client, current.run, TRAP_COUNT);
+      const traps = await nextTraps(client, current.run, TRAP_COUNT, playLevel);
       if (traps) return traps;
     }
     // No run yet, or it went quiet for too long: a new run (and a new streak).
     const run = await startRun(client);
-    const traps = run ? await nextTraps(client, run, TRAP_COUNT) : null;
+    const traps = run ? await nextTraps(client, run, TRAP_COUNT, playLevel) : null;
     if (!run || !traps) return null;
     if (current) dispatch({ type: 'restart' });
     source.current = { kind: 'server', client, run };
     return traps;
-  }, [client]);
+  }, [client, playLevel]);
 
   const start = useCallback(async () => {
     request.current += 1;

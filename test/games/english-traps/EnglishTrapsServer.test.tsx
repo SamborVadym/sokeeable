@@ -135,7 +135,7 @@ describe('English Traps checked on the server', () => {
     await playRound(0);
     fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
     await screen.findByRole('heading', { level: 2 });
-    expect(rpc).toHaveBeenCalledWith('next_traps', { p_run: 'run-2', p_count: 10 });
+    expect(rpc).toHaveBeenCalledWith('next_traps', { p_run: 'run-2', p_count: 10, p_level: 'intermediate' });
     expect(screen.getByTestId('traps-streak')).toHaveTextContent('Streak: 0 · best: 0');
   });
 
