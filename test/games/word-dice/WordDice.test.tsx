@@ -293,6 +293,15 @@ describe('Word Dice on the server', () => {
     expect(await screen.findByTestId('dice-0')).toHaveTextContent('A');
   });
 
+  it('says when today’s duels for a student are used up', async () => {
+    const { client, rpc } = server();
+    rpc.mockImplementation(async () => ({ data: null, error: { message: 'daily duel limit', details: '10' } }));
+    signIn();
+    renderGame(client);
+    await click('Challenge a friend');
+    expect(screen.getByRole('alert')).toHaveTextContent('students can play up to 10 new duels a day');
+  });
+
   it('makes a duel from the start screen, or says it couldn’t', async () => {
     const { client, rpc } = server({ create_dice_duel: () => undefined });
     signIn();

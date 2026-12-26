@@ -1,5 +1,6 @@
 import type { Translate } from '../types/i18n';
 import type { DuelColumn, DuelPerson, DuelSide, DuelStatus, DuelView } from '../types/duel';
+import { dailyLimitOf } from '../../../utils/duelLimit';
 import { defaultTranslate } from './i18n';
 import { SHARE_URL } from './share';
 
@@ -59,6 +60,7 @@ export const parseDuel = (raw: unknown): DuelView | null => {
     winner: WINNERS.find((value) => value === raw['winner']) ?? null,
     invited: parsePerson(raw['invited']),
     reserved: raw['reserved'] === true,
+    dailyLimit: dailyLimitOf(raw),
   };
 };
 
@@ -94,6 +96,7 @@ export type DuelStage =
   | 'signIn' // signed out: play as a guest or sign in to accept
   | 'taken' // two other players
   | 'reserved' // waiting for another, invited player
+  | 'limit' // today's duels for a student are used up, so the viewer didn't join
   | 'expired'
   | 'play' // your turn is waiting
   | 'resume' // your turn is running (after a reload)
@@ -107,6 +110,7 @@ export const duelStage = (duel: DuelView, signedIn: boolean): DuelStage => {
   if (!duel.me) {
     if (duel.status === 'expired') return 'expired';
     if (!signedIn) return 'signIn';
+    if (duel.dailyLimit !== null) return 'limit';
     return duel.reserved ? 'reserved' : 'taken';
   }
   if (duel.mine?.turn === 'playing') return 'resume';

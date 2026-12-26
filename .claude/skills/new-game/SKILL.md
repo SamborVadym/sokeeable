@@ -62,6 +62,9 @@ duels. Compare the finished game with them: a feature that several games have mu
   Both players see the result on the duel page the moment their turn ends, however it ends (the clock, End game, the
   last card): the server marks the side done at once, as `finish_dice_run` / `finish_swipe_run` do. Check each case
   against Word Builder, with the other player done before and after.
+  The students' daily duel limit: the trigger `count_duel_entry('<id>')` on the duel table, the same check in its
+  `join_*` function (returns the view with `daily_limit`), `createDuelWith` + `useDuelCreation` for "Challenge a
+  friend", `dailyLimitOf` in its duel parser and `DuelLimitNotice` on its duel page.
 
 ## 3. The database (a new migration, see the database-migration skill)
 

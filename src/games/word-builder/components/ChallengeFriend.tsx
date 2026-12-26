@@ -2,6 +2,7 @@ import { useCanChallenge, useChallengeFriend } from '../hooks/useChallengeFriend
 import { useI18n } from '../hooks/useI18n';
 import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
+import { DuelLimitNotice } from '../../../components/DuelLimitNotice';
 
 const ChallengeButton = () => {
   const { t } = useI18n();
@@ -16,6 +17,7 @@ const ChallengeButton = () => {
           {t('duel.createFailed')}
         </Alert>
       )}
+      {friend.limit !== null && <DuelLimitNotice limit={friend.limit} />}
     </div>
   );
 };

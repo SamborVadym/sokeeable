@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { usePlayLevel } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
@@ -8,6 +8,7 @@ import { createDuel, startRun } from '../lib/memory';
 import { makeLocalBoard } from '../utils/board';
 import { boardLevelFor } from '../utils/levels';
 import { useMemoryBoard } from './useMemoryBoard';
+import { useDuelCreation } from '../../../hooks/useDuelCreation';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { useCardBacks } from './useCardBacks';
 import { useSecondLanguage } from './useSecondLanguage';
@@ -29,7 +30,8 @@ export const useMemoryMatch = () => {
   const language = useSecondLanguage();
   const { lang, ask } = language;
   const { loading, begin, end } = board;
-  const [duel, setDuel] = useState<'idle' | 'creating' | 'failed'>('idle');
+  const creation = useDuelCreation();
+  const { create } = creation;
   const request = useRef(0);
 
   const start = useCallback(async () => {
@@ -52,11 +54,8 @@ export const useMemoryMatch = () => {
       ask();
       return;
     }
-    setDuel('creating');
-    const id = await createDuel(client, level, lang);
-    if (id) void navigate(`?duel=${id}`);
-    else setDuel('failed');
-  }, [ask, client, lang, level, navigate]);
+    await create(() => createDuel(client, level, lang), (id) => void navigate(`?duel=${id}`));
+  }, [ask, client, create, lang, level, navigate]);
 
   return {
     board,
@@ -65,7 +64,9 @@ export const useMemoryMatch = () => {
     level,
     signedIn: member,
     canChallenge: member && client !== null,
-    duel,
+    duel: creation.state,
+    /** Duels a day for a student, once today's are used up. */
+    duelLimit: creation.limit,
     /** "End game": asks first, then leaves the board (it doesn't count). */
     end: useEndGame(end),
     start: () => void start(),

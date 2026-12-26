@@ -266,8 +266,9 @@ describe('duels in Word Builder', () => {
     visitor.unmount();
 
     signIn();
-    const cases: [unknown, string][] = [
+    const cases: [unknown, string | RegExp][] = [
       [{ ...DUEL, me: null, mine: null, theirs: null }, 'This duel already has two players.'],
+      [{ ...DUEL, status: 'open', me: null, opponent: null, mine: null, theirs: null, daily_limit: 10 }, /students can play up to 10 new duels a day/],
       [{ ...DUEL, status: 'expired' }, 'This duel has expired.'],
       [null, 'This duel doesn’t exist. Check the link.'],
       [new Error('offline'), 'Could not load the duel. Try again later.'],
@@ -302,6 +303,23 @@ describe('duels in Word Builder', () => {
     await user.click(screen.getByRole('button', { name: 'Challenge a friend' }));
     await waitFor(() => expect(screen.getByTestId('where')).toHaveTextContent(`/word-builder/duel/${ID}`));
     expect(await screen.findByRole('button', { name: 'Start your turn' })).toBeInTheDocument();
+  });
+
+  it('says on the start screen why “Start a new duel” made no duel', async () => {
+    signIn();
+    const rpc = jest.fn(async () => ({ data: null, error: { message: 'daily duel limit', details: '10' } }));
+    renderAt('/word-builder?play=duel', { rpc, storage: { from: () => ({ getPublicUrl: () => ({ data: { publicUrl: '' } }) }) } } as unknown as SupabaseClient);
+    expect(await screen.findByRole('alert')).toHaveTextContent('students can play up to 10 new duels a day');
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/word-builder$/);
+  });
+
+  it('challenges a friend from the start screen, or says today’s duels are used up', async () => {
+    signIn();
+    const user = userEvent.setup();
+    const rpc = jest.fn(async () => ({ data: null, error: { message: 'daily duel limit', details: '10' } }));
+    renderAt('/word-builder', { rpc, storage: { from: () => ({ getPublicUrl: () => ({ data: { publicUrl: '' } }) }) } } as unknown as SupabaseClient);
+    await user.click(await screen.findByRole('button', { name: 'Challenge a friend' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('students can play up to 10 new duels a day');
   });
 
   it('makes a new duel at once when opened from a “Start a new duel” button', async () => {

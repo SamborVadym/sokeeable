@@ -1,4 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { CreatedDuel } from '../../../types/duelLimit';
+import { createDuelWith } from '../../../lib/duelLimit';
 import type { CheckedStart } from '../types/checked';
 import type { DuelView } from '../types/duel';
 import type { InviteResult, PlayerSearch } from '../types/invite';
@@ -15,11 +17,8 @@ const call = async (client: SupabaseClient, name: string, args?: Record<string, 
   }
 };
 
-/** A new duel; its id, or null when it can't be made (for example the 20 a day are used). */
-export const createDuel = async (client: SupabaseClient): Promise<string | null> => {
-  const { data } = await call(client, 'create_duel');
-  return typeof data === 'string' ? data : null;
-};
+/** A new duel: its id, today's duels for a student used up, or null when it can't be made (for example the 20 a day are used). */
+export const createDuel = (client: SupabaseClient): Promise<CreatedDuel> => createDuelWith(client, 'create_duel');
 
 /**
  * A duel as the viewer sees it. Signed in, opening it joins it when it has no opponent yet. `missing` when there is

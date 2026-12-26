@@ -102,6 +102,7 @@ export const common = {
   'duelNotice.more': 'More duels for you: {count}',
   'duelNotice.all': 'All duels',
   'duelNotice.close': 'Close the notice',
+  'duelLimit.reached': 'That’s all your duels for today: students can play up to {count} new duels a day. Duels you’ve already started can still be finished, and new ones open again tomorrow.',
   'menu.duelsWaiting': '(waiting for you: {count})',
   'menu.openWaiting': 'Open the menu (duels waiting for you: {count})',
 } as const;

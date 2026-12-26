@@ -1,4 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { CreatedDuel } from '../../../types/duelLimit';
+import { createDuelWith } from '../../../lib/duelLimit';
+import { dailyLimitOf } from '../../../utils/duelLimit';
 import type { BoardLevel, CardFace, DuelPlayer, DuelSide, Finish, FlipReply, FoundCard, MemoryDuel, MemoryProgress, SecondLanguage, WordPair } from '../types/memory';
 import { CARDS } from '../utils/board';
 
@@ -81,6 +84,7 @@ export const parseDuel = (raw: unknown): MemoryDuel | null => {
     theirs: parseSide(raw['theirs']),
     sides: sides && sides.length === 2 && sides[0] && sides[1] ? [sides[0], sides[1]] : null,
     winner: WINNERS.includes(raw['winner'] as MemoryDuel['winner'] & string) ? (raw['winner'] as MemoryDuel['winner']) : null,
+    dailyLimit: dailyLimitOf(raw),
   };
 };
 
@@ -108,11 +112,9 @@ export const endRun = async (client: SupabaseClient, run: string): Promise<void>
   await call(client, 'end_memory_run', { p_run: run });
 };
 
-/** Makes a duel on a new board in the creator's second language; its id, or null. */
-export const createDuel = async (client: SupabaseClient, level: BoardLevel, lang: SecondLanguage): Promise<string | null> => {
-  const id = await call(client, 'create_memory_duel', { p_level: level, p_lang: lang });
-  return isText(id) ? id : null;
-};
+/** Makes a duel on a new board in the creator's second language; its id, today's duels for a student used up, or null. */
+export const createDuel = (client: SupabaseClient, level: BoardLevel, lang: SecondLanguage): Promise<CreatedDuel> =>
+  createDuelWith(client, 'create_memory_duel', { p_level: level, p_lang: lang });
 
 /** A duel as the viewer sees it; null when there is none or it couldn't be read. */
 export const fetchDuel = async (client: SupabaseClient, id: string): Promise<MemoryDuel | null> => parseDuel(await call(client, 'get_memory_duel', { p_duel: id }));
