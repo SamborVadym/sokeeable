@@ -1,5 +1,6 @@
 import { Button } from '../../../components/Button';
 import { useI18n } from '../hooks/useI18n';
+import { PlayWithClassButton } from '../../../components/class/PlayWithClassButton';
 import { ChallengeButton, type Challenge } from './ChallengeButton';
 import { WordCard } from './WordCard';
 
@@ -26,6 +27,7 @@ export const SwipeIntro = ({ signedIn, challenge, onStart }: Props) => {
           {t('intro.start')}
         </Button>
         <ChallengeButton challenge={challenge} />
+        <PlayWithClassButton game="swipe-cards" />
       </div>
     </section>
   );
