@@ -1,4 +1,4 @@
-import { DEFAULT_LEVEL, isLevel, LEVELS, parseLevel, playLevel, wantsTranslation } from '../../src/utils/learner';
+import { DEFAULT_LEVEL, explainsTrapsInEnglish, isLevel, LEVELS, parseLevel, playLevel, wantsTranslation } from '../../src/utils/learner';
 
 describe('English levels', () => {
   it('lists six levels, lowest first', () => {
@@ -23,5 +23,10 @@ describe('English levels', () => {
     expect(playLevel('guest', 'advanced')).toBe('upper-intermediate');
     expect(playLevel('signedIn', 'beginner')).toBe('beginner');
     expect(playLevel('loading', 'beginner')).toBe('beginner');
+  });
+
+  it('explains English Traps in English in the English interface or above pre-intermediate', () => {
+    expect(LEVELS.filter((level) => !explainsTrapsInEnglish(level, 'uk'))).toEqual(['beginner', 'elementary', 'pre-intermediate']);
+    expect(LEVELS.every((level) => explainsTrapsInEnglish(level, 'en'))).toBe(true);
   });
 });

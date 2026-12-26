@@ -66,13 +66,18 @@ describe('English Traps', () => {
     expect(screen.getByText('Жодна пастка тебе не впіймала. Чудово!')).toBeInTheDocument();
   });
 
-  it('explains in Ukrainian in the Ukrainian interface, but in English to a signed-out visitor', async () => {
+  it('explains in Ukrainian in the Ukrainian interface at pre-intermediate and below, else in English', async () => {
+    act(() => useAppStore.getState().setLevel('pre-intermediate'));
     renderGame('uk');
     fireEvent.click(screen.getByRole('button', { name: 'Почати' }));
     await screen.findByRole('heading', { level: 2 });
     const trap = current();
     answer(false);
     expect(screen.getByText(trap.explanationUk)).toHaveAttribute('lang', 'uk');
+    act(() => useAppStore.getState().setLevel('intermediate'));
+    expect(screen.getByText(trap.explanationEn)).toHaveAttribute('lang', 'en');
+    act(() => useAppStore.getState().setLevel('pre-intermediate'));
+    expect(screen.getByText(trap.explanationUk)).toBeInTheDocument();
     act(() => useAppStore.getState().setAuth('signedOut', null));
     expect(screen.getByText(trap.explanationEn)).toHaveAttribute('lang', 'en');
     expect(screen.queryByText(trap.explanationUk)).not.toBeInTheDocument();

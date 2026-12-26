@@ -10,9 +10,9 @@ describe('levels', () => {
     expect(quizLevelFor('advanced')).toBe('C1');
   });
 
-  it('explains the rule in Ukrainian up to B1 and in English above', () => {
-    expect(['A1', 'A2', 'B1'].map((level) => explanationLanguage(level as 'A1'))).toEqual(['uk', 'uk', 'uk']);
-    expect(['B2', 'C1'].map((level) => explanationLanguage(level as 'B2'))).toEqual(['en', 'en']);
+  it('explains the rule in Ukrainian at pre-intermediate and below and in English above', () => {
+    expect((['beginner', 'elementary', 'pre-intermediate'] as const).map(explanationLanguage)).toEqual(['uk', 'uk', 'uk']);
+    expect((['intermediate', 'upper-intermediate', 'advanced'] as const).map(explanationLanguage)).toEqual(['en', 'en', 'en']);
   });
 
   it('takes questions from the level and the one below it', () => {

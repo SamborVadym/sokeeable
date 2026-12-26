@@ -167,13 +167,22 @@ describe('Sentence Builder (bundled sentences, checked in the browser)', () => {
     expect(within(answerBox()).getAllByRole('button')).toHaveLength(1);
   });
 
-  it('keeps the translation behind the hint button from B1, in Ukrainian', async () => {
+  it('keeps the translation behind the hint button at pre-intermediate, in Ukrainian', async () => {
+    setLevel('pre-intermediate');
+    renderGame('uk');
+    expect(screen.getByText('Твій рівень: B1')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Почати' }));
+    await screen.findByTestId('pool');
+    expect(screen.getByRole('button', { name: 'Показати переклад' })).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('gives no Ukrainian translation from intermediate up', async () => {
     setLevel('upper-intermediate');
     renderGame('uk');
     expect(screen.getByText('Твій рівень: B2')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Почати' }));
     await screen.findByTestId('pool');
-    expect(screen.getByRole('button', { name: 'Показати переклад' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Показати переклад' })).not.toBeInTheDocument();
     expect(current().level === 'B1' || current().level === 'B2').toBe(true);
   });
 
