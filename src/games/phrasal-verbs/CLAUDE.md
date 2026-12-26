@@ -7,7 +7,7 @@ Sokeeable (`src/games/phrasal-verbs`, route `/phrasal-verbs`). The repo-wide con
 ## Product decisions
 
 - Vadym picked it from the coordinator's list (2026-12-25, "Phrasal Verbs game": hard for Ukrainians because they can't
-  be translated word for word). Solo, with no leaderboard or duels (ten of ten is a common score) ; a wrong pick goes to My
+  be translated word for word). Solo, with no duels; ten of ten is a common score, so its board adds up points over the period instead of the best round (Vadym, 2026-12-26); a wrong pick goes to My
   Mistakes (`phrasal_runs_mistakes` trigger, 2026-12-25).
 - One pick per sentence from four options; the answer can't be changed. After it: ✓/✗ on the options, the sentence with
   the right word filled in, the phrasal verb with its English meaning, and the Ukrainian translation inside `UkrainianHelp`
