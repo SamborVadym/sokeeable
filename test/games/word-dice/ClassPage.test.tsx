@@ -5,6 +5,7 @@ import { WordDice } from '../../../src/games/word-dice/WordDice';
 import { LanguageContext } from '../../../src/hooks/useI18n';
 import { SupabaseContext } from '../../../src/hooks/useSupabase';
 import { useAppStore } from '../../../src/store/appStore';
+import { fakeLive } from '../../mocks/fakeLive';
 
 const ID = '0f8b2c3d-1234-4abc-9def-0123456789ab';
 const TILES = ['c', 'a', 't', 's', 'qu', 'i', 'e', 'a', 'r', 'n', 'o', 'd', 'l', 'p', 'm', 'b'];
@@ -148,6 +149,41 @@ describe('Word Dice with a class', () => {
     const reads = rpc.mock.calls.length;
     await click('Refresh');
     expect(rpc.mock.calls.length).toBeGreaterThan(reads);
+  });
+
+  it('shows a join and a score to the teacher at once over the live connection, and checks on the clock less often', async () => {
+    jest.useFakeTimers();
+    as('signedIn', 'teacher');
+    let state = classGame('lobby', 'teacher', []);
+    const { client: base, rpc } = server(() => state);
+    const live = fakeLive();
+    await renderClass({ ...base, ...live.live } as unknown as SupabaseClient);
+    const topic = `class:${ID}:teacher`;
+    expect(live.topics()).toEqual([topic]);
+    await act(async () => live.status(topic, 'SUBSCRIBED'));
+
+    state = classGame('lobby', 'teacher', [{ name: 'Olena', turn: 'ready', score: 0, detail: 0 }]);
+    await act(async () => live.send(topic, 'class', { id: ID }));
+    expect(screen.getByText('Students in: 1 of 30')).toBeInTheDocument();
+
+    // The 4-second clock now only backs the signals up.
+    const reads = rpc.mock.calls.length;
+    await act(async () => {
+      jest.advanceTimersByTime(4000);
+    });
+    expect(rpc.mock.calls.length).toBe(reads);
+    await act(async () => {
+      jest.advanceTimersByTime(11_000);
+    });
+    expect(rpc.mock.calls.length).toBe(reads + 1);
+
+    // Once the class is over, nothing is listened to any more.
+    state = classGame('done', 'teacher', [{ name: 'Olena', turn: 'done', score: 4, detail: 2, place: 1 }]);
+    await act(async () => {
+      jest.advanceTimersByTime(1000);
+      live.send(topic, 'class', { id: ID });
+    });
+    expect(live.topics()).toEqual([]);
   });
 
   it('tells the teacher when the start failed', async () => {

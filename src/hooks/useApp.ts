@@ -5,6 +5,7 @@ import type { AuthLanding } from '../types/auth';
 import { useAchievementsSync } from './useAchievements';
 import { useAuthSync, useHomeOnSignOut } from './useAuth';
 import { useDuelAlertsSync } from './useDuelAlerts';
+import { useLiveSync } from './useLive';
 import { useRoundStartSync } from './useRoundRewards';
 import { useProfileSync } from './useProfileSync';
 import { usePreferenceWith } from './usePreference';
@@ -29,6 +30,7 @@ export const useApp = (client: SupabaseClient | null, landing: AuthLanding | nul
   usePendingResultsSync(client);
   useAchievementsSync(client);
   usePinnedGamesSync(client);
+  useLiveSync(client);
   useDuelAlertsSync(client);
   useRoundStartSync(client);
   usePageTrailSync();

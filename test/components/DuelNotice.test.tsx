@@ -203,4 +203,30 @@ describe('the duel notice', () => {
       jest.useRealTimers();
     }
   });
+
+  it('with live signals on, reads a changed duel at once (decided ones too) and checks on the clock only every two minutes', async () => {
+    jest.useFakeTimers();
+    try {
+      signIn();
+      const lists: DuelLists = { waiting: [], finished: [] };
+      const rpc = setup(lists);
+      await settle();
+      const filters = () => rpc.mock.calls.map(([, args]) => (args as { p_filter: string }).p_filter);
+      act(() => useAppStore.getState().setLiveOn(true));
+      act(() => jest.advanceTimersByTime(30_000));
+      await settle();
+      expect(filters()).toEqual(['waiting', 'finished']);
+      // The other player just finished the duel: nothing waits, but it is read with the decided duels.
+      lists.finished = [duelRow('m1', 'done', 'done', { game: 'memory-match', outcome: 'won', mine: 12_340, theirs: 15_000 })];
+      act(() => useAppStore.getState().pingDuel('memory-match', 'm1'));
+      await settle();
+      expect(filters()).toEqual(['waiting', 'finished', 'waiting', 'finished']);
+      expect(within(screen.getByRole('region', { name: 'Duel news' })).getByRole('status')).toHaveTextContent('Your duel in Memory Match is over');
+      act(() => jest.advanceTimersByTime(120_000));
+      await settle();
+      expect(filters()).toEqual(['waiting', 'finished', 'waiting', 'finished', 'waiting']);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
 });

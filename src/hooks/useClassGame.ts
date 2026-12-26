@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { loadClassGame, startClassGame } from '../lib/classGames';
 import { useAppStore } from '../store/appStore';
 import type { ClassGame } from '../types/classGame';
-import { CLASS_POLL_MS, classLink, classView, isLive } from '../utils/classGame';
+import { CLASS_LIVE_POLL_MS, CLASS_POLL_MS, classLink, classView, isLive } from '../utils/classGame';
+import { LIVE_MIN_GAP_MS, classTopic } from '../utils/live';
+import { useLive } from './useLive';
 import { useSupabase } from './useSupabase';
 
 /**
@@ -10,6 +12,9 @@ import { useSupabase } from './useSupabase';
  * on the way while the class is joining), read again every few seconds while students join or play (visible tab
  * only, and not while the viewer's own turn is on the screen), the teacher's Start, and the link to send to the class.
  * The game's own turn is the game's: `reload` reads the class again after it.
+ * Live (Vadym, 2026-12-26): the teacher and the students who joined also listen to the class's topic, so a join, the
+ * Start, a turn and (for the teacher) a score show at once; the clock then only backs that up, and takes over again
+ * if the connection drops.
  */
 export const useClassGame = (id: string, paused: boolean) => {
   const client = useSupabase();
@@ -39,13 +44,23 @@ export const useClassGame = (id: string, paused: boolean) => {
   }, [authStatus, client, id, reloads, signedIn]);
 
   const live = isLive(game) && !paused;
+  const topic = game && game.me && isLive(game) ? classTopic(id, game.me === 'teacher') : null;
+  const connected = useLive(
+    client,
+    topic,
+    () => {
+      if (!paused) setReloads((count) => count + 1);
+    },
+    LIVE_MIN_GAP_MS,
+  );
+  const pollMs = connected ? CLASS_LIVE_POLL_MS : CLASS_POLL_MS;
   useEffect(() => {
     if (!live) return undefined;
     const timer = setInterval(() => {
       if (!document.hidden) setReloads((count) => count + 1);
-    }, CLASS_POLL_MS);
+    }, pollMs);
     return () => clearInterval(timer);
-  }, [live]);
+  }, [live, pollMs]);
 
   const reload = useCallback(() => setReloads((count) => count + 1), []);
   const wait = useCallback(() => setStatus('loading'), []);
