@@ -10,9 +10,15 @@ import { endRun, sendGuess, startRun } from '../lib/groups';
 import { tierOf } from '../utils/level';
 import { localGuess, localRound, localStart, type LocalRound } from '../utils/local';
 import { motionAllowed } from '../../../utils/motion';
-import { HOP_MS, SHAKE_MS, initialRound, reduceRound } from '../utils/round';
+import { GATHER_MS, HOP_MS, MERGE_MS, SHAKE_MS, initialRound, reduceRound } from '../utils/round';
 import { RECENT_KEY } from '../utils/settings';
 import { useGroupSettings } from './useGroupSettings';
+
+/** Waits `ms` milliseconds. */
+const wait = (ms: number) =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
 type Source = { kind: 'server'; client: SupabaseClient; run: string } | { kind: 'local'; round: LocalRound };
 
@@ -86,13 +92,18 @@ export const useWordGroups = () => {
     // A round that is over needs no closing when the player leaves.
     if (reply.over) source.current = null;
     if (reply.verdict === 'right' && motionAllowed()) {
-      // The group's tiles hop one after another, then leave the board for their row.
+      // The group's tiles hop one after another, slide together into the top row and merge into the group's bar.
       const id = request.current;
-      dispatch({ type: 'motion', motion: 'hop' });
-      await new Promise<void>((resolve) => {
-        setTimeout(resolve, HOP_MS);
-      });
-      if (id !== request.current) return;
+      const steps = [
+        { action: { type: 'motion', motion: 'hop' }, ms: HOP_MS },
+        { action: { type: 'gather' }, ms: GATHER_MS },
+        { action: { type: 'motion', motion: 'merge' }, ms: MERGE_MS },
+      ] as const;
+      for (const step of steps) {
+        dispatch(step.action);
+        await wait(step.ms);
+        if (id !== request.current) return;
+      }
     }
     dispatch({ type: 'replied', reply });
   }, [state.checking, state.over, state.phase, state.selected, state.size]);

@@ -367,10 +367,17 @@ describe('Word Groups on the server', () => {
 });
 
 describe('Word Groups motion', () => {
-  it('hops the tiles of a found group before they leave, and shakes a wrong guess for a moment', async () => {
+  it('hops the tiles of a found group, gathers them in the top row and merges them into the bar; a wrong guess shakes', async () => {
     jest.useFakeTimers();
     const matchMedia = jest.fn(() => ({ matches: false }));
     Object.defineProperty(window, 'matchMedia', { value: matchMedia, configurable: true });
+    // Tiles are laid out by their place in the board, four to a row, so a tile that moves has somewhere to slide from.
+    const animate = jest.fn();
+    Object.defineProperty(HTMLElement.prototype, 'animate', { value: animate, configurable: true });
+    const rect = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function place(this: HTMLElement) {
+      const index = [...(this.parentElement?.querySelectorAll('[data-word]') ?? [])].indexOf(this);
+      return { left: (index % 4) * 100, top: Math.floor(index / 4) * 60 } as DOMRect;
+    });
     signOut();
     renderGame();
     await click('Start');
@@ -383,7 +390,20 @@ describe('Word Groups motion', () => {
     await click('Check');
     expect(board().getByRole('button', { name: a?.words[0] ?? '' })).toHaveAttribute('data-motion', 'hop');
     await act(async () => {
-      jest.advanceTimersByTime(800);
+      jest.advanceTimersByTime(700);
+    });
+    // The group gathers in the top row, in the order picked, and the tiles slide there.
+    expect(tiles().slice(0, 4).map((tile) => tile.textContent)).toEqual(a?.words);
+    expect(board().getByRole('button', { name: a?.words[0] ?? '' })).toHaveAttribute('data-motion', 'gather');
+    expect(animate).toHaveBeenCalled();
+    expect(animate.mock.calls[0]?.[0]).toEqual([{ transform: expect.stringMatching(/^translate\(-?\d+px, -?\d+px\)$/) }, { transform: 'none' }]);
+    await act(async () => {
+      jest.advanceTimersByTime(450);
+    });
+    expect(board().getByRole('button', { name: a?.words[0] ?? '' })).toHaveAttribute('data-motion', 'merge');
+    expect(screen.queryByRole('list', { name: 'Groups found' })).not.toBeInTheDocument();
+    await act(async () => {
+      jest.advanceTimersByTime(300);
     });
     expect(screen.getByRole('list', { name: 'Groups found' })).toBeInTheDocument();
     await guess([...(b?.words.slice(0, 2) ?? []), ...(c?.words.slice(0, 2) ?? [])]);
@@ -394,5 +414,7 @@ describe('Word Groups motion', () => {
     expect(board().getByRole('button', { name: b?.words[0] ?? '' })).not.toHaveAttribute('data-motion');
     jest.useRealTimers();
     Object.defineProperty(window, 'matchMedia', { value: undefined, configurable: true });
+    rect.mockRestore();
+    Object.defineProperty(HTMLElement.prototype, 'animate', { value: undefined, configurable: true });
   });
 });

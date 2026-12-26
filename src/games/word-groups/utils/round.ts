@@ -1,8 +1,14 @@
 import { shuffle } from '../../../utils/seededRandom';
 import type { RoundAction, RoundState } from '../types/groups';
 
-/** How long the picked tiles hop before a found group leaves the board (the last tile's hop ends by then). */
+/** How long the picked tiles of a found group hop, one after another (the last tile's hop ends by then). */
 export const HOP_MS = 700;
+
+/** How long the tiles slide to their new places (a found group to the top row, the others around it, a shuffle). */
+export const GATHER_MS = 450;
+
+/** How long the gathered tiles merge before the group's bar takes their place. */
+export const MERGE_MS = 300;
 
 /** How long the picked tiles shake after a mistake. */
 export const SHAKE_MS = 450;
@@ -53,6 +59,9 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
       return { ...state, checking: true };
     case 'motion':
       return { ...state, motion: action.motion };
+    case 'gather':
+      // The picked tiles move to the top row, in the order picked, where the group's bar will be.
+      return { ...state, words: [...state.selected, ...without(state.words, state.selected)], motion: 'gather' };
     case 'failed':
       return { ...state, checking: false, phase: 'failed' };
     case 'replied': {

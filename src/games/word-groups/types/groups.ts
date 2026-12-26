@@ -54,8 +54,11 @@ export type RoundState = {
   points: number;
   /** The player left with End game: the end screen shows what they found, and it doesn't count. */
   ended: boolean;
-  /** What the picked tiles do for a moment: hop one after another before a found group leaves the board, or shake after a mistake. */
-  motion: 'hop' | 'shake' | null;
+  /**
+   * What the picked tiles do for a moment. A found group: they hop one after another, gather in the top row and merge
+   * into the group's bar. A mistake: they shake.
+   */
+  motion: 'hop' | 'gather' | 'merge' | 'shake' | null;
 };
 
 export type RoundAction =
@@ -66,6 +69,7 @@ export type RoundAction =
   | { type: 'shuffle'; random: () => number }
   | { type: 'checking' }
   | { type: 'motion'; motion: RoundState['motion'] }
+  | { type: 'gather' }
   | { type: 'replied'; reply: GuessReply }
   | { type: 'failed' }
   | { type: 'finish' }

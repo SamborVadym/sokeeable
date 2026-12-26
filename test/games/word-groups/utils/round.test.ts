@@ -33,6 +33,11 @@ describe('the round', () => {
     expect(reduceRound(state, { type: 'finish' }).phase).toBe('finished');
   });
 
+  it('gathers the picked words in the top row, in the order picked, before the group leaves', () => {
+    const state = reduceRound({ ...playing, selected: ['e', 'a', 'i'] }, { type: 'gather' });
+    expect(state).toMatchObject({ words: ['e', 'a', 'i', 'b', 'c', 'd', 'f', 'g', 'h'], motion: 'gather' });
+  });
+
   it('starts loading at the size it had, fails and ends', () => {
     expect(reduceRound(playing, { type: 'loading' })).toMatchObject({ phase: 'loading', size: 3, words: [] });
     expect(reduceRound(playing, { type: 'failed' }).phase).toBe('failed');
