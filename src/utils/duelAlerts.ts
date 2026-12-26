@@ -6,6 +6,9 @@ import { storageKey } from './storageKeys';
 /** How often an open, visible tab asks whether a duel wants the player. */
 export const DUEL_ALERTS_POLL_MS = 30_000;
 
+/** The same while live signals reach the tab: they bring each change at once, and the clock only backs them up. */
+export const DUEL_ALERTS_LIVE_POLL_MS = 120_000;
+
 /** The latest decided duels read with each check (a duel that ends between two checks is among them). */
 export const FINISHED_ALERTS_QUERY = { filter: 'finished', limit: 10, offset: 0 } as const;
 

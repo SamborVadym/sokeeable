@@ -5,7 +5,7 @@ import { avatarUrl } from '../lib/avatars';
 import { fetchMyDuels } from '../lib/duelRecord';
 import { useAppStore } from '../store/appStore';
 import type { DuelAlert } from '../types/duelAlerts';
-import { DUEL_ALERTS_POLL_MS, FINISHED_ALERTS_QUERY, acceptedDuels, duelAlertList, needsFinishedRead, unseenAlerts } from '../utils/duelAlerts';
+import { DUEL_ALERTS_LIVE_POLL_MS, DUEL_ALERTS_POLL_MS, FINISHED_ALERTS_QUERY, acceptedDuels, duelAlertList, needsFinishedRead, unseenAlerts } from '../utils/duelAlerts';
 import { INCOMING_QUERY, duelRecordPath, incomingDuels } from '../utils/duelRecord';
 import { useSupabase } from './useSupabase';
 
@@ -22,11 +22,14 @@ const ownAlerts = (userId: string) => {
  * this one copy. Nothing is read while a round is on (the notice waits for its end anyway, Vadym: no requests a solo
  * round doesn't need); the round's end reads once. The decided duels are read only when a duel was or is waiting
  * (one can't end without having waited), on the first read and after a round.
+ * Vadym (2026-12-26: "like with websockets"): with live signals on (`useLiveSync`), a duel that changes is read again at
+ * once, decided duels included, and the clock only backs that up, every two minutes instead of every half minute.
  */
 export const useDuelAlertsSync = (client: SupabaseClient | null): void => {
   const userId = useAppStore((state) => (state.auth.status === 'signedIn' ? (state.auth.account?.id ?? null) : null));
   const version = useAppStore((state) => state.duelAlertsVersion);
   const roundOn = useAppStore((state) => state.roundOn);
+  const liveOn = useAppStore((state) => state.liveOn);
   const setDuelAlerts = useAppStore((state) => state.setDuelAlerts);
   const { pathname } = useLocation();
   // Bumped by the clock and by the tab coming back into view.
@@ -35,19 +38,21 @@ export const useDuelAlertsSync = (client: SupabaseClient | null): void => {
   const lastWaiting = useRef<{ userId: string; count: number } | null>(null);
   /** A round was on since the last read: the next read takes the decided duels too. */
   const afterRound = useRef(false);
+  /** The live signal the last read answered: a newer one may be a duel that just ended. */
+  const lastPing = useRef<number | null>(null);
 
   useEffect(() => {
     if (!client || !userId || roundOn) return undefined;
     const bump = () => {
       if (document.visibilityState === 'visible') setTick((n) => n + 1);
     };
-    const timer = window.setInterval(bump, DUEL_ALERTS_POLL_MS);
+    const timer = window.setInterval(bump, liveOn ? DUEL_ALERTS_LIVE_POLL_MS : DUEL_ALERTS_POLL_MS);
     document.addEventListener('visibilitychange', bump);
     return () => {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', bump);
     };
-  }, [client, userId, roundOn]);
+  }, [client, userId, roundOn, liveOn]);
 
   useEffect(() => {
     if (!client || !userId) return undefined;
@@ -57,15 +62,18 @@ export const useDuelAlertsSync = (client: SupabaseClient | null): void => {
     }
     let current = true;
     const before = lastWaiting.current?.userId === userId ? lastWaiting.current.count : null;
+    const ping = useAppStore.getState().duelPing?.seq ?? null;
+    const pinged = ping !== lastPing.current;
     const read = async () => {
       const waiting = await fetchMyDuels(client, INCOMING_QUERY);
       // Offline or not there: what was shown stays as it was.
       if (!current || !waiting) return;
-      const readFinished = needsFinishedRead(before, waiting.items.length, afterRound.current);
+      const readFinished = pinged || needsFinishedRead(before, waiting.items.length, afterRound.current);
       const finished = readFinished ? await fetchMyDuels(client, FINISHED_ALERTS_QUERY) : null;
       if (!current || (readFinished && !finished)) return;
       lastWaiting.current = { userId, count: waiting.items.length };
       afterRound.current = false;
+      lastPing.current = ping;
       setDuelAlerts({
         userId,
         incoming: incomingDuels(waiting.items),

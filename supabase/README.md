@@ -122,3 +122,15 @@ Setting it up (once; the keys are Vadym's to handle, never in the repo or a chat
 A new key pair later means every device has to turn notifications on again. To check it works: Integrations → Cron
 shows `push-send` runs, and Edge Functions → `send-push` → Logs shows `{"sent":…}`.
 
+
+## Live updates (Realtime)
+
+Duels and class games update in real time through Supabase Realtime's Broadcast from the Database
+(`20261226210000_live_updates.sql`). Nothing needs turning on in the dashboard: the triggers call `realtime.send` on
+private topics (`user:<id>`, `class:<id>`, `class:<id>:teacher`), and the policy "Listen to own live topics" on
+`realtime.messages` lets each person join only their own. A signal holds only a game name and an id; Realtime keeps it
+in `realtime.messages` for a few days and deletes it itself. If Realtime is down, sending does nothing and the app
+reads on its clocks as before.
+
+Limits to watch (Usage page): the Free plan allows 200 connections at once (one per open tab of a signed-in player or
+guest) and 2 million messages a month; Pro includes 500 connections and 5 million messages.

@@ -113,6 +113,28 @@ describe('a dice duel', () => {
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
 
+  it('reads the duel again at once when the server says it changed, and waits while the turn is on', async () => {
+    as('signedIn');
+    let opponent: unknown = null;
+    const { client, rpc } = server(() => ({ id: ID, status: opponent ? 'ready' : 'open', me: 'creator', creator: olena, opponent, mine: ready, theirs: opponent ? ready : { turn: 'none' } }));
+    await renderDuel(client);
+    expect(screen.getByText('Waiting for a friend')).toBeInTheDocument();
+    const reads = () => rpc.mock.calls.filter(([name]) => name === 'get_dice_duel').length;
+    const before = reads();
+
+    opponent = petro;
+    await act(async () => useAppStore.getState().pingDuel('word-dice', 'another-duel'));
+    expect(reads()).toBe(before);
+    await act(async () => useAppStore.getState().pingDuel('word-dice', ID));
+    expect(reads()).toBe(before + 1);
+    expect(screen.queryByText('Waiting for a friend')).not.toBeInTheDocument();
+    expect(screen.getAllByText(/Petro/).length).toBeGreaterThan(0);
+
+    await click('Play your turn');
+    await act(async () => useAppStore.getState().pingDuel('word-dice', ID));
+    expect(reads()).toBe(before + 1);
+  });
+
   it('ends a turn after asking: the server closes it, and the invited player sees the result on the duel page', async () => {
     as('signedIn');
     let ended = false;

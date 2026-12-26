@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import { avatarUrl } from '../../../lib/avatars';
+import { useDuelPing } from '../../../hooks/useLive';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { openDuel } from '../lib/duels';
@@ -39,6 +40,9 @@ export const useDuel = (id: string) => {
       current = false;
     };
   }, [client, id, signedIn, key]);
+
+  // The other player joined, played or declined: the lobby shows it at once.
+  useDuelPing(id, () => void load());
 
   const fresh = loaded?.key === key ? loaded.duel : undefined;
   const duel = fresh && fresh !== 'missing' ? fresh : null;

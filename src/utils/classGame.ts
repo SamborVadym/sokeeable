@@ -8,6 +8,9 @@ const CLASS_GAME_PATH: Record<ClassGameName, string> = { 'word-dice': '/word-dic
 /** How often an open class page reads the game again while students join or play. */
 export const CLASS_POLL_MS = 4000;
 
+/** The same while live signals reach the page: they bring each change at once, and the clock only backs them up. */
+export const CLASS_LIVE_POLL_MS = 15_000;
+
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const count = (value: unknown): number | null => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : null);
 const text = (value: unknown): string | null => (typeof value === 'string' && value.trim() !== '' ? value : null);
