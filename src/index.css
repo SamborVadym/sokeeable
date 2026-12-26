@@ -634,8 +634,9 @@ html {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
 }
-/* Word Groups: the tiles of a found group hop one after another (--hop is their place in the guess), then the group's row
-   appears in their place; the tiles of a wrong guess shake. */
+/* Word Groups: the tiles of a found group hop one after another (--hop is their place in the guess), slide into the top
+   row (useTileFlip), merge (they widen into each other and their words fade) and the group's bar appears in their
+   place; the tiles of a wrong guess shake. */
 /* A word's letters get smaller on a narrow tile so that a long word stays on one line (--chars is its length), down
    to 8px (only a 10-letter word on a 320px screen gets that small; phones also set the letters tight). */
 .group-tile {
@@ -647,6 +648,13 @@ html {
 .group-tile[data-motion='hop'] {
   animation: group-hop 0.32s ease-out both;
   animation-delay: calc(var(--hop, 0) * 90ms);
+}
+.group-tile[data-motion='merge'] {
+  animation: group-merge 0.3s ease-in both;
+}
+.group-tile[data-motion='merge'] > span {
+  opacity: 0;
+  transition: opacity 0.2s;
 }
 .group-tile[data-motion='shake'] {
   animation: group-shake 0.4s ease-in-out;
@@ -661,6 +669,12 @@ html {
   }
   45% {
     transform: translateY(-12px) scale(1.04);
+  }
+}
+@keyframes group-merge {
+  100% {
+    transform: scale(1.08, 0.9);
+    opacity: 0.5;
   }
 }
 @keyframes group-shake {
