@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CheckedReply, CheckedResult, CheckedSource, CheckedStart } from '../types/checked';
-import { startDuelTurn } from './duels';
+import { startClassTurn, startDuelTurn } from './duels';
 import { parseCheckedReply, parseCheckedResult, parseCheckedStart } from '../utils/checked';
 
 const call = async (client: SupabaseClient, name: string, args?: Record<string, unknown>): Promise<unknown> => {
@@ -27,6 +27,7 @@ export const finishSession = async (client: SupabaseClient, session: string): Pr
 export const checkedSource = (client: SupabaseClient): CheckedSource => ({
   startDaily: () => startDaily(client),
   startDuel: (duel) => startDuelTurn(client, duel),
+  startClass: (classId) => startClassTurn(client, classId),
   submit: (session, word) => submitWord(client, session, word),
   finish: (session) => finishSession(client, session),
 });

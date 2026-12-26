@@ -126,7 +126,7 @@ shows `push-send` runs, and Edge Functions → `send-push` → Logs shows `{"sen
 ## Live updates (Realtime)
 
 Duels and class games update in real time through Supabase Realtime's Broadcast from the Database
-(`20261226220000_live_updates.sql`). Nothing needs turning on in the dashboard: the triggers call `realtime.send` on
+(`20261226240000_live_updates.sql`). Nothing needs turning on in the dashboard: the triggers call `realtime.send` on
 private topics (`user:<id>`, `class:<id>`, `class:<id>:teacher`), and the policy "Listen to own live topics" on
 `realtime.messages` lets each person join only their own. A signal holds only a game name and an id; Realtime keeps it
 in `realtime.messages` for a few days and deletes it itself. If Realtime is down, sending does nothing and the app

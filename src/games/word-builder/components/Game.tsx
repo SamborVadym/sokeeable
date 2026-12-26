@@ -14,8 +14,10 @@ import { useOnlineCheck } from '../hooks/useOnlineCheck';
 import { useRoundSource } from '../hooks/useRoundSource';
 import { useStats } from '../hooks/useStats';
 import { useDuelId } from '../hooks/useDuel';
+import { useClassId } from '../../../hooks/useClassId';
 import { DuelsCard } from '../../../components/DuelsCard';
 import { ChallengeFriend } from './ChallengeFriend';
+import { ClassPage } from './ClassPage';
 import { DuelLobby } from './DuelLobby';
 import { LaunchFromAddress } from './LaunchFromAddress';
 import { GameScreen } from './GameScreen';
@@ -37,6 +39,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
   const rounds = useRoundSource();
   const lookup = useOnlineCheck();
   const duelId = useDuelId();
+  const classId = useClassId();
   const checked = useCheckedSource();
   const friend = useFriendSkip();
   const game = useGame({ dictionary, durationSeconds, minLength, onFeedback: feedback.play, rounds, lookup, checked, skip: friend.skip, onSkipUsed: friend.drop });
@@ -72,7 +75,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
   const place = useChallengePlace(game.challenge);
   const newWords = useNewWords(counted, game.words);
   const playing = game.phase === 'playing';
-  useGameStart(game.phase === 'idle' && !duelId);
+  useGameStart(game.phase === 'idle' && !duelId && !classId);
 
   useEffect(() => {
     onPlayingChange?.(playing);
@@ -98,7 +101,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
         onClear={game.clear}
         shakeRef={feedback.shakeRef}
         end={{ confirming: game.confirmingEnd, onAsk: game.askEnd, onConfirm: game.endNow, onCancel: game.cancelEnd, onLeave: game.endNow }}
-        endKind={duelId ? 'duel' : game.checked ? 'checked' : 'round'}
+        endKind={classId ? 'class' : duelId ? 'duel' : game.checked ? 'checked' : 'round'}
       />
     );
   }
@@ -122,6 +125,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
       />
     );
   }
+  if (classId) return <ClassPage id={classId} onPlay={() => game.startClass(classId)} failed={game.startFailed} />;
   if (duelId) return <DuelLobby id={duelId} onPlay={game.startDuel} starting={game.starting} startFailed={game.startFailed} />;
   return (
     <>

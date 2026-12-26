@@ -1,5 +1,8 @@
 /** The games a teacher can play with a class. */
-export type ClassGameName = 'word-dice' | 'swipe-cards';
+export type ClassGameName = 'word-dice' | 'swipe-cards' | 'word-builder' | 'memory-match';
+
+/** What a game's class board is made with, when the teacher picks it (Memory Match: board size and card language). */
+export type ClassSettings = { level: string; lang: string };
 
 /** `lobby`: students are joining; `playing`: the teacher pressed Start; `expired`: never started within a day. */
 export type ClassStatus = 'lobby' | 'playing' | 'done' | 'expired';
@@ -63,3 +66,6 @@ export type ClassView =
   | 'closed'
   | 'results'
   | 'expired';
+
+/** A game's names for its two numbers in the class table, and how its score reads (Memory Match: a time). */
+export type ClassColumns = { score: string; detail: string; formatScore?: (score: number) => string };
