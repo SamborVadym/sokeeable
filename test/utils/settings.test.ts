@@ -40,6 +40,20 @@ describe('settings', () => {
     document.head.innerHTML = '';
     expect(() => applySettings(DEFAULT_SETTINGS)).not.toThrow();
   });
+
+  it('makes iPhone Safari read the browser bar colour again after a theme change, not on the first paint or a language change', () => {
+    jest.useFakeTimers();
+    const root = document.createElement('html');
+    applySettings({ ...DEFAULT_SETTINGS, theme: 'dark' }, root);
+    expect(root.dataset['barSample']).toBeUndefined();
+    applySettings({ ...DEFAULT_SETTINGS, theme: 'dark', language: 'uk' }, root);
+    expect(root.dataset['barSample']).toBeUndefined();
+    applySettings({ ...DEFAULT_SETTINGS, theme: 'light' }, root);
+    expect(root.dataset['barSample']).toBe('refresh');
+    jest.advanceTimersByTime(100);
+    expect(root.dataset['barSample']).toBeUndefined();
+    jest.useRealTimers();
+  });
 });
 
 describe('isTheme', () => {

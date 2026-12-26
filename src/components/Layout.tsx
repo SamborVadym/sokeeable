@@ -46,5 +46,7 @@ export const Layout = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
       </div>
     </div>
     <DuelNotice />
+    {/* What iPhone Safari reads for the colour behind its status bar and address pill (`.browser-bar-sample` in index.css). */}
+    <div className="browser-bar-sample" aria-hidden="true" />
   </div>  );
 };
