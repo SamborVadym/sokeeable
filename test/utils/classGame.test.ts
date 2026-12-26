@@ -1,5 +1,5 @@
 import type { ClassGame } from '../../src/types/classGame';
-import { classGameDate, classGamePath, classIdFrom, classLink, classView, isLive, parseClassGame, parseClassGames, placeMedal } from '../../src/utils/classGame';
+import { classGameDate, classGamePath, classIdFrom, classLink, classView, isLive, parseClassGame, parseClassGames, placeMedal, scoreText } from '../../src/utils/classGame';
 
 const ID = '0f8b2c3d-1234-4abc-9def-0123456789ab';
 
@@ -68,5 +68,13 @@ describe('class game helpers', () => {
 
   it('writes the day in the interface language', () => {
     expect(classGameDate('2026-12-26T10:00:00Z', 'en')).toContain('2026');
+  });
+});
+
+describe('scoreText', () => {
+  it('shows a score as the game writes it, or a dash', () => {
+    expect(scoreText(null)).toBe('–');
+    expect(scoreText(7)).toBe('7');
+    expect(scoreText(25000, (ms) => `${ms / 1000} s`)).toBe('25 s');
   });
 });

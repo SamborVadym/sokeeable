@@ -4,6 +4,7 @@ import type { BoardLevel } from '../types/memory';
 import { ChallengeButton, type Challenge } from './ChallengeButton';
 import type { SecondLanguageApi } from '../hooks/useSecondLanguage';
 import { LanguagePicker } from './LanguagePicker';
+import { PlayWithClassButton } from '../../../components/class/PlayWithClassButton';
 
 type Props = { level: BoardLevel; signedIn: boolean; language: SecondLanguageApi; challenge: Challenge; onStart: () => void };
 
@@ -20,6 +21,8 @@ export const MemoryIntro = ({ level, signedIn, language, challenge, onStart }: P
           {t('intro.start')}
         </Button>
         <ChallengeButton challenge={challenge} />
+        {/* The class plays the teacher's board size and language: the language is picked first, as for a duel. */}
+        <PlayWithClassButton game="memory-match" settings={language.lang ? { level, lang: language.lang } : undefined} ask={language.lang ? undefined : language.ask} />
       </div>
     </section>
   );

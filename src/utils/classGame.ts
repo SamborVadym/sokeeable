@@ -2,8 +2,10 @@ import type { ClassGame, ClassGameEntry, ClassGameName, ClassPlayer, ClassStatus
 import type { Translate } from '../types/i18n';
 
 /** The games a teacher can play with a class, and their routes (the shell can't import the games' registry). */
-const CLASS_GAMES: readonly ClassGameName[] = ['word-dice', 'swipe-cards'];
-const CLASS_GAME_PATH: Record<ClassGameName, string> = { 'word-dice': '/word-dice', 'swipe-cards': '/swipe-cards' };
+const CLASS_GAMES: readonly ClassGameName[] = ['word-dice', 'swipe-cards', 'word-builder', 'memory-match'];
+const CLASS_GAME_PATH: Record<ClassGameName, string> = { 'word-dice': '/word-dice', 'swipe-cards': '/swipe-cards', 'word-builder': '/word-builder',
+  'memory-match': '/memory-match',
+};
 
 /** How often an open class page reads the game again while students join or play. */
 export const CLASS_POLL_MS = 4000;
@@ -132,3 +134,7 @@ export const classGamePath = (entry: Pick<ClassGameEntry, 'id' | 'game'>): strin
 /** The day a class game was made, for the list ("26 Dec 2026"). */
 export const classGameDate = (at: string, language: string): string =>
   new Date(at).toLocaleDateString(language, { day: 'numeric', month: 'short', year: 'numeric' });
+
+/** A score in the class table: as the game writes it (a time in Memory Match), a dash when there is none. */
+export const scoreText = (score: number | null, format?: (score: number) => string): string =>
+  score === null ? '–' : format ? format(score) : String(score);

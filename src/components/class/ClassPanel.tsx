@@ -1,6 +1,6 @@
 import type { useClassGame } from '../../hooks/useClassGame';
 import { useI18n } from '../../hooks/useI18n';
-import type { ClassGame } from '../../types/classGame';
+import type { ClassColumns, ClassGame } from '../../types/classGame';
 import { cardClass } from '../../utils/cardClass';
 import { finishedCount, myPlayer } from '../../utils/classGame';
 import { Alert } from '../Alert';
@@ -16,7 +16,7 @@ type Props = {
   /** The game's name, for the invitation. */
   gameName: string;
   /** The game's names for its two numbers (Word Dice: Points and Words). */
-  columns: { score: string; detail: string };
+  columns: ClassColumns;
   /** The game's rules for a turn, shown with the Play button. */
   rules: string;
   /** The viewer's turn: the game starts or picks it up. */

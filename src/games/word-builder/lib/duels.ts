@@ -34,6 +34,10 @@ export const openDuel = async (client: SupabaseClient, id: string, signedIn: boo
 export const startDuelTurn = async (client: SupabaseClient, id: string): Promise<CheckedStart | null> =>
   parseCheckedStart((await call(client, 'start_duel_turn', { p_duel: id })).data);
 
+/** Starts (or picks up) the player's turn in a class game; null when it can't. */
+export const startClassTurn = async (client: SupabaseClient, id: string): Promise<CheckedStart | null> =>
+  parseCheckedStart((await call(client, 'start_class_word_builder_turn', { p_class: id })).data);
+
 
 /** A guest's name for their duels (the first-name rule); whether it was saved. */
 /** Players whose nickname starts with the text (a few, name and photo only); null when it can't be read. */

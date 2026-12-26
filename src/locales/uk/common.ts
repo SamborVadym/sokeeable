@@ -157,7 +157,7 @@ export const common = {
   'classGame.tableCaption': 'Результати: учнів {count}, місця за балами',
   'classGame.liveCaption': 'Учні та їхні бали зараз',
   'classGame.listTitle': 'Ігри класу',
-  'classGame.listEmpty': 'Ти ще не грав у гру класу. Відкрий Word Dice або Swipe Cards і натисни «Грати з класом».',
+  'classGame.listEmpty': 'Ти ще не грав у гру класу. Відкрий Word Builder, Word Dice, Swipe Cards або Memory Match і натисни «Грати з класом».',
   'classGame.listFailed': 'Не вдалося завантажити ігри класу. Спробуй пізніше.',
   'classGame.listTeacher': 'Твій клас · учнів: {count}',
   'classGame.listStudent': 'Гра класу',

@@ -13,9 +13,11 @@ import { useI18n } from '../hooks/useI18n';
 import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
 
-type EndKind = 'round' | 'checked' | 'duel';
+type EndKind = 'round' | 'checked' | 'duel' | 'class';
 
-const END_TEXT = { round: 'end.text', checked: 'end.checkedText', duel: 'end.duelText' } as const;
+const LEAVE_TEXT = { round: undefined, checked: undefined, duel: 'end.duelLeaveText', class: 'class.leaveText' } as const;
+
+const END_TEXT = { round: 'end.text', checked: 'end.checkedText', duel: 'end.duelText', class: 'class.endText' } as const;
 
 type Props = {
   bigWord: string;
@@ -74,6 +76,7 @@ export const GameScreen = ({
     inputRef.current?.focus();
   }, []);
 
+  const leaveKey = LEAVE_TEXT[endKind];
   return (
     <section className="flex w-full flex-col items-center gap-6">
       <div className="flex w-full items-center justify-between text-lg">
@@ -165,7 +168,7 @@ export const GameScreen = ({
 
       <WordList words={words} emptyText={t('game.empty')} />
 
-      {end && <EndGameButton {...end} text={t(END_TEXT[endKind])} leaveText={endKind === 'duel' ? t('end.duelLeaveText') : undefined} />}
+      {end && <EndGameButton {...end} text={t(END_TEXT[endKind])} leaveText={leaveKey ? t(leaveKey) : undefined} />}
     </section>
   );
 };

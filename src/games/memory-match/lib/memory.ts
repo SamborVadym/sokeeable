@@ -4,6 +4,7 @@ import { createDuelWith } from '../../../lib/duelLimit';
 import { dailyLimitOf } from '../../../utils/duelLimit';
 import type { BoardLevel, CardFace, DuelPlayer, DuelSide, Finish, FlipReply, FoundCard, MemoryDuel, MemoryProgress, SecondLanguage, WordPair } from '../types/memory';
 import { CARDS } from '../utils/board';
+import { isSecondLanguage } from '../../../utils/secondLanguage';
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim() !== '';
@@ -146,3 +147,10 @@ export const parseProgress = (raw: unknown): MemoryProgress | null => {
 
 /** The signed-in player's achievement counts (`memory_progress`); null signed out or when they can't be read. */
 export const fetchProgress = async (client: SupabaseClient): Promise<MemoryProgress | null> => parseProgress(await call(client, 'memory_progress'));
+
+/** Starts (or picks up) the viewer's turn in a class game, on the class's board in its language; null when they can't. */
+export const startClassTurn = async (client: SupabaseClient, id: string): Promise<{ run: string; found: FoundCard[]; lang: SecondLanguage } | null> => {
+  const raw = await call(client, 'start_class_memory_turn', { p_class: id });
+  const turn = parseTurn(raw);
+  return turn ? { ...turn, lang: isRecord(raw) && isSecondLanguage(raw['lang']) ? raw['lang'] : 'uk' } : null;
+};

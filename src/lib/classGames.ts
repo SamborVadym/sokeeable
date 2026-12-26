@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { ClassGame, ClassGameEntry, ClassGameName } from '../types/classGame';
+import type { ClassGame, ClassGameEntry, ClassGameName, ClassSettings } from '../types/classGame';
 import { parseClassGame, parseClassGames } from '../utils/classGame';
 
 const call = async (client: SupabaseClient, name: string, args?: Record<string, unknown>): Promise<unknown> => {
@@ -12,8 +12,8 @@ const call = async (client: SupabaseClient, name: string, args?: Record<string, 
 };
 
 /** Makes a class game of a game (teachers only); its id, or null. */
-export const createClassGame = async (client: SupabaseClient, game: ClassGameName): Promise<string | null> => {
-  const id = await call(client, 'create_class_game', { p_game: game });
+export const createClassGame = async (client: SupabaseClient, game: ClassGameName, settings?: ClassSettings): Promise<string | null> => {
+  const id = await call(client, 'create_class_game', settings ? { p_game: game, p_level: settings.level, p_lang: settings.lang } : { p_game: game });
   return typeof id === 'string' && id !== '' ? id : null;
 };
 
