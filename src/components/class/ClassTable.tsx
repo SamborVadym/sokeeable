@@ -1,13 +1,13 @@
 import { useI18n } from '../../hooks/useI18n';
-import type { ClassPlayer } from '../../types/classGame';
-import { placeMedal, playerLabel } from '../../utils/classGame';
+import type { ClassColumns, ClassPlayer } from '../../types/classGame';
+import { placeMedal, playerLabel, scoreText } from '../../utils/classGame';
 
 type Props = {
   players: readonly ClassPlayer[];
   /** The result table (places, no status) or the teacher's live table (status, scores so far). */
   kind: 'results' | 'live';
   /** The game's names for its two numbers (Word Dice: Points and Words). */
-  columns: { score: string; detail: string };
+  columns: ClassColumns;
 };
 
 /** The students of a class game: places and scores at the end, or who is playing and their scores so far. */
@@ -58,7 +58,7 @@ export const ClassTable = ({ players, kind, columns }: Props) => {
               </th>
               {!results && <td className="py-2 pr-2 text-slate-300">{t(`classGame.turn.${player.turn}`)}</td>}
               <td className="py-2 pr-2 text-right text-slate-300 tabular-nums">{player.detail ?? '–'}</td>
-              <td className="py-2 text-right font-bold text-slate-100 tabular-nums">{player.score ?? '–'}</td>
+              <td className="py-2 text-right font-bold text-slate-100 tabular-nums">{scoreText(player.score, columns.formatScore)}</td>
             </tr>
           ))}
         </tbody>

@@ -155,7 +155,7 @@ export const common = {
   'classGame.tableCaption': 'Results: {count} students, places by score',
   'classGame.liveCaption': 'Students and their scores so far',
   'classGame.listTitle': 'Class games',
-  'classGame.listEmpty': 'You haven’t played a class game yet. Open Word Builder, Word Dice or Swipe Cards and press “Play with class”.',
+  'classGame.listEmpty': 'You haven’t played a class game yet. Open Word Builder, Word Dice, Swipe Cards or Memory Match and press “Play with class”.',
   'classGame.listFailed': 'Your class games couldn’t be loaded. Try again later.',
   'classGame.listTeacher': 'Your class · students: {count}',
   'classGame.listStudent': 'Class game',
