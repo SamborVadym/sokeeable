@@ -59,6 +59,9 @@ duels. Compare the finished game with them: a feature that several games have mu
 - Duels (only if Vadym wants them): shared `DuelShare`, `DeleteDuelButton`; the duel table in `my_duels`,
   `delete_duel`, `delete_waiting_duels`, and `src/utils/duelRecord.ts` (`duelRecordPath`); the push trigger
   `push_duel_joined('<id>')` on the duel table, and the game's name in `src/locales/*/push.ts` (`push.game.<id>`).
+  Both players see the result on the duel page the moment their turn ends, however it ends (the clock, End game, the
+  last card): the server marks the side done at once, as `finish_dice_run` / `finish_swipe_run` do. Check each case
+  against Word Builder, with the other player done before and after.
 
 ## 3. The database (a new migration, see the database-migration skill)
 
