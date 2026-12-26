@@ -99,10 +99,11 @@ describe('the duel notice', () => {
       signIn();
       const done = (id: string, outcome: string, game = 'memory-match') =>
         duelRow(id, 'done', 'done', { game, outcome, mine: 12_340, theirs: 15_000 });
-      const lists: DuelLists = { waiting: [], finished: [done('old', 'lost')] };
+      const lists: DuelLists = { waiting: [duelRow('new', 'ready', 'done', { game: 'memory-match' })], finished: [done('old', 'lost')] };
       setup(lists);
       await settle();
       expect(notice()).not.toBeInTheDocument();
+      lists.waiting = [];
       lists.finished = [done('new', 'won'), done('old', 'lost')];
       act(() => jest.advanceTimersByTime(30_000));
       await settle();
@@ -139,11 +140,11 @@ describe('the duel notice', () => {
 
   it('waits while a round is on, and skips the duel whose page is open', async () => {
     signIn();
-    act(() => useAppStore.getState().setRoundOn(true));
     setup({ waiting: [duelRow('d1', 'invited', 'ready'), duelRow('d2', 'ready', 'ready')], finished: [] }, '/word-builder/duel/d1');
     await settle();
-    expect(notice()).not.toBeInTheDocument();
     expect(useAppStore.getState().seenAlerts?.keys).toEqual(['word-builder:d1:invited']);
+    act(() => useAppStore.getState().setRoundOn(true));
+    expect(notice()).not.toBeInTheDocument();
     act(() => useAppStore.getState().setRoundOn(false));
     expect(within(screen.getByRole('region', { name: 'Duel news' })).getByRole('status')).toHaveTextContent('Your turn in a duel in Word Builder');
   });
@@ -174,5 +175,32 @@ describe('the duel notice', () => {
     await settle();
     expect(notice()).not.toBeInTheDocument();
     expect(rpc.mock.calls).toHaveLength(calls);
+  });
+
+  it('asks nothing during a round and once when it ends, and skips the decided duels while nothing waits', async () => {
+    jest.useFakeTimers();
+    try {
+      signIn();
+      const lists: DuelLists = { waiting: [], finished: [] };
+      const rpc = setup(lists);
+      await settle();
+      const filters = () => rpc.mock.calls.map(([, args]) => (args as { p_filter: string }).p_filter);
+      // The first check reads both lists.
+      expect(filters()).toEqual(['waiting', 'finished']);
+      act(() => jest.advanceTimersByTime(30_000));
+      await settle();
+      // Nothing waited and nothing waits: a duel can't have ended.
+      expect(filters()).toEqual(['waiting', 'finished', 'waiting']);
+      act(() => useAppStore.getState().setRoundOn(true));
+      act(() => jest.advanceTimersByTime(90_000));
+      await settle();
+      expect(rpc).toHaveBeenCalledTimes(3);
+      act(() => useAppStore.getState().setRoundOn(false));
+      await settle();
+      // After the round: both lists, once (a duel turn may have ended its duel).
+      expect(filters()).toEqual(['waiting', 'finished', 'waiting', 'waiting', 'finished']);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });

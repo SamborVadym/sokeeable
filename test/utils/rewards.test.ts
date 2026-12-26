@@ -1,5 +1,5 @@
 import type { RoundProgress } from '../../src/types/rewards';
-import { badgeLevels, noRewards, roundRewards } from '../../src/utils/rewards';
+import { ROUND_END_REUSE_MS, badgeLevels, noRewards, reusableRoundEnd, roundRewards } from '../../src/utils/rewards';
 import { NO_COUNTS } from '../mocks/progressRpc';
 import { badgeAnchor, badgeFromHash, parseAchievements } from '../../src/utils/achievements';
 
@@ -43,5 +43,18 @@ describe('links to a badge', () => {
     expect(badgeFromHash('#badge-streak')).toBe('streak');
     expect(badgeFromHash('#badge-nope')).toBeNull();
     expect(badgeFromHash('')).toBeNull();
+  });
+});
+
+describe('the start of the next round', () => {
+  it('is what the last end screen read: the same player, within a minute, the same day', () => {
+    const at = new Date(2026, 11, 26, 12, 0, 0).getTime();
+    const end = { progress: start, at };
+    expect(reusableRoundEnd(end, 'u1', at + 1000)).toBe(true);
+    expect(reusableRoundEnd(end, 'u2', at + 1000)).toBe(false);
+    expect(reusableRoundEnd(end, 'u1', at + ROUND_END_REUSE_MS)).toBe(false);
+    expect(reusableRoundEnd(end, 'u1', at - 1)).toBe(false);
+    const late = new Date(2026, 11, 26, 23, 59, 50).getTime();
+    expect(reusableRoundEnd({ progress: start, at: late }, 'u1', late + 20_000)).toBe(false);
   });
 });

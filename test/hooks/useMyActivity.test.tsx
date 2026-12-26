@@ -21,7 +21,15 @@ describe('useMyActivity', () => {
 
     act(() => useAppStore.getState().setAuth('signedIn', { id: 'u1', email: 'me@example.com' }));
     const { result } = renderHook(() => useMyActivity(), { wrapper: wrap(rpc) });
+    // Not before the account's rounds and tests are loaded (the stats wait for them anyway).
+    await act(async () => {});
+    expect(rpc).not.toHaveBeenCalled();
+    act(() => useAppStore.getState().setRounds([]));
+    await act(async () => {});
+    expect(rpc).not.toHaveBeenCalled();
+    act(() => useAppStore.getState().setTests([]));
     await waitFor(() => expect(result.current).toEqual(new Map([['2026-12-19', 4]])));
+    expect(rpc).toHaveBeenCalledTimes(1);
     expect(rpc).toHaveBeenCalledWith('my_activity', { p_tz: expect.any(String) });
 
     const failing = renderHook(() => useMyActivity(), { wrapper: wrap(jest.fn(async () => ({ data: null, error: { message: 'no' } }))) });

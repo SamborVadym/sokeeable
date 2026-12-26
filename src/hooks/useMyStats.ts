@@ -1,7 +1,7 @@
 import { useAppStore } from '../store/appStore';
 import { useMyActivity } from './useMyActivity';
 import { useMyTotals } from './useMyTotals';
-import { activityDays, countByDay, dailyProgress, mergeCounts, personalRecords, playedOnly, speedChart } from '../utils/activity';
+import { activityDays, dailyProgress, personalRecords, playedCounts, speedChart } from '../utils/activity';
 
 /**
  * The signed-in player's streak, daily goal, records and charts, from the account's results in the store (at most a
@@ -16,14 +16,21 @@ export const useMyStats = (now: () => Date = () => new Date()) => {
   const goal = useAppStore((state) => state.settings.dailyGoal);
   if (!rounds || !tests) return null;
   const today = now();
-  // Per day: the database's counts (they reach back past the loaded rows) with what is loaded (it may be a moment ahead).
-  const played = playedOnly(rounds, tests);
-  const loaded = countByDay([...played.rounds, ...played.tests]);
-  const counts = days ? mergeCounts(days, loaded) : loaded;
+  const { played, counts } = playedCounts(rounds, tests, days);
   return {
     progress: dailyProgress(counts, today, goal),
     records: totals ?? personalRecords(played.rounds, played.tests),
     activity: activityDays(counts, today),
     speed: speedChart(tests),
   };
+};
+
+/** Only the streak and today's goal (the home page): the same as `useMyStats().progress`, without reading the totals it doesn't show. */
+export const useMyProgress = (now: () => Date = () => new Date()) => {
+  const rounds = useAppStore((state) => state.rounds);
+  const tests = useAppStore((state) => state.tests);
+  const days = useMyActivity();
+  const goal = useAppStore((state) => state.settings.dailyGoal);
+  if (!rounds || !tests) return null;
+  return dailyProgress(playedCounts(rounds, tests, days).counts, now(), goal);
 };

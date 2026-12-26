@@ -35,6 +35,23 @@ describe('useRoundStartSync', () => {
     expect(useAppStore.getState().roundStart?.points).toBe(25);
   });
 
+  it('starts from what the last end screen read, once, instead of reading again', async () => {
+    const { client, rpc } = progressClient({ points: 40, days: [] });
+    signIn();
+    renderHook(() => useRoundStartSync(client));
+    const progress = { userId: 'u1', week: '2026-12-21', points: 30, streak: 1, today: 1, levels: {} };
+    act(() => useAppStore.getState().setRoundEnd({ progress, at: Date.now() }));
+    act(() => useAppStore.getState().setRoundOn(true));
+    await flush();
+    expect(rpc).not.toHaveBeenCalled();
+    expect(useAppStore.getState().roundStart).toEqual(progress);
+    expect(useAppStore.getState().roundEnd).toBeNull();
+    act(() => useAppStore.getState().setRoundOn(false));
+    act(() => useAppStore.getState().setRoundOn(true));
+    await flush();
+    expect(useAppStore.getState().roundStart?.points).toBe(40);
+  });
+
   it('reads nothing signed out or without Supabase, and drops a read that comes too late', async () => {
     const { client, rpc } = progressClient({ points: 10, days: [] });
     renderHook(() => useRoundStartSync(client));
@@ -77,6 +94,8 @@ describe('useRoundRewards', () => {
     expect(result.current).toBeNull();
     await advance(REWARD_CHECKS_MS[0]);
     expect(result.current).toEqual(expect.objectContaining({ points: 12, streak: 1 }));
+    // The round is counted: the next one starts from this read.
+    expect(useAppStore.getState().roundEnd?.progress).toEqual(expect.objectContaining({ userId: 'u1', points: 22 }));
   });
 
   it('reads once more when the result wasn’t counted yet, then shows what it finds', async () => {
@@ -90,6 +109,8 @@ describe('useRoundRewards', () => {
     await advance(REWARD_CHECKS_MS[1] - REWARD_CHECKS_MS[0]);
     expect(result.current).toEqual({ points: 0, streak: null, goal: false, badges: [] });
     expect(rpc).toHaveBeenCalledTimes(6);
+    // Nothing earned may mean not counted yet: the next round reads afresh.
+    expect(useAppStore.getState().roundEnd).toBeNull();
   });
 
   it('ignores a read that fails, and shows nothing for another player or without a start', async () => {

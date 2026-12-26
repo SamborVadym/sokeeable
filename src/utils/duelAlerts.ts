@@ -9,6 +9,14 @@ export const DUEL_ALERTS_POLL_MS = 30_000;
 /** The latest decided duels read with each check (a duel that ends between two checks is among them). */
 export const FINISHED_ALERTS_QUERY = { filter: 'finished', limit: 10, offset: 0 } as const;
 
+/**
+ * Whether a check reads the decided duels too. A duel ends only after it waited (on the player or on the other one), so
+ * while nothing waits, nor did at the last check, there is nothing new to read; the first check (`before` null) and the
+ * one after a round (a duel turn may have ended its duel) always read them.
+ */
+export const needsFinishedRead = (before: number | null, waiting: number, afterRound: boolean): boolean =>
+  before === null || before > 0 || waiting > 0 || afterRound;
+
 /** How many shown alerts a tab remembers; the oldest are forgotten first. */
 const SEEN_LIMIT = 200;
 

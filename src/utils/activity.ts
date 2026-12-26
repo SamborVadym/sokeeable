@@ -80,6 +80,16 @@ export const playedOnly = (rounds: readonly WordBuilderRound[], tests: readonly 
   tests: tests.filter((test) => test.wpm > 0),
 });
 
+/**
+ * The results that count, and the results per day: the database's counts (`days`, they reach back past the loaded rows)
+ * merged with what is loaded (it may be a moment ahead); only what is loaded when the counts aren't read.
+ */
+export const playedCounts = (rounds: readonly WordBuilderRound[], tests: readonly TypingTestRecord[], days: DayCounts | null) => {
+  const played = playedOnly(rounds, tests);
+  const loaded = countByDay([...played.rounds, ...played.tests]);
+  return { played, counts: days ? mergeCounts(days, loaded) : loaded };
+};
+
 /** Best results and totals, from the account's rounds and tests. */
 export const personalRecords = (rounds: readonly WordBuilderRound[], tests: readonly TypingTestRecord[]): PersonalRecords => ({
   rounds: rounds.length,
