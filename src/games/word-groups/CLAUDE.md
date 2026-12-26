@@ -1,7 +1,7 @@
 # Word Groups module
 
-Sort the words on the board into hidden groups (four words that are all fruits, that all go before "ball", that all
-sound like letters…), picking a group at a time and checking it. Two sizes: Easy, 3 groups of 3 words, and Hard, 4
+Sort the words on the board into hidden groups (four fruits, four parts of a car, four words that mean "very big"…),
+picking a group at a time and checking it. Two sizes: Easy, 3 groups of 3 words, and Hard, 4
 groups of 4. A module of Sokeeable (`src/games/word-groups`, route `/word-groups`). The repo-wide conventions are in the
 root `CLAUDE.md`.
 
@@ -10,9 +10,12 @@ root `CLAUDE.md`.
 - Vadym asked for a game like a well-known daily word-grouping puzzle (2026-12-25) and picked the name "Word Groups".
   Everything is our own: name, look, colours and puzzles. Never copy that game's name, puzzles, texts, colours or design.
   Solo, with no duels. Its board adds up points over the period (Vadym, 2026-12-26), the same as the league.
-- His asks: a choice of size (Easy 3×3, Hard 4×4; `preferences.wordGroups`, Hard by default), the same kinds of themes
-  (things of one kind, words that go with the same word, words that sound alike or have two meanings), simpler for
-  Easy, and only everyday words. 4 mistakes in both sizes; a right guess costs nothing and you can lose ("Out of
+- His asks: a choice of size (Easy 3×3, Hard 4×4; `preferences.wordGroups`, Hard by default), themes simpler for Easy,
+  and only everyday words. Groups are built on meaning only (Vadym, 2026-12-26, after "bee" fitted Insects as well as
+  "Sound like letters"): things of one kind, parts of one thing, words that mean the same (the silent-letter groups
+  stay); never words that only go with another word, sound like something, hide something or have a second meaning,
+  and no word may fit another group of its puzzle, even loosely (the build script refuses `+` marks and a word that
+  the bank puts under the title of another group of its puzzle). 4 mistakes in both sizes; a right guess costs nothing and you can lose ("Out of
   mistakes", the groups not found are shown in grey with ✗). A guess one word away from a group says so ("So close");
   the same wrong guess twice costs nothing.
 - Animation (his ask; 2026-12-26 he asked for the cards to move and gather into the bar): the tiles of a found group
@@ -27,10 +30,10 @@ root `CLAUDE.md`.
 - The bank (`scripts/word-groups/puzzles.txt`, written for Sokeeable) has three tiers: 1 beginner and elementary, 2
   pre-intermediate and intermediate, 3 the levels above (signed-out visitors play tier 3). Each puzzle is four groups
   of four, easiest first; the Easy puzzle is the first three groups with their first three words, so one bank serves
-  both sizes and the first three words of each group must make the theme clear. `word+N` marks a word that could also
-  fit group N; `npm run build:word-groups -- <migration name>` counts the solutions of every puzzle at both sizes and
-  fails unless there is exactly one, then writes the bundled copy (`data/puzzles.json`) and a migration loading
-  `group_puzzles`; a test keeps them equal. Add puzzles at the end of a tier; a change needs a new migration.
+  both sizes and the first three words of each group must make the theme clear. `npm run build:word-groups -- <migration
+  name>` checks every puzzle (the rules above), then writes the bundled copy (`data/puzzles.json`) and a migration
+  that upserts every puzzle into `group_puzzles`; a test keeps the bundle equal to the newest such migration. Add
+  puzzles at the end (ids follow the order); a change needs a new migration (`..._word_groups_puzzles_NN`).
 - A round is a server run (`group_runs`): `start_group_run(size, level, recent)` deals a puzzle the account hasn't had
   (else the one had longest ago; the tab's recent ones last, `word-groups:recent`) with its words mixed and no groups;
   `guess_group` checks each guess, and the groups reach the browser only when found or when the round is over. A guess

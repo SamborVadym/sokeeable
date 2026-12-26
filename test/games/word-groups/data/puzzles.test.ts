@@ -1,9 +1,15 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadPuzzles } from '../../../../src/games/word-groups/data/puzzles';
 import puzzles from '../../../../src/games/word-groups/data/puzzles.json';
 
-const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261226100100_word_groups_puzzles.sql'), 'utf8');
+// The newest migration that loads the bank (each one upserts every puzzle) must match the bundle.
+const migrations = join(__dirname, '../../../../supabase/migrations');
+const newest = readdirSync(migrations)
+  .filter((name) => /_word_groups_puzzles(_\d+)?\.sql$/.test(name))
+  .sort()
+  .at(-1);
+const sql = readFileSync(join(migrations, newest ?? ''), 'utf8');
 
 describe('Word Groups’ bank', () => {
   it('is the same in the bundle and in the database', () => {
