@@ -69,6 +69,11 @@ describe('useLiveSync', () => {
     expect(useAppStore.getState().duelPing).toEqual({ game: 'memory-match', id: 'd1', seq: 1 });
     expect(useAppStore.getState().duelAlertsVersion).toBe(version + 1);
 
+    const NEW = '1f8b2c3d-1234-4abc-9def-0123456789ab';
+    const OLD = '0f8b2c3d-1234-4abc-9def-0123456789ab';
+    act(() => fake.send('user:u1', 'class', { game: 'word-dice', id: NEW, from: OLD }));
+    expect(useAppStore.getState().classInvite).toEqual({ game: 'word-dice', id: NEW, from: OLD });
+
     signIn(null);
     expect(fake.topics()).toEqual([]);
     expect(useAppStore.getState().liveOn).toBe(false);

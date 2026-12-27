@@ -38,6 +38,8 @@ export type ClassGame = {
   max: number;
   count: number;
   players: ClassPlayer[];
+  /** The game the teacher started after this one (Play again), for its teacher and students. */
+  next: string | null;
 };
 
 /** One class game in the viewer's list. */

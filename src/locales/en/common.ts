@@ -164,4 +164,13 @@ export const common = {
   'classGame.listStatus.playing': 'Playing now',
   'classGame.listStatus.expired': 'Never started',
   'classGame.listOpen': 'Open',
+  'classGame.playAgain': 'Play again with this class',
+  'classGame.playAgainNote': 'Start a new game of the same kind for this class. Students who still have the site open join it by themselves; send the link to anyone else.',
+  'classGame.replaying': 'Making the new game…',
+  'classGame.replayFailed': 'The new game couldn’t be made. Try again later.',
+  'classGame.nextHint': 'If your teacher starts another game, you’ll join it from here by yourself.',
+  'classNotice.label': 'Class game news',
+  'classNotice.text': 'Your teacher started a new game of {game} for your class.',
+  'classNotice.join': 'Join',
+  'classNotice.close': 'Close the notice',
 } as const;

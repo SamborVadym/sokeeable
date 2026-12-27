@@ -48,7 +48,7 @@ describe('the duel notice', () => {
     expect(screen.getByTestId('where')).toHaveTextContent('/word-dice?duel=d1');
     expect(notice()).not.toBeInTheDocument();
     // The live region stays for the next one.
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    for (const output of screen.getAllByRole('status')) expect(output).toBeEmptyDOMElement();
   });
 
   it('declines an invitation after asking, and checks again', async () => {

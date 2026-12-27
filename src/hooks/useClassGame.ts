@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
-import { loadClassGame, startClassGame } from '../lib/classGames';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+import { loadClassGame, replayClassGame, startClassGame } from '../lib/classGames';
 import { useAppStore } from '../store/appStore';
 import type { ClassGame } from '../types/classGame';
-import { CLASS_LIVE_POLL_MS, CLASS_POLL_MS, classLink, classView, isLive } from '../utils/classGame';
+import { CLASS_LIVE_POLL_MS, CLASS_POLL_MS, awaitsNext, classLink, classView, isLive } from '../utils/classGame';
 import { LIVE_MIN_GAP_MS, classTopic } from '../utils/live';
 import { useLive } from './useLive';
 import { useSupabase } from './useSupabase';
@@ -15,6 +16,9 @@ import { useSupabase } from './useSupabase';
  * Live (Vadym, 2026-12-26): the teacher and the students who joined also listen to the class's topic, so a join, the
  * Start, a turn and (for the teacher) a score show at once; the clock then only backs that up, and takes over again
  * if the connection drops.
+ * Play again (Vadym, 2026-12-27): once it is over, the teacher starts a new game for the class and goes to it; a student
+ * whose page is open keeps listening (and, without live signals, reading every 15 s) until then, and moves into the new
+ * game by themselves, which joins it. A page opened after the teacher played again stays on its results.
  */
 export const useClassGame = (id: string, paused: boolean) => {
   const client = useSupabase();
@@ -26,6 +30,11 @@ export const useClassGame = (id: string, paused: boolean) => {
   const [starting, setStarting] = useState<'idle' | 'busy' | 'failed'>('idle');
   const [reloads, setReloads] = useState(0);
   const [now, setNow] = useState(() => Date.now());
+  const [replaying, setReplaying] = useState<'idle' | 'busy' | 'failed'>('idle');
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  /** Whether this page saw the game over with no next game yet: only then does a next one take the student along. */
+  const sawNoNext = useRef(false);
 
   useEffect(() => {
     if (!client || authStatus === 'loading') return undefined;
@@ -35,16 +44,21 @@ export const useClassGame = (id: string, paused: boolean) => {
       setGame(next);
       setStatus(next ? 'ready' : 'missing');
       setNow(Date.now());
+      if (next?.status === 'done' && next.me === 'player') {
+        if (next.next && sawNoNext.current) void navigate(`${pathname}?class=${next.next}`);
+        sawNoNext.current = next.next === null;
+      }
     });
     return () => {
       current = false;
     };
     // `reloads` is only a trigger: the class changed on the server.
     // oxlint-disable-next-line react/exhaustive-effect-dependencies
-  }, [authStatus, client, id, reloads, signedIn]);
+  }, [authStatus, client, id, navigate, pathname, reloads, signedIn]);
 
-  const live = isLive(game) && !paused;
-  const topic = game && game.me && isLive(game) ? classTopic(id, game.me === 'teacher') : null;
+  const waitsNext = awaitsNext(game);
+  const live = (isLive(game) || waitsNext) && !paused;
+  const topic = game && game.me && (isLive(game) || waitsNext) ? classTopic(id, game.me === 'teacher') : null;
   const connected = useLive(
     client,
     topic,
@@ -53,7 +67,7 @@ export const useClassGame = (id: string, paused: boolean) => {
     },
     LIVE_MIN_GAP_MS,
   );
-  const pollMs = connected ? CLASS_LIVE_POLL_MS : CLASS_POLL_MS;
+  const pollMs = connected || waitsNext ? CLASS_LIVE_POLL_MS : CLASS_POLL_MS;
   useEffect(() => {
     if (!live) return undefined;
     const timer = setInterval(() => {
@@ -78,6 +92,18 @@ export const useClassGame = (id: string, paused: boolean) => {
     }
   }, [client, id]);
 
+  const replay = useCallback(async () => {
+    if (!client) return;
+    setReplaying('busy');
+    const next = await replayClassGame(client, id);
+    if (next) {
+      setReplaying('idle');
+      void navigate(`${pathname}?class=${next}`);
+    } else {
+      setReplaying('failed');
+    }
+  }, [client, id, navigate, pathname]);
+
   return {
     game,
     status,
@@ -88,6 +114,10 @@ export const useClassGame = (id: string, paused: boolean) => {
     starting: starting === 'busy',
     startFailed: starting === 'failed',
     start: () => void start(),
+    replaying: replaying === 'busy',
+    replayFailed: replaying === 'failed',
+    /** The teacher's Play again: a new game for the class, and its page. */
+    replay: () => void replay(),
     reload,
     /** Shows the page as loading until the class is read again (after the viewer's turn, so a stale "Continue" never shows). */
     wait,

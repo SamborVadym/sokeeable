@@ -1,5 +1,5 @@
 import type { ClassGame } from '../../src/types/classGame';
-import { classGameDate, classGamePath, classIdFrom, classLink, classView, isLive, parseClassGame, parseClassGames, placeMedal, scoreText } from '../../src/utils/classGame';
+import { awaitsNext, classGameDate, classInviteFrom, classGamePath, classIdFrom, classLink, classView, isLive, parseClassGame, parseClassGames, placeMedal, scoreText } from '../../src/utils/classGame';
 
 const ID = '0f8b2c3d-1234-4abc-9def-0123456789ab';
 
@@ -15,6 +15,7 @@ const game = (over: Partial<ClassGame> = {}): ClassGame => ({
   max: 30,
   count: 0,
   players: [],
+  next: null,
   ...over,
 });
 
@@ -76,5 +77,31 @@ describe('scoreText', () => {
     expect(scoreText(null)).toBe('–');
     expect(scoreText(7)).toBe('7');
     expect(scoreText(25000, (ms) => `${ms / 1000} s`)).toBe('25 s');
+  });
+});
+
+describe('play again', () => {
+  const NEXT = '1f8b2c3d-1234-4abc-9def-0123456789ab';
+
+  it('keeps a student’s finished page listening until the teacher plays again', () => {
+    expect(awaitsNext(game({ status: 'done', me: 'player' }))).toBe(true);
+    expect(awaitsNext(game({ status: 'done', me: 'player', next: NEXT }))).toBe(false);
+    expect(awaitsNext(game({ status: 'done', me: 'teacher' }))).toBe(false);
+    expect(awaitsNext(game({ status: 'playing', me: 'player' }))).toBe(false);
+    expect(awaitsNext(null)).toBe(false);
+  });
+
+  it('reads the next game from the server, only when it is an id', () => {
+    const raw = { id: ID, game: 'word-dice', status: 'done', created_at: '2026-12-26T10:00:00Z', players: [] };
+    expect(parseClassGame({ ...raw, next: NEXT })?.next).toBe(NEXT);
+    expect(parseClassGame({ ...raw, next: 'nope' })?.next).toBeNull();
+    expect(parseClassGame(raw)?.next).toBeNull();
+  });
+
+  it('reads the new class game from a player’s own signal', () => {
+    expect(classInviteFrom('class', { id: NEXT, game: 'swipe-cards', from: ID })).toEqual({ id: NEXT, game: 'swipe-cards', from: ID });
+    expect(classInviteFrom('duel', { id: NEXT, game: 'swipe-cards', from: ID })).toBeNull();
+    expect(classInviteFrom('class', { id: NEXT, game: 'chess', from: ID })).toBeNull();
+    expect(classInviteFrom('class', { id: NEXT, game: 'swipe-cards' })).toBeNull();
   });
 });

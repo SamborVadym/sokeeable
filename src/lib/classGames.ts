@@ -28,5 +28,11 @@ export const loadClassGame = async (client: SupabaseClient, id: string, signedIn
 export const startClassGame = async (client: SupabaseClient, id: string): Promise<ClassGame | null> =>
   parseClassGame(await call(client, 'start_class_game', { p_class: id }));
 
+/** The teacher's Play again once a game is over: the new class game's id (the same one if pressed twice), or null. */
+export const replayClassGame = async (client: SupabaseClient, id: string): Promise<string | null> => {
+  const next = await call(client, 'replay_class_game', { p_class: id });
+  return typeof next === 'string' && next !== '' ? next : null;
+};
+
 /** The viewer's class games (made as a teacher or played as a student), newest first; null when they can't be read. */
 export const fetchMyClassGames = async (client: SupabaseClient): Promise<ClassGameEntry[] | null> => parseClassGames(await call(client, 'my_class_games', { p_limit: 20 }));

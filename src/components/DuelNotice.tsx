@@ -5,6 +5,7 @@ import { cardClass } from '../utils/cardClass';
 import { DUEL_GAME_EMOJI, duelRecordPath, duelResultKey, duelScores } from '../utils/duelRecord';
 import { Avatar } from './Avatar';
 import { ButtonLink } from './Button';
+import { ClassNotice } from './class/ClassNotice';
 import { DeleteDuelButton } from './DeleteDuelButton';
 
 /**
@@ -28,7 +29,9 @@ export const DuelNotice = () => {
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:justify-end sm:px-5">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col items-center gap-2 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:items-end sm:px-5">
+      {/* A class game started again (Play again) stands above the duel news. */}
+      <ClassNotice />
       {/* Named (a landmark) only while it shows something; the element itself stays, so its live region keeps working. */}
       <section
         aria-label={alert ? t('duelNotice.label') : undefined}

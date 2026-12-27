@@ -26,7 +26,7 @@ type Props = {
 /**
  * A class game, the same in every game: the teacher's lobby (the link, who has joined, Start) and live table, a
  * student's wait for the start, their turn's button and wait for the others, joining as a guest, and the table of
- * places for everyone at the end.
+ * places for everyone at the end, with the teacher's Play again.
  */
 export const ClassPanel = ({ page, game, gameName, columns, rules, turn }: Props) => {
   const { t } = useI18n();
@@ -122,6 +122,17 @@ export const ClassPanel = ({ page, game, gameName, columns, rules, turn }: Props
       {view === 'expired' && <p className="text-slate-300">{t('classGame.expired')}</p>}
 
       {view === 'results' && <ClassTable players={game.players} kind="results" columns={columns} />}
+
+      {view === 'results' && game.me === 'teacher' && (
+        <div className="flex flex-col items-start gap-3">
+          <p className="max-w-xl text-slate-300">{t('classGame.playAgainNote')}</p>
+          <Button type="button" disabled={page.replaying} onClick={page.replay}>
+            {page.replaying ? t('classGame.replaying') : t('classGame.playAgain')}
+          </Button>
+          {page.replayFailed && <Alert>{t('classGame.replayFailed')}</Alert>}
+        </div>
+      )}
+      {view === 'results' && game.me === 'player' && game.next === null && <p className="max-w-xl text-sm text-slate-400">{t('classGame.nextHint')}</p>}
     </div>
   );
 };
