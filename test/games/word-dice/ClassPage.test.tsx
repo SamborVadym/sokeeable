@@ -131,6 +131,9 @@ describe('Word Dice with a class', () => {
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining('class%20game%20of%20Word%20Dice'));
     expect(screen.getByText('Nobody has joined yet. The list fills in by itself.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Start for everyone' })).toBeDisabled();
+    // The teacher doesn't play: no "Play a round" out of the class game, only Home.
+    expect(screen.queryByRole('link', { name: 'Play a round' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
 
     // Students join while the page is open: it reads the class again by itself.
     state = classGame('lobby', 'teacher', [{ name: 'Olena', turn: 'ready', score: 0, detail: 0 }, { name: 'Max', turn: 'ready', guest: true, score: 0, detail: 0 }]);
@@ -146,6 +149,7 @@ describe('Word Dice with a class', () => {
     expect(screen.getByText('Finished: 1 of 2')).toBeInTheDocument();
     const live = screen.getByTestId('class-live');
     expect(within(live).getByRole('rowheader', { name: 'Olena' }).closest('tr')).toHaveTextContent('Olenaplaying35');
+    expect(screen.queryByRole('link', { name: 'Play a round' })).not.toBeInTheDocument();
     const reads = rpc.mock.calls.length;
     expect(screen.queryByRole('button', { name: 'Refresh' })).not.toBeInTheDocument();
     await act(async () => {

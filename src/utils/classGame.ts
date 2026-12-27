@@ -141,3 +141,6 @@ export const classGameDate = (at: string, language: string): string =>
 /** A score in the class table: as the game writes it (a time in Memory Match), a dash when there is none. */
 export const scoreText = (score: number | null, format?: (score: number) => string): string =>
   score === null ? '–' : format ? format(score) : String(score);
+
+/** Whether a class page offers "Play a round": to students and visitors, never to the class's teacher. */
+export const showsSoloRound = (game: Pick<ClassGame, 'me'> | null): boolean => game?.me !== 'teacher';

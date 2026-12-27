@@ -1,6 +1,5 @@
-import { ButtonLink } from '../../../components/Button';
+import { ClassFooter } from '../../../components/class/ClassFooter';
 import { ClassPanel } from '../../../components/class/ClassPanel';
-import { HomeButton } from '../../../components/HomeButton';
 import { MascotLoading } from '../../../components/MascotLoading';
 import { useClassGame } from '../../../hooks/useClassGame';
 import { useI18n as useShellI18n } from '../../../hooks/useI18n';
@@ -39,12 +38,7 @@ export const ClassPage = ({ id, onPlay, failed }: Props) => {
       ) : (
         <p className="text-slate-300">{tShell('classGame.missing')}</p>
       )}
-      <div className="flex flex-wrap gap-3">
-        <ButtonLink to="/word-builder?play=round" variant={game?.status === 'done' ? 'primary' : 'secondary'}>
-          {t('duel.solo')}
-        </ButtonLink>
-        <HomeButton />
-      </div>
+      <ClassFooter game={game} roundPath="/word-builder?play=round" roundLabel={t('duel.solo')} />
     </section>
   );
 };
