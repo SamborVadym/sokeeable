@@ -119,7 +119,8 @@ describe('Memory Match with a class', () => {
     expect(within(table).getByRole('columnheader', { name: 'Time' })).toBeInTheDocument();
     expect(within(table).getByRole('rowheader', { name: 'Taras (you)' }).closest('tr')).toHaveTextContent('🥇 1Taras (you)025.0 s');
     expect(within(table).getByRole('rowheader', { name: 'Olena' }).closest('tr')).toHaveTextContent('3–');
-    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/memory-match?play=round');
+    expect(screen.queryByRole('link', { name: 'Play a round' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
 
   it('ends a turn after asking and closes it on the server', async () => {

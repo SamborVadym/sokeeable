@@ -114,7 +114,8 @@ describe('Swipe Cards with a class', () => {
     const table = screen.getByTestId('class-results');
     expect(within(table).getByRole('columnheader', { name: 'Right' })).toBeInTheDocument();
     expect(within(table).getByRole('rowheader', { name: 'Taras (you)' }).closest('tr')).toHaveTextContent('🥇 1Taras (you)02');
-    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/swipe-cards?play=round');
+    expect(screen.queryByRole('link', { name: 'Play a round' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
     jest.useRealTimers();
   });
 

@@ -89,7 +89,8 @@ describe('class games in Word Builder', () => {
     const table = await screen.findByTestId('class-results');
     expect(within(table).getByRole('columnheader', { name: 'Longest' })).toBeInTheDocument();
     expect(within(table).getByRole('rowheader', { name: 'Taras (you)' }).closest('tr')).toHaveTextContent('🥇 1Taras (you)31');
-    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/word-builder?play=round');
+    expect(screen.queryByRole('link', { name: 'Play a round' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
 
   it('says so when the turn can’t start', async () => {

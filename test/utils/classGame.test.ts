@@ -1,5 +1,5 @@
 import type { ClassGame } from '../../src/types/classGame';
-import { classGameDate, classGamePath, classIdFrom, classLink, classView, isLive, parseClassGame, parseClassGames, placeMedal, scoreText, showsSoloRound } from '../../src/utils/classGame';
+import { classGameDate, classGamePath, classIdFrom, classLink, classView, isLive, parseClassGame, parseClassGames, placeMedal, scoreText } from '../../src/utils/classGame';
 
 const ID = '0f8b2c3d-1234-4abc-9def-0123456789ab';
 
@@ -76,14 +76,5 @@ describe('scoreText', () => {
     expect(scoreText(null)).toBe('–');
     expect(scoreText(7)).toBe('7');
     expect(scoreText(25000, (ms) => `${ms / 1000} s`)).toBe('25 s');
-  });
-});
-
-describe('showsSoloRound', () => {
-  it('offers a round of the game to students and visitors, never to the teacher', () => {
-    expect(showsSoloRound({ me: 'teacher' })).toBe(false);
-    expect(showsSoloRound({ me: 'player' })).toBe(true);
-    expect(showsSoloRound({ me: null })).toBe(true);
-    expect(showsSoloRound(null)).toBe(true);
   });
 });

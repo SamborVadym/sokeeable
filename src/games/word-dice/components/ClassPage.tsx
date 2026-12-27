@@ -38,7 +38,7 @@ export const ClassPage = ({ id }: Props) => {
         <p className="text-slate-300">{tShell('classGame.missing')}</p>
       )}
       {finish && <WordList words={finish.words} />}
-      <ClassFooter game={game} roundPath="/word-dice?play=round" roundLabel={t('duel.solo')} />
+      <ClassFooter />
     </section>
   );
 };
