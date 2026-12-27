@@ -91,7 +91,7 @@ reset role;
 update public.duels set joined_at = now() - interval '25 hours', created_at = now() - interval '26 hours';
 set local role authenticated;
 select v ->> 'status' as status, v ->> 'winner' as winner, v -> 'theirs' ->> 'turn' as creator_turn from public.get_duel((select id from duel)) v
--- case: a rematch has the same players and a new word, and both get the same one; the record counts results
+-- case: the creator's rematch has the same players and a new word, and a second press gives the same one; the record counts results
 insert into public.words (word, is_answer, is_big) values ('trouble', false, true), ('rot', true, false), ('tub', true, false);
 select public.rebuild_round_answers();
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
@@ -105,12 +105,11 @@ select public.join_duel((select id from duel));
 select public.finish_session((public.start_duel_turn((select id from duel)) ->> 'session')::uuid);
 reset role;
 insert into public.words (word, is_answer, is_big) values ('teacher', false, true);
-set local role authenticated;
-create temporary table again on commit drop as select public.rematch_duel((select id from duel)) as id;
-select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
-select public.rematch_duel((select id from duel)) = (select id from again) as same_rematch,
+set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
+create temporary table again on commit drop as select public.rematch_duel('word-builder', (select id from duel)) as id;
+select public.rematch_duel('word-builder', (select id from duel)) = (select id from again) as same_rematch,
   public.get_duel((select id from duel)) ->> 'rematch' = (select id from again)::text as linked,
-  (select d.creator = '22222222-2222-2222-2222-222222222222' and d.opponent = '11111111-1111-1111-1111-111111111111' from public.duels d where d.id = (select id from again)) as players_kept,
+  (select d.creator = '11111111-1111-1111-1111-111111111111' and d.opponent = '22222222-2222-2222-2222-222222222222' from public.duels d where d.id = (select id from again)) as players_kept,
   public.get_duel((select id from again)) ->> 'status' as rematch_status,
   r ->> 'won' as won, r ->> 'lost' as lost, r ->> 'drawn' as drawn,
   (select x ->> 'outcome' || ' ' || (x ->> 'mine') || ':' || (x ->> 'theirs') from jsonb_array_elements(r -> 'recent') x where x ->> 'id' = (select id from duel)::text) as first
@@ -122,7 +121,8 @@ set local role authenticated; select set_config('request.jwt.claim.sub','1111111
 create temporary table duel on commit drop as select public.create_duel() as id;
 select set_config('request.jwt.claim.sub','22222222-2222-2222-2222-222222222222', true);
 select public.join_duel((select id from duel));
-select public.rematch_duel((select id from duel))
+select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
+select public.rematch_duel('word-builder', (select id from duel))
 -- case: the duel list says whose turn it is
 insert into public.words (word, is_answer, is_big) values ('trouble', false, true);
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');

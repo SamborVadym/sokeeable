@@ -6,12 +6,12 @@ import { useI18n as useShellI18n } from '../../../hooks/useI18n';
 import { inviteTools, otherPlayer, personName, waitingKey, winnerPerson } from '../utils/duel';
 import { duelDeleteKind } from '../../../utils/duelRecord';
 import { DeleteDuelButton } from '../../../components/DeleteDuelButton';
-import { HomeButton } from '../../../components/HomeButton';
+import { DuelFooter } from '../../../components/DuelFooter';
 import { DuelResult } from './DuelResult';
 import { DuelInvite } from './DuelInvite';
 import { GuestPlay } from '../../../components/GuestPlay';
 import { InviteByName } from './InviteByName';
-import { Button, ButtonLink } from '../../../components/Button';
+import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
 import { DuelLimitNotice } from '../../../components/DuelLimitNotice';
 
@@ -169,13 +169,8 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
         </div>
       )}
 
-      {/* The same way out as every duel page: a round of the game, and Home. */}
-      <div className="flex flex-wrap justify-center gap-3">
-        <ButtonLink to="/word-builder?play=round" variant={stage === 'done' ? 'primary' : 'secondary'}>
-          {t('duel.solo')}
-        </ButtonLink>
-        <HomeButton />
-      </div>
+      {/* The same way out as every duel page: Rematch for its creator once it is over, Home for its players. */}
+      <DuelFooter game="word-builder" duel={duel ?? null} playRoundText={t('duel.solo')} centered />
     </section>
   );
 };

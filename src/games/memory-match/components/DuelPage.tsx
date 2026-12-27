@@ -1,8 +1,8 @@
 import { MascotLoading } from '../../../components/MascotLoading';
 import { Alert } from '../../../components/Alert';
 import { DuelLimitNotice } from '../../../components/DuelLimitNotice';
-import { Button, ButtonLink } from '../../../components/Button';
-import { HomeButton } from '../../../components/HomeButton';
+import { Button } from '../../../components/Button';
+import { DuelFooter } from '../../../components/DuelFooter';
 import { cardClass } from '../../../utils/cardClass';
 import { useI18n } from '../hooks/useI18n';
 import { useI18n as useShellI18n } from '../../../hooks/useI18n';
@@ -30,14 +30,8 @@ export const DuelPage = ({ id }: Props) => {
   if (page.playing) return <MemoryBoard board={page.board} onRetry={page.play} retryLabel={t('duel.continue')} end={page.end} endText={t('end.duelText')} leaveText={t('end.duelLeaveText')} back={page.back} />;
   if (page.status === 'loading') return <MascotLoading text={t('duel.loading')} />;
 
-  const footer = (
-    <div className="flex flex-wrap gap-3">
-      <ButtonLink to="/memory-match?play=round" variant={duel?.status === 'done' ? 'primary' : 'secondary'}>
-        {t('duel.solo')}
-      </ButtonLink>
-      <HomeButton />
-    </div>
-  );
+  // The way out of the page: Rematch for its creator once it is over, Home for its players, a round for visitors.
+  const footer = <DuelFooter game="memory-match" duel={duel} playRoundText={t('duel.solo')} />;
   if (!duel) {
     return (
       <section className="flex flex-col items-start gap-4">
