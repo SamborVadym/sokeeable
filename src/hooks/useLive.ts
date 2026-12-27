@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { listenLive } from '../lib/live';
 import { useAppStore } from '../store/appStore';
 import type { LiveSignal } from '../types/live';
+import { classInviteFrom } from '../utils/classGame';
 import { DUEL_PAGE_LIVE_POLL_MS, DUEL_PAGE_POLL_MS, duelSignal, userTopic } from '../utils/live';
 
 /**
@@ -60,19 +61,23 @@ export const useLive = (
 /**
  * Vadym: duels should update in real time. While someone is signed in (or plays as a guest), the app listens to their
  * own topic: a duel that changed in any game is checked again at once (the menu, the notice, the home card) and its
- * page, if open, reads it again (`useDuelPing`). The store says whether the connection is up, so the clocks that read
- * again anyway can slow down; when it comes back after a break, the duels are checked once for what was missed.
+ * page, if open, reads it again (`useDuelPing`); a class game their teacher started again shows a notice
+ * (`ClassNotice`). The store says whether the connection is up, so the clocks that read again anyway can slow down;
+ * when it comes back after a break, the duels are checked once for what was missed.
  */
 export const useLiveSync = (client: SupabaseClient | null): void => {
   const userId = useAppStore((state) =>
     state.auth.status === 'signedIn' || state.auth.status === 'guest' ? (state.auth.account?.id ?? null) : null,
   );
   const pingDuel = useAppStore((state) => state.pingDuel);
+  const setClassInvite = useAppStore((state) => state.setClassInvite);
   const setLiveOn = useAppStore((state) => state.setLiveOn);
   const refresh = useAppStore((state) => state.refreshDuelAlerts);
   const connected = useLive(client, userId ? userTopic(userId) : null, (signal) => {
     const duel = duelSignal(signal);
     if (duel) pingDuel(duel.game, duel.id);
+    const invite = classInviteFrom(signal.event, signal.payload);
+    if (invite) setClassInvite(invite);
   });
   /** Whose connection this is, whether it was up, and whether it dropped since (a break in another person's doesn't count). */
   const seen = useRef({ userId, was: false, dropped: false });

@@ -125,7 +125,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
       />
     );
   }
-  if (classId) return <ClassPage id={classId} onPlay={() => game.startClass(classId)} failed={game.startFailed} />;
+  if (classId) return <ClassPage key={classId} id={classId} onPlay={() => game.startClass(classId)} failed={game.startFailed} />;
   if (duelId) return <DuelLobby id={duelId} onPlay={game.startDuel} starting={game.starting} startFailed={game.startFailed} />;
   return (
     <>

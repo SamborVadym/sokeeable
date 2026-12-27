@@ -307,4 +307,63 @@ describe('Word Dice with a class', () => {
     await renderClass(null);
     expect(screen.getByText('This class game doesn’t exist.')).toBeInTheDocument();
   });
+  describe('play again', () => {
+    const NEXT = '1f8b2c3d-1234-4abc-9def-0123456789ab';
+    const results: Player[] = [{ name: 'Olena', turn: 'done', score: 9, detail: 4, place: 1 }];
+    const mine: Player[] = [{ name: 'Olena', turn: 'done', score: 9, detail: 4, place: 1, me: true }];
+
+    it('lets the teacher start a new game for the class once it is over, and opens it', async () => {
+      as('signedIn', 'teacher');
+      const { client, rpc } = server(
+        () => null,
+        {
+          get_class_game: ({ p_class }) => (p_class === NEXT ? { ...classGame('lobby', 'teacher', []), id: NEXT } : classGame('done', 'teacher', results)),
+          replay_class_game: () => NEXT,
+        },
+      );
+      await renderClass(client);
+      expect(screen.getByText(/Students who still have the site open join it by themselves/)).toBeInTheDocument();
+      await click('Play again with this class');
+      await act(async () => {});
+      expect(rpc).toHaveBeenCalledWith('replay_class_game', { p_class: ID });
+      expect(rpc).toHaveBeenCalledWith('get_class_game', { p_class: NEXT });
+      expect(screen.getByRole('button', { name: 'Start for everyone' })).toBeInTheDocument();
+    });
+
+    it('says so when the new game can’t be made', async () => {
+      as('signedIn', 'teacher');
+      const { client } = server(() => classGame('done', 'teacher', results));
+      await renderClass(client);
+      await click('Play again with this class');
+      expect(screen.getByRole('alert')).toHaveTextContent('couldn’t be made');
+    });
+
+    it('moves a student whose results are open into the teacher’s new game, which joins it', async () => {
+      jest.useFakeTimers();
+      as('signedIn', 'student');
+      let next: string | null = null;
+      const { client, rpc } = server(() => null, {
+        get_class_game: ({ p_class }) => (p_class === NEXT ? { ...classGame('lobby', null, []), id: NEXT } : classGame('done', 'player', mine, { next })),
+        join_class_game: () => ({ ...classGame('lobby', 'player', mine), id: NEXT }),
+      });
+      await renderClass(client);
+      expect(screen.getByText(/you’ll join it from here by yourself/)).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Play again with this class' })).not.toBeInTheDocument();
+      next = NEXT;
+      await act(async () => {
+        jest.advanceTimersByTime(15_000);
+      });
+      await act(async () => {});
+      expect(rpc).toHaveBeenCalledWith('join_class_game', { p_class: NEXT });
+      expect(screen.getByText(/You’re in!/)).toBeInTheDocument();
+    });
+
+    it('leaves a student on the results when the next game was made before they opened them', async () => {
+      as('signedIn', 'student');
+      const { client, rpc } = server(() => classGame('done', 'player', mine, { next: NEXT }));
+      await renderClass(client);
+      expect(screen.getByRole('heading', { name: 'Class results' })).toBeInTheDocument();
+      expect(rpc).not.toHaveBeenCalledWith('get_class_game', { p_class: NEXT });
+    });
+  });
 });

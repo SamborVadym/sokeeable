@@ -1,5 +1,6 @@
 import type { ClassGame, ClassGameEntry, ClassGameName, ClassPlayer, ClassStatus, ClassTurn, ClassView } from '../types/classGame';
 import type { Translate } from '../types/i18n';
+import type { ClassInvite } from '../types/live';
 
 /** The games a teacher can play with a class, and their routes (the shell can't import the games' registry). */
 const CLASS_GAMES: readonly ClassGameName[] = ['word-dice', 'swipe-cards', 'word-builder', 'memory-match'];
@@ -72,6 +73,7 @@ export const parseClassGame = (raw: unknown): ClassGame | null => {
     max: count(raw['max']) ?? 30,
     count: count(raw['count']) ?? players.length,
     players: players as ClassPlayer[],
+    next: classIdFrom(text(raw['next'])),
   };
 };
 
@@ -114,6 +116,21 @@ export const classView = (game: ClassGame, signedIn: boolean, now: number): Clas
   if (mine.turn === 'missed') return 'missed';
   if (mine.turn === 'ready' && game.startUntil && now > Date.parse(game.startUntil)) return 'tooLate';
   return 'yourTurn';
+};
+
+/**
+ * Whether a student's page keeps listening after the game is over: until the teacher plays again, so the student moves
+ * into the new game by themselves (Vadym: "with the same people, if they are still on the site").
+ */
+export const awaitsNext = (game: ClassGame | null): boolean => game !== null && game.status === 'done' && game.me === 'player' && game.next === null;
+
+/** Whether the server's class signal of a player's own topic is a new class game, and which (Play again). */
+export const classInviteFrom = (event: string, payload: Record<string, unknown>): ClassInvite | null => {
+  if (event !== 'class') return null;
+  const game = gameOf(payload['game']);
+  const id = classIdFrom(text(payload['id']));
+  const from = classIdFrom(text(payload['from']));
+  return game && id && from ? { game, id, from } : null;
 };
 
 /** The medal beside a place in the table (top three). */

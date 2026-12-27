@@ -166,4 +166,13 @@ export const common = {
   'classGame.listStatus.playing': 'Грають зараз',
   'classGame.listStatus.expired': 'Не почалася',
   'classGame.listOpen': 'Відкрити',
+  'classGame.playAgain': 'Грати ще раз із цим класом',
+  'classGame.playAgainNote': 'Почни нову гру того самого виду для цього класу. Учні, у яких сайт ще відкритий, приєднаються самі; іншим надішли посилання.',
+  'classGame.replaying': 'Створюємо нову гру…',
+  'classGame.replayFailed': 'Не вдалося створити нову гру. Спробуй пізніше.',
+  'classGame.nextHint': 'Якщо вчитель почне ще одну гру, ти приєднаєшся до неї звідси сам.',
+  'classNotice.label': 'Новини класної гри',
+  'classNotice.text': 'Твій учитель почав нову гру {game} для твого класу.',
+  'classNotice.join': 'Приєднатися',
+  'classNotice.close': 'Закрити сповіщення',
 } as const satisfies Record<keyof typeof english, string>;

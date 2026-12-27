@@ -7,7 +7,7 @@ import type { HelperId } from '../types/mascot';
 import type { Account, AuthLanding, AuthStatus } from '../types/auth';
 import type { DuelAlerts, SeenDuelAlerts } from '../types/duelAlerts';
 import type { DuelGame } from '../types/duelRecord';
-import type { DuelPing } from '../types/live';
+import type { ClassInvite, DuelPing } from '../types/live';
 import type { Language } from '../types/i18n';
 import type { EnglishLevel } from '../types/learner';
 import type { Identity, Preferences } from '../types/profile';
@@ -85,6 +85,8 @@ export type AppState = {
   liveOn: boolean;
   /** The last duel the server said changed; null until one does. */
   duelPing: DuelPing | null;
+  /** The teacher of a class the player was in started a new game (Play again); null when there is none to show. */
+  classInvite: ClassInvite | null;
   /** Where the signed-in player stood when the round began, so its end screen can show what it earned; null = not read. */
   roundStart: RoundProgress | null;
   /** What the last end screen read once its round was counted, and when (ms): the next round starts from it. */
@@ -140,6 +142,7 @@ export type AppState = {
   setLiveOn: (on: boolean) => void;
   /** The server says a duel changed: its page reads it again, and the duels are checked again. */
   pingDuel: (game: DuelGame, id: string) => void;
+  setClassInvite: (invite: ClassInvite | null) => void;
   setRoundStart: (progress: RoundProgress | null) => void;
   setRoundEnd: (end: { progress: RoundProgress; at: number } | null) => void;
   /** A page was opened (pushed, replaced, or reached by Back or Forward): the trail follows. */
@@ -191,6 +194,7 @@ export const useAppStore = create<AppState>()(
       roundOn: false,
       liveOn: false,
       duelPing: null,
+      classInvite: null,
       roundStart: null,
       roundEnd: null,
       pageTrail: [],
@@ -272,6 +276,7 @@ export const useAppStore = create<AppState>()(
           duelPing: { game, id, seq: (duelPing?.seq ?? 0) + 1 },
           duelAlertsVersion: duelAlertsVersion + 1,
         })),
+      setClassInvite: (classInvite) => set({ classInvite }),
       setRoundStart: (roundStart) => set({ roundStart }),
       setRoundEnd: (roundEnd) => set({ roundEnd }),
       notePage: (entry, how) => set(({ pageTrail }) => ({ pageTrail: moveTrail(pageTrail, entry, how) })),
