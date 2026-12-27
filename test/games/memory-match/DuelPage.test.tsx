@@ -161,7 +161,10 @@ describe('a memory duel', () => {
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You won!');
     expect(screen.getByText('Petro')).toBeInTheDocument();
     expect(screen.getByText('31.2 s · 0 wrong pairs')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/memory-match?play=round');
+    // The invited player's way out is Home only (Vadym): no round of their own, and no rematch until the creator starts one.
+    expect(screen.queryByRole('link', { name: 'Play a round' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Rematch' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
   });
 
   it('picks up a turn with the cards found before', async () => {

@@ -47,12 +47,12 @@ export const exportData = async (client: SupabaseClient, account: Account, now =
     ownRows(client, 'sentence_runs', 'started_at', 'id, practice, started_at, ended_at, answered, solved, correct, best, best_at'),
     ownRows(client, 'sentence_answers', 'answered_at', 'id, run_id, sentence_id, practice, solved, first_try, ms, answered_at'),
     ownRows(client, 'memory_runs', 'started_at', 'id, duel, duel_id, matched, flips, wrong, started_at, finished_at, ms, paced'),
-    ownRows(client, 'memory_duels', 'created_at', 'id, creator, opponent, created_at, joined_at'),
+    ownRows(client, 'memory_duels', 'created_at', 'id, creator, opponent, created_at, joined_at, rematch_of'),
     ownRows(client, 'picture_runs', 'started_at', 'id, category, started_at, ended_at, finished_at, answered, correct, paced'),
     ownRows(client, 'dice_runs', 'started_at', 'id, duel, duel_id, class_id, tiles, found, score, started_at, ended'),
-    ownRows(client, 'dice_duels', 'created_at', 'id, creator, opponent, created_at, joined_at'),
+    ownRows(client, 'dice_duels', 'created_at', 'id, creator, opponent, created_at, joined_at, rematch_of'),
     ownRows(client, 'swipe_runs', 'started_at', 'id, duel, duel_id, answers, correct, wrong, started_at, ended, paced'),
-    ownRows(client, 'swipe_duels', 'created_at', 'id, creator, opponent, created_at, joined_at'),
+    ownRows(client, 'swipe_duels', 'created_at', 'id, creator, opponent, created_at, joined_at, rematch_of'),
     // A round's hidden word is never readable from the table (a found word is its last try).
     ownRows(client, 'guess_runs', 'started_at', 'id, daily, guesses, started_at, finished_at, solved, ended, paced'),
     // A round's items are never readable from the table.

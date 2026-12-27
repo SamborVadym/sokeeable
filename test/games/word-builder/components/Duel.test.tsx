@@ -87,8 +87,8 @@ describe('duels in Word Builder', () => {
     expect(mine).toHaveTextContent('1');
     expect(screen.getByRole('region', { name: 'Ann_A' })).toHaveTextContent('3');
     expect(screen.queryByRole('button', { name: 'Settings' })).not.toBeInTheDocument();
-    // The same way out as every duel page: a round of the game at once, and Home.
-    expect(screen.getByRole('link', { name: 'Play a round' })).toHaveAttribute('href', '/word-builder?play=round');
+    // The same way out as every duel page: the invited player gets Home only.
+    expect(screen.queryByRole('link', { name: 'Play a round' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
   });
 
@@ -360,7 +360,7 @@ describe('duels in Word Builder', () => {
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/word-builder$/);
   });
 
-  it('shows both players side by side, with no rematch or refresh once the duel is over', async () => {
+  it('shows both players side by side, with no rematch, refresh or round for the invited player once the duel is over', async () => {
     signIn();
     const duel = {
       ...DUEL,
@@ -377,7 +377,8 @@ describe('duels in Word Builder', () => {
     expect(within(screen.getByRole('region', { name: 'Ann_A' })).getByRole('listitem')).toHaveTextContent('rot');
     expect(screen.getByText('Grey: 1 word you both found.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Rematch|Refresh/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Play a round' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Play a round' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
 
   it('says when the other player didn’t play in time', async () => {
