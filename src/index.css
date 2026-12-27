@@ -285,6 +285,20 @@ html:has(.game-stage[data-at-start]) {
   background-size: 100% 100dvh;
   background-repeat: no-repeat;
 }
+/* In-app browsers on an iPhone (Telegram, Vadym, 2026-12-27) lay the page under their own floating address bar and stick
+   the header just below it, so the page scrolled visibly in the strip above the header. Unlike Safari they don't fill
+   that strip with a colour (`.browser-bar-sample` below is Safari's), so the header carries an opaque cover of its own
+   colour upwards, out of sight everywhere else. It takes no taps. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 100lvh;
+  background-color: var(--color-slate-900);
+  pointer-events: none;
+}
 
 /* The strip behind iPhone Safari's address bar (iOS 26 and later). Safari lets the page show through the status bar and
    the address pill unless a fixed element at the very top gives it a colour, and the sticky header alone wasn't always
