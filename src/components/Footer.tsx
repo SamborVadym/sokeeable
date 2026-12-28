@@ -23,6 +23,7 @@ export const Footer = () => {
           </Link>
         )}
       </div>
+      <small className="text-xs">{t('footer.copyright')}</small>
     </footer>
   );
 };

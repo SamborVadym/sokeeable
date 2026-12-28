@@ -67,6 +67,7 @@ export const common = {
   'level.upper-intermediate': 'Upper-intermediate (B2)',
   'level.advanced': 'Advanced (C1–C2)',
   'footer.text': 'Sokeeable: practice English with fun.',
+  'footer.copyright': '© 2026 Vadym Sambor. All rights reserved.',
   'duelDelete.button': 'Delete',
   'duelDelete.label': 'Delete: {against}, {game}',
   'duelDelete.title': 'Delete this duel?',
