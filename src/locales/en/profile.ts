@@ -236,6 +236,6 @@ export const profile = {
   'notifications.failed': 'That didn’t work. Try again.',
   'notifications.kinds': 'What to send',
   'notifications.kindsHint': 'This applies to all your devices.',
-  'notifications.duels': 'Duel invitations, and when someone takes up my duel',
+  'notifications.duels': 'Duel invitations and rematches, and when someone takes up my duel',
   'notifications.streak': 'At 7 pm, if I haven’t played yet that day and my streak would end',
 } as const;

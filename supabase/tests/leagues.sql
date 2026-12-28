@@ -115,3 +115,21 @@ end $$;
 -- case: FAIL a signed-out visitor marks a league result seen
 set local role anon;
 select public.see_league_result(public.kyiv_week() - 7)
+
+-- case: a solo Word Dice or Swipe Cards round left with End game gives no league points; a duel turn keeps them
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+insert into public.dice_runs (user_id, duel, ended, tiles, found)
+select '11111111-1111-1111-1111-111111111111', d.duel, true,
+  array['c','a','t','s','qu','i','e','a','r','n','o','d','l','p','m','b'], d.found
+from (values (false, array['cat','cats']), (true, array['cat'])) as d(duel, found);
+insert into public.swipe_runs (user_id, duel, ended, cards, shown, correct, answers)
+select '11111111-1111-1111-1111-111111111111', s.duel, true, deck.cards, deck.shown, s.correct, array_fill(true, array[s.correct])
+from (values (false, 20), (true, 6)) as s(duel, correct), public.swipe_deal() as deck;
+do $$
+declare
+  points int := public.league_points('11111111-1111-1111-1111-111111111111', public.kyiv_week());
+begin
+  if points <> 4 then
+    raise exception 'league points: %', points;
+  end if;
+end $$

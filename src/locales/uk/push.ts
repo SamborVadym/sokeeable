@@ -7,6 +7,8 @@ export const push = {
   'push.duelInvite.body': '{name} запрошує тебе на дуель у {game}. Натисни, щоб зіграти.',
   'push.duelJoined.title': 'Дуель почалася',
   'push.duelJoined.body': '{name} прийняв(-ла) твою дуель у {game}. Натисни, щоб побачити, хто переможе.',
+  'push.duelRematch.title': 'Реванш',
+  'push.duelRematch.body': '{name} почав(-ла) реванш у {game}. Натисни, щоб зіграти.',
   'push.someone': 'Гравець',
   'push.streak.title': 'Не втрать серію',
   'push.streak.body': {

@@ -114,7 +114,9 @@ with files (version, name) as (
     ('20261226233000', '20261226233000_class_games_memory'),
     ('20261226240000', '20261226240000_live_updates'),
     ('20261227100000', '20261227100000_class_play_again'),
-    ('20261227140000', '20261227140000_duel_rematch')
+    ('20261227140000', '20261227140000_duel_rematch'),
+    ('20261228120000', '20261228120000_league_ended_rounds'),
+    ('20261228120100', '20261228120100_rematch_push')
 )
 select
   coalesce(f.version, a.version) as version,

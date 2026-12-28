@@ -62,6 +62,16 @@ describe('parsePushPayload and pushNotice', () => {
     });
   });
 
+  it('tells the opponent about a rematch and opens the new duel', () => {
+    const payload = parsePushPayload({ kind: 'duelRematch', lang: 'en', data: { game: 'swipe-cards', id: 'd3', name: 'Olena' } });
+    expect(payload && pushNotice(payload)).toEqual({
+      title: 'A rematch',
+      body: 'Olena started a Swipe Cards rematch. Tap to play.',
+      path: 'swipe-cards?duel=d3',
+      tag: 'duel-d3',
+    });
+  });
+
   it('names a player without a public name "A player", and opens another game’s duel by its address', () => {
     const payload = parsePushPayload({ kind: 'duelJoined', lang: 'fr', data: { game: 'word-dice', id: 'd2', name: null } });
     expect(payload && pushNotice(payload)).toEqual({
@@ -85,6 +95,7 @@ describe('parsePushPayload and pushNotice', () => {
     expect(parsePushPayload({ kind: 'streak', data: { days: 1.5 } })).toBeNull();
     expect(parsePushPayload({ kind: 'news', data: {} })).toBeNull();
     expect(parsePushPayload({ kind: 'duelInvite', data: { game: 'chess', id: 'd1' } })).toBeNull();
+    expect(parsePushPayload({ kind: 'classGame', data: { game: 'word-dice', id: 'd1' } })).toBeNull();
     expect(parsePushPayload({ kind: 'duelInvite', data: { game: 'word-dice' } })).toBeNull();
   });
 });

@@ -59,7 +59,7 @@ duels. Compare the finished game with them: a feature that several games have mu
 - A board (only if Vadym wants one): the game in the `leaderboard` SQL and in `BOARD_GAMES` (`src/utils/leaderboard.ts`), its `stats.board.*` and `stats.score.*` texts and `GAMES` in `StatsPage`. A game that scores out of ten gets a points board (its league points added up in `board_scores`, the game in `POINTS_BOARDS` and a `stats.hint.*` text).
 - Duels (only if Vadym wants them): shared `DuelShare`, `DeleteDuelButton`; the duel table in `my_duels`,
   `delete_duel`, `delete_waiting_duels`, and `src/utils/duelRecord.ts` (`duelRecordPath`); the push trigger
-  `push_duel_joined('<id>')` on the duel table, and the game's name in `src/locales/*/push.ts` (`push.game.<id>`).
+  `push_duel_joined('<id>')` and `push_duel_rematch('<id>')` on the duel table, and the game's name in `src/locales/*/push.ts` (`push.game.<id>`).
   Both players see the result on the duel page the moment their turn ends, however it ends (the clock, End game, the
   last card): the server marks the side done at once, as `finish_dice_run` / `finish_swipe_run` do. Check each case
   against Word Builder, with the other player done before and after.

@@ -177,3 +177,28 @@ insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 insert into auth.users (id, is_anonymous) values ('99999999-9999-9999-9999-999999999999', true);
 insert into public.duels (creator, opponent, joined_at, big_word)
 values ('11111111-1111-1111-1111-111111111111', '99999999-9999-9999-9999-999999999999', now(), 'trouble')
+
+-- case: a rematch sends the opponent a push notification, and only the opponent
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
+update public.profiles set nickname = 'Olena_K' where id = '11111111-1111-1111-1111-111111111111';
+insert into public.push_subscriptions (user_id, endpoint, p256dh, auth, tz) values
+  ('22222222-2222-2222-2222-222222222222', 'https://push.example.com/two', 'BPk0123456789abcdefghijklmnop_-', 'abcdefgh12', 'Europe/Kyiv');
+set local role authenticated; select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+create temp table duel on commit drop as select public.create_dice_duel() as id;
+select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true);
+select public.join_dice_duel((select id from duel));
+reset role;
+update public.dice_duels set created_at = now() - interval '3 days', joined_at = now() - interval '3 days';
+set local role authenticated; select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+create temp table again on commit drop as select public.rematch_duel('word-dice', (select id from duel)) as id;
+reset role;
+do $$
+declare
+  sent record;
+begin
+  select user_id, data into strict sent from public.push_outbox where kind = 'duelRematch';
+  if sent.user_id <> '22222222-2222-2222-2222-222222222222' or sent.data ->> 'game' <> 'word-dice'
+    or sent.data ->> 'id' <> (select id::text from again) or sent.data ->> 'name' <> 'Olena_K' then
+    raise exception 'rematch push: % %', sent.user_id, sent.data;
+  end if;
+end $$
