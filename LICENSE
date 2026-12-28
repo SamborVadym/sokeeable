@@ -1,0 +1,27 @@
+Copyright (c) 2026 Vadym Sambor. All rights reserved.
+
+This repository and the Sokeeable website, including its source code,
+texts, game content, word and question banks, drawings (such as the
+mascot Kee and the animal helpers), design and the name "Sokeeable",
+are the property of Vadym Sambor, except for the third-party parts
+listed below.
+
+You may view this code on GitHub and use the website at
+https://samborvadym.github.io/sokeeable/ as a player.
+
+Without prior written permission from Vadym Sambor, you may not copy,
+modify, merge, publish, distribute, sublicense, sell, host or deploy
+this code or its content, in whole or in part, or use it to build
+another product or website.
+
+Third-party parts: the open-source libraries this project uses (listed
+in package.json and installed in node_modules) and any third-party data
+remain under their own licenses. This notice does not claim them, and
+nothing here restricts what those licenses allow.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+To ask for permission, contact Vadym Sambor through GitHub:
+https://github.com/SamborVadym

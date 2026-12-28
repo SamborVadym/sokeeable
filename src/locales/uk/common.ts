@@ -69,6 +69,7 @@ export const common = {
   'level.upper-intermediate': 'Вище середнього (B2)',
   'level.advanced': 'Просунутий (C1–C2)',
   'footer.text': 'Sokeeable: практикуй англійську із задоволенням.',
+  'footer.copyright': '© 2026 Vadym Sambor. Усі права захищено.',
   'duelDelete.button': 'Видалити',
   'duelDelete.label': 'Видалити: {against}, {game}',
   'duelDelete.title': 'Видалити цю дуель?',
