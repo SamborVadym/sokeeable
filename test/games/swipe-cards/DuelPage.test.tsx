@@ -143,6 +143,7 @@ describe('a swipe duel', () => {
     await act(() => new Promise((resolve) => setTimeout(resolve, 40)));
     expect(rpc).toHaveBeenCalledWith('end_swipe_run', { p_run: 'turn-1' });
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You lost this one.');
+    expect(screen.getByTestId('duel-winner')).toHaveAttribute('data-outcome', 'lost');
     expect(screen.queryByText('Home page')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
   });
@@ -173,6 +174,7 @@ describe('a swipe duel', () => {
     await renderDuel(client);
     expect(rpc).toHaveBeenCalledWith('join_swipe_duel', { p_duel: ID });
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You won!');
+    expect(screen.getByTestId('duel-winner')).toHaveAttribute('data-outcome', 'won');
     expect(screen.getByText('Petro')).toBeInTheDocument();
     expect(screen.getByText('9 right · 6 wrong')).toBeInTheDocument();
     // The invited player's way out is Home only (Vadym): no round of their own, and no rematch until the creator starts one.

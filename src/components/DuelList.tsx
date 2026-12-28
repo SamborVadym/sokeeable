@@ -5,6 +5,7 @@ import { DUEL_GAME_EMOJI, duelAgainstKey, duelItemState, duelListPerson, duelRec
 import { DeleteDuelButton } from './DeleteDuelButton';
 import { Avatar } from './Avatar';
 import { cardClass } from '../utils/cardClass';
+import { DUEL_OUTCOME_COLOUR } from '../utils/duelOutcome';
 
 type Props = {
   items: readonly DuelRecordItem[];
@@ -14,9 +15,9 @@ type Props = {
 };
 
 const COLOUR: Readonly<Record<DuelItemState, string>> = {
-  won: 'text-emerald-400',
-  lost: 'text-rose-400',
-  draw: 'text-slate-300',
+  won: DUEL_OUTCOME_COLOUR.won,
+  lost: DUEL_OUTCOME_COLOUR.lost,
+  draw: DUEL_OUTCOME_COLOUR.draw,
   playFirst: 'text-amber-400',
   yourTurn: 'text-amber-400',
   invited: 'text-amber-400',
