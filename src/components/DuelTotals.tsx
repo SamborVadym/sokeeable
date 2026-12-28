@@ -1,6 +1,6 @@
 import { useI18n } from '../hooks/useI18n';
 import type { DuelRecord } from '../types/duelRecord';
-import { cardClass } from '../utils/cardClass';
+import { cardClass, statLayout } from '../utils/cardClass';
 import { DUEL_OUTCOME_COLOUR } from '../utils/duelOutcome';
 
 type Props = { record: Pick<DuelRecord, 'won' | 'lost' | 'drawn'> };
@@ -16,7 +16,7 @@ export const DuelTotals = ({ record }: Props) => {
   return (
     <dl className="grid grid-cols-3 gap-3">
       {totals.map(({ label, value, colour }) => (
-        <div key={label} className={`${cardClass('tile')} flex flex-col-reverse`}>
+        <div key={label} className={`${cardClass('tile')} ${statLayout}`}>
           <dt className="text-sm text-slate-400">{label}</dt>
           <dd className={`text-xl font-extrabold ${colour}`}>{value.toLocaleString(language)}</dd>
         </div>

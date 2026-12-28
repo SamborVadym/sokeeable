@@ -3,7 +3,7 @@ import { useSentenceStats } from '../../hooks/useSentenceStats';
 import { percent, seconds, topicName, weakestFirst } from '../../utils/sentenceStats';
 import { ProfileSection } from './ProfileSection';
 import { ButtonLink } from '../Button';
-import { cardClass } from '../../utils/cardClass';
+import { cardClass, statLayout } from '../../utils/cardClass';
 
 /**
  * Sentence Builder: sentences solved, the share right on the first try, times, streaks, accuracy by topic (weakest
@@ -27,7 +27,7 @@ export const SentenceSection = () => {
       <div className="flex flex-col gap-5">
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {totals.map(({ label, value }) => (
-            <div key={label} className={`${cardClass('tile')} flex flex-col-reverse`}>
+            <div key={label} className={`${cardClass('tile')} ${statLayout}`}>
               <dt className="text-sm text-slate-400">{label}</dt>
               <dd className="text-xl font-extrabold">{value}</dd>
             </div>

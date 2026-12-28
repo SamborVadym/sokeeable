@@ -14,3 +14,9 @@ const TONES: Record<CardTone, string> = {
 };
 
 export const cardClass = (tone: CardTone = 'panel') => TONES[tone];
+
+/**
+ * Layout of a number with its label under it (`<dt>` first for screen readers, shown second).
+ * The number sits at the top, so numbers in one row line up even when a label wraps onto more lines.
+ */
+export const statLayout = 'flex flex-col-reverse justify-end';

@@ -5,7 +5,7 @@ import { EndGameButton } from '../../../components/EndGameButton';
 import { HomeButton } from '../../../components/HomeButton';
 import { MascotCheer } from '../../../components/MascotCheer';
 import type { ReviewGrade } from '../../../types/review';
-import { cardClass } from '../../../utils/cardClass';
+import { cardClass, statLayout } from '../../../utils/cardClass';
 import { cheerMood, goodShare } from '../../../utils/mascot';
 import { useI18n } from '../hooks/useI18n';
 import { useSavedWords } from '../hooks/useSavedWords';
@@ -79,7 +79,7 @@ const ReviewDone = ({ review, onPlayRound }: { review: Review; onPlayRound: () =
       <MascotCheer mood={cheerMood(goodShare(tally.good + tally.hard, total))} seed={tally.good} />
       <dl className="grid grid-cols-3 gap-2 text-center">
         {(['good', 'hard', 'again'] as const).map((grade) => (
-          <div key={grade} className={`${cardClass('stat')} flex flex-col-reverse gap-1 py-3`}>
+          <div key={grade} className={`${cardClass('stat')} ${statLayout} gap-1 py-3`}>
             <dt className="text-sm text-slate-300">{t(`review.${grade}`)}</dt>
             <dd className="text-2xl font-black text-slate-100" data-testid={`review-${grade}`}>
               {tally[grade]}

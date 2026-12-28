@@ -9,7 +9,7 @@ import { useI18n } from '../hooks/useI18n';
 import { useVisitsPage } from '../hooks/useVisitsPage';
 import type { MessageKey } from '../types/i18n';
 import type { VisitCount, VisitReport } from '../types/visits';
-import { cardClass } from '../utils/cardClass';
+import { cardClass, statLayout } from '../utils/cardClass';
 import { allHours, deviceLabelKey, pageLabelKey, VISIT_PERIODS, visitTotals } from '../utils/visits';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -30,7 +30,7 @@ const Report = ({ report }: { report: VisitReport }) => {
     <>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {tiles.map(({ label, value }) => (
-          <div key={label} className={`${cardClass('soft')} flex flex-col-reverse justify-end gap-1`}>
+          <div key={label} className={`${cardClass('soft')} ${statLayout} gap-1`}>
             <dt className="text-sm leading-snug text-slate-400">{t(label)}</dt>
             <dd className="text-2xl font-extrabold tabular-nums text-slate-100">{value.toLocaleString(language)}</dd>
           </div>
