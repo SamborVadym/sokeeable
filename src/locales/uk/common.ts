@@ -121,6 +121,8 @@ export const common = {
   'classGame.createFailed': 'Не вдалося створити гру для класу. Спробуй пізніше.',
   'classGame.loading': 'Завантажуємо гру класу…',
   'classGame.missing': 'Такої гри класу немає.',
+  'classGame.loadFailed': 'Не вдалося завантажити гру класу. Пробуємо ще раз…',
+  'duel.loadFailed': 'Не вдалося завантажити дуель. Пробуємо ще раз…',
   'classGame.title': 'Гра класу',
   'classGame.resultsTitle': 'Результати класу',
   'classGame.by': 'Вчитель: {name}',

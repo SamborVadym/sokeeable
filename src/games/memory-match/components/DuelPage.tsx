@@ -35,7 +35,7 @@ export const DuelPage = ({ id }: Props) => {
   if (!duel) {
     return (
       <section className="flex flex-col items-start gap-4">
-        <p className="text-slate-300">{t('duel.missing')}</p>
+        <div className="text-slate-300">{page.status === 'failed' ? <Alert>{tShell('duel.loadFailed')}</Alert> : t('duel.missing')}</div>
         {footer}
       </section>
     );

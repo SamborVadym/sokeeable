@@ -1,4 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { readRecord } from '../../../lib/readRecord';
+import type { Read } from '../../../types/read';
 import type { CreatedDuel } from '../../../types/duelLimit';
 import { createDuelWith } from '../../../lib/duelLimit';
 import { dailyLimitOf } from '../../../utils/duelLimit';
@@ -110,9 +112,9 @@ export const endRun = async (client: SupabaseClient, run: string): Promise<void>
 export const createDuel = (client: SupabaseClient): Promise<CreatedDuel> => createDuelWith(client, 'create_dice_duel');
 
 /** A duel for its page: a signed-in viewer who isn't a player of an open duel joins it on the way. */
-export const loadDuel = async (client: SupabaseClient, id: string, signedIn: boolean): Promise<DiceDuel | null> => {
-  const duel = parseDuel(await call(client, 'get_dice_duel', { p_duel: id }));
-  if (duel && duel.status === 'open' && duel.me === null && signedIn) return parseDuel(await call(client, 'join_dice_duel', { p_duel: id })) ?? duel;
+export const loadDuel = async (client: SupabaseClient, id: string, signedIn: boolean): Promise<Read<DiceDuel>> => {
+  const duel = await readRecord(client, 'get_dice_duel', { p_duel: id }, parseDuel);
+  if (typeof duel === 'object' && duel.status === 'open' && duel.me === null && signedIn) return parseDuel(await call(client, 'join_dice_duel', { p_duel: id })) ?? duel;
   return duel;
 };
 

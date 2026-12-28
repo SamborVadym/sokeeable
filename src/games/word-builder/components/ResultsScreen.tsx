@@ -36,6 +36,8 @@ type Props = {
   place?: ChallengePlace | null;
   /** The player pressed "End game" before the time ran out. */
   endedEarly?: boolean;
+  /** "End game" stopped a round that therefore doesn't count. */
+  notCounted?: boolean;
   stats?: Stats | undefined;
   showAll: boolean;
   onToggleShowAll: () => void;
@@ -55,6 +57,7 @@ export const ResultsScreen = ({
   place = null,
   newWords = null,
   endedEarly = false,
+  notCounted = false,
   stats,
   showAll,
   onToggleShowAll,
@@ -64,8 +67,6 @@ export const ResultsScreen = ({
   const { t } = useI18n();
   const shownScore = useCountUp(words.length);
   const headingRef = useFocusOnMount<HTMLHeadingElement>();
-  // Leaving at once with nothing found is not worth sharing.
-  const canShare = !(endedEarly && words.length === 0);
   const longest = longestWord(words);
   const missed = missedWords(possible, words);
   // After "End game" the answers stay hidden (Vadym), so leaving early can't be used to peek at the words.
@@ -74,6 +75,11 @@ export const ResultsScreen = ({
     <section className="flex flex-col items-center gap-6 text-center">
       <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold text-slate-100 outline-none">{endedEarly ? t('results.roundOver') : t('results.timesUp')}</h2>
       <MascotCheer mood={cheerMood(words.length >= 5)} seed={words.length} />
+      {notCounted && (
+        <p className="text-slate-400" data-testid="round-ended">
+          {t('results.ended')}
+        </p>
+      )}
       {challenge !== null && (
         <p className="text-slate-300" data-testid="challenge">
           {challenge.counted
@@ -106,9 +112,11 @@ export const ResultsScreen = ({
       <p className="text-slate-300">
         {t('results.foundOf', { count: words.length, total: totalWords(possible, words) })}
       </p>
-      <p className="text-lg font-semibold text-amber-400" data-testid="encouragement">
-        {encouragement(words.length, totalWords(possible, words), best?.isNewBest ?? false, t)}
-      </p>
+      {!endedEarly && (
+        <p className="text-lg font-semibold text-amber-400" data-testid="encouragement">
+          {encouragement(words.length, totalWords(possible, words), best?.isNewBest ?? false, t)}
+        </p>
+      )}
       {best !== null && (
         <p className={best.isNewBest ? 'font-semibold text-emerald-400' : 'text-slate-400'} data-testid="best">
           {best.isNewBest ? `${t('results.newBest')} ` : ''}{t('results.best', { word: best.current.words[bigWord] ?? 0, overall: best.current.overall })}
@@ -131,7 +139,7 @@ export const ResultsScreen = ({
             {showAll ? t('results.showMine') : t('results.showAll')}
           </Button>
         )}
-        {canShare && (
+        {!endedEarly && (
           <ShareControls
             content={{ bigWord, found: words.length, total: totalWords(possible, words), dailyStreak: daily?.streak ?? null,
               challenge: challengeShare(challenge, place),

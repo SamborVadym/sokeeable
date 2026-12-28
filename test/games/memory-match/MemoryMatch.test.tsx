@@ -287,8 +287,8 @@ describe('Memory Match on the server', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Challenge a friend' }));
     });
     expect(rpc).toHaveBeenCalledWith('create_memory_duel', { p_level: 'medium', p_lang: 'uk' });
-    // The new duel's page opens (this server has no duels to show).
-    expect(await screen.findByText('This duel doesn’t exist.')).toBeInTheDocument();
+    // The new duel's page opens (this server can't read duels).
+    expect(await screen.findByText('Couldn’t load the duel. Trying again…')).toBeInTheDocument();
   });
 
   it('says when today’s duels for a student are used up', async () => {

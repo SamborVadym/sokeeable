@@ -1,6 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ClassGame, ClassGameEntry, ClassGameName, ClassSettings } from '../types/classGame';
+import type { Read } from '../types/read';
 import { parseClassGame, parseClassGames } from '../utils/classGame';
+import { readRecord } from './readRecord';
 
 const call = async (client: SupabaseClient, name: string, args?: Record<string, unknown>): Promise<unknown> => {
   try {
@@ -18,9 +20,9 @@ export const createClassGame = async (client: SupabaseClient, game: ClassGameNam
 };
 
 /** A class game for its page: a signed-in viewer (or guest) who isn't in a joining class joins it on the way. */
-export const loadClassGame = async (client: SupabaseClient, id: string, signedIn: boolean): Promise<ClassGame | null> => {
-  const game = parseClassGame(await call(client, 'get_class_game', { p_class: id }));
-  if (game && game.status === 'lobby' && game.me === null && signedIn) return parseClassGame(await call(client, 'join_class_game', { p_class: id })) ?? game;
+export const loadClassGame = async (client: SupabaseClient, id: string, signedIn: boolean): Promise<Read<ClassGame>> => {
+  const game = await readRecord(client, 'get_class_game', { p_class: id }, parseClassGame);
+  if (typeof game === 'object' && game.status === 'lobby' && game.me === null && signedIn) return parseClassGame(await call(client, 'join_class_game', { p_class: id })) ?? game;
   return game;
 };
 

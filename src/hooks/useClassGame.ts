@@ -13,6 +13,8 @@ import { useSupabase } from './useSupabase';
  * on the way while the class is joining), read again every few seconds while students join or play (visible tab
  * only, and not while the viewer's own turn is on the screen), the teacher's Start, and the link to send to the class.
  * The game's own turn is the game's: `reload` reads the class again after it.
+ * A read that fails keeps what the page shows and is tried again on the clock, so one dropped request never turns the
+ * page into "this class game doesn't exist".
  * Live (Vadym, 2026-12-26): the teacher and the students who joined also listen to the class's topic, so a join, the
  * Start, a turn and (for the teacher) a score show at once; the clock then only backs that up, and takes over again
  * if the connection drops.
@@ -26,7 +28,7 @@ export const useClassGame = (id: string, paused: boolean) => {
   const openDialog = useAppStore((state) => state.openDialog);
   const signedIn = authStatus === 'signedIn' || authStatus === 'guest';
   const [game, setGame] = useState<ClassGame | null>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'missing'>(client ? 'loading' : 'missing');
+  const [status, setStatus] = useState<'loading' | 'ready' | 'missing' | 'failed'>(client ? 'loading' : 'missing');
   const [starting, setStarting] = useState<'idle' | 'busy' | 'failed'>('idle');
   const [reloads, setReloads] = useState(0);
   const [now, setNow] = useState(() => Date.now());
@@ -41,10 +43,20 @@ export const useClassGame = (id: string, paused: boolean) => {
     let current = true;
     void loadClassGame(client, id, signedIn).then((next) => {
       if (!current) return;
-      setGame(next);
-      setStatus(next ? 'ready' : 'missing');
       setNow(Date.now());
-      if (next?.status === 'done' && next.me === 'player') {
+      // A dropped request keeps what the page shows; the clock asks again.
+      if (next === 'failed') {
+        setStatus((last) => (last === 'ready' ? last : 'failed'));
+        return;
+      }
+      if (next === 'missing') {
+        setGame(null);
+        setStatus('missing');
+        return;
+      }
+      setGame(next);
+      setStatus('ready');
+      if (next.status === 'done' && next.me === 'player') {
         if (next.next && sawNoNext.current) void navigate(`${pathname}?class=${next.next}`);
         sawNoNext.current = next.next === null;
       }
@@ -57,7 +69,7 @@ export const useClassGame = (id: string, paused: boolean) => {
   }, [authStatus, client, id, navigate, pathname, reloads, signedIn]);
 
   const waitsNext = awaitsNext(game);
-  const live = (isLive(game) || waitsNext) && !paused;
+  const live = (isLive(game) || waitsNext || status === 'failed') && !paused;
   const topic = game && game.me && (isLive(game) || waitsNext) ? classTopic(id, game.me === 'teacher') : null;
   const connected = useLive(
     client,
@@ -77,7 +89,11 @@ export const useClassGame = (id: string, paused: boolean) => {
   }, [live, pollMs]);
 
   const reload = useCallback(() => setReloads((count) => count + 1), []);
-  const wait = useCallback(() => setStatus('loading'), []);
+  // What was read before the viewer's turn is dropped, so it can't come back if the next read fails.
+  const wait = useCallback(() => {
+    setGame(null);
+    setStatus('loading');
+  }, []);
 
   const start = useCallback(async () => {
     if (!client) return;

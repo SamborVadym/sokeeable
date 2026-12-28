@@ -41,7 +41,7 @@ export const ClassPage = ({ id }: Props) => {
           turn={{ onPlay: play, failed: turnFailed }}
         />
       ) : (
-        <p className="text-slate-300">{tShell('classGame.missing')}</p>
+        <p className="text-slate-300">{tShell(page.status === 'failed' ? 'classGame.loadFailed' : 'classGame.missing')}</p>
       )}
       {finish && <PairList pairs={finish.pairs} lang={board.lang} />}
       <ClassFooter />
