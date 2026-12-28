@@ -342,3 +342,55 @@ describe('a dice duel', () => {
     expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
   });
 });
+
+describe('a dice duel whose reads fail or are slow', () => {
+  const open = { id: ID, status: 'open', me: 'creator', creator: olena, opponent: null, mine: done(3, 1), theirs: { turn: 'none' } };
+  const wait = (ms: number) =>
+    act(async () => {
+      jest.advanceTimersByTime(ms);
+    });
+
+  it('tries again when the first read fails, instead of saying there is no such duel', async () => {
+    jest.useFakeTimers();
+    as('signedIn');
+    let fail = true;
+    const { client } = server(() => (fail ? undefined : open));
+    await renderDuel(client);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t load the duel. Trying again…');
+    expect(screen.queryByText('This duel doesn’t exist.')).not.toBeInTheDocument();
+    fail = false;
+    await wait(4000);
+    expect(screen.getByTestId('duel-waiting')).toBeInTheDocument();
+  });
+
+  it('keeps the page through a failed read and goes on reading', async () => {
+    jest.useFakeTimers();
+    as('signedIn');
+    let fail = false;
+    const { client, rpc } = server(() => (fail ? undefined : open));
+    await renderDuel(client);
+    fail = true;
+    await wait(15_000);
+    expect(screen.getByTestId('duel-waiting')).toBeInTheDocument();
+
+    const reads = rpc.mock.calls.length;
+    await wait(4000);
+    expect(rpc.mock.calls.length).toBeGreaterThan(reads);
+  });
+
+  it('never offers the turn again once its clock has run out, however the next read goes', async () => {
+    jest.useFakeTimers();
+    as('signedIn');
+    let reply: 'duel' | 'never' = 'duel';
+    const duel = { id: ID, status: 'ready', me: 'opponent', creator: olena, opponent: petro, mine: ready, theirs: done(3, 1) };
+    const { client } = server(() => (reply === 'duel' ? duel : new Promise(() => {})));
+    await renderDuel(client);
+    await click('Play your turn');
+    reply = 'never';
+    await wait(181_000);
+
+    expect(screen.queryByRole('button', { name: 'Play your turn' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Continue your turn' })).not.toBeInTheDocument();
+  });
+});

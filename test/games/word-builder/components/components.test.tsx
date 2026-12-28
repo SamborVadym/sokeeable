@@ -295,13 +295,15 @@ describe('ResultsScreen', () => {
       });
     });
 
-    it('is offered after a timeout with no words, but not after leaving early with none', () => {
+    it('is offered after a timeout with no words, never after leaving early', () => {
       const { rerender } = renderResults({ words: [] });
       expect(screen.getByRole('button', { name: 'Share' })).toBeInTheDocument();
       rerender(<ResultsScreen bigWord="teacher" words={[]} possible={possible} endedEarly showAll={false} onToggleShowAll={jest.fn()} onPlayAgain={jest.fn()} />);
       expect(screen.queryByRole('button', { name: 'Share' })).not.toBeInTheDocument();
-      rerender(<ResultsScreen bigWord="teacher" words={['tea']} possible={possible} endedEarly showAll={false} onToggleShowAll={jest.fn()} onPlayAgain={jest.fn()} />);
-      expect(screen.getByRole('button', { name: 'Share' })).toBeInTheDocument();
+      rerender(<ResultsScreen bigWord="teacher" words={['tea']} possible={possible} endedEarly notCounted showAll={false} onToggleShowAll={jest.fn()} onPlayAgain={jest.fn()} />);
+      expect(screen.queryByRole('button', { name: 'Share' })).not.toBeInTheDocument();
+      expect(screen.getByTestId('round-ended')).toHaveTextContent('doesn’t count');
+      expect(screen.queryByTestId('encouragement')).not.toBeInTheDocument();
     });
   });
 

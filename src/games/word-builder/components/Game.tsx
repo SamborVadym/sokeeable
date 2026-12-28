@@ -1,4 +1,6 @@
 import { useEffect, useMemo } from 'react';
+import { MascotLoading } from '../../../components/MascotLoading';
+import { useI18n } from '../hooks/useI18n';
 import { useBestScores } from '../hooks/useBestScores';
 import { useChallengePlace } from '../hooks/useChallengePlace';
 import { useCheckedSource } from '../hooks/useCheckedSource';
@@ -35,6 +37,7 @@ type Props = {
 };
 
 export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, sound, animations }: Props) => {
+  const { t } = useI18n();
   const feedback = useFeedback({ sound, animations });
   const rounds = useRoundSource();
   const lookup = useOnlineCheck();
@@ -63,12 +66,13 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
     stored,
   });
   const best = useBestScores({
-    finished: game.phase === 'finished',
+    // A round stopped with "End game" doesn't count, so it sets no best.
+    finished: game.phase === 'finished' && !game.endedEarly,
     bigWord: game.bigWord,
     score: game.words.length,
     durationMinutes: game.minutes,
     minWordLength: game.minLength,
-    round,
+    round: game.endedEarly ? null : round,
   });
   const daily = useDailyStreak({ finished: counted && game.challenge?.counted !== false, dailyDate: game.dailyDate });
   const stats = useStats({ finished: counted, score: game.words.length });
@@ -105,6 +109,8 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
       />
     );
   }
+  // A duel or class turn has no end screen of its own: it is saved, then its duel or class page shows the result.
+  if (game.savingTurn) return <MascotLoading text={t('results.savingTurn')} />;
   if (game.phase === 'finished') {
     return (
       <ResultsScreen
@@ -117,6 +123,8 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
         place={place}
         newWords={newWords}
         endedEarly={game.endedEarly}
+        // A counted daily attempt is on the day's board however it ended; until the database has said, say nothing.
+        notCounted={game.endedEarly && (!game.checked || game.challenge?.counted === false)}
         stats={stats}
         showAll={game.showAll}
         onToggleShowAll={game.toggleShowAll}

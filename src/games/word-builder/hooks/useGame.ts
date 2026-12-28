@@ -119,7 +119,8 @@ export const useGame = ({
         if (result) {
           setCheckedResult(result);
           setRoundWords(new Set(result.answers));
-        } else if (left > 0) {
+          // A duel or class turn waits on its saving message until the database has it, however long that takes.
+        } else if (left > 0 || duelTurn) {
           timer = setTimeout(() => attempt(left - 1), FINISH_RETRY_MS);
         }
       });
@@ -129,7 +130,7 @@ export const useGame = ({
       current = false;
       clearTimeout(timer);
     };
-  }, [state.phase, session, checked, checkedResult]);
+  }, [state.phase, session, checked, checkedResult, duelTurn]);
 
   const updateInput = (change: (input: string) => string) =>
     setEntry((current) => {
@@ -380,6 +381,8 @@ export const useGame = ({
     startFailed,
     reset,
     /** After the daily word the end screen's button starts a plain round instead ("New round"). */
+    /** A duel or class turn is over and on its way to the database. */
+    savingTurn: duelTurn && state.phase === 'finished',
     newRound: !duelTurn && dailyDate !== null,
     /**
      * "Play again" starts a plain round at once with a new random big word, by the player's settings. The daily word

@@ -367,3 +367,41 @@ describe('Word Dice with a class', () => {
     });
   });
 });
+
+describe('a class page whose reads fail', () => {
+  const lobby = () => classGame('lobby', 'player', [{ name: 'Me', turn: 'ready', me: true }]);
+  const wait = (ms: number) =>
+    act(async () => {
+      jest.advanceTimersByTime(ms);
+    });
+
+  it('keeps the class on the page and goes on reading after a failed read', async () => {
+    jest.useFakeTimers();
+    as('signedIn', 'student');
+    let reply: unknown = lobby();
+    const { client } = server(() => reply);
+    await renderClass(client);
+    reply = undefined;
+    await wait(4000);
+    expect(screen.getByTestId('class-panel')).toBeInTheDocument();
+
+    reply = classGame('playing', 'player', [{ name: 'Me', turn: 'ready', me: true }]);
+    await wait(4000);
+    expect(screen.getByRole('button', { name: 'Play now' })).toBeInTheDocument();
+    jest.useRealTimers();
+  });
+
+  it('tries again when the first read fails', async () => {
+    jest.useFakeTimers();
+    as('signedIn', 'student');
+    let fail = true;
+    const { client } = server(() => (fail ? undefined : lobby()));
+    await renderClass(client);
+    expect(screen.getByText('Couldn’t load the class game. Trying again…')).toBeInTheDocument();
+
+    fail = false;
+    await wait(4000);
+    expect(screen.getByTestId('class-panel')).toBeInTheDocument();
+    jest.useRealTimers();
+  });
+});

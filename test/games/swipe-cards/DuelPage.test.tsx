@@ -322,3 +322,20 @@ describe('a swipe duel', () => {
     expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
   });
 });
+
+describe('a swipe duel whose read fails', () => {
+  it('tries again, instead of saying there is no such duel', async () => {
+    jest.useFakeTimers();
+    as('signedIn');
+    let fail = true;
+    const { client } = server(() => (fail ? undefined : { id: ID, status: 'expired', me: 'creator', creator: olena, opponent: null, mine: ready, theirs: { turn: 'none' } }));
+    await renderDuel(client);
+    expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t load the duel. Trying again…');
+
+    fail = false;
+    await act(async () => {
+      jest.advanceTimersByTime(4000);
+    });
+    expect(screen.getByText('This duel has expired.')).toBeInTheDocument();
+  });
+});

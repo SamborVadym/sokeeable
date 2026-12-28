@@ -17,6 +17,9 @@ export const DUEL_PAGE_LIVE_POLL_MS = 120_000;
 export const waitsForOther = (duel: { mine: { turn: string } | null; status: string } | null): boolean =>
   duel?.mine?.turn === 'done' && duel.status !== 'done' && duel.status !== 'expired';
 
+/** How long after a failed read a duel page asks again. */
+export const DUEL_RETRY_MS = 4000;
+
 /** Signals that come close together lead to one read at most this often. */
 export const LIVE_MIN_GAP_MS = 1000;
 

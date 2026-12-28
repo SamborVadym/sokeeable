@@ -119,6 +119,8 @@ export const common = {
   'classGame.createFailed': 'The class game couldn’t be made. Try again later.',
   'classGame.loading': 'Loading the class game…',
   'classGame.missing': 'This class game doesn’t exist.',
+  'classGame.loadFailed': 'Couldn’t load the class game. Trying again…',
+  'duel.loadFailed': 'Couldn’t load the duel. Trying again…',
   'classGame.title': 'Class game',
   'classGame.resultsTitle': 'Class results',
   'classGame.by': 'Teacher: {name}',

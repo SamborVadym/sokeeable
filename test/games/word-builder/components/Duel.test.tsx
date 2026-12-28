@@ -46,6 +46,9 @@ const renderAt = (path: string, client: SupabaseClient | null) =>
     </MemoryRouter>,
   );
 
+/** The saved sign-in is read and there is none: a duel page reads only once that is known. */
+const visit = () => act(() => useAppStore.getState().setAuth('signedOut', null));
+
 const signIn = () => act(() => useAppStore.getState().setAuth('signedIn', { id: 'u2', email: 'me@example.com' }));
 
 describe('duels in Word Builder', () => {
@@ -211,6 +214,7 @@ describe('duels in Word Builder', () => {
   });
 
   it('lets a visitor play as a guest under their name', async () => {
+    visit();
     const user = userEvent.setup();
     let guestsOn = false;
     const { rpc, client } = clientWith({
@@ -258,6 +262,7 @@ describe('duels in Word Builder', () => {
   });
 
   it('asks a visitor to sign in, and says when a duel is taken, expired, missing or unreadable', async () => {
+    visit();
     const user = userEvent.setup();
     const { rpc, client } = clientWith({ get_duel: () => ({ ...DUEL, me: null, mine: null, theirs: null }) });
     const visitor = renderAt(`/word-builder/duel/${ID}`, client);
@@ -272,7 +277,7 @@ describe('duels in Word Builder', () => {
       [{ ...DUEL, status: 'open', me: null, opponent: null, mine: null, theirs: null, daily_limit: 10 }, /students can play up to 10 new duels a day/],
       [{ ...DUEL, status: 'expired' }, 'This duel has expired.'],
       [null, 'This duel doesn’t exist. Check the link.'],
-      [new Error('offline'), 'Could not load the duel. Try again later.'],
+      [new Error('offline'), 'Couldn’t load the duel. Trying again…'],
     ];
     for (const [reply, text] of cases) {
       const view = renderAt(`/word-builder/duel/${ID}`, clientWith({ join_duel: () => reply }).client);
@@ -391,6 +396,7 @@ describe('duels in Word Builder', () => {
   });
 
   it('tells a visitor who won a finished duel and asks players to sign in for the details', async () => {
+    visit();
     const duel = { ...DUEL, me: null, status: 'done', winner: 'creator', mine: null, theirs: null, big_word: 'trouble' };
     const { client } = clientWith({ get_duel: () => duel });
     const view = renderAt(`/word-builder/duel/${ID}`, client);
@@ -404,5 +410,36 @@ describe('duels in Word Builder', () => {
     renderAt(`/word-builder/duel/${ID}`, other);
     expect(await screen.findByText('A friend won this duel.')).toBeInTheDocument();
     expect(screen.queryByText(/Sign in to see both players/)).not.toBeInTheDocument();
+  });
+});
+
+describe('the end of a Word Builder duel turn', () => {
+  it('shows that the turn is being saved, never a solo end screen, and keeps asking until it is', async () => {
+    jest.useFakeTimers();
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    signIn();
+    let saved = false;
+    const { client } = clientWith({ join_duel: () => DUEL, start_duel_turn: () => START, finish_session: () => (saved ? RESULT : new Error('offline')) });
+    renderAt(`/word-builder/duel/${ID}`, client);
+    await user.click(await screen.findByRole('button', { name: 'Start your turn' }));
+    await user.click(await screen.findByRole('button', { name: 'End game' }));
+    await user.click(screen.getByRole('button', { name: 'End it' }));
+
+    // Well past the retries of a solo round.
+    for (let tries = 0; tries < 8; tries += 1) {
+      await act(async () => {
+        jest.advanceTimersByTime(2000);
+      });
+    }
+    expect(screen.getByText('Saving your turn…')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Play again' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Share' })).not.toBeInTheDocument();
+
+    saved = true;
+    await act(async () => {
+      jest.advanceTimersByTime(2000);
+    });
+    expect(await screen.findByText('Ann_A challenges you!')).toBeInTheDocument();
+    jest.useRealTimers();
   });
 });

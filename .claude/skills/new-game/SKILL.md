@@ -68,7 +68,7 @@ duels. Compare the finished game with them: a feature that several games have mu
   friend", `dailyLimitOf` in its duel parser and `DuelLimitNotice` on its duel page.
   Live updates: the trigger `live_duel` on the duel table (`private.live_duel_changed('<id>', '{<columns that change
   during a turn>}')`, so a score the other side can't see yet sends nothing), the game in `DUEL_GAMES`
-  (`src/utils/live.ts`), and `useDuelPing(id, reload, playing)` in its duel hook. A game that gets class games writes
+  (`src/utils/live.ts`), and `useDuelLoad` in its duel hook (it reads the duel, listens with `useDuelPing`, and handles failed reads). A game that gets class games writes
   its scores to `class_players`, which already signals.
 
 ## 3. The database (a new migration, see the database-migration skill)

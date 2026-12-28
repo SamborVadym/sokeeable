@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useDuelPing } from '../../../hooks/useLive';
+import { useCallback, useState } from 'react';
+import { useDuelLoad } from '../../../hooks/useDuelLoad';
 import { waitsForOther } from '../../../utils/live';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
@@ -17,46 +17,18 @@ import { useCardBacks } from './useCardBacks';
  */
 export const useMemoryDuel = (id: string) => {
   const client = useSupabase();
-  const authStatus = useAppStore((state) => state.auth.status);
   const openDialog = useAppStore((state) => state.openDialog);
-  const signedIn = authStatus === 'signedIn' || authStatus === 'guest';
+  const [turnFailed, setTurnFailed] = useState(false);
   const board = useMemoryBoard();
   const { back } = useCardBacks(board.state.finish);
   const { loading, begin, reset, end: endBoard } = board;
-  const [duel, setDuel] = useState<MemoryDuel | null>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'missing'>(client ? 'loading' : 'missing');
-  const [turnFailed, setTurnFailed] = useState(false);
-  const [closing, setClosing] = useState(false);
-
-  const [reload, setReload] = useState(0);
-
-  // Read again on sign-in or out, after the viewer's turn (the duel then shows their time, and the winner if the other
-  // side has played), and after a turn that couldn't start.
-  const turnDone = board.state.phase === 'done';
-  useEffect(() => {
-    if (!client || authStatus === 'loading') return undefined;
-    let current = true;
-    void loadDuel(client, id, signedIn).then((next) => {
-      if (!current) return;
-      setDuel(next);
-      setStatus(next ? 'ready' : 'missing');
-      setClosing(false);
-    });
-    return () => {
-      current = false;
-    };
-    // `reload` and `turnDone` are only triggers: the duel changed on the server.
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies
-  }, [authStatus, client, id, reload, signedIn, turnDone]);
+  const phase = board.state.phase;
+  const playing = phase === 'loading' || phase === 'playing' || phase === 'failed';
+  const { duel, status, signedIn, guest, reload, closeTurn } = useDuelLoad<MemoryDuel>({ id, load: loadDuel, waits: waitsForOther, playing, turnDone: phase === 'done' });
 
   // Ending a turn (End game, or leaving the page) closes it on the server, where it keeps its score; the duel page
   // then shows the duel read again, with the result when the other side has played (Vadym: the invited player saw none).
-  const closeTurn = useCallback(async () => {
-    setClosing(true);
-    await endBoard();
-    setReload((count) => count + 1);
-  }, [endBoard]);
-  const end = useEndGame(() => void closeTurn());
+  const end = useEndGame(() => void closeTurn(endBoard));
 
   const duelLang = duel?.lang ?? 'uk';
   const play = useCallback(async () => {
@@ -67,30 +39,24 @@ export const useMemoryDuel = (id: string) => {
     if (!turn) {
       reset();
       setTurnFailed(true);
-      setReload((count) => count + 1);
+      reload();
       return;
     }
     begin({ kind: 'server', client, run: turn.run, lang: duelLang }, turn.found);
-  }, [begin, client, duelLang, id, loading, reset]);
+  }, [begin, client, duelLang, id, loading, reload, reset]);
 
   const link = duelLink(window.location.href, id);
 
-  const phase = board.state.phase;
-  const playing = phase === 'loading' || phase === 'playing' || phase === 'failed';
-  // The other player joined, played or declined: the page shows it at once (after the viewer's own turn, if one is on).
-  useDuelPing(id, () => setReload((count) => count + 1), playing, waitsForOther(duel));
-
   return {
     duel,
-    /** Loading also while an ended turn is being closed, so a stale "Continue" never shows. */
-    status: closing ? 'loading' : status,
+    status,
     board,
     back,
     /** The board is on the page (being loaded, played, or lost). */
     playing,
     signedIn,
     /** Playing as a guest (no account): offered one after the turn. */
-    guest: authStatus === 'guest',
+    guest,
     end,
     turnFailed,
     link,
