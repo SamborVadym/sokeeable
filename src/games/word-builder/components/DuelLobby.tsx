@@ -107,6 +107,16 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
         </>
       )}
 
+      {/* As in the other duel games: a guest is offered an account as soon as their turn is over. */}
+      {lobby.guest && duel?.me && duel.mine?.turn === 'done' && (
+        <>
+          <p className="text-slate-300">{tShell('guest.keep')}</p>
+          <Button type="button" onClick={lobby.signIn} variant="secondary">
+            {tShell('guest.signUp')}
+          </Button>
+        </>
+      )}
+
       {duel && tools === 'open' && (
         <>
           <InviteByName duel={duel} onInvited={lobby.reload} />
@@ -137,14 +147,6 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
           {duel.me ? (
             <>
               <DuelResult duel={duel} avatarOf={lobby.avatarOf} />
-              {lobby.guest && (
-                <>
-                  <p className="text-slate-300">{tShell('guest.keep')}</p>
-                  <Button type="button" onClick={lobby.signIn} variant="secondary">
-                    {tShell('guest.signUp')}
-                  </Button>
-                </>
-              )}
             </>
           ) : (
             <>

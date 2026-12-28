@@ -238,6 +238,6 @@ export const profile = {
   'notifications.failed': 'Не вдалося. Спробуй ще раз.',
   'notifications.kinds': 'Що надсилати',
   'notifications.kindsHint': 'Це діє на всіх твоїх пристроях.',
-  'notifications.duels': 'Запрошення на дуель і коли хтось приймає мою дуель',
+  'notifications.duels': 'Запрошення на дуель, реванші та коли хтось приймає мою дуель',
   'notifications.streak': 'О 19:00, якщо я ще не грав(-ла) того дня і серія перерветься',
 } as const satisfies Record<keyof typeof english, string>;

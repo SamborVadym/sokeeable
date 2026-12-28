@@ -97,7 +97,7 @@ describe('the Notifications section', () => {
 
   it('saves which kinds the account wants, for every device', async () => {
     const { fake, section } = setup(deviceWith(), { preferences: { theme: 'dark' } });
-    const duels = within(section).getByLabelText('Duel invitations, and when someone takes up my duel');
+    const duels = within(section).getByLabelText('Duel invitations and rematches, and when someone takes up my duel');
     expect(duels).toBeChecked();
     await userEvent.click(duels);
     await waitFor(() => expect(duels).not.toBeChecked());

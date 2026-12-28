@@ -51,6 +51,8 @@ const pushLanguage = (raw: unknown): Language => (raw === 'uk' ? 'uk' : 'en');
 
 const DUEL_GAMES: readonly DuelGame[] = ['word-builder', 'memory-match', 'word-dice', 'swipe-cards'];
 
+const DUEL_KINDS = ['duelInvite', 'duelJoined', 'duelRematch'] as const;
+
 /** A push's data, or null when it is not one the app sends. */
 export const parsePushPayload = (raw: unknown): PushPayload | null => {
   if (!isRecord(raw) || !isRecord(raw['data'])) return null;
@@ -60,11 +62,12 @@ export const parsePushPayload = (raw: unknown): PushPayload | null => {
     const days = data['days'];
     return typeof days === 'number' && Number.isInteger(days) && days > 0 ? { kind: 'streak', lang, data: { days } } : null;
   }
-  if (raw['kind'] !== 'duelInvite' && raw['kind'] !== 'duelJoined') return null;
+  const kind = DUEL_KINDS.find((value) => value === raw['kind']);
+  if (!kind) return null;
   const game = DUEL_GAMES.find((value) => value === data['game']);
   const id = text(data['id']);
   if (!game || !id) return null;
-  return { kind: raw['kind'], lang, data: { game, id, name: text(data['name']) } };
+  return { kind, lang, data: { game, id, name: text(data['name']) } };
 };
 
 /** The notification for a push, in the player's language. A duel opens its page; the streak reminder the home page. */

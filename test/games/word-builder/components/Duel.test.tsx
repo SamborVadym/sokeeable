@@ -261,6 +261,16 @@ describe('duels in Word Builder', () => {
     expect(useAppStore.getState().dialog).toBe('signIn');
   });
 
+  it('offers a guest an account right after their turn, before the other player has played', async () => {
+    act(() => useAppStore.getState().setAuth('guest', { id: 'g1', email: '' }));
+    const { client } = clientWith({
+      join_duel: () => ({ ...DUEL, mine: { turn: 'done', score: 3 }, theirs: { turn: 'ready' } }),
+    });
+    renderAt(`/word-builder/duel/${ID}`, client);
+    expect(await screen.findByRole('button', { name: 'Create an account' })).toBeInTheDocument();
+    expect(screen.getByTestId('duel-waiting')).toBeInTheDocument();
+  });
+
   it('asks a visitor to sign in, and says when a duel is taken, expired, missing or unreadable', async () => {
     visit();
     const user = userEvent.setup();

@@ -26,7 +26,7 @@ export type PushSubscriptionKeys = { endpoint: string; p256dh: string; auth: str
 
 /** What the server sends in a push (built by `claim_push_batch`). */
 export type PushPayload =
-  | { kind: 'duelInvite' | 'duelJoined'; lang: Language; data: { game: DuelGame; id: string; name: string | null } }
+  | { kind: 'duelInvite' | 'duelJoined' | 'duelRematch'; lang: Language; data: { game: DuelGame; id: string; name: string | null } }
   | { kind: 'streak'; lang: Language; data: { days: number } };
 
 /** A notification ready to show: its texts, the page it opens (relative to the site's base) and a tag (one per duel). */
