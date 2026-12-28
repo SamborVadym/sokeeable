@@ -86,6 +86,7 @@ describe('duels in Word Builder', () => {
     expect(screen.queryByRole('button', { name: 'Refresh' })).not.toBeInTheDocument();
     act(() => useAppStore.getState().pingDuel('word-builder', ID));
     expect(await screen.findByText('You lost this one.')).toBeInTheDocument();
+    expect(screen.getByTestId('duel-winner')).toHaveAttribute('data-outcome', 'lost');
     const mine = screen.getByRole('region', { name: 'You' });
     expect(mine).toHaveTextContent('1');
     expect(screen.getByRole('region', { name: 'Ann_A' })).toHaveTextContent('3');

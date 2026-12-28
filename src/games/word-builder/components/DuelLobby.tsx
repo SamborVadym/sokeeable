@@ -14,6 +14,8 @@ import { InviteByName } from './InviteByName';
 import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
 import { DuelLimitNotice } from '../../../components/DuelLimitNotice';
+import { DuelOutcome } from '../../../components/DuelOutcome';
+import { duelOutcomeOf } from '../../../utils/duelOutcome';
 
 const OUTCOME_KEY = {
   me: 'duel.won',
@@ -126,9 +128,7 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
 
       {stage === 'done' && duel && (
         <div className="flex w-full flex-col items-center gap-3" data-testid="duel-outcome">
-          <p className="text-3xl font-extrabold text-amber-400">
-            {t(OUTCOME_KEY[duel.winner ?? 'none'])}
-          </p>
+          <DuelOutcome outcome={duelOutcomeOf(OUTCOME_KEY[duel.winner ?? 'none'])} text={t(OUTCOME_KEY[duel.winner ?? 'none'])} />
           {duel.me && duel.mine?.turn === 'done' && duel.theirs?.turn === 'done' && (
             <p className="text-lg font-bold text-slate-100" data-testid="duel-score">
               {t('duel.score', { mine: duel.mine.score ?? 0, theirs: duel.theirs.score ?? 0, name: otherName })}

@@ -128,6 +128,7 @@ describe('a memory duel', () => {
     await act(async () => {});
     expect(rpc).toHaveBeenCalledWith('end_memory_run', { p_run: 'turn-1' });
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You lost this one.');
+    expect(screen.getByTestId('duel-winner')).toHaveAttribute('data-outcome', 'lost');
     expect(screen.getByText('25.0 s · 2 wrong pairs')).toBeInTheDocument();
     expect(screen.queryByText('Home page')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
@@ -159,6 +160,7 @@ describe('a memory duel', () => {
     await renderDuel(client);
     expect(rpc).toHaveBeenCalledWith('join_memory_duel', { p_duel: ID });
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You won!');
+    expect(screen.getByTestId('duel-winner')).toHaveAttribute('data-outcome', 'won');
     expect(screen.getByText('Petro')).toBeInTheDocument();
     expect(screen.getByText('31.2 s · 0 wrong pairs')).toBeInTheDocument();
     // The invited player's way out is Home only (Vadym): no round of their own, and no rematch until the creator starts one.

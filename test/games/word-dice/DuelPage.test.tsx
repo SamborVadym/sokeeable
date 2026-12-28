@@ -163,6 +163,7 @@ describe('a dice duel', () => {
     await act(() => new Promise((resolve) => setTimeout(resolve, 40)));
     expect(rpc).toHaveBeenCalledWith('end_dice_run', { p_run: 'turn-1' });
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You lost this one.');
+    expect(screen.getByTestId('duel-winner')).toHaveAttribute('data-outcome', 'lost');
     expect(screen.getByText('9 points · 6 words')).toBeInTheDocument();
     expect(screen.queryByText('Home page')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
@@ -194,6 +195,7 @@ describe('a dice duel', () => {
     await renderDuel(client);
     expect(rpc).toHaveBeenCalledWith('join_dice_duel', { p_duel: ID });
     expect(screen.getByTestId('duel-winner')).toHaveTextContent('You won!');
+    expect(screen.getByTestId('duel-winner')).toHaveAttribute('data-outcome', 'won');
     expect(screen.getByText('Petro')).toBeInTheDocument();
     expect(screen.getByText('9 points · 6 words')).toBeInTheDocument();
     // The invited player's way out is Home only (Vadym): no round of their own, and no rematch until the creator starts one.

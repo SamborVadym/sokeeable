@@ -1,5 +1,7 @@
 import { cardClass } from '../../../utils/cardClass';
 import { useI18n } from '../hooks/useI18n';
+import { DuelOutcome } from '../../../components/DuelOutcome';
+import { duelOutcomeOf } from '../../../utils/duelOutcome';
 import type { DuelPlayer, DuelSide, SwipeDuel } from '../types/swipe';
 import { duelSides, winnerKey } from '../utils/duel';
 
@@ -33,11 +35,7 @@ export const DuelScores = ({ duel }: Props) => {
   const key = winnerKey(duel);
   return (
     <div className="flex flex-col gap-3">
-      {key && (
-        <p data-testid="duel-winner" className="text-2xl font-bold text-orange-300">
-          {t(key)}
-        </p>
-      )}
+      {key && <DuelOutcome outcome={duelOutcomeOf(key)} text={t(key)} />}
       <ul className="grid gap-2 sm:grid-cols-2">
         <Side player={opponentFirst ? duel.opponent : duel.creator} side={left} you={duel.me !== null} />
         <Side player={opponentFirst ? duel.creator : duel.opponent} side={right} you={false} />
