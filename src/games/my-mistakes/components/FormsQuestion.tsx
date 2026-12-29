@@ -1,8 +1,10 @@
+import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import { TextInput } from '../../../components/Field';
 import type { MyMistakesGame } from '../hooks/useMyMistakes';
 import { useI18n } from '../hooks/useI18n';
 import type { MistakeItem } from '../types/mistakes';
+import { hasNonEnglishLetters } from '../../../utils/englishLetters';
 
 type Props = { game: MyMistakesGame; item: Extract<MistakeItem, { kind: 'forms' }> };
 
@@ -15,6 +17,8 @@ const FIELD = {
   lang: 'en',
   className: 'w-full min-w-0',
 } as const;
+
+const NOT_ENGLISH_ID = 'mistakes-forms-not-english';
 
 /** Under a box once answered: ✓ or ✗ (never colour alone) and the right forms. */
 const FormResult = ({ right, forms }: { right: boolean; forms: readonly string[] }) => {
@@ -64,6 +68,8 @@ export const FormsQuestion = ({ game, item }: Props) => {
             <TextInput
               {...FIELD}
               id="mistakes-past"
+              aria-invalid={state.notEnglish && hasNonEnglishLetters(state.typed)}
+              aria-describedby={state.notEnglish ? NOT_ENGLISH_ID : undefined}
               value={state.typed}
               readOnly={locked}
               enterKeyHint="next"
@@ -80,6 +86,8 @@ export const FormsQuestion = ({ game, item }: Props) => {
             <TextInput
               {...FIELD}
               id="mistakes-participle"
+              aria-invalid={state.notEnglish && hasNonEnglishLetters(state.participle)}
+              aria-describedby={state.notEnglish ? NOT_ENGLISH_ID : undefined}
               ref={game.participleRef}
               value={state.participle}
               readOnly={locked}
@@ -89,6 +97,11 @@ export const FormsQuestion = ({ game, item }: Props) => {
             {reveal && <FormResult right={reveal.participleRight} forms={reveal.participle} />}
           </div>
         </div>
+        {state.notEnglish && (
+          <Alert id={NOT_ENGLISH_ID} className="text-sm font-semibold">
+            {t('round.notEnglish')}
+          </Alert>
+        )}
         {!state.reply && (
           <Button type="submit" className="self-start" disabled={locked || state.typed.trim() === '' || state.participle.trim() === ''}>
             {t('round.check')}

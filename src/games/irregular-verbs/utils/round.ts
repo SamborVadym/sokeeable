@@ -22,6 +22,7 @@ export const initialRound: RoundState = {
   checking: false,
   reply: null,
   empty: false,
+  notEnglish: false,
   answered: [],
   ended: false,
 };
@@ -38,12 +39,14 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
     case 'type':
       if (state.reply || state.checking || !state.item) return state;
       return action.field === 'past'
-        ? { ...state, typedPast: action.text.slice(0, MAX_TYPED), empty: false }
-        : { ...state, typedParticiple: action.text.slice(0, MAX_TYPED), empty: false };
+        ? { ...state, typedPast: action.text.slice(0, MAX_TYPED), empty: false, notEnglish: false }
+        : { ...state, typedParticiple: action.text.slice(0, MAX_TYPED), empty: false, notEnglish: false };
     case 'empty':
-      return { ...state, empty: true };
+      return { ...state, empty: true, notEnglish: false };
+    case 'notEnglish':
+      return { ...state, empty: false, notEnglish: true };
     case 'checking':
-      return { ...state, checking: true, empty: false };
+      return { ...state, checking: true, empty: false, notEnglish: false };
     case 'failed':
       return { ...state, checking: false, deadline: null, phase: 'failed' };
     case 'replied': {
@@ -66,10 +69,10 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
         },
       ];
       // The clock stops where it was (the deadline stays, so the bar shows the time that was left).
-      return { ...state, checking: false, empty: false, reply, answered };
+      return { ...state, checking: false, empty: false, notEnglish: false, reply, answered };
     }
     case 'advancing':
-      return state.reply && !state.reply.over ? { ...state, item: null, reply: null, deadline: null, typedPast: '', typedParticiple: '', empty: false } : state;
+      return state.reply && !state.reply.over ? { ...state, item: null, reply: null, deadline: null, typedPast: '', typedParticiple: '', empty: false, notEnglish: false } : state;
     case 'shown':
       return state.phase === 'playing' && !state.item ? { ...state, item: action.item, deadline: action.now + VERB_SECONDS * 1000 } : state;
     case 'finish':

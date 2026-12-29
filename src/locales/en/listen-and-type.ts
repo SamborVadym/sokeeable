@@ -32,6 +32,7 @@ export const listenAndType = {
   'round.check': 'Check',
   'round.checking': 'Checking…',
   'round.empty': 'Type what you hear first.',
+  'round.notEnglish': 'Use English letters (a-z). Check your keyboard layout.',
   'round.correct': 'Right!',
   'round.correctClue': 'Right, with a clue (no points).',
   'round.wrong': 'Not quite.',

@@ -28,6 +28,14 @@ describe('certificate names', () => {
     expect(isValidName('a'.repeat(NAME_MAX_LENGTH + 1))).toBe(false);
   });
 
+  it('takes the curly apostrophe a phone types, and makes it straight', () => {
+    expect(normalizeName(' O’Neil ')).toBe("O'Neil");
+    expect(isValidName('O’Neil')).toBe(true);
+    expect(isValidName('Dʼarcy')).toBe(true);
+    expect(hasInvalidNameCharacters('O’Neil')).toBe(false);
+    expect(certificateNamesFromProfile({ firstName: 'Anna', lastName: 'O’Neil' })).toEqual({ firstName: 'Anna', lastName: "O'Neil" });
+  });
+
   it('finds characters that are not English letters', () => {
     expect(hasInvalidNameCharacters("Anna-Maria O'Neil")).toBe(false);
     expect(hasInvalidNameCharacters('Вадим')).toBe(true);

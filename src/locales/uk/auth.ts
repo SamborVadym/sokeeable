@@ -54,7 +54,7 @@ export const auth = {
   'auth.error.emailMissing': 'Введи email.',
   'auth.error.emailInvalid': 'Це не схоже на адресу email. Перевір її, наприклад name@example.com.',
   'auth.error.passwordShort': 'Пароль має містити щонайменше 8 символів.',
-  'auth.error.passwordLong': 'Пароль може містити щонайбільше 72 символи.',
+  'auth.error.passwordLong': 'Пароль задовгий: щонайбільше 72 символи, або 36 українських літер.',
   'auth.error.passwordMix': 'Додай у пароль хоча б одну літеру й одну цифру.',
   'auth.passwordHint': 'Щонайменше 8 символів, літери й цифри.',
   'signUp.nicknameHint': 'Його бачать інші гравці в рейтингах, лігах і дуелях. 3–20 символів: літери, цифри, «_», «.» або «-».',

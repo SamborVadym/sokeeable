@@ -17,6 +17,7 @@ import { localReply, localRound, localStart, type LocalRound } from '../utils/lo
 import { initialRound, reduceRound } from '../utils/round';
 import { RECENT_KEY } from '../utils/settings';
 import { useListenSettings } from './useListenSettings';
+import { hasNonEnglishLetters } from '../../../utils/englishLetters';
 
 type Source = { kind: 'server'; client: SupabaseClient; run: string } | { kind: 'local'; round: LocalRound };
 type Status = 'idle' | 'busy' | 'done' | 'failed';
@@ -90,6 +91,11 @@ export const useListenAndType = (speechForTests?: Speech | null) => {
     if (!current || state.phase !== 'playing' || state.reply || state.checking) return;
     if (state.typed.trim() === '') {
       dispatch({ type: 'empty' });
+      return;
+    }
+    // A Ukrainian letter that looks English ("С", "е") would only be marked wrong: ask for English letters first.
+    if (hasNonEnglishLetters(state.typed)) {
+      dispatch({ type: 'notEnglish' });
       return;
     }
     let reply;

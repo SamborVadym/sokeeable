@@ -27,6 +27,7 @@ export const irregularVerbs = {
   'round.check': 'Check',
   'round.checking': 'Checking…',
   'round.empty': 'Type both forms first.',
+  'round.notEnglish': 'Use English letters (a-z). Check your keyboard layout.',
   'round.correct': 'Right! Both forms.',
   'round.half': 'One form right.',
   'round.wrong': 'Not quite.',

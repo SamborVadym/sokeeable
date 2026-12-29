@@ -1,3 +1,4 @@
+import { Alert } from '../../../components/Alert';
 import { Button } from '../../../components/Button';
 import { DictationClue } from '../../../components/DictationClue';
 import { TextInput } from '../../../components/Field';
@@ -6,6 +7,8 @@ import { useI18n } from '../hooks/useI18n';
 import type { MistakeItem } from '../types/mistakes';
 
 type Props = { game: MyMistakesGame; item: Extract<MistakeItem, { kind: 'listen' }> };
+
+const NOT_ENGLISH_ID = 'mistakes-listen-not-english';
 
 /**
  * A Listen & Type word or sentence, as in that game: Listen, Slower and Clue (with no English voice only the clue, open
@@ -56,6 +59,8 @@ export const ListenQuestion = ({ game, item }: Props) => {
         <div className="flex gap-2">
           <TextInput
             id="mistakes-typed"
+            aria-invalid={state.notEnglish}
+            aria-describedby={state.notEnglish ? NOT_ENGLISH_ID : undefined}
             ref={game.inputRef}
             lang="en"
             className="min-w-0 flex-1"
@@ -74,6 +79,11 @@ export const ListenQuestion = ({ game, item }: Props) => {
             {t('round.check')}
           </Button>
         </div>
+        {state.notEnglish && (
+          <Alert id={NOT_ENGLISH_ID} className="text-sm font-semibold">
+            {t('round.notEnglish')}
+          </Alert>
+        )}
       </form>
     </div>
   );

@@ -27,6 +27,7 @@ export const irregularVerbs = {
   'round.check': 'Перевірити',
   'round.checking': 'Перевіряємо…',
   'round.empty': 'Спершу введи обидві форми.',
+  'round.notEnglish': 'Пиши англійськими літерами (a-z). Перевір розкладку клавіатури.',
   'round.correct': 'Правильно! Обидві форми.',
   'round.half': 'Одна форма правильна.',
   'round.wrong': 'Не зовсім.',

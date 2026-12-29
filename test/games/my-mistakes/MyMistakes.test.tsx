@@ -294,6 +294,15 @@ describe('My Mistakes', () => {
     // Enter in the first box once both are filled submits as usual.
     await act(async () => fireEvent.keyDown(past, { key: 'Enter' }));
     expect(screen.getByLabelText('Past participle')).toHaveFocus();
+    // A Ukrainian letter that looks English asks for English letters instead of being sent.
+    await act(async () => fireEvent.change(past, { target: { value: 'w\u0435nt' } }));
+    await click('Check');
+    expect(screen.getByRole('alert')).toHaveTextContent('Use English letters (a-z). Check your keyboard layout.');
+    expect(past).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Past participle')).toHaveAttribute('aria-invalid', 'false');
+    expect(rpc).not.toHaveBeenCalledWith('answer_mistake', expect.objectContaining({ p_words: expect.anything() }));
+    await act(async () => fireEvent.change(past, { target: { value: 'went' } }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     await click('Check');
     expect(rpc).toHaveBeenCalledWith('answer_mistake', { p_run: 'run-2', p_words: ['went', 'goed'] });
     const forms = screen.getAllByTestId('mistakes-form');
@@ -311,6 +320,10 @@ describe('My Mistakes', () => {
     expect(screen.getByTestId('dictation-clue')).toHaveTextContent('c·····');
     // Elementary: the clue has the translation too.
     expect(screen.getByTestId('dictation-clue')).toHaveTextContent('In Ukrainian: колір');
+    await act(async () => fireEvent.change(screen.getByLabelText('Type what you hear'), { target: { value: '\u0441olor' } }));
+    await click('Check');
+    expect(screen.getByRole('alert')).toHaveTextContent('Use English letters (a-z). Check your keyboard layout.');
+    expect(screen.getByLabelText('Type what you hear')).toHaveAttribute('aria-invalid', 'true');
     await act(async () => fireEvent.change(screen.getByLabelText('Type what you hear'), { target: { value: 'Color' } }));
     await click('Check');
     expect(rpc).toHaveBeenCalledWith('answer_mistake', { p_run: 'run-2', p_answer: 'Color', p_clue: true });

@@ -5,8 +5,14 @@ import type { PasswordStrength } from '../types/validation';
 export const EMAIL_MAX = 254;
 /** Set the same minimum in Supabase (Authentication → Providers → Email → Minimum password length). */
 const PASSWORD_MIN = 8;
-/** Supabase can't use more than 72 characters of a password. */
+/**
+ * Supabase can't use more than 72 bytes of a password (its bcrypt limit; it counts bytes, not letters). An English letter
+ * or digit is one byte, a Ukrainian letter two, so the box takes 72 characters and the check counts the bytes.
+ */
 export const PASSWORD_MAX = 72;
+
+/** A password's length as Supabase counts it: its bytes in UTF-8. */
+const passwordBytes = (password: string): number => new TextEncoder().encode(password).length;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -23,7 +29,7 @@ export const emailError = (raw: string): MessageKey | null => {
  */
 export const newPasswordError = (password: string): MessageKey | null => {
   if (password.length < PASSWORD_MIN) return 'auth.error.passwordShort';
-  if (password.length > PASSWORD_MAX) return 'auth.error.passwordLong';
+  if (passwordBytes(password) > PASSWORD_MAX) return 'auth.error.passwordLong';
   return /\p{L}/u.test(password) && /\d/.test(password) ? null : 'auth.error.passwordMix';
 };
 

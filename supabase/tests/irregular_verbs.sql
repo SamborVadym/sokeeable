@@ -24,6 +24,14 @@ begin
     or not public.irregular_form_right(E'\ufeffWas,\u2009Were', be) or public.irregular_form_right(E'\u00a0', learn) then
     raise exception 'unicode spaces';
   end if;
+  -- Punctuation next to a form (a phone's full stop after a double space, curly quotes, dashes) doesn't matter; digits and
+  -- letters that aren't English (a Ukrainian "е") do.
+  if not public.irregular_form_right('learnt.', learn) or not public.irregular_form_right('"Learned"; learnt!', learn)
+    or not public.irregular_form_right('learnt…', learn) or not public.irregular_form_right('“was” – were?', be)
+    or public.irregular_form_right('learnt2', learn) or public.irregular_form_right('l' || chr(1077) || 'arnt', learn)
+    or public.irregular_form_right('...', learn) then
+    raise exception 'punctuation';
+  end if;
   if public.irregular_tier('beginner') <> 1 or public.irregular_tier('intermediate') <> 2 or public.irregular_tier('advanced') <> 3
     or public.irregular_tier(null) <> 3 then
     raise exception 'tiers';

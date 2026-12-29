@@ -24,6 +24,17 @@ describe('checking a form', () => {
     expect(isFormRight('\u00a0', forms)).toBe(false);
   });
 
+  it('ignores punctuation next to a form, but not digits or letters that aren’t English, as `irregular_form_right` does', () => {
+    const forms = ['learned', 'learnt'];
+    expect(isFormRight('learnt.', forms)).toBe(true);
+    expect(isFormRight('"Learned"; learnt!', forms)).toBe(true);
+    expect(isFormRight('learnt…', forms)).toBe(true);
+    expect(formWords('“was” – were?')).toEqual(['was', 'were']);
+    expect(isFormRight('learnt2', forms)).toBe(false);
+    expect(isFormRight('l\u0435arnt', forms)).toBe(false);
+    expect(isFormRight('...', forms)).toBe(false);
+  });
+
   it('marks a verb and counts its points', () => {
     expect(markOf(true, true, false)).toBe('r');
     expect(markOf(true, false, false)).toBe('h');

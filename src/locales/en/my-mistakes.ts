@@ -34,6 +34,7 @@ export const myMistakes = {
   'round.phrase': 'Phrasal verb:',
   'round.past': 'Past simple',
   'round.participle': 'Past participle',
+  'round.notEnglish': 'Use English letters (a-z). Check your keyboard layout.',
   'round.formRight': 'right',
   'round.formWrong': 'wrong',
   'round.listen': 'Listen',

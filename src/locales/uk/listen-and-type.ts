@@ -33,6 +33,7 @@ export const listenAndType = {
   'round.check': 'Перевірити',
   'round.checking': 'Перевіряємо…',
   'round.empty': 'Спершу напиши, що чуєш.',
+  'round.notEnglish': 'Пиши англійськими літерами (a-z). Перевір розкладку клавіатури.',
   'round.correct': 'Правильно!',
   'round.correctClue': 'Правильно, з підказкою (без балів).',
   'round.wrong': 'Не зовсім.',

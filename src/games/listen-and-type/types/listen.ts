@@ -63,6 +63,8 @@ export type RoundState = {
   reply: ListenReply | null;
   /** "Check" was pressed with nothing typed. */
   empty: boolean;
+  /** "Check" was pressed with a letter that isn't English in the answer (the keyboard was on another layout). */
+  notEnglish: boolean;
   answered: readonly Answered[];
   /** The player left with End game: the end screen shows what they did, and it doesn't count. */
   ended: boolean;
@@ -74,6 +76,7 @@ export type RoundAction =
   | { type: 'type'; text: string }
   | { type: 'clue' }
   | { type: 'empty' }
+  | { type: 'notEnglish' }
   | { type: 'checking' }
   | { type: 'replied'; reply: ListenReply }
   | { type: 'failed' }

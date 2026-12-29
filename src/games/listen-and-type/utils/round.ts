@@ -14,6 +14,7 @@ export const initialRound: RoundState = {
   checking: false,
   reply: null,
   empty: false,
+  notEnglish: false,
   answered: [],
   ended: false,
 };
@@ -36,13 +37,15 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
         clue: action.clues,
       };
     case 'type':
-      return state.reply || state.checking ? state : { ...state, typed: action.text.slice(0, MAX_TYPED), empty: false };
+      return state.reply || state.checking ? state : { ...state, typed: action.text.slice(0, MAX_TYPED), empty: false, notEnglish: false };
     case 'clue':
       return state.reply ? state : { ...state, clue: true };
     case 'empty':
-      return { ...state, empty: true };
+      return { ...state, empty: true, notEnglish: false };
+    case 'notEnglish':
+      return { ...state, empty: false, notEnglish: true };
     case 'checking':
-      return { ...state, checking: true, empty: false };
+      return { ...state, checking: true, empty: false, notEnglish: false };
     case 'failed':
       return { ...state, checking: false, phase: 'failed' };
     case 'replied': {
@@ -54,7 +57,7 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
     case 'next':
       if (!state.reply) return state;
       if (state.reply.over || !state.reply.next) return { ...state, phase: 'finished' };
-      return { ...state, item: state.reply.next, reply: null, typed: '', clue: state.clues, empty: false };
+      return { ...state, item: state.reply.next, reply: null, typed: '', clue: state.clues, empty: false, notEnglish: false };
     case 'ended':
       return { ...state, phase: 'finished', checking: false, ended: true };
   }

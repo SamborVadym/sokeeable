@@ -12,6 +12,7 @@ export const initialRound: RoundState = {
   clue: false,
   autoClue: false,
   checking: false,
+  notEnglish: false,
   reply: null,
   answered: [],
   ended: false,
@@ -57,13 +58,15 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
     case 'clear':
       return open(state) ? { ...state, placed: [] } : state;
     case 'type':
-      return open(state) && (state.item?.kind === 'listen' || state.item?.kind === 'forms') ? { ...state, typed: action.text.slice(0, 200) } : state;
+      return open(state) && (state.item?.kind === 'listen' || state.item?.kind === 'forms') ? { ...state, typed: action.text.slice(0, 200), notEnglish: false } : state;
     case 'typeParticiple':
-      return open(state) && state.item?.kind === 'forms' ? { ...state, participle: action.text.slice(0, 40) } : state;
+      return open(state) && state.item?.kind === 'forms' ? { ...state, participle: action.text.slice(0, 40), notEnglish: false } : state;
     case 'clue':
       return open(state) && state.item?.kind === 'listen' ? { ...state, clue: true } : state;
+    case 'notEnglish':
+      return open(state) ? { ...state, notEnglish: true } : state;
     case 'checking':
-      return { ...state, checking: true };
+      return { ...state, checking: true, notEnglish: false };
     case 'failed':
       return { ...state, checking: false, phase: 'failed' };
     case 'replied': {
@@ -75,7 +78,7 @@ export const reduceRound = (state: RoundState, action: RoundAction): RoundState 
     case 'next':
       if (!state.reply) return state;
       if (state.reply.over || !state.reply.next) return { ...state, phase: 'finished' };
-      return { ...state, item: state.reply.next, reply: null, picked: null, placed: [], typed: '', participle: '', clue: clueFor(state.reply.next, state.autoClue) };
+      return { ...state, item: state.reply.next, reply: null, picked: null, placed: [], typed: '', participle: '', notEnglish: false, clue: clueFor(state.reply.next, state.autoClue) };
     case 'ended':
       return { ...state, phase: 'finished', checking: false, ended: true };
   }

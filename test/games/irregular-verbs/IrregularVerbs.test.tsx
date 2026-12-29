@@ -98,6 +98,19 @@ describe('Irregular Verbs without a server', () => {
     expect(screen.getByLabelText('Past participle')).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByLabelText('Past participle')).toHaveFocus();
 
+    // A Ukrainian letter that looks English asks for English letters instead of being marked wrong.
+    fireEvent.change(screen.getByLabelText('Past participle'), { target: { value: 'w\u0435nt' } });
+    await click('Check');
+    expect(screen.getByRole('alert')).toHaveTextContent('Use English letters (a-z). Check your keyboard layout.');
+    expect(screen.getByLabelText('Past participle')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Past simple')).toHaveAttribute('aria-invalid', 'false');
+    expect(screen.getByLabelText('Past participle')).toHaveFocus();
+    expect(screen.queryByTestId('verbs-verdict')).toBeEmptyDOMElement();
+    fireEvent.change(screen.getByLabelText('Past simple'), { target: { value: '\u0421ame' } });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    await click('Check');
+    expect(screen.getByLabelText('Past simple')).toHaveFocus();
+
     await answer(first.past[0] ?? '', 'nope');
     expect(screen.getByTestId('verbs-verdict')).toHaveTextContent('½ One form right.');
     expect(screen.getByTestId('verbs-verdict')).toHaveTextContent(`The forms: ${first.base}, ${first.past.join(' / ')}`);
