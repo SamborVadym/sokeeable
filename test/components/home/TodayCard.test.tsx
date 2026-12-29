@@ -23,6 +23,22 @@ describe('the Today card’s word review', () => {
   });
 });
 
+describe('the Today card’s word of the day', () => {
+  it('offers the word of the day until it is played', () => {
+    render(<TodayCard progress={null} />);
+    expect(screen.getByRole('link', { name: 'Play the word of the day' })).toHaveAttribute('href', '/guess-the-word');
+  });
+
+  it('once played, says how it went and offers a practice word instead', () => {
+    const { rerender } = render(<TodayCard progress={null} dailyWord={{ solved: true, tries: 3 }} />);
+    expect(screen.getByText('Done: found on try 3 of 6. A new word comes tomorrow.')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Play the word of the day' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Practice with another hidden word' })).toHaveAttribute('href', '/guess-the-word?play=round');
+    rerender(<TodayCard progress={null} dailyWord={{ solved: false, tries: 6 }} />);
+    expect(screen.getByText('Done for today: not found this time. A new word comes tomorrow.')).toBeInTheDocument();
+  });
+});
+
 describe('useReviewSummary', () => {
   const wrapper = (client: SupabaseClient | null) => ({ children }: { children: ReactNode }) => (
     <SupabaseContext.Provider value={client}>{children}</SupabaseContext.Provider>
