@@ -65,6 +65,8 @@ export type RoundState = {
   /** The clue opens by itself on every listen (the browser has no English voice). */
   autoClue: boolean;
   checking: boolean;
+  /** "Check" was pressed with a letter that isn't English in what was typed (the keyboard was on another layout). */
+  notEnglish: boolean;
   reply: MistakeReply | null;
   answered: readonly Answered[];
   /** The player left with End game: the end screen shows what they did, and it doesn't count. */
@@ -74,6 +76,7 @@ export type RoundState = {
 export type RoundAction =
   | { type: 'loading' }
   | { type: 'empty' }
+  | { type: 'notEnglish' }
   | { type: 'loaded'; start: MistakeStart; autoClue: boolean }
   | { type: 'pick'; option: string }
   | { type: 'place'; tile: number }

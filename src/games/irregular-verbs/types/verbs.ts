@@ -72,6 +72,8 @@ export type RoundState = {
   reply: VerbReply | null;
   /** "Check" was pressed with a form missing. */
   empty: boolean;
+  /** "Check" was pressed with a letter that isn't English in a form (the keyboard was on another layout). */
+  notEnglish: boolean;
   answered: readonly Answered[];
   /** The player left with End game: the end screen shows what they did, and it doesn't count. */
   ended: boolean;
@@ -82,6 +84,7 @@ export type RoundAction =
   | { type: 'loaded'; start: VerbStart; now: number }
   | { type: 'type'; field: Field; text: string }
   | { type: 'empty' }
+  | { type: 'notEnglish' }
   | { type: 'checking' }
   | { type: 'replied'; reply: VerbReply }
   | { type: 'failed' }

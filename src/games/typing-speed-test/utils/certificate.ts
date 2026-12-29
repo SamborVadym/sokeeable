@@ -20,14 +20,17 @@ const INK = '#1e293b';
 const MUTED = '#64748b';
 const ACCENT = '#b45309';
 
-/** Trims a name and collapses inner spaces. */
-export const normalizeName = (value: string): string => value.trim().replace(/\s+/g, ' ');
+/** The curly apostrophes a phone types (O’Neil) and the Ukrainian one (ʼ), made straight. */
+const straightApostrophes = (value: string): string => value.replace(/[‘’ʼ`´]/g, "'");
+
+/** Trims a name, collapses inner spaces and straightens its apostrophes. */
+export const normalizeName = (value: string): string => straightApostrophes(value).trim().replace(/\s+/g, ' ');
 
 /** English letters, with spaces, hyphens and apostrophes inside (e.g. "Anna-Maria", "O'Neil"). */
 const ENGLISH_NAME = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
 
 /** True when the text has a character that is not allowed in a name. */
-export const hasInvalidNameCharacters = (value: string): boolean => /[^A-Za-z '-]/.test(value);
+export const hasInvalidNameCharacters = (value: string): boolean => /[^A-Za-z '-]/.test(straightApostrophes(value));
 
 export const isValidName = (value: string): boolean => {
   const name = normalizeName(value);

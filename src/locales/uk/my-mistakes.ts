@@ -40,6 +40,7 @@ export const myMistakes = {
   'round.phrase': 'Фразове дієслово:',
   'round.past': 'Past simple',
   'round.participle': 'Past participle',
+  'round.notEnglish': 'Пиши англійськими літерами (a-z). Перевір розкладку клавіатури.',
   'round.formRight': 'правильно',
   'round.formWrong': 'неправильно',
   'round.listen': 'Слухати',

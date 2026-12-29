@@ -88,8 +88,8 @@ export const ListenRound = ({ game, item }: Props) => {
               autoCapitalize="off"
               spellCheck={false}
               enterKeyHint="done"
-              aria-invalid={state.empty}
-              aria-describedby={state.empty ? EMPTY_ID : undefined}
+              aria-invalid={state.empty || state.notEnglish}
+              aria-describedby={state.empty || state.notEnglish ? EMPTY_ID : undefined}
               onChange={(event) => game.type(event.target.value)}
               data-focus-first
             />
@@ -97,9 +97,9 @@ export const ListenRound = ({ game, item }: Props) => {
               {t('round.check')}
             </Button>
           </div>
-          {state.empty && (
+          {(state.empty || state.notEnglish) && (
             <p id={EMPTY_ID} role="alert" className="text-sm font-semibold text-rose-300">
-              {t('round.empty')}
+              {t(state.empty ? 'round.empty' : 'round.notEnglish')}
             </p>
           )}
         </form>

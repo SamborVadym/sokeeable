@@ -180,6 +180,12 @@ describe('Listen & Type without a server', () => {
     await click('Check');
     expect(screen.getByRole('alert')).toHaveTextContent('Type what you hear first.');
     expect(screen.getByLabelText('Type what you hear')).toHaveAttribute('aria-invalid', 'true');
+    // A Ukrainian letter that looks English asks for English letters instead of being marked wrong.
+    fireEvent.change(screen.getByLabelText('Type what you hear'), { target: { value: '\u0421at' } });
+    await click('Check');
+    expect(screen.getByRole('alert')).toHaveTextContent('Use English letters (a-z). Check your keyboard layout.');
+    expect(screen.getByLabelText('Type what you hear')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText('Sentence 1 of 10')).toBeInTheDocument();
     const first = bank('sentence', 3)[0]?.text ?? '';
     await answer(first.toLowerCase().replace(/[,.]/g, ''));
     expect(screen.getByTestId('listen-verdict')).toHaveTextContent('Right!');

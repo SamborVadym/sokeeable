@@ -14,6 +14,7 @@ import { tierOf } from '../utils/level';
 import { localNext, localReply, localRound, localStart, type LocalRound } from '../utils/local';
 import { initialRound, LANGUAGE_KEY, RECENT_KEY, reduceRound, VERB_SECONDS } from '../utils/round';
 import { useVerbClock } from './useVerbClock';
+import { hasNonEnglishLetters } from '../../../utils/englishLetters';
 
 type Source = { kind: 'server'; client: SupabaseClient; run: string } | { kind: 'local'; round: LocalRound };
 
@@ -104,6 +105,12 @@ export const useIrregularVerbs = (now: () => number = Date.now) => {
     if (state.typedPast.trim() === '' || state.typedParticiple.trim() === '') {
       dispatch({ type: 'empty' });
       (state.typedPast.trim() === '' ? pastRef : participleRef).current?.focus();
+      return;
+    }
+    // A Ukrainian letter that looks English ("С", "е") would only be marked wrong: ask for English letters first.
+    if (hasNonEnglishLetters(state.typedPast) || hasNonEnglishLetters(state.typedParticiple)) {
+      dispatch({ type: 'notEnglish' });
+      (hasNonEnglishLetters(state.typedPast) ? pastRef : participleRef).current?.focus();
       return;
     }
     void answer(false);

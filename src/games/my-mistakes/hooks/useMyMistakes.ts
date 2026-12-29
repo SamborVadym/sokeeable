@@ -11,6 +11,7 @@ import { endRun, sendAnswer, startRun, type MistakeAnswer } from '../lib/mistake
 import type { MistakeItem } from '../types/mistakes';
 import { translationOpenAt } from '../utils/explain';
 import { initialRound, reduceRound } from '../utils/round';
+import { hasNonEnglishLetters } from '../../../utils/englishLetters';
 
 type Source = { client: SupabaseClient; run: string };
 
@@ -152,6 +153,11 @@ export const useMyMistakes = () => {
     /** Checks the sentence once every tile is placed, or what was typed once there is something. */
     check: () => {
       const { item, placed, typed, participle, clue } = state;
+      // A Ukrainian letter that looks English ("С", "е") would only be marked wrong: ask for English letters first.
+      if ((item?.kind === 'listen' || item?.kind === 'forms') && (hasNonEnglishLetters(typed) || (item.kind === 'forms' && hasNonEnglishLetters(participle)))) {
+        dispatch({ type: 'notEnglish' });
+        return;
+      }
       if (item?.kind === 'listen') {
         if (typed.trim() !== '') void submit({ typed, clue });
         return;

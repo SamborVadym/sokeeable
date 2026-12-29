@@ -7,6 +7,7 @@ import type { VerbsGame } from '../hooks/useIrregularVerbs';
 import { useI18n } from '../hooks/useI18n';
 import { FormField } from './FormField';
 import { VerbClock } from './VerbClock';
+import { hasNonEnglishLetters } from '../../../utils/englishLetters';
 
 type Props = { game: VerbsGame };
 
@@ -85,8 +86,8 @@ export const VerbsRound = ({ game }: Props) => {
               value={state.typedPast}
               inputRef={game.pastRef}
               locked={locked}
-              invalid={state.empty && state.typedPast.trim() === ''}
-              describedBy={state.empty ? EMPTY_ID : undefined}
+              invalid={(state.empty && state.typedPast.trim() === '') || (state.notEnglish && hasNonEnglishLetters(state.typedPast))}
+              describedBy={state.empty || state.notEnglish ? EMPTY_ID : undefined}
               result={reply ? { right: reply.pastRight, forms: reply.past } : null}
               onText={game.typePast}
               onKeyDown={game.onPastKey}
@@ -98,15 +99,15 @@ export const VerbsRound = ({ game }: Props) => {
               value={state.typedParticiple}
               inputRef={game.participleRef}
               locked={locked}
-              invalid={state.empty && state.typedParticiple.trim() === ''}
-              describedBy={state.empty ? EMPTY_ID : undefined}
+              invalid={(state.empty && state.typedParticiple.trim() === '') || (state.notEnglish && hasNonEnglishLetters(state.typedParticiple))}
+              describedBy={state.empty || state.notEnglish ? EMPTY_ID : undefined}
               result={reply ? { right: reply.participleRight, forms: reply.participle } : null}
               onText={game.typeParticiple}
             />
           </div>
-          {state.empty && (
+          {(state.empty || state.notEnglish) && (
             <p id={EMPTY_ID} role="alert" className="text-sm font-semibold text-rose-300">
-              {t('round.empty')}
+              {t(state.empty ? 'round.empty' : 'round.notEnglish')}
             </p>
           )}
           {!reply && (

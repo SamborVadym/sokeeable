@@ -26,6 +26,12 @@ describe('credentials', () => {
     expect(newPasswordError('password')).toBe('auth.error.passwordMix');
   });
 
+  it('counts the 72 bytes Supabase allows, so a Ukrainian letter counts twice', () => {
+    expect(newPasswordError(`1${'b'.repeat(PASSWORD_MAX - 1)}`)).toBeNull();
+    expect(newPasswordError(`1${'п'.repeat(35)}`)).toBeNull();
+    expect(newPasswordError(`1${'п'.repeat(36)}`)).toBe('auth.error.passwordLong');
+  });
+
   it('rates how strong a password looks', () => {
     expect(passwordStrength('abc')).toBe('weak');
     expect(passwordStrength('secret12')).toBe('fair');

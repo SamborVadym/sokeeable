@@ -52,7 +52,7 @@ export const auth = {
   'auth.error.emailMissing': 'Enter your email.',
   'auth.error.emailInvalid': 'This doesn’t look like an email address. Check it, for example name@example.com.',
   'auth.error.passwordShort': 'The password needs at least 8 characters.',
-  'auth.error.passwordLong': 'The password can be at most 72 characters.',
+  'auth.error.passwordLong': 'The password is too long: at most 72 characters, or 36 Ukrainian letters.',
   'auth.error.passwordMix': 'Use at least one letter and one digit in the password.',
   'auth.passwordHint': 'At least 8 characters, with letters and digits.',
   'signUp.nicknameHint': 'Other players see it on leaderboards, in leagues and in duels. 3–20 characters: letters, digits, "_", "." or "-".',
