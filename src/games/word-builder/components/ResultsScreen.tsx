@@ -20,6 +20,7 @@ import { WordList } from './WordList';
 import { HomeButton } from '../../../components/HomeButton';
 import { Button } from '../../../components/Button';
 import { useI18n } from '../hooks/useI18n';
+import { useResetTimes } from '../../../hooks/useResetTimes';
 
 type Props = {
   bigWord: string;
@@ -65,6 +66,7 @@ export const ResultsScreen = ({
   newRound = false,
 }: Props) => {
   const { t } = useI18n();
+  const { day } = useResetTimes();
   const shownScore = useCountUp(words.length);
   const headingRef = useFocusOnMount<HTMLHeadingElement>();
   const longest = longestWord(words);
@@ -94,7 +96,10 @@ export const ResultsScreen = ({
       )}
       {daily !== null && (
         <p className="font-semibold text-amber-400" data-testid="daily-streak">
-          {t('results.dailyDone', { count: daily.streak, days: t('unit.days', { count: daily.streak }) })}
+          {t('results.dailyDone', { count: daily.streak, days: t('unit.days', { count: daily.streak }) })}{' '}
+          <span className="font-normal text-slate-300" data-testid="daily-next">
+            {t('start.dailyNext', { time: day })}
+          </span>
         </p>
       )}
       <p className="text-slate-300">

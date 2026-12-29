@@ -401,6 +401,7 @@ describe('daily word', () => {
     const props = { bigWord: 'teacher', words: [], possible: [], showAll: false, onToggleShowAll: jest.fn(), onPlayAgain: jest.fn() };
     const { rerender } = render(<ResultsScreen {...props} daily={{ streak: 1, playedToday: true, calendar: [] }} />);
     expect(screen.getByTestId('daily-streak')).toHaveTextContent('Daily word done! Streak: 1 day');
+    expect(screen.getByTestId('daily-next')).toHaveTextContent(/^A new daily word comes at \d{2}:\d{2}\.$/);
     rerender(<ResultsScreen {...props} daily={{ streak: 2, playedToday: true, calendar: [] }} />);
     expect(screen.getByTestId('daily-streak')).toHaveTextContent('Streak: 2 days');
     rerender(<ResultsScreen {...props} />);
