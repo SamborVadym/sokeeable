@@ -18,6 +18,12 @@ begin
     or public.irregular_form_right('', learn) or public.irregular_form_right(' or ', learn) or public.irregular_form_right(null, learn) then
     raise exception 'forms';
   end if;
+  -- Capital letters and the Unicode spaces a phone keyboard can add (no-break, narrow no-break, ideographic) count as
+  -- in the browser's check.
+  if not public.irregular_form_right(E'Learnt\u00a0', learn) or not public.irregular_form_right(E'LEARNED\u202for\u3000learnt', learn)
+    or not public.irregular_form_right(E'\ufeffWas,\u2009Were', be) or public.irregular_form_right(E'\u00a0', learn) then
+    raise exception 'unicode spaces';
+  end if;
   if public.irregular_tier('beginner') <> 1 or public.irregular_tier('intermediate') <> 2 or public.irregular_tier('advanced') <> 3
     or public.irregular_tier(null) <> 3 then
     raise exception 'tiers';
