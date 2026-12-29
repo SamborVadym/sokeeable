@@ -16,6 +16,14 @@ describe('checking a form', () => {
     expect(isFormRight('', forms)).toBe(false);
   });
 
+  it('splits at the Unicode spaces a phone keyboard can add, as `irregular_form_right` does', () => {
+    const forms = ['learned', 'learnt'];
+    expect(isFormRight('Learnt\u00a0', forms)).toBe(true);
+    expect(isFormRight('LEARNED\u202for\u3000learnt', forms)).toBe(true);
+    expect(formWords('\ufeffWas,\u2009Were')).toEqual(['was', 'were']);
+    expect(isFormRight('\u00a0', forms)).toBe(false);
+  });
+
   it('marks a verb and counts its points', () => {
     expect(markOf(true, true, false)).toBe('r');
     expect(markOf(true, false, false)).toBe('h');
