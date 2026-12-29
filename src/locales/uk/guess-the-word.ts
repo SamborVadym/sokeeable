@@ -59,7 +59,7 @@ export const guessTheWord = {
   'results.offline': 'Зіграно без зʼєднання, тому цей раунд не зараховується.',
   'results.signIn': 'Увійди, щоб отримувати бали в лізі за знайдені слова.',
   'results.kept': 'Слово дня вже зіграно. До наступного можна тренуватися на інших словах.',
-  'next.in': 'Наступне слово дня через {time}',
+  'next.in': 'Нове слово дня буде о {at} (через {time}).',
   'next.hours': '{hours} год {minutes} хв',
   'next.minutes': '{minutes} хв',
   'results.again': 'Нове слово',

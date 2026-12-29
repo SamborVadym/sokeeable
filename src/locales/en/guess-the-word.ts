@@ -58,7 +58,7 @@ export const guessTheWord = {
   'results.offline': 'Played offline, so this round doesn’t count.',
   'results.signIn': 'Sign in to get league points for the words you find.',
   'results.kept': 'You’ve already played today’s word. Until the next one, try practice words.',
-  'next.in': 'Next word of the day in {time}',
+  'next.in': 'A new word of the day comes at {at} (in {time}).',
   'next.hours': '{hours} h {minutes} min',
   'next.minutes': '{minutes} min',
   'results.again': 'New word',

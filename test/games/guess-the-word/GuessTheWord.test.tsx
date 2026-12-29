@@ -181,7 +181,7 @@ describe('Guess the Word without a server', () => {
     expect(screen.getByTestId('guess-heading')).toHaveTextContent('Found on the first try!');
     expect(screen.getByText('Word of the day #3')).toBeInTheDocument();
     expect(screen.getByTestId('guess-kept')).toHaveTextContent('You’ve already played today’s word');
-    expect(screen.getByTestId('guess-next')).toHaveTextContent(/^Next word of the day in (\d+ h )?\d+ min$/);
+    expect(screen.getByTestId('guess-next')).toHaveTextContent(/^A new word of the day comes at \d{2}:\d{2} \(in (\d+ h )?\d+ min\)\.$/);
   });
 
   it('starts a practice word from the address (the Play buttons elsewhere)', async () => {
