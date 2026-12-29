@@ -103,7 +103,7 @@ end $$;
 create temp table replies on commit drop as
   select pg_temp.play(0, 60) as perfect, pg_temp.play(3, 60) as seven, pg_temp.play(0, 5) as rushed;
 create temp table points on commit drop as
-  select public.league_points('11111111-1111-1111-1111-111111111111', public.kyiv_week()) as points;
+  select public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week()) as points;
 grant select on replies, points to authenticated;
 set local role authenticated;
 do $$

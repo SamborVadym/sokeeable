@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { fetchReviewQueue, fetchReviewSummary, localTimeZone, sendReview } from '../../src/lib/wordReview';
+import { fetchReviewQueue, fetchReviewSummary, sendReview } from '../../src/lib/wordReview';
+import { localTimeZone } from '../../src/utils/utcClock';
 
 const client = (answer: () => Promise<unknown>) => ({ rpc: jest.fn(answer) }) as unknown as SupabaseClient & { rpc: jest.Mock };
 const refused = () => client(async () => ({ data: null, error: { message: 'no' } }));

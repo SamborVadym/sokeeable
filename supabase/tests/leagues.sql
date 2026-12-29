@@ -5,26 +5,26 @@
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 alter table public.typing_tests disable trigger user;
 insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, deferred)
-select '11111111-1111-1111-1111-111111111111', gen_random_uuid(), (public.kyiv_week()::timestamp at time zone 'Europe/Kyiv') + interval '1 hour' + n * interval '1 minute',
+select '11111111-1111-1111-1111-111111111111', gen_random_uuid(), (public.utc_week()::timestamp at time zone 'UTC') + interval '1 hour' + n * interval '1 minute',
   60, 'paragraphs', false, 90, 90, 100, n > 12
 from generate_series(1, 15) n;
 insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, deferred) values
-  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), (public.kyiv_week()::timestamp at time zone 'Europe/Kyiv') + interval '1 day 1 hour', 60, 'paragraphs', false, 90, 90, 100, false),
-  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), (public.kyiv_week()::timestamp at time zone 'Europe/Kyiv') - interval '1 hour', 60, 'paragraphs', false, 90, 90, 100, false);
-select public.league_points('11111111-1111-1111-1111-111111111111', public.kyiv_week()) as points
+  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), (public.utc_week()::timestamp at time zone 'UTC') + interval '1 day 1 hour', 60, 'paragraphs', false, 90, 90, 100, false),
+  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), (public.utc_week()::timestamp at time zone 'UTC') - interval '1 hour', 60, 'paragraphs', false, 90, 90, 100, false);
+select public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week()) as points
 -- case: right answers in a Grammar Quiz run are league points (4 right of 5 answered is 4 points)
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 insert into public.grammar_runs (user_id, started_at, served, answered, correct, streak, best)
-select '11111111-1111-1111-1111-111111111111', (public.kyiv_week()::timestamp at time zone 'Europe/Kyiv') + interval '1 hour',
+select '11111111-1111-1111-1111-111111111111', (public.utc_week()::timestamp at time zone 'UTC') + interval '1 hour',
   array_agg(gen_random_uuid()), 5, 4, 2, 2 from generate_series(1, 5);
-select public.league_points('11111111-1111-1111-1111-111111111111', public.kyiv_week()) as points
+select public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week()) as points
 -- case: players join a group with points; the hidden one sees only their points; the gap to the promotion zone
 insert into auth.users (id) select ('00000000-0000-0000-0000-00000000000' || n)::uuid from generate_series(1, 8) n;
 update public.profiles set nickname = 'Player_' || right(id::text, 1);
 update public.profiles set show_on_leaderboards = false where id = '00000000-0000-0000-0000-000000000008';
 alter table public.typing_tests disable trigger user;
 insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, deferred)
-select ('00000000-0000-0000-0000-00000000000' || n)::uuid, gen_random_uuid(), (public.kyiv_week()::timestamp at time zone 'Europe/Kyiv') + interval '1 hour',
+select ('00000000-0000-0000-0000-00000000000' || n)::uuid, gen_random_uuid(), (public.utc_week()::timestamp at time zone 'UTC') + interval '1 hour',
   60, 'paragraphs', false, 30 + n * 3, 30 + n * 3, 100, false
 from generate_series(1, 8) n;
 set local role authenticated;
@@ -42,16 +42,16 @@ from seen where n in (1, 6, 7, 8) order by n
 -- case: a finished week moves the top 5 up and the bottom 5 down, and the next week starts at the new tier
 insert into auth.users (id) select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid from generate_series(1, 12) n;
 insert into public.league_members (week, user_id, tier, group_no, joined_at)
-select public.kyiv_week() - 7, ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 1, 1, now() - interval '8 days' + n * interval '1 minute'
+select public.utc_week() - 7, ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 1, 1, now() - interval '8 days' + n * interval '1 minute'
 from generate_series(1, 12) n;
 alter table public.typing_tests disable trigger user;
 insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, deferred)
-select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, gen_random_uuid(), ((public.kyiv_week() - 7)::timestamp at time zone 'Europe/Kyiv') + interval '1 hour',
+select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, gen_random_uuid(), ((public.utc_week() - 7)::timestamp at time zone 'UTC') + interval '1 hour',
   60, 'paragraphs', false, 100 - n * 5, 100 - n * 5, 100, false
 from generate_series(1, 12) n;
 insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, deferred) values
-  ('00000000-0000-0000-0000-000000000001', gen_random_uuid(), (public.kyiv_week()::timestamp at time zone 'Europe/Kyiv') + interval '1 hour', 60, 'paragraphs', false, 60, 60, 100, false),
-  ('00000000-0000-0000-0000-000000000012', gen_random_uuid(), (public.kyiv_week()::timestamp at time zone 'Europe/Kyiv') + interval '1 hour', 60, 'paragraphs', false, 60, 60, 100, false);
+  ('00000000-0000-0000-0000-000000000001', gen_random_uuid(), (public.utc_week()::timestamp at time zone 'UTC') + interval '1 hour', 60, 'paragraphs', false, 60, 60, 100, false),
+  ('00000000-0000-0000-0000-000000000012', gen_random_uuid(), (public.utc_week()::timestamp at time zone 'UTC') + interval '1 hour', 60, 'paragraphs', false, 60, 60, 100, false);
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', true);
 create temporary table first on commit drop as select public.my_league() as league;
@@ -67,7 +67,7 @@ select public.my_league()
 -- case: FAIL a player adds themselves to a league
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
-insert into public.league_members (week, user_id, tier, group_no) values (public.kyiv_week(), '11111111-1111-1111-1111-111111111111', 3, 1)
+insert into public.league_members (week, user_id, tier, group_no) values (public.utc_week(), '11111111-1111-1111-1111-111111111111', 3, 1)
 -- case: zone sizes follow the tier and the group's size, like Duolingo's (30 players: Bronze 20 up, Silver 15, Gold 10, Sapphire to Pearl 7, Obsidian 5, Diamond 0; 5 down above Bronze)
 do $$ begin
   if (select array_agg(public.league_promote_count(t, 30) order by t) from generate_series(0, 9) t) <> array[20, 15, 10, 7, 7, 7, 7, 7, 5, 0] then raise exception 'promote counts'; end if;
@@ -82,22 +82,22 @@ end $$;
 insert into auth.users (id) select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid from generate_series(1, 6) n;
 update public.profiles set nickname = 'Player_' || right(id::text, 2);
 insert into public.league_members (week, user_id, tier, group_no, joined_at)
-select public.kyiv_week() - 7, ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 3, 1, now() - interval '8 days' + n * interval '1 minute'
+select public.utc_week() - 7, ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, 3, 1, now() - interval '8 days' + n * interval '1 minute'
 from generate_series(1, 6) n;
 alter table public.typing_tests disable trigger user;
 insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, deferred)
-select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, gen_random_uuid(), ((public.kyiv_week() - 7)::timestamp at time zone 'Europe/Kyiv') + interval '1 hour',
+select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, gen_random_uuid(), ((public.utc_week() - 7)::timestamp at time zone 'UTC') + interval '1 hour',
   60, 'paragraphs', false, 100 - n * 5, 100 - n * 5, 100, false
 from generate_series(1, 6) n;
 -- Of 6 in Sapphire, the top 2 move up and the last one down. This week players 1 and 2 meet again in Ruby.
 insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, deferred)
-select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, gen_random_uuid(), (public.kyiv_week()::timestamp at time zone 'Europe/Kyiv') + interval '1 hour',
+select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, gen_random_uuid(), (public.utc_week()::timestamp at time zone 'UTC') + interval '1 hour',
   60, 'paragraphs', false, 90 - n * 15, 90 - n * 15, 100, false
 from generate_series(1, 2) n;
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', true);
 create temporary table first_look on commit drop as select public.my_league() as league;
-select public.see_league_result(public.kyiv_week() - 7);
+select public.see_league_result(public.utc_week() - 7);
 create temporary table second_look on commit drop as select public.my_league() as league;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000002', true);
 create temporary table two on commit drop as select public.my_league() as league;
@@ -114,7 +114,7 @@ do $$ begin
 end $$;
 -- case: FAIL a signed-out visitor marks a league result seen
 set local role anon;
-select public.see_league_result(public.kyiv_week() - 7)
+select public.see_league_result(public.utc_week() - 7)
 
 -- case: a solo Word Dice or Swipe Cards round left with End game gives no league points; a duel turn keeps them
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
@@ -127,7 +127,7 @@ select '11111111-1111-1111-1111-111111111111', s.duel, true, deck.cards, deck.sh
 from (values (false, 20), (true, 6)) as s(duel, correct), public.swipe_deal() as deck;
 do $$
 declare
-  points int := public.league_points('11111111-1111-1111-1111-111111111111', public.kyiv_week());
+  points int := public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week());
 begin
   if points <> 4 then
     raise exception 'league points: %', points;

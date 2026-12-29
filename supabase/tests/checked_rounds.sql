@@ -8,7 +8,7 @@ set local role authenticated; select set_config('request.jwt.claim.sub','1111111
 create temporary table first_try on commit drop as select public.start_daily() as reply;
 select (reply ->> 'big_word') as word, (reply ->> 'possible')::int as possible, reply ? 'answers' as has_answers,
   (reply ->> 'counted')::boolean as counted, (reply ->> 'seconds_left')::int between 175 and 180 as three_minutes,
-  (reply ->> 'number')::int = public.kyiv_today() - date '2026-12-16' + 1 as numbered,
+  (reply ->> 'number')::int = public.utc_today() - date '2026-12-16' + 1 as numbered,
   (select (public.start_daily() ->> 'session') = (reply ->> 'session')) as reload_resumes
 from first_try
 -- case: words are checked by the database, at a person's pace
@@ -37,7 +37,7 @@ set local role authenticated; select set_config('request.jwt.claim.sub','1111111
 create temporary table s on commit drop as select (public.start_daily() ->> 'session')::uuid as id;
 select public.submit_word((select id from s), 'rot');
 select public.finish_session((select id from s));
-select public.finish_session((select id from s)) -> 'answers' as answers, r.words_found, r.missed_count, r.mode, r.daily_date = public.kyiv_today() as today, r.deferred
+select public.finish_session((select id from s)) -> 'answers' as answers, r.words_found, r.missed_count, r.mode, r.daily_date = public.utc_today() as today, r.deferred
 from public.word_builder_rounds r
 -- case: a second attempt the same day is practice, and an abandoned attempt is closed and kept
 insert into public.words (word, is_answer, is_big) values ('trouble', false, true), ('rot', true, false);
@@ -137,6 +137,6 @@ select public.start_duel_turn(public.create_duel());
 select public.start_daily()
 -- case: the day's word stays the same when big words are added later
 insert into public.words (word, is_answer, is_big) values ('trouble', false, true), ('kitchen', false, true), ('rot', true, false);
-create temporary table before_word on commit drop as select public.daily_word(public.kyiv_today()) as word;
+create temporary table before_word on commit drop as select public.daily_word(public.utc_today()) as word;
 insert into public.words (word, is_answer, is_big) select 'big' || chr(97 + g), false, true from generate_series(1, 12) g;
-select (select word from before_word) = public.daily_word(public.kyiv_today()) as same, (select count(*) from public.daily_words) as stored
+select (select word from before_word) = public.daily_word(public.utc_today()) as same, (select count(*) from public.daily_words) as stored

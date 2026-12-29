@@ -8,7 +8,7 @@ export const CALENDAR_WEEKS = 5;
 
 const pad = (n: number): string => String(n).padStart(2, '0');
 
-/** The local calendar day, as YYYY-MM-DD. */
+/** A calendar day as YYYY-MM-DD, for counting days (today itself is the UTC day, `utcDay`). */
 export const dateKey = (date: Date): string => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
 /** The day before a YYYY-MM-DD key. */
@@ -16,10 +16,6 @@ export const previousDay = (key: string): string => {
   const [year, month, day] = key.split('-').map(Number) as [number, number, number];
   return dateKey(new Date(year, month - 1, day - 1));
 };
-
-/** Milliseconds until the next local midnight (plus a second, so the new day has certainly started). */
-export const msUntilNextDay = (date: Date): number =>
-  new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1).getTime() - date.getTime() + 1000;
 
 /** FNV-1a: a small, stable string hash, so every player gets the same word on the same day without a server. */
 const hash = (text: string): number => {

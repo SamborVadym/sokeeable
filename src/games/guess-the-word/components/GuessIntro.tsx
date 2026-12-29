@@ -1,4 +1,5 @@
 import { Button } from '../../../components/Button';
+import { useResetTimes } from '../../../hooks/useResetTimes';
 import { cardClass } from '../../../utils/cardClass';
 import { useI18n } from '../hooks/useI18n';
 import type { Mark } from '../types/guess';
@@ -16,6 +17,7 @@ const SAMPLE_LETTER: Readonly<Record<Mark, string>> = { right: 'p', near: 't', a
 /** The start screen: how it works with an example, what the colours mean, and the two ways to play. */
 export const GuessIntro = ({ fromFriend, signedIn, playedToday, onDaily, onPractice }: Props) => {
   const { t } = useI18n();
+  const { day } = useResetTimes();
   return (
     <section className="flex flex-col items-start gap-5">
       {fromFriend && (
@@ -40,7 +42,7 @@ export const GuessIntro = ({ fromFriend, signedIn, playedToday, onDaily, onPract
           ))}
         </ul>
       </div>
-      <p className="max-w-xl text-sm text-slate-400">{t('intro.modes')}</p>
+      <p className="max-w-xl text-sm text-slate-400">{t('intro.modes', { time: day })}</p>
       <p className="max-w-xl text-sm text-slate-400">{signedIn ? t('intro.counts') : t('intro.signIn')}</p>
       {/* Once today's word is played, practice comes first and the word of the day only shows its result again. */}
       {playedToday && <NextWord />}

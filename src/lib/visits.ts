@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { localTimeZone } from '../utils/utcClock';
 import type { Device, VisitKind, VisitPeriod, VisitReport } from '../types/visits';
 import { parseVisitReport } from '../utils/visits';
 
@@ -24,10 +25,10 @@ export const fetchIsSiteOwner = async (client: SupabaseClient): Promise<boolean>
   }
 };
 
-/** The owner's statistics for the last `days` days: the report, 'denied' for anyone else, or 'error'. */
-export const fetchVisitReport = async (client: SupabaseClient, days: VisitPeriod): Promise<VisitReport | 'denied' | 'error'> => {
+/** The owner's statistics for the last `days` UTC days (the hours on the owner's own clock): the report, 'denied' for anyone else, or 'error'. */
+export const fetchVisitReport = async (client: SupabaseClient, days: VisitPeriod, timeZone = localTimeZone()): Promise<VisitReport | 'denied' | 'error'> => {
   try {
-    const { data, error } = await client.rpc('site_visits', { p_days: days });
+    const { data, error } = await client.rpc('site_visits', { p_days: days, p_tz: timeZone });
     if (error) return error.code === '42501' ? 'denied' : 'error';
     return parseVisitReport(data) ?? 'error';
   } catch {

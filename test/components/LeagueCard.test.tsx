@@ -5,6 +5,9 @@ import { LeagueCard } from '../../src/components/LeagueCard';
 import { LeagueSection } from '../../src/components/profile/LeagueSection';
 import { SupabaseContext } from '../../src/hooks/useSupabase';
 import { useAppStore } from '../../src/store/appStore';
+import { localWeekdayTime } from '../../src/utils/utcClock';
+
+const weekEnd = (at: string): string => localWeekdayTime(new Date(at), 'en');
 
 const ends = new Date(Date.now() + 3.5 * 86_400_000).toISOString();
 const entry = (place: number, points: number, me = false) => ({ name: `Player_${place}`, avatar: null, points, place, me });
@@ -43,7 +46,7 @@ describe('the league card', () => {
     renderWith(LEAGUE);
     const card = await screen.findByRole('region', { name: 'Silver league · #8 of 12' });
     expect(within(card).getByText('Your points this week: 40 · Days left: 4')).toBeInTheDocument();
-    expect(within(card).getByText('On Monday the top 5 move up a league, the bottom 5 move down.')).toBeInTheDocument();
+    expect(within(card).getByText(`When the week ends (${weekEnd(ends)}) the top 5 move up a league, the bottom 5 move down.`)).toBeInTheDocument();
     const ladder = within(card).getByRole('list', { name: 'The ten leagues, from Bronze to Diamond' });
     expect(within(ladder).getAllByRole('listitem')).toHaveLength(10);
     expect(within(ladder).getByText('Silver').closest('li')).toHaveAttribute('aria-current', 'step');
@@ -68,7 +71,7 @@ describe('the league card', () => {
     expect(screen.getByRole('link', { name: 'You’re in the demotion zone: 12 points to safety. Play' })).toBeInTheDocument();
     unmount();
     renderWith({ ...LEAGUE, tier: 0, demote: 0 });
-    expect(await screen.findByText('On Monday the top 5 move up a league. Nobody moves down from Bronze.')).toBeInTheDocument();
+    expect(await screen.findByText(/^When the week ends \(.+\) the top 5 move up a league\. Nobody moves down from Bronze\.$/)).toBeInTheDocument();
   });
 
   it('shows how last week ended once, and marks it seen', async () => {
@@ -93,7 +96,7 @@ describe('the league card', () => {
     unmount();
     renderWith({ ...LEAGUE, tier: 9, promote: 0, to_promotion: null, result: { week: '2026-12-07', tier: 9, place: 12, points: 300, move: 'stay', size: 30 } });
     expect(await screen.findByRole('heading', { name: 'You stay in Diamond' })).toBeInTheDocument();
-    expect(screen.getByText('Diamond is the top league. On Monday the bottom 5 move down.')).toBeInTheDocument();
+    expect(screen.getByText(/^Diamond is the top league\. When the week ends \(.+\) the bottom 5 move down\.$/)).toBeInTheDocument();
   });
 
   it('says how to join, why a hidden player has no league, and when you are in the promotion zone', async () => {

@@ -119,7 +119,8 @@ with files (version, name) as (
     ('20261228120100', '20261228120100_rematch_push'),
     ('20261229120000', '20261229120000_irregular_unicode_spaces'),
     ('20261229140000', '20261229140000_guest_name_digits'),
-    ('20261229150000', '20261229150000_irregular_punctuation')
+    ('20261229150000', '20261229150000_irregular_punctuation'),
+    ('20261229180000', '20261229180000_utc_days')
 )
 select
   coalesce(f.version, a.version) as version,

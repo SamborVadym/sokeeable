@@ -200,8 +200,9 @@ describe('WordBuilder daily word', () => {
     await screen.findByRole('button', { name: 'Start' });
     expect(screen.getByTestId('daily-status')).toHaveTextContent('Daily streak: 0 days');
     await user.click(screen.getByRole('button', { name: 'Daily word' }));
-    const { dailyWord, dateKey } = await import('../../../src/games/word-builder/utils/daily');
-    const word = dailyWord(dateKey(new Date()), BIG_WORDS);
+    const { dailyWord } = await import('../../../src/games/word-builder/utils/daily');
+    const { utcDay } = await import('../../../src/utils/utcClock');
+    const word = dailyWord(utcDay(new Date()), BIG_WORDS);
     expect(screen.getByRole('list', { name: `Word: ${word}` })).toBeInTheDocument();
     // A round counts only with a word: find the shortest one there is.
     const { loadDictionary } = await import('../../../src/games/word-builder/data/words');

@@ -22,6 +22,7 @@ export const wordBuilder = {
   'start.daily': 'Daily word',
   'start.dailyInfo': 'The daily word is the same for everyone today.',
   'start.dailyDone': 'Done for today!',
+  'start.dailyNext': 'A new daily word comes at {time}.',
   'start.dailyStreak': 'Daily streak:',
 
   'game.words': 'Words:',

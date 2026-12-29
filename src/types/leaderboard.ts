@@ -5,7 +5,7 @@ export type PointsBoard = 'guess-the-word' | 'listen-and-type' | 'phrasal-verbs'
 export type BoardGame = 'word-builder' | 'typing-test' | 'english-traps' | 'grammar-quiz' | 'sentence-builder' | 'memory-match' | 'word-dice' | 'swipe-cards'
   | PointsBoard;
 
-/** Today (since midnight in Kyiv), the last 7 days, or all time. */
+/** Today (since 00:00 UTC), the last 7 days, or all time. */
 export type BoardPeriod = 'today' | 'week' | 'all';
 
 /** One board: Word Builder by round minutes (a) and shortest word (b); Typing Test by seconds (a). */

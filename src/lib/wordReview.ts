@@ -1,9 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ReviewGrade, ReviewQueue, ReviewSummary } from '../types/review';
 import { parseReviewQueue, parseReviewSummary } from '../utils/reviewParse';
-
-/** The player's time zone: the review's days are their local calendar days. */
-export const localTimeZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
+import { localTimeZone } from '../utils/utcClock';
 
 /** Words due today, for one review session (most overdue first); null when they can't be read. */
 export const fetchReviewQueue = async (client: SupabaseClient, timeZone = localTimeZone(), limit = 10): Promise<ReviewQueue | null> => {

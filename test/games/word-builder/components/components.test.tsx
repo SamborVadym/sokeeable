@@ -10,6 +10,7 @@ import { StatsPanel } from '../../../../src/games/word-builder/components/StatsP
 import { StreakCalendar } from '../../../../src/games/word-builder/components/StreakCalendar';
 import { streakCalendar } from '../../../../src/games/word-builder/utils/daily';
 import { WordList } from '../../../../src/games/word-builder/components/WordList';
+import { localTime, nextUtcDay } from '../../../../src/utils/utcClock';
 
 describe('LetterTiles', () => {
   it('dims tiles used by the current input', () => {
@@ -392,7 +393,7 @@ describe('daily word', () => {
     expect(onStartDaily).toHaveBeenCalled();
     expect(screen.getByTestId('daily-status')).toHaveTextContent('Daily streak: 1 day');
     rerender(<StartScreen minutes={3} minLength={3} daily={{ streak: 3, playedToday: true, calendar: [] }} onStart={jest.fn()} />);
-    expect(screen.getByTestId('daily-status')).toHaveTextContent('Done for today! Daily streak: 3 days');
+    expect(screen.getByTestId('daily-status')).toHaveTextContent(`Done for today! A new daily word comes at ${localTime(nextUtcDay(new Date()), 'en')}. Daily streak: 3 days`);
     expect(screen.queryByRole('button', { name: 'Daily word' })).not.toBeInTheDocument();
   });
 

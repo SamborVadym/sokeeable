@@ -6,7 +6,7 @@ insert into public.words (word, is_answer, is_big) values ('trouble', false, tru
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 alter table public.word_builder_rounds disable trigger user;
 alter table public.typing_tests disable trigger user;
--- Word Builder: checked rounds at 05:30 Kyiv. One ended with End game a minute in (with a word), one with no word, one
+-- Word Builder: checked rounds at 05:30 in Kyiv (the player's clock). One ended with End game a minute in (with a word), one with no word, one
 -- that ran to its end with a word: only the last counts.
 insert into public.challenge_sessions (id, user_id, kind, big_word, day, started_at, ends_at, finished_at, found_words) values
   ('aaaaaaaa-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'daily', 'trouble', '2026-12-10',
@@ -42,7 +42,7 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
 do $$
 declare
-  a jsonb := public.my_achievements();
+  a jsonb := public.my_achievements('Europe/Kyiv');
   totals jsonb := public.my_totals();
 begin
   if (a ->> 'results')::int <> 1 or (a ->> 'games')::int <> 1 or (a ->> 'early')::int <> 1 or (a ->> 'daily')::int <> 1

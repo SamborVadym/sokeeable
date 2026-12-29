@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { dateKey, msUntilNextDay } from '../utils/daily';
+import { msToNextUtcDay, utcDay } from '../../../utils/utcClock';
 
-/** Today's local date (YYYY-MM-DD). It changes at midnight and when the tab comes back, so a page left open stays right. */
+/** Today's UTC date (YYYY-MM-DD), the daily word's day. It changes at 00:00 UTC and when the tab comes back, so a page left open stays right. */
 export const useToday = (now: () => Date = () => new Date()): string => {
-  const [today, setToday] = useState(() => dateKey(now()));
+  const [today, setToday] = useState(() => utcDay(now()));
   const nowRef = useRef(now);
 
   useEffect(() => {
@@ -11,13 +11,13 @@ export const useToday = (now: () => Date = () => new Date()): string => {
   });
 
   useEffect(() => {
-    const refresh = () => setToday(dateKey(nowRef.current()));
+    const refresh = () => setToday(utcDay(nowRef.current()));
     let timer: ReturnType<typeof setTimeout>;
     const schedule = () => {
       timer = setTimeout(() => {
         refresh();
         schedule();
-      }, msUntilNextDay(nowRef.current()));
+      }, msToNextUtcDay(nowRef.current()) + 1000);
     };
     const onVisible = () => {
       if (document.visibilityState === 'visible') refresh();

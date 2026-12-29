@@ -23,7 +23,7 @@ export const visits = {
   'visits.rounds.title': 'Завершені раунди за іграми',
   'visits.entries.title': 'Перша сторінка відвідування',
   'visits.devices.title': 'Пристрої',
-  'visits.hours.title': 'Відвідування за годинами (час Києва)',
+  'visits.hours.title': 'Відвідування за годинами (твій час)',
   'visits.hours.note': 'Щонайбільше за останні 90 днів: старіші подробиці видаляються.',
   'visits.hour': '{hour}:00',
   'visits.empty': 'Поки нічого.',

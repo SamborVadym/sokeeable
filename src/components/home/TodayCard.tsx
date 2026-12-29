@@ -2,6 +2,7 @@ import type { DailyWordResult } from '../../types/dailyWord';
 import type { ReviewSummary } from '../../types/review';
 import type { DailyProgress } from '../../types/stats';
 import { useI18n } from '../../hooks/useI18n';
+import { useResetTimes } from '../../hooks/useResetTimes';
 import { cardClass } from '../../utils/cardClass';
 import { ButtonLink } from '../Button';
 
@@ -10,6 +11,7 @@ type Props = { progress: DailyProgress | null; review?: ReviewSummary | null; da
 /** For a signed-in player, beside the welcome: the streak, today's games toward the goal, saved words to review and the word of the day (once it is done, how it went and a practice round instead). */
 export const TodayCard = ({ progress, review = null, dailyWord = null }: Props) => {
   const { t } = useI18n();
+  const { day } = useResetTimes();
   const done = progress ? Math.min(progress.today, progress.goal) : 0;
   return (
     <section aria-labelledby="today-title" className={`${cardClass('hero')} flex flex-col gap-4`}>
@@ -71,7 +73,7 @@ export const TodayCard = ({ progress, review = null, dailyWord = null }: Props) 
               <span aria-hidden="true" className="text-emerald-400">
                 ✓{' '}
               </span>
-              {dailyWord.solved ? t('today.wordSolved', { count: dailyWord.tries }) : t('today.wordMissed')} {t('today.wordNext')}
+              {dailyWord.solved ? t('today.wordSolved', { count: dailyWord.tries }) : t('today.wordMissed')} {t('today.wordNext', { time: day })}
             </p>
           ) : (
             <p className="text-sm text-slate-300">{t('today.wordText')}</p>

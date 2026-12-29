@@ -84,8 +84,8 @@ const ANON_FUNCTIONS = new Set([
   // Visit statistics: anyone sends a visit (capped per hour, nothing about the person kept); reading them is the owner's only.
   'record_visit',
   // Pure date helpers: nothing to leak.
-  'kyiv_today',
-  'kyiv_week',
+  'utc_today',
+  'utc_week',
   'daily_number',
 ]);
 

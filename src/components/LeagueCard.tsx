@@ -5,6 +5,7 @@ import { buttonCount, buttonKey, groupRows, medalOf, rulesKey, timeLeft, TIER_KE
 import { Avatar } from './Avatar';
 import { ButtonLink } from './Button';
 import { cardClass } from '../utils/cardClass';
+import { localWeekdayTime } from '../utils/utcClock';
 import { LeagueResultDialog } from './league/LeagueResultDialog';
 import { TierLadder } from './league/TierBadge';
 
@@ -46,7 +47,7 @@ export const LeagueCard = ({ id }: Props) => {
         <p className="text-slate-400">{league.hidden ? t('league.hidden') : t('league.join')}</p>
       ) : (
         <>
-          <p className="text-sm text-slate-400">{t(rulesKey(league), { up: league.promote, down: league.demote })}</p>
+          <p className="text-sm text-slate-400">{t(rulesKey(league), { up: league.promote, down: league.demote, when: localWeekdayTime(new Date(league.endsAt), language) })}</p>
           <ol className="flex flex-col gap-1">
             {groupRows(league).map((row) =>
               row.kind === 'divider' ? (

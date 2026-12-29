@@ -11,7 +11,7 @@ import { readRecent, rememberRecent } from '../../../utils/recentPicks';
 import { loadWords } from '../data/words';
 import { fetchStats, startRun } from '../lib/guess';
 import type { GuessStats } from '../types/guess';
-import { kyivDay } from '../utils/daily';
+import { utcDay } from '../utils/daily';
 import { localRound } from '../utils/local';
 import { parseSkip, SKIP_PARAM } from '../utils/share';
 import { readDailyResult, RECENT_KEY, writeDailyResult } from '../utils/storage';
@@ -37,7 +37,7 @@ export const useGuessTheWord = () => {
   const [saved, setSaved] = useState<Status>('idle');
   const request = useRef(0);
   // The start screen's day; a round always asks for the day it starts on.
-  const [today] = useState(() => kyivDay(new Date()));
+  const [today] = useState(() => utcDay(new Date()));
   // A friend's shared result: the group of their word (the link never names the word itself).
   const [params, setParams] = useSearchParams();
   const skip = parseSkip(params.get(SKIP_PARAM));
@@ -57,7 +57,7 @@ export const useGuessTheWord = () => {
       const id = request.current;
       setSaved('idle');
       setStats(null);
-      const day = kyivDay(new Date());
+      const day = utcDay(new Date());
       // A visitor sees the tab's result again; an account asks the server, which keeps it.
       const kept = daily && !member ? readDailyResult(day) : null;
       if (kept) {
