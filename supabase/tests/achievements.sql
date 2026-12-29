@@ -23,10 +23,10 @@ begin
 end $$;
 select 'ok' as empty
 
--- case: counts come from the player's own rows: days in a row, Kyiv hours, games tried, words, checked typing tests
+-- case: counts come from the player's own rows: days in a row, hours on the player's clock, games tried, words, checked typing tests
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
--- Three Kyiv days in a row (the 10th to the 12th), a gap, then one more day: the streak is 3.
--- 05:30 Kyiv is an early game, 23:10 Kyiv a late one. The pace check is off, so the times can be set.
+-- Three days in a row (the 10th to the 12th), a gap, then one more day: the streak is 3.
+-- For a player in Kyiv 05:30 is an early game and 23:10 a late one; by UTC (03:30, 21:10) neither is. The pace check is off, so the times can be set.
 alter table public.word_builder_rounds disable trigger user;
 alter table public.typing_tests disable trigger user;
 insert into public.word_builder_rounds (user_id, client_id, played_at, duration_minutes, min_word_length, big_word, found_words, deferred, daily_date) values
@@ -51,8 +51,15 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
 do $$
 declare
-  a jsonb := public.my_achievements();
+  a jsonb := public.my_achievements('Europe/Kyiv');
+  utc jsonb := public.my_achievements();
 begin
+  if (utc ->> 'early')::int <> 0 or (utc ->> 'night')::int <> 0 or (utc ->> 'streak')::int <> 3 then
+    raise exception 'wrong UTC hours: %', utc;
+  end if;
+  if public.my_achievements('Not/AZone') <> utc then
+    raise exception 'an unknown time zone should count by UTC';
+  end if;
   if (a ->> 'results')::int <> 8 or (a ->> 'games')::int <> 4 or (a ->> 'streak')::int <> 3 or (a ->> 'early')::int <> 1
     or (a ->> 'night')::int <> 1 or (a ->> 'photo')::int <> 1 then
     raise exception 'wrong platform counts: %', a;

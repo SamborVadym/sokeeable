@@ -1,3 +1,4 @@
+import { localTimeZone } from '../../src/utils/utcClock';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { fetchIsSiteOwner, fetchVisitReport, sendVisit } from '../../src/lib/visits';
 
@@ -35,6 +36,6 @@ describe('fetchVisitReport', () => {
       error: null,
     }));
     expect(await fetchVisitReport(clientWith(rpc), 90)).toEqual({ days: [], pages: [], rounds: [], entries: [], devices: [], shared: 0, hours: [] });
-    expect(rpc).toHaveBeenCalledWith('site_visits', { p_days: 90 });
+    expect(rpc).toHaveBeenCalledWith('site_visits', { p_days: 90, p_tz: localTimeZone() });
   });
 });

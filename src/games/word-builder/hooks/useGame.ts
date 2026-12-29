@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { BIG_WORDS, checkWordOnlineIfKnown } from '../data/words';
 import { DAILY_DURATION_SECONDS, DAILY_MIN_LENGTH, GAME_DURATION_SECONDS, MIN_WORD_LENGTH, RECENT_WORDS_KEY } from '../utils/config';
-import { dailyWord, dateKey } from '../utils/daily';
+import { dailyWord } from '../utils/daily';
+import { utcDay } from '../../../utils/utcClock';
 import { feedbackFor } from '../utils/feedback';
 import { gameReducer, initialGameState } from '../utils/game';
 import { keepPicked, sanitizeInput, tapTile } from '../utils/letters';
@@ -221,7 +222,7 @@ export const useGame = ({
     setSession(null);
     setDuelTurn(false);
     if (checked && (await startChecked(checked.startDaily))) return;
-    const date = dateKey(now());
+    const date = utcDay(now());
     if (rounds) await startFromDatabase(rounds, date);
     else begin(dailyWord(date, bigWords), date, null, { minLength: DAILY_MIN_LENGTH, seconds: null });
   };

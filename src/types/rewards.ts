@@ -3,7 +3,7 @@ import type { AchievementId } from './achievements';
 /** Where the signed-in player stands, read when a round starts and again on its end screen. */
 export type RoundProgress = {
   userId: string;
-  /** This league week (Monday in Kyiv) and the player's points in it. */
+  /** This league week (from Monday 00:00 UTC) and the player's points in it. */
   week: string;
   points: number;
   /** Days in a row with a result, and results today (the player's local day). */

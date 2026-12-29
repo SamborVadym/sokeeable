@@ -1,9 +1,9 @@
-import { msToNextWord, timeLeft, dailyIndex, dayNumber, kyivDay } from '../../../../src/games/guess-the-word/utils/daily';
+import { msToNextWord, timeLeft, dailyIndex, dayNumber, utcDay } from '../../../../src/games/guess-the-word/utils/daily';
 
 describe('the word of the day', () => {
-  it('changes at midnight in Kyiv', () => {
-    expect(kyivDay(new Date('2026-12-22T21:59:00Z'))).toBe('2026-12-22');
-    expect(kyivDay(new Date('2026-12-22T22:01:00Z'))).toBe('2026-12-23');
+  it('changes at 00:00 UTC', () => {
+    expect(utcDay(new Date('2026-12-22T23:59:00Z'))).toBe('2026-12-22');
+    expect(utcDay(new Date('2026-12-23T00:01:00Z'))).toBe('2026-12-23');
   });
 
   it('is number 1 on the game’s first day', () => {
@@ -19,11 +19,9 @@ describe('the word of the day', () => {
 });
 
 describe('the next word of the day', () => {
-  it('comes at midnight in Kyiv, whatever the player’s time zone', () => {
-    // 09:45 UTC is 11:45 in Kyiv (and 10:45 in Warsaw): 12 h 15 min left.
-    expect(msToNextWord(new Date('2026-12-23T09:45:00Z'))).toBe((12 * 60 + 15) * 60_000);
-    // 21:59:30 UTC is 23:59:30 in Kyiv.
-    expect(msToNextWord(new Date('2026-12-23T21:59:30Z'))).toBe(30_000);
+  it('comes at 00:00 UTC, whatever the player’s time zone', () => {
+    expect(msToNextWord(new Date('2026-12-23T11:45:00Z'))).toBe((12 * 60 + 15) * 60_000);
+    expect(msToNextWord(new Date('2026-12-23T23:59:30Z'))).toBe(30_000);
   });
 
   it('shows hours and minutes, rounded up to a minute', () => {

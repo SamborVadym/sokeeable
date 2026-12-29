@@ -120,7 +120,7 @@ export const pageLabelKey = (key: string): MessageKey => {
 export const deviceLabelKey = (key: string): MessageKey =>
   key === 'phone' || key === 'tablet' || key === 'computer' ? `visits.device.${key}` : 'visits.page.other';
 
-/** A Kyiv day ("2026-12-23") as a short date in the interface language ("Wed, 23 Dec"). */
+/** A UTC day ("2026-12-23") as a short date in the interface language ("Wed, 23 Dec"). */
 export const formatVisitDay = (day: string, language: string): string =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString(language, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 

@@ -9,7 +9,7 @@ export type CheckedStart = {
   secondsLeft: number;
   /** Words already accepted (when a reload picks up a running attempt). */
   found: string[];
-  /** The Kyiv day and challenge number of a daily attempt. */
+  /** The UTC day and challenge number of a daily attempt. */
   day: string | null;
   number: number | null;
   /** The day's first attempt: the one on the daily board. */

@@ -148,7 +148,7 @@ create temp table counts on commit drop as select public.my_achievements() as a;
 select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true);
 select pg_temp.play(array[[4, 5, 2]]);
 create temp table points on commit drop as
-  select public.league_points('11111111-1111-1111-1111-111111111111', public.kyiv_week()) as olena;
+  select public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week()) as olena;
 do $$
 declare
   board jsonb := public.leaderboard('word-dice', 'all', 0, 0);

@@ -1,3 +1,4 @@
+import { localTimeZone } from '../../src/utils/utcClock';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -121,7 +122,7 @@ describe('the Visits page', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Visits' })).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'Per day' })).toBeInTheDocument();
-    expect(rpc).toHaveBeenCalledWith('site_visits', { p_days: 30 });
+    expect(rpc).toHaveBeenCalledWith('site_visits', { p_days: 30, p_tz: localTimeZone() });
     const tiles = around(screen.getByText('Visits from shared links'));
     expect(within(tiles).getByText('2')).toBeInTheDocument();
     expect(screen.getByText('Rounds finished').parentElement).toHaveTextContent('3');
@@ -137,7 +138,7 @@ describe('the Visits page', () => {
     expect(screen.getByText('21:00')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: '7 days' }));
-    await waitFor(() => expect(rpc).toHaveBeenCalledWith('site_visits', { p_days: 7 }));
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith('site_visits', { p_days: 7, p_tz: localTimeZone() }));
     expect(screen.getByRole('button', { name: '7 days' })).toHaveAttribute('aria-pressed', 'true');
   });
 

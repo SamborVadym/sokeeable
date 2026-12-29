@@ -112,7 +112,7 @@ insert into private.duel_entries (user_id, game) select '11111111-1111-1111-1111
 set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
 select public.create_duel() is not null as made
 
--- case: deleting a duel doesn't give it back, and duels of an earlier Kyiv day don't count
+-- case: deleting a duel doesn't give it back, and duels of an earlier UTC day don't count
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 insert into private.duel_entries (user_id, game, at)
   select '11111111-1111-1111-1111-111111111111', 'word-dice', now() - interval '1 day 1 minute' from generate_series(1, 10);

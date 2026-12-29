@@ -35,7 +35,7 @@ export const home = {
   'today.wordPlayLabel': 'Зіграти слово дня',
   'today.wordSolved': 'Готово: слово знайдено, спроба {count} з 6.',
   'today.wordMissed': 'На сьогодні готово: цього разу не знайдено.',
-  'today.wordNext': 'Нове слово буде завтра.',
+  'today.wordNext': 'Нове слово буде о {time}.',
   'today.wordPractice': 'Тренуватися',
   'today.wordPracticeLabel': 'Потренуватися з іншим загаданим словом',
   'today.review': 'Повторення слів',

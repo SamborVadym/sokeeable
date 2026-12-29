@@ -123,7 +123,7 @@ insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 insert into public.sentence_runs (user_id, served, answered, solved, correct, practice) values
   ('11111111-1111-1111-1111-111111111111', array(select gen_random_uuid() from generate_series(1, 10)), 10, 9, 7, false),
   ('11111111-1111-1111-1111-111111111111', array(select gen_random_uuid() from generate_series(1, 5)), 5, 5, 5, true);
-select public.league_points('11111111-1111-1111-1111-111111111111', public.kyiv_week()) as points
+select public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week()) as points
 -- case: a practice run serves only the tricky sentences, and a first-try right one leaves the list
 delete from public.sentences;
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');

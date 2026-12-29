@@ -118,3 +118,22 @@ select (select count(*) from private.visit_people) as hashes, (select count(*) f
 -- case: FAIL a member reads the day's secret
 set local role authenticated;
 select * from private.visit_salts
+
+-- case: the hours of the day are in the owner's own time zone, the days are UTC days
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+insert into private.site_owners (user_id) values ('11111111-1111-1111-1111-111111111111');
+insert into private.visits (kind, target, device, created_at) values ('visit', 'home', 'phone', date_trunc('day', now()) + interval '1 hour');
+set local role authenticated; select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+do $$
+begin
+  if public.site_visits(1) -> 'hours' -> 0 ->> 'hour' <> '1' then
+    raise exception 'UTC hour expected: %', public.site_visits(1);
+  end if;
+  if public.site_visits(1, 'Asia/Tokyo') -> 'hours' -> 0 ->> 'hour' <> '10' then
+    raise exception 'Tokyo hour expected: %', public.site_visits(1, 'Asia/Tokyo');
+  end if;
+  if public.utc_today() <> (now() at time zone 'UTC')::date or public.utc_week('2026-12-27 23:00+00') <> '2026-12-21' then
+    raise exception 'wrong UTC day or week';
+  end if;
+end $$;
+select 'ok' as hours

@@ -19,14 +19,14 @@ const clientWith = (rows: unknown[]) => {
 const signIn = () => act(() => useAppStore.getState().setAuth('signedIn', { id: 'u1', email: 'me@example.com' }));
 
 describe('useDailyWord', () => {
-  it('reads today’s (Kyiv) finished word of the day once signed in, and forgets it on sign-out', async () => {
+  it('reads today’s (UTC) finished word of the day once signed in, and forgets it on sign-out', async () => {
     const { client, query } = clientWith([{ solved: false, guesses: ['a', 'b', 'c', 'd', 'e', 'f'] }]);
     const { result } = renderHook(() => useDailyWord(() => new Date('2026-12-29T22:30:00Z')), { wrapper: wrapper(client) });
     expect(result.current).toBeNull();
     signIn();
     await waitFor(() => expect(result.current).toEqual({ solved: false, tries: 6 }));
-    // 22:30 UTC is already the next day in Kyiv.
-    expect(query.eq).toHaveBeenCalledWith('daily', '2026-12-30');
+    // 22:30 UTC is still the 29th (in Kyiv it is already the 30th).
+    expect(query.eq).toHaveBeenCalledWith('daily', '2026-12-29');
     act(() => useAppStore.getState().setAuth('signedOut', null));
     expect(result.current).toBeNull();
   });

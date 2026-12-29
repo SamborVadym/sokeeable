@@ -23,6 +23,7 @@ export const wordBuilder: Record<keyof typeof en, Message> = {
   'start.daily': 'Слово дня',
   'start.dailyInfo': 'Слово дня сьогодні однакове для всіх.',
   'start.dailyDone': 'На сьогодні все!',
+  'start.dailyNext': 'Нове слово дня буде о {time}.',
   'start.dailyStreak': 'Серія днів:',
 
   'game.words': 'Слів:',

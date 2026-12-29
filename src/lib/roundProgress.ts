@@ -19,7 +19,7 @@ export const fetchRoundProgress = async (
   const [league, activity, achievements] = await Promise.all([
     fetchMyLeague(client),
     fetchActivity(client, timeZone),
-    fetchAchievements(client),
+    fetchAchievements(client, timeZone),
   ]);
   if (!league || !activity || !achievements) return null;
   // The goal itself doesn't matter here: only the streak and today's count are kept.

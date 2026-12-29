@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { fetchDailyWord } from '../lib/dailyWord';
 import { useAppStore } from '../store/appStore';
 import type { DailyWordResult } from '../types/dailyWord';
-import { kyivDay } from '../utils/kyivDay';
+import { utcDay } from '../utils/utcClock';
 import { useSupabase } from './useSupabase';
 
 /**
@@ -12,7 +12,7 @@ import { useSupabase } from './useSupabase';
 export const useDailyWord = (now: () => Date = () => new Date()): DailyWordResult | null => {
   const client = useSupabase();
   const userId = useAppStore((state) => (state.auth.status === 'signedIn' ? (state.auth.account?.id ?? null) : null));
-  const [day] = useState(() => kyivDay(now()));
+  const [day] = useState(() => utcDay(now()));
   const [loaded, setLoaded] = useState<{ userId: string; result: DailyWordResult | null } | null>(null);
 
   useEffect(() => {

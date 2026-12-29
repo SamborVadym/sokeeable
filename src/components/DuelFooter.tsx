@@ -1,4 +1,5 @@
 import { useI18n } from '../hooks/useI18n';
+import { useResetTimes } from '../hooks/useResetTimes';
 import { useRematch } from '../hooks/useRematch';
 import type { DuelGame } from '../types/duelRecord';
 import type { RematchDuel } from '../types/rematch';
@@ -24,6 +25,7 @@ type Props = {
  */
 export const DuelFooter = ({ game, duel, playRoundText, centered }: Props) => {
   const { t } = useI18n();
+  const { day } = useResetTimes();
   const rematch = useRematch(game, duel);
   const row = `flex flex-wrap gap-3 ${centered ? 'justify-center' : ''}`;
   const box = `flex flex-col gap-3 ${centered ? 'items-center text-center' : 'items-start'}`;
@@ -58,7 +60,7 @@ export const DuelFooter = ({ game, duel, playRoundText, centered }: Props) => {
       </div>
       {rematch.state === 'failed' && <Alert>{t('rematch.failed')}</Alert>}
       {rematch.state === 'limit' && <DuelLimitNotice limit={rematch.limit} />}
-      {rematch.state === 'theirLimit' && <Alert>{t('rematch.theirLimit', { count: rematch.limit })}</Alert>}
+      {rematch.state === 'theirLimit' && <Alert>{t('rematch.theirLimit', { count: rematch.limit, time: day })}</Alert>}
     </div>
   );
 };

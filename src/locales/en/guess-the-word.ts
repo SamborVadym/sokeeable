@@ -8,7 +8,7 @@ export const guessTheWord = {
   'intro.right': 'The letter is in the word, in the right place.',
   'intro.near': 'The letter is in the word, but in another place.',
   'intro.absent': 'The letter isn’t in the word.',
-  'intro.modes': 'The word of the day is the same for everyone and changes at midnight (Kyiv time). Practice gives you as many new words as you like.',
+  'intro.modes': 'The word of the day is the same for everyone and changes at 00:00 UTC ({time} your time). Practice gives you as many new words as you like.',
   'intro.counts': 'The fewer tries you need, the more points you get in your weekly league.',
   'intro.signIn': 'Sign in to get league points and keep your streak of words of the day.',
   'intro.daily': 'Word of the day',

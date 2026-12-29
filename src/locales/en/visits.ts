@@ -21,7 +21,7 @@ export const visits = {
   'visits.rounds.title': 'Rounds finished, by game',
   'visits.entries.title': 'First page of a visit',
   'visits.devices.title': 'Devices',
-  'visits.hours.title': 'Visits by hour (Kyiv time)',
+  'visits.hours.title': 'Visits by hour (your time)',
   'visits.hours.note': 'From the last 90 days at most: older details are deleted.',
   'visits.hour': '{hour}:00',
   'visits.empty': 'Nothing yet.',

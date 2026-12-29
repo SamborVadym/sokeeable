@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import answers from '../../../src/games/guess-the-word/data/answers.json';
 import { GuessTheWord } from '../../../src/games/guess-the-word/GuessTheWord';
-import { dailyIndex, kyivDay } from '../../../src/games/guess-the-word/utils/daily';
+import { dailyIndex, utcDay } from '../../../src/games/guess-the-word/utils/daily';
 import { wordGroup } from '../../../src/games/guess-the-word/utils/share';
 import { LanguageContext } from '../../../src/hooks/useI18n';
 import { SupabaseContext } from '../../../src/hooks/useSupabase';
@@ -62,7 +62,7 @@ const clearRow = async () => {
   }
 };
 
-const today = kyivDay(new Date());
+const today = utcDay(new Date());
 const wordAt = (index: number): string => answers[index]?.word ?? '';
 const dailyWord = wordAt(dailyIndex(today, answers.length));
 // With Math.random at 0 the browser deals the first word that isn't today's word of the day.

@@ -4,6 +4,7 @@ import type { Stats } from '../types/stats';
 import { StatsPanel } from './StatsPanel';
 import { StreakCalendar } from './StreakCalendar';
 import { useI18n } from '../hooks/useI18n';
+import { useResetTimes } from '../../../hooks/useResetTimes';
 import { Button } from '../../../components/Button';
 import { Alert } from '../../../components/Alert';
 import { cardClass } from '../../../utils/cardClass';
@@ -26,6 +27,7 @@ type Props = {
 
 export const StartScreen = ({ minutes, minLength, daily, stats, onStart, onStartDaily, starting = false, startFailed = false, fromFriend = false }: Props) => {
   const { t } = useI18n();
+  const { day } = useResetTimes();
   return (
     <section className="flex flex-col items-center gap-6 text-center">
       {fromFriend && (
@@ -61,7 +63,7 @@ export const StartScreen = ({ minutes, minLength, daily, stats, onStart, onStart
       {daily && (
         <p className="text-slate-400" data-testid="daily-status">
           {t('start.dailyInfo')}{' '}
-          {daily.playedToday ? `${t('start.dailyDone')} ` : ''}
+          {daily.playedToday ? `${t('start.dailyDone')} ${t('start.dailyNext', { time: day })} ` : ''}
           {t('start.dailyStreak')} <strong className="text-amber-400">{daily.streak}</strong>{' '}
           {t('unit.days', { count: daily.streak })}
         </p>

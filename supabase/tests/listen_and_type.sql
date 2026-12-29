@@ -142,7 +142,7 @@ select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111
 do $$
 declare
   badges jsonb := public.my_achievements();
-  points int := public.league_points('11111111-1111-1111-1111-111111111111', date_trunc('week', (now() at time zone 'Europe/Kyiv'))::date);
+  points int := public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week());
 begin
   if (badges ->> 'listen_rounds')::int <> 2 or (badges ->> 'listen_perfect')::int <> 1 or (badges ->> 'listen_sentences')::int <> 8 then
     raise exception 'badges: %', badges;

@@ -115,7 +115,7 @@ begin
   assert (select count(*) from public.mistakes where practised_at is not null) = 1, 'the missed one waits for later';
   assert (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'my-mistakes') = 1, 'a played result';
   assert public.league_points('11111111-1111-1111-1111-111111111111',
-    (date_trunc('week', now() at time zone 'Europe/Kyiv'))::date) = 9, 'nine league points';
+    public.utc_week()) = 9, 'nine league points';
 end $$;
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);

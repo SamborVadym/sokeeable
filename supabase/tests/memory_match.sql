@@ -93,7 +93,7 @@ select pg_temp.play(public.start_memory_run('easy'), 0, 2);
 select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true);
 select pg_temp.play(public.start_memory_run('easy'), 0, 33);
 create temp table points on commit drop as
-  select public.league_points('11111111-1111-1111-1111-111111111111', public.kyiv_week()) as olena;
+  select public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week()) as olena;
 grant select on points to authenticated;
 set local role authenticated;
 select public.leaderboard('memory-match', 'all', 0, 0) as board, (select olena from points) as olena_points,
@@ -209,7 +209,7 @@ begin
 end $$;
 select (select count(*) from public.memory_runs where paced) as paced_turns,
   public.leaderboard('memory-match', 'all', 0, 0) -> 'total' as on_board,
-  public.league_points('22222222-2222-2222-2222-222222222222', public.kyiv_week()) as petro_points
+  public.league_points('22222222-2222-2222-2222-222222222222', public.utc_week()) as petro_points
 -- case: a tie in time goes to fewer wrong pairs, and a turn left unfinished loses to a finished one
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
 insert into public.memory_duels (id, creator, opponent, joined_at, words, faces, layout, creator_started_at, creator_ms, creator_wrong,

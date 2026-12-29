@@ -33,7 +33,7 @@ export const home = {
   'today.wordPlayLabel': 'Play the word of the day',
   'today.wordSolved': 'Done: found on try {count} of 6.',
   'today.wordMissed': 'Done for today: not found this time.',
-  'today.wordNext': 'A new word comes tomorrow.',
+  'today.wordNext': 'A new word comes at {time}.',
   'today.wordPractice': 'Practice',
   'today.wordPracticeLabel': 'Practice with another hidden word',
   'today.review': 'Word review',

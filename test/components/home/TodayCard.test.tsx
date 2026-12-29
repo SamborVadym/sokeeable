@@ -6,6 +6,9 @@ import { useReviewSummary } from '../../../src/hooks/useReviewSummary';
 import { SupabaseContext } from '../../../src/hooks/useSupabase';
 import { useAppStore } from '../../../src/store/appStore';
 import { render } from '../../mocks/renderInRouter';
+import { localTime, nextUtcDay } from '../../../src/utils/utcClock';
+
+const nextWord = localTime(nextUtcDay(new Date()), 'en');
 
 describe('the Today card’s word review', () => {
   it('says how many saved words are waiting and links to the review', () => {
@@ -31,11 +34,11 @@ describe('the Today card’s word of the day', () => {
 
   it('once played, says how it went and offers a practice word instead', () => {
     const { rerender } = render(<TodayCard progress={null} dailyWord={{ solved: true, tries: 3 }} />);
-    expect(screen.getByText('Done: found on try 3 of 6. A new word comes tomorrow.')).toBeInTheDocument();
+    expect(screen.getByText(`Done: found on try 3 of 6. A new word comes at ${nextWord}.`)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Play the word of the day' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Practice with another hidden word' })).toHaveAttribute('href', '/guess-the-word?play=round');
     rerender(<TodayCard progress={null} dailyWord={{ solved: false, tries: 6 }} />);
-    expect(screen.getByText('Done for today: not found this time. A new word comes tomorrow.')).toBeInTheDocument();
+    expect(screen.getByText(`Done for today: not found this time. A new word comes at ${nextWord}.`)).toBeInTheDocument();
   });
 });
 
