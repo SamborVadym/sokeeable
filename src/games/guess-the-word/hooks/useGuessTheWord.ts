@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { useDailyWord } from '../../../hooks/useDailyWord';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { usePlayLevel } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
@@ -29,6 +30,8 @@ export const useGuessTheWord = () => {
   const member = useAppStore((state) => state.auth.status === 'signedIn');
   const translationFirst = wantsTranslation(usePlayLevel());
   const round = useGuessRound();
+  // An account that finished today's word on another device or in another tab.
+  const dailyWord = useDailyWord();
   const { loading, begin, show } = round;
   const [stats, setStats] = useState<GuessStats | null>(null);
   const [saved, setSaved] = useState<Status>('idle');
@@ -105,8 +108,8 @@ export const useGuessTheWord = () => {
     round,
     signedIn: member,
     translationFirst,
-    /** Whether this tab already played today's word (an account that played it elsewhere gets its result from the server). */
-    playedToday: readDailyResult(today) !== null,
+    /** Whether today's word is already played: in this tab, or by the account anywhere (its round then shows the result again). */
+    playedToday: readDailyResult(today) !== null || dailyWord !== null,
     stats: member && finish?.counted ? stats : null,
     canSave: member && client !== null,
     saved,

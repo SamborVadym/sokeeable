@@ -338,6 +338,17 @@ describe('Guess the Word on the server', () => {
     expect(screen.getByTestId('guess-kept')).toBeInTheDocument();
   });
 
+  it('puts practice first when the account finished today’s word on another device', async () => {
+    const { client } = server();
+    type Query = { select: () => Query; eq: () => Query; not: () => Query; limit: () => Promise<unknown> };
+    const query: Query = { select: () => query, eq: () => query, not: () => query, limit: async () => ({ data: [{ solved: true, guesses: ['plant'] }], error: null }) };
+    const withRuns = { ...client, from: () => query } as unknown as SupabaseClient;
+    signIn();
+    renderGame(withRuns);
+    expect(await screen.findByRole('button', { name: 'See today’s word' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Word of the day' })).not.toBeInTheDocument();
+  });
+
   it('ends a round on the server first, then shows the word', async () => {
     const { client, rpc } = server({
       finish_guess_run: () => ({ word: 'plant', meaning: 'A plant.', uk: 'рослина', solved: false, guesses: [], daily: null, number: null, ended: true, counted: false, points: 0 }),

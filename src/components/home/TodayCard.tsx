@@ -1,13 +1,14 @@
+import type { DailyWordResult } from '../../types/dailyWord';
 import type { ReviewSummary } from '../../types/review';
 import type { DailyProgress } from '../../types/stats';
 import { useI18n } from '../../hooks/useI18n';
 import { cardClass } from '../../utils/cardClass';
 import { ButtonLink } from '../Button';
 
-type Props = { progress: DailyProgress | null; review?: ReviewSummary | null };
+type Props = { progress: DailyProgress | null; review?: ReviewSummary | null; dailyWord?: DailyWordResult | null };
 
-/** For a signed-in player, beside the welcome: the streak, today's games toward the goal, saved words to review and the word of the day. */
-export const TodayCard = ({ progress, review = null }: Props) => {
+/** For a signed-in player, beside the welcome: the streak, today's games toward the goal, saved words to review and the word of the day (once it is done, how it went and a practice round instead). */
+export const TodayCard = ({ progress, review = null, dailyWord = null }: Props) => {
   const { t } = useI18n();
   const done = progress ? Math.min(progress.today, progress.goal) : 0;
   return (
@@ -65,11 +66,26 @@ export const TodayCard = ({ progress, review = null }: Props) => {
         </span>
         <div className="flex min-w-40 flex-1 flex-col gap-0.5">
           <h3 className="font-bold text-slate-100">{t('today.word')}</h3>
-          <p className="text-sm text-slate-300">{t('today.wordText')}</p>
+          {dailyWord ? (
+            <p className="text-sm text-slate-300">
+              <span aria-hidden="true" className="text-emerald-400">
+                ✓{' '}
+              </span>
+              {dailyWord.solved ? t('today.wordSolved', { count: dailyWord.tries }) : t('today.wordMissed')} {t('today.wordNext')}
+            </p>
+          ) : (
+            <p className="text-sm text-slate-300">{t('today.wordText')}</p>
+          )}
         </div>
-        <ButtonLink to="/guess-the-word" variant="secondary" size="sm" aria-label={t('today.wordPlayLabel')}>
-          {t('today.wordPlay')}
-        </ButtonLink>
+        {dailyWord ? (
+          <ButtonLink to="/guess-the-word?play=round" variant="secondary" size="sm" aria-label={t('today.wordPracticeLabel')}>
+            {t('today.wordPractice')}
+          </ButtonLink>
+        ) : (
+          <ButtonLink to="/guess-the-word" variant="secondary" size="sm" aria-label={t('today.wordPlayLabel')}>
+            {t('today.wordPlay')}
+          </ButtonLink>
+        )}
       </div>
     </section>
   );
