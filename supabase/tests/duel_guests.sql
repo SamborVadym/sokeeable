@@ -66,6 +66,20 @@ select public.set_guest_name('Ann')
 insert into auth.users (id, is_anonymous) values ('99999999-9999-9999-9999-999999999999', true);
 set local role authenticated; select set_config('request.jwt.claim.sub','99999999-9999-9999-9999-999999999999', true);
 select public.set_guest_name('<script>')
+-- case: a guest name may have digits and anything a nickname may have
+insert into auth.users (id, is_anonymous) values ('99999999-9999-9999-9999-999999999999', true);
+set local role authenticated; select set_config('request.jwt.claim.sub','99999999-9999-9999-9999-999999999999', true);
+select public.set_guest_name('Max_2010.k') ->> 'name' as name
+-- case: FAIL a member's first name still has no digits
+insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
+set local role authenticated; select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', true);
+update public.profiles set first_name = 'Max2' where id = auth.uid()
+-- case: a guest whose name has digits becomes a member without it, and a plain name is kept
+insert into auth.users (id, is_anonymous) values ('99999999-9999-9999-9999-999999999999', true), ('88888888-8888-8888-8888-888888888888', true);
+update public.profiles set first_name = 'Max2' where id = '99999999-9999-9999-9999-999999999999';
+update public.profiles set first_name = 'Olena K.' where id = '88888888-8888-8888-8888-888888888888';
+update auth.users set is_anonymous = false where id in ('99999999-9999-9999-9999-999999999999', '88888888-8888-8888-8888-888888888888');
+select id::text, first_name, is_guest from public.profiles where id in ('99999999-9999-9999-9999-999999999999', '88888888-8888-8888-8888-888888888888') order by id
 -- case: a guest's Traps run counts as a signed-out run
 insert into auth.users (id, is_anonymous) values ('99999999-9999-9999-9999-999999999999', true);
 set local role authenticated; select set_config('request.jwt.claim.sub','99999999-9999-9999-9999-999999999999', true);

@@ -117,7 +117,8 @@ with files (version, name) as (
     ('20261227140000', '20261227140000_duel_rematch'),
     ('20261228120000', '20261228120000_league_ended_rounds'),
     ('20261228120100', '20261228120100_rematch_push'),
-    ('20261229120000', '20261229120000_irregular_unicode_spaces')
+    ('20261229120000', '20261229120000_irregular_unicode_spaces'),
+    ('20261229140000', '20261229140000_guest_name_digits')
 )
 select
   coalesce(f.version, a.version) as version,

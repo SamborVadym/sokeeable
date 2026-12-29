@@ -13,6 +13,14 @@ const NICKNAME_PATTERN = /^[A-Za-z0-9_.А-ЩЬЮЯЄІЇҐа-щьюяєіїґ-]+
 const NAME_PATTERN = /^[A-Za-zÀ-ÖØ-öø-ÿĀ-žА-ЩЬЮЯЄІЇҐа-щьюяєіїґ'’ʼ .-]+$/;
 const NAME_LETTER = /[A-Za-zÀ-ÖØ-öø-ÿĀ-žА-ЩЬЮЯЄІЇҐа-щьюяєіїґ]/;
 
+/** A guest's name, the same rule as the database: a name's characters plus digits and "_", so any nickname fits. */
+const GUEST_NAME_PATTERN = /^[A-Za-z0-9_À-ÖØ-öø-ÿĀ-žА-ЩЬЮЯЄІЇҐа-щьюяєіїґ'’ʼ .-]+$/;
+const GUEST_NAME_SIGN = /[A-Za-z0-9À-ÖØ-öø-ÿĀ-žА-ЩЬЮЯЄІЇҐа-щьюяєіїґ]/;
+
+/** For a cleaned guest name (see `cleanText`): true when it may be saved. */
+export const isGuestName = (name: string): boolean =>
+  name.length <= NAME_MAX && GUEST_NAME_PATTERN.test(name) && GUEST_NAME_SIGN.test(name);
+
 /** Nicknames that would look official. Keep in step with `profiles_nickname_reserved` in the database. */
 const RESERVED_NICKNAMES: ReadonlySet<string> = new Set([
   'admin', 'administrator', 'moderator', 'mod', 'support', 'help', 'staff', 'team', 'official', 'system',

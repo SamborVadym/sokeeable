@@ -44,7 +44,7 @@ export const common = {
   'guest.play': 'Play as a guest',
   'guest.or': 'or',
   'guest.nameMissing': 'Type your name, so the other player knows who played.',
-  'guest.nameInvalid': 'Use letters (Latin or Ukrainian), spaces, apostrophes or hyphens, up to 40.',
+  'guest.nameInvalid': 'Use letters (Latin or Ukrainian), digits, spaces, apostrophes, "_", "." or "-", up to 40.',
   'guest.off': 'Playing as a guest isn’t available right now. Sign in to play.',
   'guest.failed': 'Could not start. Check your connection and try again.',
   'guest.keep': 'Want to keep your results and challenge friends yourself? Create an account.',
