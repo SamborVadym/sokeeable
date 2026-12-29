@@ -3,7 +3,7 @@ import { useMyStats } from '../../hooks/useMyStats';
 import { ActivityGrid } from './ActivityGrid';
 import { ProfileSection } from './ProfileSection';
 import { SpeedChart } from './SpeedChart';
-import { cardClass } from '../../utils/cardClass';
+import { cardClass, statLayout } from '../../utils/cardClass';
 import { tenthsOfSecond } from '../../utils/totals';
 
 /** Your totals over every game, games played per game, records, typing speed over the last tests, and the last 12 weeks of play. */
@@ -24,7 +24,7 @@ export const StatsSection = () => {
       <div className="flex flex-col gap-6">
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {totals.map(({ label, value }) => (
-            <div key={label} className={`${cardClass('tile')} flex flex-col-reverse`}>
+            <div key={label} className={`${cardClass('tile')} ${statLayout}`}>
               <dt className="text-sm text-slate-400">{label}</dt>
               <dd className="text-xl font-extrabold">{value.toLocaleString(language)}</dd>
             </div>
@@ -36,7 +36,7 @@ export const StatsSection = () => {
             <h3 className="font-bold">{t('myStats.byGame')}</h3>
             <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {records.games.map(({ game, count }) => (
-                <div key={game} className={`${cardClass('tile')} flex flex-col-reverse`}>
+                <div key={game} className={`${cardClass('tile')} ${statLayout}`}>
                   <dt className="text-sm text-slate-400">{t(`game.${game}.title`)}</dt>
                   <dd className="text-xl font-extrabold">{count.toLocaleString(language)}</dd>
                 </div>
