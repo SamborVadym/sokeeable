@@ -32,6 +32,13 @@ const click = async (name: string | RegExp) => {
   await flush();
 };
 
+/** Picks the translation language on the start screen: none is picked when the game opens. */
+const pickLanguage = async (lang: 'uk' | 'es' = 'uk') => {
+  await act(async () => {
+    fireEvent.click(screen.getByTestId(`language-${lang}`));
+  });
+};
+
 const verbOf = (base: string) => verbs.find((verb) => verb.base === base) as (typeof verbs)[number];
 const shown = () => screen.getByTestId('verbs-base').textContent ?? '';
 
@@ -83,7 +90,7 @@ describe('Irregular Verbs without a server', () => {
     expect(screen.queryByTestId('verbs-base')).not.toBeInTheDocument();
     await click('Spanish');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(sessionStorage.getItem('irregular-verbs:language')).toBe('es');
+    expect(screen.getByTestId('language-es')).toHaveAttribute('aria-pressed', 'true');
     await click('Start');
     expect(screen.getByText('Verb 1 of 10')).toBeInTheDocument();
     const first = verbOf(shown());
@@ -158,9 +165,9 @@ describe('Irregular Verbs without a server', () => {
 
   it('counts a verb as out of time when the 15 seconds run out, and shows its forms', async () => {
     jest.useFakeTimers();
-    sessionStorage.setItem('irregular-verbs:language', 'uk');
     signOut();
     renderGame();
+    await pickLanguage('uk');
     await click('Start');
     const verb = verbOf(shown());
     fireEvent.change(screen.getByLabelText('Past simple'), { target: { value: verb.past[0] } });
@@ -179,9 +186,9 @@ describe('Irregular Verbs without a server', () => {
   });
 
   it('ends a round on End game, after a question, and shows the verbs so far; it doesn’t count', async () => {
-    sessionStorage.setItem('irregular-verbs:language', 'uk');
     signOut();
     renderGame();
+    await pickLanguage('uk');
     await click('Start');
     await answerRight();
     await click('End game');
@@ -195,10 +202,13 @@ describe('Irregular Verbs without a server', () => {
   });
 
   it('starts a round from the address (Play on the stats page), and speaks Ukrainian', async () => {
-    sessionStorage.setItem('irregular-verbs:language', 'uk');
     signIn('beginner');
     renderGame(null, 'uk', '/irregular-verbs?play=round');
     await flush();
+    // No language is picked yet, so the start screen asks for one first.
+    expect(await screen.findByRole('alert')).toHaveTextContent('Спершу обери мову перекладу.');
+    await pickLanguage('uk');
+    await click('Почати');
     await flush();
     expect(await screen.findByText('Дієслово 1 з 10')).toBeInTheDocument();
     expect(verbOf(shown()).tier).toBe(1);
@@ -250,10 +260,10 @@ const server = (overrides: Record<string, Handler> = {}) => {
 
 describe('Irregular Verbs on the server', () => {
   it('plays a checked round that counts, asking the server for each next verb', async () => {
-    sessionStorage.setItem('irregular-verbs:language', 'uk');
     signIn('intermediate');
     const { client, rpc } = server();
     renderGame(client);
+    await pickLanguage('uk');
     expect(screen.getByText('Each verb with both forms right earns a league point.')).toBeInTheDocument();
     await click('Start');
     expect(rpc).toHaveBeenCalledWith('start_irregular_run', { p_level: 'intermediate', p_lang: 'uk', p_recent: [] });
@@ -271,20 +281,20 @@ describe('Irregular Verbs on the server', () => {
   });
 
   it('closes the round on the server when the player leaves', async () => {
-    sessionStorage.setItem('irregular-verbs:language', 'uk');
     signIn();
     const { client, rpc } = server();
     const { unmount } = renderGame(client);
+    await pickLanguage('uk');
     await click('Start');
     unmount();
     expect(rpc).toHaveBeenCalledWith('end_irregular_run', { p_run: 'run-1' });
   });
 
   it('says so when the connection is lost, and starts a new round', async () => {
-    sessionStorage.setItem('irregular-verbs:language', 'uk');
     signIn();
     const { client } = server({ answer_irregular: () => undefined });
     renderGame(client);
+    await pickLanguage('uk');
     await click('Start');
     await answer('a', 'b');
     expect(screen.getByRole('alert')).toHaveTextContent('The connection was lost');
@@ -293,10 +303,10 @@ describe('Irregular Verbs on the server', () => {
   });
 
   it('says so when the next verb can’t be had', async () => {
-    sessionStorage.setItem('irregular-verbs:language', 'uk');
     signIn();
     const { client } = server({ next_irregular_verb: () => undefined });
     renderGame(client);
+    await pickLanguage('uk');
     await click('Start');
     await answer('a', 'b');
     await click('Next verb');
@@ -304,10 +314,10 @@ describe('Irregular Verbs on the server', () => {
   });
 
   it('plays in the browser when the server gives no round', async () => {
-    sessionStorage.setItem('irregular-verbs:language', 'es');
     signIn();
     const { client } = server({ start_irregular_run: () => undefined });
     renderGame(client);
+    await pickLanguage('es');
     await click('Start');
     expect(screen.getByText('Verb 1 of 10')).toBeInTheDocument();
   });

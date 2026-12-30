@@ -9,9 +9,6 @@ export const VERB_SECONDS = 15;
 /** sessionStorage key of the verbs the tab dealt lately (`src/utils/recentPicks.ts`). */
 export const RECENT_KEY = 'irregular-verbs:recent';
 
-/** sessionStorage key of the picked second language (the account keeps it under `irregularLanguage`). */
-export const LANGUAGE_KEY = 'irregular-verbs:language';
-
 export const initialRound: RoundState = {
   phase: 'intro',
   total: ROUND_LENGTH,

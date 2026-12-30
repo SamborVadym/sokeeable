@@ -193,11 +193,10 @@ describe('routing', () => {
     expect(await screen.findByRole('button', { name: 'Старт' })).toBeInTheDocument();
   });
 
-  it.each(['/grammar-quiz', '/english-traps', '/sentence-builder', '/memory-match', '/picture-match', '/word-dice', '/swipe-cards'])(
+  // Memory Match asks for the second language of its cards first (its own tests cover that).
+  it.each(['/grammar-quiz', '/english-traps', '/sentence-builder', '/picture-match', '/word-dice', '/swipe-cards'])(
     'skips the start page of %s when a Play button asks for a round',
     async (path) => {
-      // Memory Match deals only once the second language of its cards is picked.
-      sessionStorage.setItem('memory-match:language', 'uk');
       renderAt(`${path}?play=round`);
       // The round is on: its "End game" button shows.
       expect(await screen.findByRole('button', { name: 'Завершити гру' }, { timeout: 5000 })).toBeInTheDocument();
@@ -208,12 +207,10 @@ describe('routing', () => {
     ['/grammar-quiz', 'English Grammar Quiz'],
     ['/english-traps', 'English Traps'],
     ['/sentence-builder', 'Sentence Builder'],
-    ['/memory-match', 'Memory Match'],
     ['/picture-match', 'Picture Match'],
     ['/word-dice', 'Word Dice'],
     ['/swipe-cards', 'Swipe Cards'],
   ])('leads from a round of %s back to its own start screen, and from there to the Games page', async (path, title) => {
-    sessionStorage.setItem('memory-match:language', 'uk');
     renderAt(`${path}?play=round`);
     expect(await screen.findByRole('button', { name: 'Завершити гру' }, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: '← Назад' })).not.toBeInTheDocument();

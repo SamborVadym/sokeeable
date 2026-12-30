@@ -12,7 +12,7 @@ import { endRun, nextVerb, sendAnswer, startRun } from '../lib/verbs';
 import type { VerbReply } from '../types/verbs';
 import { tierOf } from '../utils/level';
 import { localNext, localReply, localRound, localStart, type LocalRound } from '../utils/local';
-import { initialRound, LANGUAGE_KEY, RECENT_KEY, reduceRound, VERB_SECONDS } from '../utils/round';
+import { initialRound, RECENT_KEY, reduceRound, VERB_SECONDS } from '../utils/round';
 import { useVerbClock } from './useVerbClock';
 import { hasNonEnglishLetters } from '../../../utils/englishLetters';
 
@@ -29,7 +29,7 @@ export const useIrregularVerbs = (now: () => number = Date.now) => {
   const client = useSupabase();
   const signedIn = useAppStore((state) => state.auth.status === 'signedIn');
   const level = usePlayLevel();
-  const language = useSecondLanguage(LANGUAGE_KEY, 'irregularLanguage');
+  const language = useSecondLanguage('irregularLanguage');
   const [state, dispatch] = useReducer(reduceRound, initialRound);
   const [online, setOnline] = useState(false);
   const source = useRef<Source | null>(null);
