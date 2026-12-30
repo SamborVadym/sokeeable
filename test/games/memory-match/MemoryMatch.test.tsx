@@ -14,8 +14,9 @@ const cardOf = (value: number) => LAYOUT.indexOf(value);
 const card = (index: number) => screen.getByTestId(`card-${index}`);
 const PAIRS = [{ en: 'one', uk: 'один' }];
 
-const renderGame = (client: SupabaseClient | null = null, path = '/memory-match') =>
-  render(
+/** Opens the game and picks the cards' second language (none is picked when the game opens), unless `lang` is null. */
+const renderGame = (client: SupabaseClient | null = null, path = '/memory-match', lang: 'uk' | 'es' | null = 'uk') => {
+  const view = render(
     <LanguageContext value="en">
       <SupabaseContext value={client}>
         <MemoryRouter initialEntries={[path]}>
@@ -24,6 +25,9 @@ const renderGame = (client: SupabaseClient | null = null, path = '/memory-match'
       </SupabaseContext>
     </LanguageContext>,
   );
+  if (lang) fireEvent.click(screen.getByTestId(`language-${lang}`));
+  return view;
+};
 
 const flip = async (index: number) => {
   await act(async () => {
@@ -82,11 +86,6 @@ const server = (overrides: Record<string, (args: Record<string, unknown>) => unk
 afterEach(() => {
   jest.restoreAllMocks();
   jest.useRealTimers();
-});
-
-// The second language is picked (its own cases, with none picked yet, are at the end).
-beforeEach(() => {
-  sessionStorage.setItem('memory-match:language', 'uk');
 });
 
 describe('Memory Match without a server', () => {
@@ -314,13 +313,9 @@ describe('Memory Match on the server', () => {
 });
 
 describe('the second language of the cards', () => {
-  beforeEach(() => {
-    sessionStorage.removeItem('memory-match:language');
-  });
-
   it('is not picked at first: Start asks for one and deals nothing', () => {
     const { client, rpc } = server();
-    renderGame(client);
+    renderGame(client, undefined, null);
     expect(screen.getByTestId('language-uk')).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('language-es')).toHaveAttribute('aria-pressed', 'false');
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
@@ -332,7 +327,7 @@ describe('the second language of the cards', () => {
   it('asks from the leaderboard’s Play button and from Challenge a friend too', async () => {
     const { client, rpc } = server();
     signIn();
-    renderGame(client, '/memory-match?play=round');
+    renderGame(client, '/memory-match?play=round', null);
     expect(await screen.findByRole('alert')).toHaveTextContent('Choose the second language first.');
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Challenge a friend' }));
@@ -340,16 +335,15 @@ describe('the second language of the cards', () => {
     expect(rpc).not.toHaveBeenCalledWith('create_memory_duel', expect.anything());
   });
 
-  it('plays a Spanish board once Spanish is picked, and keeps the pick in the tab', async () => {
+  it('plays a Spanish board once Spanish is picked', async () => {
     const { client, rpc } = server({
       flip_memory_card: ({ p_card }) => ({ card: p_card, text: (LAYOUT[p_card as number] as number) < 8 ? 'cat' : 'gato', lang: (LAYOUT[p_card as number] as number) < 8 ? 'en' : 'es', pair: false }),
     });
-    renderGame(client);
+    renderGame(client, undefined, null);
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     fireEvent.click(screen.getByTestId('language-es'));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(screen.getByTestId('language-es')).toHaveAttribute('aria-pressed', 'true');
-    expect(sessionStorage.getItem('memory-match:language')).toBe('es');
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     await screen.findByText('Tap any card to start.');
     expect(rpc).toHaveBeenCalledWith('start_memory_run', { p_level: 'medium', p_lang: 'es' });
@@ -360,8 +354,7 @@ describe('the second language of the cards', () => {
 
   it('plays the bundled Spanish words without a server, and lists them after the board', async () => {
     jest.spyOn(Math, 'random').mockReturnValue(0);
-    sessionStorage.setItem('memory-match:language', 'es');
-    renderGame();
+    renderGame(null, undefined, 'es');
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     await clearBoard();
     const spanish = makeLocalBoard(FALLBACK_PAIRS, 'es', () => 0).pairs[0];

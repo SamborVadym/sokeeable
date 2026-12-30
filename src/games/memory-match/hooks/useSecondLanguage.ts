@@ -1,7 +1,6 @@
 import { useSecondLanguage as useSharedLanguage } from '../../../hooks/useSecondLanguage';
-import { LANGUAGE_KEY } from '../utils/language';
 
-/** The second language of the cards (the shared hook), kept as `memory-match:language` and the preference `memoryLanguage`. */
-export const useSecondLanguage = () => useSharedLanguage(LANGUAGE_KEY, 'memoryLanguage');
+/** The second language of the cards (the shared hook): none picked whenever the game opens; the account keeps the last pick as `memoryLanguage`. */
+export const useSecondLanguage = () => useSharedLanguage('memoryLanguage');
 
 export type { SecondLanguageApi } from '../../../hooks/useSecondLanguage';

@@ -59,8 +59,6 @@ for (const variant of VARIANTS) {
   const context = await browser.newContext(device);
   await context.addInitScript((settings) => {
     sessionStorage.setItem('sokeeable:settings', JSON.stringify({ ...settings, level: 'intermediate' }));
-    // Memory Match asks for the second language of its cards before a round; its round is scanned with one picked.
-    sessionStorage.setItem('memory-match:language', 'uk');
   }, { theme, language });
   for (const route of ROUTES) {
     const page = await context.newPage();
@@ -68,6 +66,15 @@ for (const variant of VARIANTS) {
     await scan(page, route, variant);
     // In a round: the "End game?" question, a modal every game shares.
     if (route.endsWith('?play=round')) {
+      // Memory Match and Irregular Verbs open with no second language picked: the start screen (scanned above with its
+      // "choose a language" error) gets one, then Start opens the round, which is scanned too.
+      const chip = page.getByTestId('language-uk');
+      if ((await chip.count()) > 0) {
+        await chip.click();
+        await page.getByRole('button', { name: language === 'uk' ? 'Почати' : 'Start', exact: true }).click();
+        await page.waitForLoadState('networkidle');
+        await scan(page, `${route}#round`, variant);
+      }
       const end = page.getByRole('button', { name: language === 'uk' ? 'Завершити гру' : 'End game', exact: true });
       if ((await end.count()) > 0 && (await end.first().isEnabled())) {
         await end.first().click();
