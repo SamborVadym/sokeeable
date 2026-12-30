@@ -1,7 +1,8 @@
--- Cases for 20261224060000_played_rounds_only, run by `npm run test:sql`: only a round played to the end with a score
--- counts as a result (badges, streak, daily goal, games played). Rows are added as the database owner.
+-- Cases for 20261224060000_played_rounds_only and 20261230080000_rounds_with_mistakes_count, run by `npm run test:sql`:
+-- a round played to the end with an answer counts as a result (badges, streak, daily goal, games played), even when
+-- every answer was wrong. Rows are added as the database owner.
 
--- case: a round left at once, or with no score, is no result and gives no badge
+-- case: a round left at once, or with no answer, is no result and gives no badge; one with only wrong answers counts
 insert into public.words (word, is_answer, is_big) values ('trouble', false, true);
 insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 alter table public.word_builder_rounds disable trigger user;
@@ -18,26 +19,31 @@ insert into public.challenge_sessions (id, user_id, kind, big_word, day, started
 insert into public.word_builder_rounds (user_id, client_id, played_at, duration_minutes, min_word_length, big_word, found_words, daily_date, session_id)
 select '11111111-1111-1111-1111-111111111111', s.id, s.finished_at, 3, 3, 'trouble', s.found_words, s.day, s.id
 from public.challenge_sessions s;
--- Typing: a test at 0 wpm (nothing typed) is no result.
-insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy) values
-  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-10 03:40+00', 30, 'paragraphs', true, 0, 0, 100);
--- Traps: ten answers, none right.
+-- Typing: a test with nothing typed is no result; one with only wrong keys (0 wpm with "Stop on error") is.
+insert into public.typing_tests (user_id, client_id, played_at, duration_s, variant, stop_on_error, wpm, raw_wpm, accuracy, mistakes) values
+  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-10 03:40+00', 30, 'paragraphs', true, 0, 0, 100, 0),
+  ('11111111-1111-1111-1111-111111111111', gen_random_uuid(), '2026-12-10 12:00+00', 30, 'paragraphs', true, 0, 0, 0, 12);
+-- Traps: ten answers, none right (a result).
 insert into public.traps_runs (user_id, last_at, served, answered, correct, streak, best)
 select '11111111-1111-1111-1111-111111111111', '2026-12-10 03:40+00', array_agg(gen_random_uuid()), 10, 0, 0, 0 from generate_series(1, 10);
 -- Word Dice: a round left with End game (with a word), and one that ran out with no word.
 insert into public.dice_runs (user_id, tiles, found, score, started_at, ended) values
   ('11111111-1111-1111-1111-111111111111', public.dice_roll(), array['cat'], 1, now() - interval '1 hour', true),
   ('11111111-1111-1111-1111-111111111111', public.dice_roll(), '{}', 0, now() - interval '1 hour', false);
--- Picture Match: ten pictures, none right.
-insert into public.picture_runs (user_id, served, options, answered, correct, finished_at, paced)
-select '11111111-1111-1111-1111-111111111111', array_agg(word), jsonb_agg(jsonb_build_array(word)), 10, 0, now(), true
+-- Picture Match: ten pictures, none right on the first tap (a result).
+insert into public.picture_runs (user_id, served, options, answered, correct, started_at, finished_at, paced)
+select '11111111-1111-1111-1111-111111111111', array_agg(word), jsonb_agg(jsonb_build_array(word)), 10, 0,
+  '2026-12-10 11:55+00', '2026-12-10 12:00+00', true
 from (select word from public.picture_words limit 10) w;
--- Guess the Word: given up after a guess.
-insert into public.guess_runs (user_id, word, guesses, finished_at, ended) values
-  ('11111111-1111-1111-1111-111111111111', 'apple', array['bread'], now(), true);
--- Listen & Type: all ten wrong.
-insert into public.listen_runs (user_id, kind, tier, items, marks, finished_at) values
-  ('11111111-1111-1111-1111-111111111111', 'word', 1, (select array_agg(text) from (select text from public.listen_items limit 10) t), 'wwwwwwwwww', now());
+-- Guess the Word: given up after a guess (no result), and six wrong tries (a result).
+insert into public.guess_runs (user_id, word, guesses, started_at, finished_at, ended) values
+  ('11111111-1111-1111-1111-111111111111', 'apple', array['bread'], now(), now(), true),
+  ('11111111-1111-1111-1111-111111111111', 'apple', array['bread', 'chair', 'house', 'ocean', 'water', 'money'],
+    '2026-12-10 11:55+00', '2026-12-10 12:00+00', false);
+-- Listen & Type: all ten wrong (a result).
+insert into public.listen_runs (user_id, kind, tier, items, marks, started_at, finished_at) values
+  ('11111111-1111-1111-1111-111111111111', 'word', 1, (select array_agg(text) from (select text from public.listen_items limit 10) t), 'wwwwwwwwww',
+    '2026-12-10 11:55+00', '2026-12-10 12:00+00');
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
 do $$
@@ -45,12 +51,14 @@ declare
   a jsonb := public.my_achievements('Europe/Kyiv');
   totals jsonb := public.my_totals();
 begin
-  if (a ->> 'results')::int <> 1 or (a ->> 'games')::int <> 1 or (a ->> 'early')::int <> 1 or (a ->> 'daily')::int <> 1
-    or (a ->> 'typing_tests')::int <> 0 or (a ->> 'traps_runs')::int <> 0 or (a ->> 'dice_rounds')::int <> 0
-    or (a ->> 'picture_rounds')::int <> 0 or (a ->> 'listen_rounds')::int <> 0 then
+  -- Word Builder, the typing test with mistakes, Traps, Picture Match, the lost Guess the Word word and Listen & Type.
+  if (a ->> 'results')::int <> 6 or (a ->> 'games')::int <> 6 or (a ->> 'early')::int <> 2 or (a ->> 'daily')::int <> 1
+    or (a ->> 'typing_tests')::int <> 1 or (a ->> 'traps_runs')::int <> 1 or (a ->> 'dice_rounds')::int <> 0
+    or (a ->> 'picture_rounds')::int <> 1 or (a ->> 'listen_rounds')::int <> 1 or (a ->> 'guess_solved')::int <> 0 then
     raise exception 'wrong counts: %', a;
   end if;
-  if totals -> 'games' <> jsonb_build_object('word-builder', 1) or (totals ->> 'rounds')::int <> 1 or (totals ->> 'tests')::int <> 0 then
+  if totals -> 'games' ->> 'word-builder' <> '1' or totals -> 'games' ->> 'guess-the-word' <> '1'
+    or totals -> 'games' ? 'word-dice' or (totals ->> 'rounds')::int <> 1 or (totals ->> 'tests')::int <> 1 then
     raise exception 'wrong totals: %', totals;
   end if;
 end $$;

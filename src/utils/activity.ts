@@ -73,11 +73,11 @@ const bestBy = <T, K extends number>(items: readonly T[], key: (item: T) => K, v
 
 /**
  * The rounds and tests that count as played, as the database's `played_results` has it: a round with a word, a test
- * above 0 wpm (a round left with End game is never saved from the browser).
+ * with a key pressed, even a wrong one (a round left with End game is never saved from the browser).
  */
 export const playedOnly = (rounds: readonly WordBuilderRound[], tests: readonly TypingTestRecord[]) => ({
   rounds: rounds.filter((round) => round.foundWords.length > 0),
-  tests: tests.filter((test) => test.wpm > 0),
+  tests: tests.filter((test) => test.rawWpm > 0 || test.mistakes > 0),
 });
 
 /**

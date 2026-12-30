@@ -27,6 +27,7 @@ Sokeeable (`src/games/phrasal-verbs`, route `/phrasal-verbs`). The repo-wide con
   the browser plays from the bundled bank, which counts nowhere.
 - Counting: an account's round played to the end at a person's pace gives a league point for each right answer
   (`phrasal_points`) and counts for badges (`phrasalRounds`, `phrasalPerfect`, `phrasalRight` from `phrasal_progress`);
-  with at least one right answer it is a played result (`played_results`).
+  played to the end it is a played result (`played_results`) and a `phrasalRounds` round even with every answer wrong
+  (Vadym, 2026-12-30).
 - Strings: `src/locales/en/phrasal-verbs.ts` is the reference, `src/locales/uk/phrasal-verbs.ts` has the same keys. A test
   fails on hard-coded visible text in `components/`.

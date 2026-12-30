@@ -185,7 +185,8 @@ insert into auth.users (id) values ('11111111-1111-1111-1111-111111111111');
 insert into public.irregular_runs (user_id, tier, lang, verbs, shown, marks, finished_at) values
   ('11111111-1111-1111-1111-111111111111', 1, 'uk', (select array_agg(base) from (select base from public.irregular_verbs limit 10) t), 10, 'rrrrrrrrrr', now()),
   ('11111111-1111-1111-1111-111111111111', 2, 'es', (select array_agg(base) from (select base from public.irregular_verbs limit 10) t), 10, 'rrrhwtrrrr', now());
--- One left with End game, one with no verb right (no result at all), and one too fast (a result, but no points or badges).
+-- One left with End game (no result at all), one with no verb right (a result and a badge round, but no points), and
+-- one too fast (a result, but no points or badges).
 insert into public.irregular_runs (user_id, tier, lang, verbs, shown, marks, finished_at, ended) values
   ('11111111-1111-1111-1111-111111111111', 1, 'uk', (select array_agg(base) from (select base from public.irregular_verbs limit 10) t), 2, 'rr', now(), true);
 insert into public.irregular_runs (user_id, tier, lang, verbs, shown, marks, finished_at) values
@@ -198,11 +199,11 @@ declare
   badges jsonb := public.my_achievements();
   points int := public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week());
 begin
-  if (badges ->> 'irregular_rounds')::int <> 2 or (badges ->> 'irregular_perfect')::int <> 1 or (badges ->> 'irregular_verbs')::int <> 17 then
+  if (badges ->> 'irregular_rounds')::int <> 3 or (badges ->> 'irregular_perfect')::int <> 1 or (badges ->> 'irregular_verbs')::int <> 17 then
     raise exception 'badges: %', badges;
   end if;
   if points <> 17 then raise exception 'league points: %', points; end if;
-  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'irregular-verbs') <> 3 then
+  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'irregular-verbs') <> 4 then
     raise exception 'played results';
   end if;
   perform public.delete_my_results();
