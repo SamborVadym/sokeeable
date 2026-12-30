@@ -80,7 +80,7 @@ duels. Compare the finished game with them: a feature that several games have mu
   they follow). Copy the latest version of each from the newest migration that defines it, never an older one.
   `played_results` stays `language plpgsql` with `set plan_cache_mode = force_custom_plan`, or it reads every player's rows.
 - A round goes into `played_results` (and the game's round badges) only when it was played to the end, not left with
-  End game, and scored above zero.
+  End game, and had at least one answer; an answer that was wrong still counts (Vadym, 2026-12-30).
 - SQL tests in `supabase/tests/<id>.sql`, including what a player must not be able to do.
 - A game with questions that are right or wrong may feed My Mistakes: a trigger calling `note_mistake`, its game in the
   `mistakes.game` check, and its bank in `mistake_live`, `mistake_item` and `answer_mistake` (only if Vadym wants it).

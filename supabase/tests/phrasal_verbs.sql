@@ -132,7 +132,7 @@ insert into public.phrasal_runs (user_id, tier, items, marks, finished_at) value
   ('11111111-1111-1111-1111-111111111111', 1, (select array_agg(sentence) from (select sentence from public.phrasal_items limit 10) t), 'rrrrrrrrrr', now()),
   ('11111111-1111-1111-1111-111111111111', 2, (select array_agg(sentence) from (select sentence from public.phrasal_items limit 10) t), 'rrrwwrrrrw', now());
 -- One left with End game (no result at all), one too fast (a result, but no points or badges) and one with no right answer
--- (no result, and no badge round).
+-- (a result and a badge round, but no points).
 insert into public.phrasal_runs (user_id, tier, items, marks, finished_at, ended) values
   ('11111111-1111-1111-1111-111111111111', 1, (select array_agg(sentence) from (select sentence from public.phrasal_items limit 10) t), 'rr', now(), true);
 insert into public.phrasal_runs (user_id, tier, items, marks, finished_at, paced) values
@@ -145,11 +145,11 @@ declare
   badges jsonb := public.my_achievements();
   points int := public.league_points('11111111-1111-1111-1111-111111111111', public.utc_week());
 begin
-  if (badges ->> 'phrasal_rounds')::int <> 2 or (badges ->> 'phrasal_perfect')::int <> 1 or (badges ->> 'phrasal_right')::int <> 17 then
+  if (badges ->> 'phrasal_rounds')::int <> 3 or (badges ->> 'phrasal_perfect')::int <> 1 or (badges ->> 'phrasal_right')::int <> 17 then
     raise exception 'badges: %', badges;
   end if;
   if points <> 17 then raise exception 'league points: %', points; end if;
-  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'phrasal-verbs') <> 3 then
+  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'phrasal-verbs') <> 4 then
     raise exception 'played results';
   end if;
   perform public.delete_my_results();

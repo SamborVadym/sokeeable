@@ -179,8 +179,8 @@ insert into public.group_runs (user_id, puzzle, size, found, mistakes, finished_
   ('11111111-1111-1111-1111-111111111111', 'p001', 4, '{0,1,2,3}', 0, now()),
   ('11111111-1111-1111-1111-111111111111', 'p002', 3, '{0,2,1}', 2, now()),
   ('11111111-1111-1111-1111-111111111111', 'p003', 4, '{1}', 4, now());
--- One left with End game (no result at all), one too fast (a result, but no points or badges) and one with no group
--- found (no result, and no badge round).
+-- One left with End game (no result at all), one too fast (a result, but no points or badges) and one lost with no group
+-- found (a result, but no points and no solved puzzle).
 insert into public.group_runs (user_id, puzzle, size, found, finished_at, ended) values
   ('11111111-1111-1111-1111-111111111111', 'p004', 4, '{0}', now(), true);
 insert into public.group_runs (user_id, puzzle, size, found, finished_at, paced) values
@@ -198,7 +198,7 @@ begin
   end if;
   -- 12 for the whole Hard puzzle, 6 for the whole Easy one, 3 for one Hard group.
   if points <> 21 then raise exception 'league points: %', points; end if;
-  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'word-groups') <> 4 then
+  if (select count(*) from public.played_results('11111111-1111-1111-1111-111111111111') where game = 'word-groups') <> 5 then
     raise exception 'played results';
   end if;
   perform public.delete_my_results();

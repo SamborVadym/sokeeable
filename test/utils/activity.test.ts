@@ -5,10 +5,11 @@ const at = (day: string, hour = 12) => ({ playedAt: new Date(`${day}T${String(ho
 const NOW = new Date('2026-12-16T15:00:00');
 
 describe('activity', () => {
-  it('keeps only rounds with a word and tests above 0 wpm', () => {
+  it('keeps only rounds with a word and tests with a key pressed, even only wrong keys', () => {
     const empty = { ...ROUND, foundWords: [] };
-    const blank = { ...TEST, wpm: 0 };
-    expect(playedOnly([ROUND, empty], [TEST, blank])).toEqual({ rounds: [ROUND], tests: [TEST] });
+    const blank = { ...TEST, wpm: 0, rawWpm: 0, mistakes: 0 };
+    const wrongOnly = { ...TEST, wpm: 0, rawWpm: 0, mistakes: 7 };
+    expect(playedOnly([ROUND, empty], [TEST, blank, wrongOnly])).toEqual({ rounds: [ROUND], tests: [TEST, wrongOnly] });
   });
 
   it('names local days', () => {

@@ -42,7 +42,8 @@ root `CLAUDE.md`.
   bundled bank, which counts nowhere.
 - Counting: an account's round played to the end at a person's pace gives 2 league points per group found in Easy and 3
   in Hard (`group_points`) and counts for badges (`groupsRounds` solved, `groupsPerfect` solved with no mistake,
-  `groupsFound` from `group_progress`); with at least one group found it is a played result (`played_results`).
+  `groupsFound` from `group_progress`); finished with a group found or a mistake made (a lost puzzle too) it is a played result (`played_results`; Vadym,
+  2026-12-30).
 - Strings: `src/locales/en/word-groups.ts` is the reference, `src/locales/uk/word-groups.ts` has the same keys. Themes
   and words are always English (`lang="en"`); a theme's Ukrainian goes inside `UkrainianHelp`. A test fails on
   hard-coded visible text in `components/`.
