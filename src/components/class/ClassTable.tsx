@@ -1,5 +1,6 @@
 import { useI18n } from '../../hooks/useI18n';
 import type { ClassColumns, ClassPlayer } from '../../types/classGame';
+import { AwayNote } from '../away/AwayNote';
 import { placeMedal, playerLabel, scoreText } from '../../utils/classGame';
 
 type Props = {
@@ -55,6 +56,7 @@ export const ClassTable = ({ players, kind, columns }: Props) => {
               <th scope="row" className="py-2 pr-2 font-semibold text-slate-100">
                 {playerLabel(player, t)}
                 {results && player.turn === 'missed' && <span className="font-normal text-slate-400"> · {t('classGame.turn.missed')}</span>}
+                <AwayNote away={player.away} live={player.turn === 'playing'} />
               </th>
               {!results && <td className="py-2 pr-2 text-slate-300">{t(`classGame.turn.${player.turn}`)}</td>}
               <td className="py-2 pr-2 text-right text-slate-300 tabular-nums">{player.detail ?? '–'}</td>

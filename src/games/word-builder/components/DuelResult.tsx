@@ -1,15 +1,18 @@
+import { AwayNote } from '../../../components/away/AwayNote';
+import type { DuelAway } from '../../../types/turnAway';
+import { awayOf } from '../../../utils/turnAway';
 import { Avatar } from '../../../components/Avatar';
 import { useI18n } from '../hooks/useI18n';
 import type { DuelColumn, DuelView } from '../types/duel';
 import { duelColumns, personName } from '../utils/duel';
 
-type Props = { duel: DuelView; avatarOf: (path: string | null) => string | null };
+type Props = { duel: DuelView; avatarOf: (path: string | null) => string | null; away?: DuelAway | null };
 
 /**
  * Both players side by side with their scores and words; words both found are marked. Before the duel is decided the
  * other side says only that it hasn't played yet.
  */
-export const DuelResult = ({ duel, avatarOf }: Props) => {
+export const DuelResult = ({ duel, avatarOf, away = null }: Props) => {
   const { t } = useI18n();
   const columns = duelColumns(duel);
   const [mine, theirs] = columns;
@@ -29,6 +32,7 @@ export const DuelResult = ({ duel, avatarOf }: Props) => {
           {column.side?.turn === 'done' ? (
             <>
               <p className="text-3xl font-extrabold text-amber-400">{column.side.score ?? 0}</p>
+              <AwayNote away={awayOf(away, duel.me, column.who)} className="items-center text-center" />
               <ul className="flex max-h-48 flex-wrap justify-center gap-1 overflow-y-auto">
                 {column.side.words.map((word) => (
                   <li key={word} className={`rounded px-1.5 text-sm ${both.has(word) ? 'bg-slate-700 text-slate-300' : 'text-slate-100'}`}>

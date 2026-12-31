@@ -1,3 +1,4 @@
+import { AwayCheck } from '../../../components/away/AwayCheck';
 import { ClassFooter } from '../../../components/class/ClassFooter';
 import { ClassPanel } from '../../../components/class/ClassPanel';
 import { MascotLoading } from '../../../components/MascotLoading';
@@ -16,10 +17,17 @@ export const ClassPage = ({ id }: Props) => {
   useGameStart(false);
   const { t } = useI18n();
   const { t: tShell } = useShellI18n();
-  const { page, round, playing, end, turnFailed, play } = useDiceClass(id);
+  const { page, round, playing, end, away, turnFailed, play } = useDiceClass(id);
   const { game } = page;
 
-  if (playing) return <DiceBoard round={round} onRetry={play} retryLabel={tShell('classGame.continue')} end={end} endText={t('class.endText')} leaveText={t('class.leaveText')} />;
+  if (playing) {
+    return (
+      <>
+        <DiceBoard round={round} onRetry={play} retryLabel={tShell('classGame.continue')} end={end} endText={t('class.endText')} leaveText={t('class.leaveText')} />
+        <AwayCheck away={away} />
+      </>
+    );
+  }
   if (page.status === 'loading') return <MascotLoading text={tShell('classGame.loading')} />;
 
   const finish = round.state.finish;

@@ -17,6 +17,6 @@ export const useMemoryClass = (id: string) => {
     begin({ kind: 'server', client, run: turn.run, lang: turn.lang }, turn.found);
     return true;
   }, [begin, client, id]);
-  const turn = useClassTurn(id, { phase: board.state.phase, loading: board.loading, reset: board.reset, end: board.end }, start);
+  const turn = useClassTurn('memory-match', id, { phase: board.state.phase, loading: board.loading, reset: board.reset, end: board.end }, start);
   return { ...turn, board, back };
 };

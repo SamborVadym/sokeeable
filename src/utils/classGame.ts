@@ -1,6 +1,7 @@
 import type { ClassGame, ClassGameEntry, ClassGameName, ClassPlayer, ClassStatus, ClassTurn, ClassView } from '../types/classGame';
 import type { Translate } from '../types/i18n';
 import type { ClassInvite } from '../types/live';
+import { parseTurnAway } from './turnAway';
 
 /** The games a teacher can play with a class, and their routes (the shell can't import the games' registry). */
 const CLASS_GAMES: readonly ClassGameName[] = ['word-dice', 'swipe-cards', 'word-builder', 'memory-match'];
@@ -48,6 +49,7 @@ const parsePlayer = (raw: unknown): ClassPlayer | null => {
     score: count(raw['score']),
     detail: count(raw['detail']),
     place: count(raw['place']),
+    away: parseTurnAway(raw['away']),
   };
 };
 

@@ -1,3 +1,4 @@
+import { AwayCheck } from '../../../components/away/AwayCheck';
 import { ClassFooter } from '../../../components/class/ClassFooter';
 import { ClassPanel } from '../../../components/class/ClassPanel';
 import { MascotLoading } from '../../../components/MascotLoading';
@@ -17,10 +18,17 @@ export const ClassPage = ({ id }: Props) => {
   useGameStart(false);
   const { t, language } = useI18n();
   const { t: tShell } = useShellI18n();
-  const { page, board, back, playing, end, turnFailed, play } = useMemoryClass(id);
+  const { page, board, back, playing, end, away, turnFailed, play } = useMemoryClass(id);
   const { game } = page;
 
-  if (playing) return <MemoryBoard board={board} onRetry={play} retryLabel={tShell('classGame.continue')} end={end} endText={t('class.endText')} leaveText={t('class.leaveText')} back={back} />;
+  if (playing) {
+    return (
+      <>
+        <MemoryBoard board={board} onRetry={play} retryLabel={tShell('classGame.continue')} end={end} endText={t('class.endText')} leaveText={t('class.leaveText')} back={back} />
+        <AwayCheck away={away} />
+      </>
+    );
+  }
   if (page.status === 'loading') return <MascotLoading text={tShell('classGame.loading')} />;
 
   const finish = board.state.finish;

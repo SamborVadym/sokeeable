@@ -7,6 +7,7 @@ import { Alert } from '../Alert';
 import { Button } from '../Button';
 import { DuelShare } from '../DuelShare';
 import { GuestPlay } from '../GuestPlay';
+import { AwayRule } from '../away/AwayRule';
 import { ClassNames } from './ClassNames';
 import { ClassTable } from './ClassTable';
 
@@ -100,6 +101,7 @@ export const ClassPanel = ({ page, game, gameName, columns, rules, turn }: Props
         <div className="flex flex-col items-start gap-3">
           <output className="text-2xl font-bold text-amber-300">{t('classGame.started')}</output>
           <p className="max-w-xl text-slate-300">{rules}</p>
+          <AwayRule kind="class" />
           <Button type="button" size="lg" onClick={turn.onPlay} data-focus-first>
             {mine?.turn === 'playing' ? t('classGame.continue') : t('classGame.play')}
           </Button>

@@ -64,6 +64,8 @@ export type DataExport = {
   classGames: unknown[];
   /** Turns in class games as a student: which class game, when joined and played, the score. */
   classTurns: unknown[];
+  /** Times the person left the game during their duel and class turns. */
+  timeAway: unknown[];
   /** Bug reports sent while signed in: the text, the email for a reply, the page and browser (the screenshots stay private). */
   bugReports: unknown[];
   /** Devices with push notifications on: the push service's address, the time zone and when (never the keys). */
