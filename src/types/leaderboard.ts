@@ -1,5 +1,5 @@
 /** The games whose board adds up the game's points over the period (the same points as the weekly league). */
-export type PointsBoard = 'guess-the-word' | 'listen-and-type' | 'phrasal-verbs' | 'irregular-verbs' | 'word-groups' | 'tense-detective';
+export type PointsBoard = 'guess-the-word' | 'listen-and-type' | 'phrasal-verbs' | 'irregular-verbs' | 'word-groups' | 'tense-detective' | 'verb-shuffle';
 
 /** The games that have leaderboards (the ids the database's `leaderboard` function takes). */
 export type BoardGame = 'word-builder' | 'typing-test' | 'english-traps' | 'grammar-quiz' | 'sentence-builder' | 'memory-match' | 'word-dice' | 'swipe-cards'

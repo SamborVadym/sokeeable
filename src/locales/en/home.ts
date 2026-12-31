@@ -84,6 +84,8 @@ export const home = {
   'game.listen-and-type.description': 'Hear a word, then type it',
   'game.tense-detective.title': 'Tense Detective',
   'game.tense-detective.description': 'Learn when to use each tense',
+  'game.verb-shuffle.title': 'Verb Shuffle',
+  'game.verb-shuffle.description': 'Put each verb form in its place',
   'game.phrasal-verbs.title': 'Phrasal Verbs',
   'game.phrasal-verbs.description': 'Give up, look after, run out of',
   'game.irregular-verbs.title': 'Irregular Verbs',

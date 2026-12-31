@@ -26,6 +26,7 @@ const GAMES: readonly BoardGame[] = [
   'irregular-verbs',
   'word-groups',
   'tense-detective',
+  'verb-shuffle',
 ];
 
 /** The Statistics page: every game's leaderboard. A signed-out visitor (who can't get on them) is asked to sign in instead. */

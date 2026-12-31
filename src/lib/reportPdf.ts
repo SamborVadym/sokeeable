@@ -252,6 +252,11 @@ const statsSection = (w: Writer, report: DataReport, t: Translate) => {
     [t('report.tenseRounds'), String(report.tense.rounds)],
     [t('report.tenseSolved'), String(report.tense.solved)],
   ]);
+  w.subheading(t('game.verb-shuffle.title'));
+  w.pairs([
+    [t('report.verbRounds'), String(report.verbs.rounds)],
+    [t('report.verbRight'), String(report.verbs.right)],
+  ]);
   w.subheading(t('game.my-mistakes.title'));
   w.pairs([
     [t('report.mistakeRounds'), String(report.mistakes.rounds)],

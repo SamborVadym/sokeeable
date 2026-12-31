@@ -11,6 +11,7 @@ import { guessTheWord as guessTheWordEn } from '../../src/locales/en/guess-the-w
 import { listenAndType as listenAndTypeEn } from '../../src/locales/en/listen-and-type';
 import { wordGroups as wordGroupsEn } from '../../src/locales/en/word-groups';
 import { tenseDetective as tenseDetectiveEn } from '../../src/locales/en/tense-detective';
+import { verbShuffle as verbShuffleEn } from '../../src/locales/en/verb-shuffle';
 import { phrasalVerbs as phrasalVerbsEn } from '../../src/locales/en/phrasal-verbs';
 import { irregularVerbs as irregularVerbsEn } from '../../src/locales/en/irregular-verbs';
 import { myMistakes as myMistakesEn } from '../../src/locales/en/my-mistakes';
@@ -30,6 +31,7 @@ import { guessTheWord as guessTheWordUk } from '../../src/locales/uk/guess-the-w
 import { listenAndType as listenAndTypeUk } from '../../src/locales/uk/listen-and-type';
 import { wordGroups as wordGroupsUk } from '../../src/locales/uk/word-groups';
 import { tenseDetective as tenseDetectiveUk } from '../../src/locales/uk/tense-detective';
+import { verbShuffle as verbShuffleUk } from '../../src/locales/uk/verb-shuffle';
 import { phrasalVerbs as phrasalVerbsUk } from '../../src/locales/uk/phrasal-verbs';
 import { irregularVerbs as irregularVerbsUk } from '../../src/locales/uk/irregular-verbs';
 import { myMistakes as myMistakesUk } from '../../src/locales/uk/my-mistakes';
@@ -68,6 +70,7 @@ const CATALOGS: readonly (readonly [string, Catalog, Catalog])[] = [
   ['phrasal-verbs', phrasalVerbsEn, phrasalVerbsUk],
   ['word-groups', wordGroupsEn, wordGroupsUk],
   ['tense-detective', tenseDetectiveEn, tenseDetectiveUk],
+  ['verb-shuffle', verbShuffleEn, verbShuffleUk],
   ['irregular-verbs', irregularVerbsEn, irregularVerbsUk],
   ['my-mistakes', myMistakesEn, myMistakesUk],
   ['push', pushEn, pushUk],

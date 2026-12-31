@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { MistakeCount, MistakeGame } from '../types/mistakes';
 
-export const MISTAKE_GAMES: readonly MistakeGame[] = ['grammar-quiz', 'english-traps', 'sentence-builder', 'phrasal-verbs', 'irregular-verbs', 'listen-and-type', 'tense-detective'];
+export const MISTAKE_GAMES: readonly MistakeGame[] = ['grammar-quiz', 'english-traps', 'sentence-builder', 'phrasal-verbs', 'irregular-verbs', 'listen-and-type', 'tense-detective', 'verb-shuffle'];
 
 const count = (value: unknown): number | null => (typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : null);
 

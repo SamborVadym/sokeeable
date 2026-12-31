@@ -55,6 +55,9 @@ const FIELDS: Readonly<Record<Exclude<keyof AchievementProgress, 'memoryFastestM
   tenseRounds: 'tense_rounds',
   tensePerfect: 'tense_perfect',
   tenseSolved: 'tense_solved',
+  verbRounds: 'verb_rounds',
+  verbPerfect: 'verb_perfect',
+  verbRight: 'verb_right',
 };
 
 /** The counts from `my_achievements`, or null when anything is missing or not a whole count. */

@@ -14,6 +14,7 @@ const guessTheWord = () => import('../games/guess-the-word');
 const listenAndType = () => import('../games/listen-and-type');
 const phrasalVerbs = () => import('../games/phrasal-verbs');
 const tenseDetective = () => import('../games/tense-detective');
+const verbShuffle = () => import('../games/verb-shuffle');
 const irregularVerbs = () => import('../games/irregular-verbs');
 const wordGroups = () => import('../games/word-groups');
 const myMistakes = () => import('../games/my-mistakes');
@@ -35,6 +36,7 @@ export const GAMES = [
   { id: 'irregular-verbs', path: '/irregular-verbs', load: irregularVerbs, component: lazy(irregularVerbs), emoji: '🕰️', accent: 'purple' },
   { id: 'word-groups', path: '/word-groups', load: wordGroups, component: lazy(wordGroups), emoji: '🗂️', accent: 'green' },
   { id: 'tense-detective', path: '/tense-detective', load: tenseDetective, component: lazy(tenseDetective), emoji: '🕵️', accent: 'red' },
+  { id: 'verb-shuffle', path: '/verb-shuffle', load: verbShuffle, component: lazy(verbShuffle), emoji: '🔀', accent: 'yellow' },
   // Shown only to a signed-in player with mistakes to put right (`visibleGames`); the page itself always opens.
   { id: 'my-mistakes', path: '/my-mistakes', load: myMistakes, component: lazy(myMistakes), emoji: '🔁', accent: 'blue' },
 ] as const satisfies readonly Game[];
