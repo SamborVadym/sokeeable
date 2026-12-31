@@ -89,6 +89,11 @@ describe('Tense Detective without a server', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Present Perfect' })).toBeInTheDocument();
     expect(screen.getByText('I visited Paris in 2019.')).toBeInTheDocument();
     expect(screen.getAllByRole('img')).toHaveLength(2);
+    // How to build each tense: positive, negative and question, each with an example.
+    expect(screen.getAllByRole('heading', { level: 4, name: 'How to build it' })).toHaveLength(2);
+    expect(screen.getAllByText('Negative')).toHaveLength(2);
+    expect(screen.getByText('Did + subject + verb?')).toBeInTheDocument();
+    expect(screen.getByText('Has she seen this film?')).toHaveAttribute('lang', 'en');
     await click('All lessons');
     expect(screen.getByRole('heading', { level: 2, name: 'Lessons' })).toBeInTheDocument();
     // The mixed round says how it works.
@@ -190,6 +195,9 @@ describe('Tense Detective without a server', () => {
     await click('Відкрити');
     expect(screen.getByRole('heading', { level: 2, name: translate('uk', 'lesson.1.title') })).toBeInTheDocument();
     expect(screen.getByText(translate('uk', 'lesson.1.rule.present-simple'))).toHaveAttribute('lang', 'uk');
+    expect(screen.getByText('Do / Does + підмет + дієслово?')).toHaveAttribute('lang', 'uk');
+    expect(screen.getAllByText('Заперечення')).toHaveLength(2);
+    expect(screen.getByText('She doesn’t work in a bank.')).toHaveAttribute('lang', 'en');
     // The example's note is Ukrainian too; the example stays English.
     expect(screen.getByText('I know her brother.')).toHaveTextContent(`I know her brother. (${translate('uk', 'lesson.1.note.present-simple')})`);
     await click('Почати практику');

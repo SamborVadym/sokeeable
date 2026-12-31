@@ -1,16 +1,17 @@
 import { Button } from '../../../components/Button';
 import { cardClass } from '../../../utils/cardClass';
+import { FORM_EXAMPLES, FORMS } from '../data/forms';
 import { lessonOf } from '../data/lessons';
 import type { TenseGame } from '../hooks/useTenseDetective';
 import { useI18n } from '../hooks/useI18n';
-import { lessonKey, noteKey, tenseKey, tenseNameKey } from '../utils/keys';
+import { formNameKey, formulaKey, lessonKey, noteKey, tenseKey, tenseNameKey } from '../utils/keys';
 import { Timeline } from './Timeline';
 
 type Props = { game: TenseGame };
 
 /**
  * A lesson before its round: what it compares, the question to ask yourself, and each tense with its timeline, rule,
- * form, signal words and examples; then Start practice. The mixed round only says how it works.
+ * how to build it (positive, negative, question, each with an example), signal words and examples; then Start practice. The mixed round only says how it works.
  */
 export const LessonExplain = ({ game }: Props) => {
   const { t, explain, explainLanguage } = useI18n();
@@ -62,9 +63,26 @@ export const LessonExplain = ({ game }: Props) => {
             <p lang={explainLanguage} className="text-slate-200">
               {explain(tenseKey(lesson, 'rule', tense))}
             </p>
-            <p className="text-sm text-slate-300">
-              <span className="font-semibold">{t('explain.form')}</span> <span lang="en">{t(tenseKey(lesson, 'form', tense))}</span>
-            </p>
+            <div>
+              <h4 className="text-sm font-semibold text-slate-300">{t('explain.formsLabel')}</h4>
+              <dl className="mt-1 flex flex-col gap-2 text-sm">
+                {FORMS.map((form) => (
+                  <div key={form} className="rounded-lg border border-slate-700 bg-slate-900/40 px-3 py-2">
+                    <dt className="font-semibold text-red-300">{t(formNameKey(form))}</dt>
+                    {explain(formulaKey(tense, form))
+                      .split(' · ')
+                      .map((line) => (
+                        <dd key={line} lang={explainLanguage} className="font-semibold text-slate-100">
+                          {line}
+                        </dd>
+                      ))}
+                    <dd lang="en" className="text-slate-300">
+                      {FORM_EXAMPLES[tense][form]}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
             <p className="text-sm text-slate-300">
               <span className="font-semibold">{t('explain.signals')}</span> <span lang="en">{signals.join(', ')}</span>
             </p>

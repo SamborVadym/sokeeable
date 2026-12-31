@@ -25,9 +25,7 @@ export const tenseDetective = {
     'Звички, розпорядок, факти й те, що завжди правда. Дієслова стану (know, like, want, need, believe, belong) лишаються в Present Simple, навіть коли йдеться про зараз.',
   'lesson.1.rule.present-continuous':
     'Дії, що відбуваються в цю мить, тимчасові ситуації (this week, at the moment) і те, що змінюється (getting better, going up).',
-  'lesson.1.form.present-simple': 'I work · she works · do you work?',
   'lesson.1.note.present-simple': 'know — дієслово стану',
-  'lesson.1.form.present-continuous': 'I am working · she is working · are you working?',
 
   'lesson.2.title': 'Past Simple чи Past Continuous',
   'lesson.2.short': 'Завершена дія чи дія в процесі',
@@ -40,8 +38,6 @@ export const tenseDetective = {
     'Завершені дії в минулому, низка подій по черзі й коротка дія, яка перериває довшу.',
   'lesson.2.rule.past-continuous':
     'Дія, що тривала в певний момент минулого (at 8 pm, when you called), довша фонова дія і дві дії, що відбувалися одночасно.',
-  'lesson.2.form.past-simple': 'I worked · she went · did you go?',
-  'lesson.2.form.past-continuous': 'I was working · they were going · were you going?',
 
   'lesson.3.title': 'Past Simple чи Present Perfect',
   'lesson.3.short': 'Завершений час чи звʼязок із теперішнім',
@@ -54,9 +50,7 @@ export const tenseDetective = {
     'Те, що сталося в завершений час, який ми називаємо або знаємо (yesterday, last week, ago, when I was ten), питання з When і люди, яких уже немає.',
   'lesson.3.rule.present-perfect':
     'Дія в минулому з результатом зараз, життєвий досвід (ever, never) і те, що почалося в минулому й триває досі (since, for, so far, How long). Ніколи не вживається із завершеним часом, як-от yesterday.',
-  'lesson.3.form.past-simple': 'I lived · she saw · did you see?',
   'lesson.3.note.past-simple': 'зараз він уже не працює',
-  'lesson.3.form.present-perfect': 'I have lived · she has seen · have you seen?',
   'lesson.3.note.present-perfect': 'вона й досі тут живе',
 
   'lesson.4.title': 'Present Perfect чи Present Perfect Continuous',
@@ -70,8 +64,6 @@ export const tenseDetective = {
     'Завершена дія, результат якої важливий зараз, кількість (three emails, twice, so far) і дієслова стану (know, have, like, understand), які ніколи не беруть -ing.',
   'lesson.4.rule.present-perfect-continuous':
     'Дія, що почалася в минулому й досі триває (for an hour, since May), або дія, що щойно закінчилася й залишила сліди (you’re wet, your eyes are red).',
-  'lesson.4.form.present-perfect': 'I have written · she has read',
-  'lesson.4.form.present-perfect-continuous': 'I have been writing · she has been reading',
 
   'lesson.5.title': 'Майбутнє: will, going to чи Present Continuous',
   'lesson.5.short': 'Рішення зараз, план чи домовленість',
@@ -87,10 +79,7 @@ export const tenseDetective = {
     'План або намір, вирішений раніше (I’ve decided), і прогноз за тим, що ми бачимо зараз (Look at those clouds!).',
   'lesson.5.rule.present-continuous':
     'Домовленість, уже узгоджена, зазвичай з іншою людиною, з часом чи місцем (квитки куплені, запис до лікаря, зустріч).',
-  'lesson.5.form.will': 'I will go · I’ll go · I won’t go',
-  'lesson.5.form.going-to': 'I am going to go · she is going to go',
   'lesson.5.note.going-to': 'рішення ухвалене ще минулого тижня',
-  'lesson.5.form.present-continuous': 'I am meeting · we are flying',
 
   'lesson.6.title': 'Past Perfect чи Past Simple',
   'lesson.6.short': 'Ще раніше в минулому чи по черзі',
@@ -103,15 +92,40 @@ export const tenseDetective = {
     'Дія, яка закінчилася до іншої дії чи часу в минулому (by the time, already, It was the first time).',
   'lesson.6.rule.past-simple':
     'Події в тому порядку, як вони відбувалися (then, and, as soon as, first … then), і одна подія в минулому.',
-  'lesson.6.form.past-perfect': 'I had gone · she had seen',
   'lesson.6.note.past-perfect': 'ми пропустили початок',
-  'lesson.6.form.past-simple': 'I went · she saw',
   'lesson.6.note.past-simple': 'він почався саме тоді',
 
   'lesson.mixed.title': 'Змішаний раунд',
   'lesson.mixed.intro':
     'Десять ситуацій з усіх шести уроків, без питання про значення: прочитай ситуацію й обери речення, яке підходить. Після кожної побачиш час і чому.',
 
+  'formula.present-simple.positive': 'I / you / we / they + дієслово · he / she / it + дієслово + -s',
+  'formula.present-simple.negative': 'підмет + don’t / doesn’t + дієслово',
+  'formula.present-simple.question': 'Do / Does + підмет + дієслово?',
+  'formula.present-continuous.positive': 'підмет + am / is / are + дієслово + -ing',
+  'formula.present-continuous.negative': 'підмет + am not / isn’t / aren’t + дієслово + -ing',
+  'formula.present-continuous.question': 'Am / Is / Are + підмет + дієслово + -ing?',
+  'formula.past-simple.positive': 'підмет + дієслово + -ed або 2-га форма (went, saw)',
+  'formula.past-simple.negative': 'підмет + didn’t + дієслово',
+  'formula.past-simple.question': 'Did + підмет + дієслово?',
+  'formula.past-continuous.positive': 'підмет + was / were + дієслово + -ing',
+  'formula.past-continuous.negative': 'підмет + wasn’t / weren’t + дієслово + -ing',
+  'formula.past-continuous.question': 'Was / Were + підмет + дієслово + -ing?',
+  'formula.present-perfect.positive': 'підмет + have / has + 3-тя форма (worked, seen)',
+  'formula.present-perfect.negative': 'підмет + haven’t / hasn’t + 3-тя форма',
+  'formula.present-perfect.question': 'Have / Has + підмет + 3-тя форма?',
+  'formula.present-perfect-continuous.positive': 'підмет + have / has been + дієслово + -ing',
+  'formula.present-perfect-continuous.negative': 'підмет + haven’t / hasn’t been + дієслово + -ing',
+  'formula.present-perfect-continuous.question': 'Have / Has + підмет + been + дієслово + -ing?',
+  'formula.will.positive': 'підмет + will (’ll) + дієслово',
+  'formula.will.negative': 'підмет + won’t + дієслово',
+  'formula.will.question': 'Will + підмет + дієслово?',
+  'formula.going-to.positive': 'підмет + am / is / are going to + дієслово',
+  'formula.going-to.negative': 'підмет + am not / isn’t / aren’t going to + дієслово',
+  'formula.going-to.question': 'Am / Is / Are + підмет + going to + дієслово?',
+  'formula.past-perfect.positive': 'підмет + had + 3-тя форма (gone, seen)',
+  'formula.past-perfect.negative': 'підмет + hadn’t + 3-тя форма',
+  'formula.past-perfect.question': 'Had + підмет + 3-тя форма?',
   'tense.present-simple': 'Present Simple',
   'tense.present-continuous': 'Present Continuous',
   'tense.past-simple': 'Past Simple',
@@ -122,7 +136,10 @@ export const tenseDetective = {
   'tense.going-to': 'going to',
   'tense.past-perfect': 'Past Perfect',
 
-  'explain.form': 'Форма:',
+  'explain.positive': 'Ствердження',
+  'explain.negative': 'Заперечення',
+  'explain.question': 'Питання',
+  'explain.formsLabel': 'Як будувати',
   'explain.signals': 'Часто з:',
   'explain.examples': 'Приклади',
   'explain.askYourself': 'Запитай себе:',

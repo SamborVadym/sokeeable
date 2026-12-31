@@ -10,6 +10,9 @@ export type Tense =
   | 'going-to'
   | 'past-perfect';
 
+/** The three forms a tense's formula is shown in. */
+export type Form = 'positive' | 'negative' | 'question';
+
 /** The six lessons, easiest first; 0 is the mixed round of all of them (no meaning question). */
 export type LessonId = 1 | 2 | 3 | 4 | 5 | 6;
 export type RoundLesson = LessonId | 0;

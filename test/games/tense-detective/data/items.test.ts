@@ -4,7 +4,8 @@ import items from '../../../../src/games/tense-detective/data/items.json';
 import { loadItems } from '../../../../src/games/tense-detective/data/items';
 import { LESSON_IDS, LESSONS, lessonOf, lessonTense, tensesOf } from '../../../../src/games/tense-detective/data/lessons';
 import { tenseDetective } from '../../../../src/locales/en/tense-detective';
-import { lessonKey, noteKey, tenseKey, tenseNameKey, timelineKey } from '../../../../src/games/tense-detective/utils/keys';
+import { FORM_EXAMPLES, FORMS } from '../../../../src/games/tense-detective/data/forms';
+import { formNameKey, formulaKey, lessonKey, noteKey, tenseKey, tenseNameKey, timelineKey } from '../../../../src/games/tense-detective/utils/keys';
 
 const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261231100100_tense_detective_items.sql'), 'utf8');
 const unquote = (text: string | undefined) => text?.replaceAll("''", "'");
@@ -49,6 +50,19 @@ describe('Tense Detective’s bank', () => {
 describe('the lessons', () => {
   const texts: Record<string, unknown> = tenseDetective;
 
+  it('shows how to build every tense: a formula and an example for the positive, the negative and the question', () => {
+    for (const tense of LESSONS.flatMap(({ tenses }) => tenses.map((item) => item.tense))) {
+      for (const form of FORMS) {
+        expect(texts[formulaKey(tense, form)]).toEqual(expect.any(String));
+        expect(texts[formNameKey(form)]).toEqual(expect.any(String));
+      }
+      const { positive, negative, question } = FORM_EXAMPLES[tense];
+      expect(positive).toMatch(/\.$/);
+      expect(negative).toMatch(/n’t .*\.$/);
+      expect(question).toMatch(/\?$/);
+    }
+  });
+
   it('has every text, a timeline label for every shape and at least four examples a tense', () => {
     expect(LESSONS.map(({ id }) => id)).toEqual(LESSON_IDS);
     for (const id of LESSON_IDS) {
@@ -58,7 +72,7 @@ describe('the lessons', () => {
         expect(noted === undefined || examples.includes(noted)).toBe(true);
         expect(noted === undefined || typeof texts[noteKey(id, tense)] === 'string').toBe(true);
         for (const example of examples) expect(example).not.toContain('(');
-        for (const part of ['meaning', 'rule', 'form'] as const) expect(texts[tenseKey(id, part, tense)]).toEqual(expect.any(String));
+        for (const part of ['meaning', 'rule'] as const) expect(texts[tenseKey(id, part, tense)]).toEqual(expect.any(String));
         expect(texts[tenseNameKey(tense)]).toEqual(expect.any(String));
         expect(texts[timelineKey(shape)]).toEqual(expect.any(String));
         expect(examples.length).toBeGreaterThanOrEqual(4);
