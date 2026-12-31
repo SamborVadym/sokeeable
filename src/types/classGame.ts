@@ -1,3 +1,5 @@
+import type { TurnAway } from './turnAway';
+
 /** The games a teacher can play with a class. */
 export type ClassGameName = 'word-dice' | 'swipe-cards' | 'word-builder' | 'memory-match';
 
@@ -22,6 +24,8 @@ export type ClassPlayer = {
   detail: number | null;
   /** Once the game is over, for those who played. */
   place: number | null;
+  /** How often and how long they left the game during their turn; only the teacher sees it. */
+  away: TurnAway | null;
 };
 
 /** A class game as the server shows it to the viewer (never the board). */

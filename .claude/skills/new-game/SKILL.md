@@ -70,6 +70,10 @@ duels. Compare the finished game with them: a feature that several games have mu
   during a turn>}')`, so a score the other side can't see yet sends nothing), the game in `DUEL_GAMES`
   (`src/utils/live.ts`), and `useDuelLoad` in its duel hook (it reads the duel, listens with `useDuelPing`, and handles failed reads). A game that gets class games writes
   its scores to `class_players`, which already signals.
+  Leaving the game during a duel or class turn: the game in the `turn_away` check and in `private.turn_away_role` and
+  `duel_away` (its duel table and when a turn has started), `useTurnAway` in its duel hook (`useClassTurn` already has it
+  for class games) with `AwayCheck` next to the board, `AwayRule` beside its duel rules, and `useDuelAway` +
+  `AwayNote` next to each side's result.
 
 ## 3. The database (a new migration, see the database-migration skill)
 

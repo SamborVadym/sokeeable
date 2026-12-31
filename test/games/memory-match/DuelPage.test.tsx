@@ -352,3 +352,57 @@ describe('a memory duel whose read fails', () => {
     expect(screen.getByText('This duel has expired.')).toBeInTheDocument();
   });
 });
+
+describe('leaving the game during a Memory Match duel turn', () => {
+  let hidden = false;
+  const setHidden = async (value: boolean) => {
+    await act(async () => {
+      hidden = value;
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+  };
+  beforeAll(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+  });
+  afterAll(() => {
+    hidden = false;
+  });
+
+  it('gives the rule before the turn, asks after coming back, and the clock runs on', async () => {
+    jest.useFakeTimers();
+    as('signedIn');
+    const { client, rpc } = server(() => ({ id: ID, status: 'ready', me: 'opponent', creator: olena, opponent: petro, mine: ready, theirs: done(31200, 0) }), {
+      leave_turn: () => null,
+      back_to_turn: () => 6,
+    });
+    await renderDuel(client);
+    expect(screen.getByText(/Stay on this tab while you play/)).toBeInTheDocument();
+    await click('Play your turn');
+    await setHidden(true);
+    expect(rpc).toHaveBeenCalledWith('leave_turn', { p_game: 'memory-match', p_kind: 'duel', p_id: ID });
+    await act(async () => {
+      jest.advanceTimersByTime(6000);
+    });
+    await setHidden(false);
+    expect(rpc).toHaveBeenCalledWith('back_to_turn', { p_game: 'memory-match', p_kind: 'duel', p_id: ID });
+    expect(screen.getByRole('heading', { name: 'You left the game' })).toBeInTheDocument();
+    expect(screen.getByText(/away for 6 s/)).toBeInTheDocument();
+    await click('Continue');
+    expect(screen.queryByRole('heading', { name: 'You left the game' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'End game' })).toBeInTheDocument();
+  });
+
+  it('shows both players how often and how long each one left, next to the result', async () => {
+    as('signedIn');
+    const { client, rpc } = server(() => ({ id: ID, status: 'done', me: 'creator', creator: olena, opponent: petro, mine: done(25000, 2), theirs: done(31200, 0), winner: 'me' }), {
+      duel_away: () => ({ creator: null, opponent: { times: 2, seconds: 14, gone: true } }),
+    });
+    await renderDuel(client);
+    await act(async () => {});
+    expect(rpc).toHaveBeenCalledWith('duel_away', { p_game: 'memory-match', p_duel: ID });
+    const note = screen.getByTestId('away-note');
+    expect(note).toHaveTextContent('Left the game: 2× · 14 s');
+    expect(note).toHaveTextContent('Left the game and didn’t come back');
+    expect(note.closest('li')).toHaveTextContent('Petro');
+  });
+});

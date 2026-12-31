@@ -18,6 +18,6 @@ export const useSwipeClass = (id: string) => {
     begin({ kind: 'server', client, round: turn, bank: definitions(cards) });
     return true;
   }, [begin, client, id]);
-  const turn = useClassTurn(id, { phase: round.state.phase, loading: round.loading, reset: round.reset, end: round.end }, start);
+  const turn = useClassTurn('swipe-cards', id, { phase: round.state.phase, loading: round.loading, reset: round.reset, end: round.end }, start);
   return { ...turn, round };
 };

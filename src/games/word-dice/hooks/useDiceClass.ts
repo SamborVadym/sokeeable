@@ -15,6 +15,6 @@ export const useDiceClass = (id: string) => {
     begin({ kind: 'server', client, round: turn });
     return true;
   }, [begin, client, id]);
-  const turn = useClassTurn(id, { phase: round.state.phase, loading: round.loading, reset: round.reset, end: round.end }, start);
+  const turn = useClassTurn('word-dice', id, { phase: round.state.phase, loading: round.loading, reset: round.reset, end: round.end }, start);
   return { ...turn, round };
 };

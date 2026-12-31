@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { useDuelLoad } from '../../../hooks/useDuelLoad';
+import { useDuelAway } from '../../../hooks/useDuelAway';
+import { useTurnAway } from '../../../hooks/useTurnAway';
 import { waitsForOther } from '../../../utils/live';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
@@ -25,6 +27,9 @@ export const useSwipeDuel = (id: string) => {
   const phase = round.state.phase;
   const playing = phase === 'loading' || phase === 'playing' || phase === 'finishing' || phase === 'failed';
   const { duel, status, signedIn, guest, reload, closeTurn } = useDuelLoad<SwipeDuel>({ id, load: loadDuel, waits: waitsForOther, playing, turnDone: phase === 'done' });
+  // Leaving the game while the board is played: the other player sees it next to the result.
+  const away = useTurnAway('swipe-cards', 'duel', id, phase === 'playing');
+  const duelAway = useDuelAway('swipe-cards', duel);
 
   // Ending a turn (End game, or leaving the page) closes it on the server, where it keeps its score; the duel page
   // then shows the duel read again, with the result when the other side has played (Vadym: the invited player saw none).
@@ -56,6 +61,10 @@ export const useSwipeDuel = (id: string) => {
     /** Playing as a guest (no account): offered one after the turn. */
     guest,
     end,
+    /** The "You left the game" question after coming back during the turn. */
+    away,
+    /** Both players' time away, next to their results. */
+    duelAway,
     turnFailed,
     link,
     play: () => void play(),

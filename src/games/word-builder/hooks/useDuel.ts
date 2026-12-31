@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { useParams } from 'react-router';
 import { avatarUrl } from '../../../lib/avatars';
 import { useDuelLoad } from '../../../hooks/useDuelLoad';
+import { useDuelAway } from '../../../hooks/useDuelAway';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { useAppStore } from '../../../store/appStore';
 import { openDuel } from '../lib/duels';
@@ -26,6 +27,7 @@ export const useDuel = (id: string) => {
   }, []);
   const { duel, status, signedIn, guest, reload } = useDuelLoad<DuelView>({ id, load: loadDuel, waits });
   const stage = duel ? duelStage(duel, signedIn) : null;
+  const away = useDuelAway('word-builder', duel);
 
   return {
     available: client !== null,
@@ -36,6 +38,8 @@ export const useDuel = (id: string) => {
     failed: status === 'failed',
     duel,
     stage,
+    /** Both players' time away from their turns, next to their results. */
+    away,
     avatarOf: (path: string | null) => (client && path ? avatarUrl(client, path) : null),
     signIn: () => openSignIn('signIn'),
     reload,

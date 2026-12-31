@@ -8,6 +8,7 @@ import { duelDeleteKind } from '../../../utils/duelRecord';
 import { DeleteDuelButton } from '../../../components/DeleteDuelButton';
 import { DuelFooter } from '../../../components/DuelFooter';
 import { DuelResult } from './DuelResult';
+import { AwayRule } from '../../../components/away/AwayRule';
 import { DuelInvite } from './DuelInvite';
 import { GuestPlay } from '../../../components/GuestPlay';
 import { InviteByName } from './InviteByName';
@@ -88,6 +89,7 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
       {(stage === 'play' || stage === 'resume') && duel && (
         <>
           <p className="text-slate-300">{t('duel.rules')}</p>
+          <AwayRule kind="duel" />
           <Button size="lg" disabled={starting} onClick={() => onPlay(duel.id)}>
             {stage === 'resume' ? t('duel.resume') : t('duel.play')}
           </Button>
@@ -105,7 +107,7 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
             {t('duel.yourScore', { count: duel.mine.score ?? 0 })}{' '}
             {waitingText}
           </p>
-          <DuelResult duel={duel} avatarOf={lobby.avatarOf} />
+          <DuelResult duel={duel} avatarOf={lobby.avatarOf} away={lobby.away} />
         </>
       )}
 
@@ -146,7 +148,7 @@ export const DuelLobby = ({ id, onPlay, starting, startFailed }: Props) => {
           )}
           {duel.me ? (
             <>
-              <DuelResult duel={duel} avatarOf={lobby.avatarOf} />
+              <DuelResult duel={duel} avatarOf={lobby.avatarOf} away={lobby.away} />
             </>
           ) : (
             <>

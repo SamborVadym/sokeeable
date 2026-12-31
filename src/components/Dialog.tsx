@@ -15,10 +15,12 @@ type Props = {
   testId?: string;
   /** Fires for a click on the dimmed backdrop, which lands on the dialog element itself. */
   onBackdropClick?: (event: MouseEvent<HTMLDialogElement>) => void;
+  /** Hides the page behind completely instead of dimming it (the board of a turn the player left). */
+  solid?: boolean;
 };
 
 /** The frame of every modal: title, close button, content. The behaviour comes from `useDialog`. */
-export const Dialog = ({ title, titleId, dialogRef, onCancel, onClose, children, hideClose = false, describedBy, testId, onBackdropClick }: Props) => {
+export const Dialog = ({ title, titleId, dialogRef, onCancel, onClose, children, hideClose = false, describedBy, testId, onBackdropClick, solid = false }: Props) => {
   const { t } = useI18n();
   return (
     // The backdrop only closes on click; keyboard users close with Esc (the cancel event) or a button.
@@ -30,7 +32,7 @@ export const Dialog = ({ title, titleId, dialogRef, onCancel, onClose, children,
       data-testid={testId}
       onCancel={onCancel}
       onClick={onBackdropClick}
-      className="m-auto w-[min(26rem,calc(100%-2rem))] rounded-3xl bg-slate-800 p-6 text-slate-100 shadow-2xl backdrop:bg-black/60"
+      className={`m-auto w-[min(26rem,calc(100%-2rem))] rounded-3xl bg-slate-800 p-6 text-slate-100 shadow-2xl ${solid ? 'backdrop:bg-slate-900' : 'backdrop:bg-black/60'}`}
     >
       <div className="mb-5 flex items-start justify-between gap-3">
         <h2 id={titleId} className="text-xl font-extrabold">

@@ -21,6 +21,8 @@ import { DuelsCard } from '../../../components/DuelsCard';
 import { ChallengeFriend } from './ChallengeFriend';
 import { ClassPage } from './ClassPage';
 import { DuelLobby } from './DuelLobby';
+import { AwayCheck } from '../../../components/away/AwayCheck';
+import { useTurnAway } from '../../../hooks/useTurnAway';
 import { LaunchFromAddress } from './LaunchFromAddress';
 import { GameScreen } from './GameScreen';
 import { ResultsScreen } from './ResultsScreen';
@@ -79,6 +81,8 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
   const place = useChallengePlace(game.challenge);
   const newWords = useNewWords(counted, game.words);
   const playing = game.phase === 'playing';
+  // Leaving the game during a duel or class turn: the other player or the teacher sees it.
+  const away = useTurnAway('word-builder', classId ? 'class' : 'duel', classId ?? duelId, playing);
   useGameStart(game.phase === 'idle' && !duelId && !classId);
 
   useEffect(() => {
@@ -88,6 +92,7 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
 
   if (game.phase === 'playing') {
     return (
+      <>
       <GameScreen
         bigWord={game.bigWord}
         minLength={game.minLength}
@@ -107,6 +112,8 @@ export const Game = ({ dictionary, durationSeconds, minLength, onPlayingChange, 
         end={{ confirming: game.confirmingEnd, onAsk: game.askEnd, onConfirm: game.endNow, onCancel: game.cancelEnd, onLeave: game.endNow }}
         endKind={classId ? 'class' : duelId ? 'duel' : game.checked ? 'checked' : 'round'}
       />
+      <AwayCheck away={away} />
+      </>
     );
   }
   // A duel or class turn has no end screen of its own: it is saved, then its duel or class page shows the result.

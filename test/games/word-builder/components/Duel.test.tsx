@@ -454,3 +454,50 @@ describe('the end of a Word Builder duel turn', () => {
     jest.useRealTimers();
   });
 });
+
+describe('leaving the game during a Word Builder duel turn', () => {
+  let hidden = false;
+  const setHidden = (value: boolean) =>
+    act(() => {
+      hidden = value;
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+  beforeAll(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+  });
+  afterEach(() => {
+    hidden = false;
+    jest.restoreAllMocks();
+  });
+
+  it('gives the rule before the turn and asks after coming back', async () => {
+    signIn();
+    const user = userEvent.setup();
+    const { rpc, client } = clientWith({ join_duel: () => DUEL, start_duel_turn: () => START, leave_turn: () => null, back_to_turn: () => 9 });
+    renderAt(`/word-builder/duel/${ID}`, client);
+    expect(await screen.findByText(/Stay on this tab while you play/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Start your turn' }));
+    await screen.findByRole('textbox', { name: 'Your word' });
+    let now = Date.now();
+    jest.spyOn(Date, 'now').mockImplementation(() => now);
+    setHidden(true);
+    expect(rpc).toHaveBeenCalledWith('leave_turn', { p_game: 'word-builder', p_kind: 'duel', p_id: ID });
+    now += 9000;
+    setHidden(false);
+    expect(rpc).toHaveBeenCalledWith('back_to_turn', { p_game: 'word-builder', p_kind: 'duel', p_id: ID });
+    expect(screen.getByText(/away for 9 s/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(screen.queryByText(/away for 9 s/)).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Your word' })).toBeInTheDocument();
+  });
+
+  it('shows each player’s time away next to their result', async () => {
+    signIn();
+    const duel = { ...DUEL, status: 'done', mine: { turn: 'done', score: 1, words: ['rot'] }, theirs: { turn: 'done', score: 3, words: [] }, winner: 'them' };
+    const { client } = clientWith({ join_duel: () => duel, duel_away: () => ({ creator: { times: 1, seconds: 20, gone: false }, opponent: null }) });
+    renderAt(`/word-builder/duel/${ID}`, client);
+    const note = await screen.findByTestId('away-note');
+    expect(note).toHaveTextContent('Left the game: 1× · 20 s');
+    expect(within(screen.getByRole('region', { name: 'Ann_A' })).getByTestId('away-note')).toBe(note);
+  });
+});

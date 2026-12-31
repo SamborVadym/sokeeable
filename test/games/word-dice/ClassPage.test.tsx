@@ -405,3 +405,47 @@ describe('a class page whose reads fail', () => {
     jest.useRealTimers();
   });
 });
+
+describe('leaving the game during a class turn', () => {
+  let hidden = false;
+  const setHidden = async (value: boolean) => {
+    await act(async () => {
+      hidden = value;
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+  };
+  beforeAll(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+  });
+  afterAll(() => {
+    hidden = false;
+  });
+
+  it('shows the teacher who is away now and who left, next to each student', async () => {
+    as('signedIn', 'teacher');
+    const game = classGame('playing', 'teacher', [{ name: 'Olena', turn: 'playing', score: 5, detail: 3 }, { name: 'Max', turn: 'done', score: 2, detail: 1 }]);
+    (game.players[0] as Record<string, unknown>)['away'] = { times: 0, seconds: 0, gone: true };
+    (game.players[1] as Record<string, unknown>)['away'] = { times: 1, seconds: 8, gone: false };
+    const { client } = server(() => game);
+    await renderClass(client);
+    const live = screen.getByTestId('class-live');
+    expect(within(live).getByRole('rowheader', { name: /Olena/ })).toHaveTextContent('Away from the game now');
+    expect(within(live).getByRole('rowheader', { name: /Max/ })).toHaveTextContent('Left the game: 1× · 8 s');
+  });
+
+  it('tells a student before the turn, and asks after they come back', async () => {
+    jest.useFakeTimers();
+    as('signedIn', 'student');
+    const { client, rpc } = server(() => classGame('playing', 'player', [{ name: 'Olena', turn: 'ready', me: true }]), { leave_turn: () => null, back_to_turn: () => 4 });
+    await renderClass(client);
+    expect(screen.getByText(/Stay on this tab.*your teacher will see it/)).toBeInTheDocument();
+    await click('Play now');
+    await setHidden(true);
+    expect(rpc).toHaveBeenCalledWith('leave_turn', { p_game: 'word-dice', p_kind: 'class', p_id: ID });
+    await act(async () => {
+      jest.advanceTimersByTime(4000);
+    });
+    await setHidden(false);
+    expect(screen.getByText(/away for 4 s.*your teacher will see this/)).toBeInTheDocument();
+  });
+});

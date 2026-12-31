@@ -1,3 +1,5 @@
+import { AwayCheck } from '../../../components/away/AwayCheck';
+import { AwayRule } from '../../../components/away/AwayRule';
 import { MascotLoading } from '../../../components/MascotLoading';
 import { Alert } from '../../../components/Alert';
 import { DuelLimitNotice } from '../../../components/DuelLimitNotice';
@@ -27,7 +29,14 @@ export const DuelPage = ({ id }: Props) => {
   const page = useMemoryDuel(id);
   const { duel } = page;
 
-  if (page.playing) return <MemoryBoard board={page.board} onRetry={page.play} retryLabel={t('duel.continue')} end={page.end} endText={t('end.duelText')} leaveText={t('end.duelLeaveText')} back={page.back} />;
+  if (page.playing) {
+    return (
+      <>
+        <MemoryBoard board={page.board} onRetry={page.play} retryLabel={t('duel.continue')} end={page.end} endText={t('end.duelText')} leaveText={t('end.duelLeaveText')} back={page.back} />
+        <AwayCheck away={page.away} />
+      </>
+    );
+  }
   if (page.status === 'loading') return <MascotLoading text={t('duel.loading')} />;
 
   // The way out of the page: Rematch for its creator once it is over, Home for its players, a round for visitors.
@@ -52,7 +61,7 @@ export const DuelPage = ({ id }: Props) => {
       <div className={`${cardClass('panel')} flex flex-col gap-4`}>
         <h2 className="text-xl font-extrabold text-slate-100">{t('duel.title')}</h2>
         <p data-testid="duel-language" className="text-slate-300">{t(`language.duel.${duel.lang}`)}</p>
-        <DuelScores duel={duel} />
+        <DuelScores duel={duel} away={page.duelAway} />
         {duel.status === 'expired' && <p className="text-slate-400">{t('duel.expired')}</p>}
         {!page.signedIn && duel.status !== 'done' && duel.status !== 'expired' && (
           <div className="flex flex-col items-start gap-3">
@@ -69,6 +78,7 @@ export const DuelPage = ({ id }: Props) => {
         {canPlay && (
           <div className="flex flex-col items-start gap-3">
             <p className="max-w-xl text-slate-300">{t('duel.rules')}</p>
+            <AwayRule kind="duel" />
             <Button type="button" size="lg" onClick={page.play}>
               {mine === 'playing' ? t('duel.continue') : t('duel.play')}
             </Button>
