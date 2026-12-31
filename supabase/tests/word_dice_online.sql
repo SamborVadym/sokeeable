@@ -1,0 +1,107 @@
+-- Cases for Word Dice's online check of words that aren't on the list (20261231170000_word_dice_online_check.sql).
+-- The dictionary is replaced by a stand-in: the tests never go online. Board (row by row): c a t s / qu i e a / r n o d / l p m b.
+
+-- case: a word missing from the list is asked about once; names and plain plurals are refused without asking
+create table public.web_asked (word text);
+grant insert, select on public.web_asked to anon;
+create or replace function private.dice_web_enabled() returns boolean language sql as $$ select true $$;
+create or replace function private.dice_web_fetch(p_word text)
+returns table (status int, body text) language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.web_asked values (p_word);
+  if p_word = 'cat' then
+    return query select 200, '[{"word":"cat","meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"A small domesticated animal."}]}]}]';
+  elsif p_word = 'tea' then
+    return query select 200, '[{"word":"TEA","meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"Abbreviation of total enterprise architecture."}]}]}]';
+  elsif p_word = 'sat' then
+    return query select 0, null::text;
+  else
+    return query select 404, '{"title":"No Definitions Found"}';
+  end if;
+end $$;
+delete from public.dice_words where word in ('cat', 'tea', 'sat', 'cate', 'carl');
+set local role anon;
+create temp table got on commit drop as select public.start_dice_run() as reply;
+grant select on got to anon;
+reset role;
+update public.dice_runs set tiles = array['c','a','t','s','qu','i','e','a','r','n','o','d','l','p','m','b'],
+  started_at = now() - interval '60 seconds';
+set local role anon;
+do $$
+declare
+  run uuid := ((select reply from got) ->> 'run')::uuid;
+  reply jsonb;
+begin
+  -- The dictionary knows "cat": it counts like a word on the list.
+  reply := public.submit_dice_word(run, array[0, 1, 2]);
+  if reply <> '{"ok": true, "word": "cat", "words": 1, "score": 1, "points": 1}' then raise exception 'cat: %', reply; end if;
+  -- Only an abbreviation: not a word people use.
+  if public.submit_dice_word(run, array[2, 6, 7]) ->> 'reason' <> 'unknown' then raise exception 'tea'; end if;
+  -- The dictionary couldn't be reached: the player is told it couldn't be checked.
+  if public.submit_dice_word(run, array[3, 1, 2]) ->> 'reason' <> 'unchecked' then raise exception 'sat'; end if;
+  -- Not in the dictionary.
+  if public.submit_dice_word(run, array[0, 1, 2, 6]) ->> 'reason' <> 'unknown' then raise exception 'cate'; end if;
+  -- A name (on the deny list): refused without asking.
+  if public.submit_dice_word(run, array[0, 1, 8, 12]) ->> 'reason' <> 'unknown' then raise exception 'carl'; end if;
+  -- "cats" is "cat" plus s, a plain plural: refused without asking.
+  if public.submit_dice_word(run, array[0, 1, 2, 3]) ->> 'reason' <> 'unknown' then raise exception 'cats'; end if;
+end $$;
+reset role;
+do $$
+begin
+  if (select array_agg(word order by word) from public.web_asked) <> array['cat', 'cate', 'sat', 'tea'] then
+    raise exception 'asked: %', (select array_agg(word) from public.web_asked);
+  end if;
+  -- An answer that couldn't be read ("sat") isn't kept, so it is asked again next time.
+  if (select array_agg(word || ':' || ok order by word) from private.dice_web_words) <> array['cat:true', 'cate:false', 'tea:false'] then
+    raise exception 'kept: %', (select array_agg(word) from private.dice_web_words);
+  end if;
+  if (select web_checks from public.dice_runs) <> 4 or (select score from public.dice_runs) <> 1 then raise exception 'counts'; end if;
+end $$;
+select true as ok
+
+-- case: a kept answer is used without asking again, and a round asks the dictionary at most 30 times
+create or replace function private.dice_web_enabled() returns boolean language sql as $$ select true $$;
+create or replace function private.dice_web_fetch(p_word text)
+returns table (status int, body text) language sql as $$ select 500, null::text $$;
+delete from public.dice_words where word in ('cat', 'tea');
+insert into private.dice_web_words (word, ok) values ('cat', true);
+set local role anon;
+create temp table got on commit drop as select public.start_dice_run() as reply;
+grant select on got to anon;
+reset role;
+update public.dice_runs set tiles = array['c','a','t','s','qu','i','e','a','r','n','o','d','l','p','m','b'],
+  started_at = now() - interval '60 seconds';
+set local role anon;
+do $$
+declare
+  run uuid := ((select reply from got) ->> 'run')::uuid;
+begin
+  if public.submit_dice_word(run, array[0, 1, 2]) ->> 'ok' <> 'true' then raise exception 'kept cat'; end if;
+  if public.submit_dice_word(run, array[2, 6, 7]) ->> 'reason' <> 'unchecked' then raise exception 'tea while down'; end if;
+end $$;
+reset role;
+update public.dice_runs set web_checks = 30;
+set local role anon;
+do $$
+begin
+  if public.submit_dice_word(((select reply from got) ->> 'run')::uuid, array[2, 6, 7]) ->> 'reason' <> 'unknown' then
+    raise exception 'over the limit';
+  end if;
+end $$;
+reset role;
+do $$ begin if (select web_checks from public.dice_runs) <> 30 then raise exception 'asked over the limit'; end if; end $$;
+select true as ok
+
+-- case: the dictionary's entries: a real meaning counts; names, abbreviations, plurals and old spellings don't
+select private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"A flatulent emission."}]}]}]')
+  and private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"proper noun","definitions":[{"definition":"A city."}]}]},{"meanings":[{"partOfSpeech":"verb","definitions":[{"definition":"To run fast."}]}]}]')
+  and not private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"Plural of ox."}]}]}]')
+  and not private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"A male given name."}]}]}]')
+  and not private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"Obsolete spelling of show."}]}]}]')
+  and not private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"proper noun","definitions":[{"definition":"A river in England."}]}]}]')
+  and not private.dice_web_entry_ok('{"title":"No Definitions Found"}') as ok
+
+-- case: FAIL players can't read the kept answers
+set local role authenticated;
+select * from private.dice_web_words

@@ -24,7 +24,7 @@ export const parseRound = (raw: unknown): DiceRound | null => {
   return { run: raw['run'], tiles: tiles as string[], secondsLeft, found, score };
 };
 
-const REASONS: readonly Rejection[] = ['path', 'short', 'long', 'found', 'unknown', 'fast', 'time'];
+const REASONS: readonly Rejection[] = ['path', 'short', 'long', 'found', 'unknown', 'unchecked', 'fast', 'time'];
 
 /** The answer to a word; null when the reply isn't one. */
 export const parseWord = (raw: unknown): WordReply | null => {

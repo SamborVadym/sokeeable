@@ -35,7 +35,8 @@ export const wordDice = {
   'reason.short': 'At least 3 letters.',
   'reason.long': 'At most 10 letters.',
   'reason.found': 'You already have it.',
-  'reason.unknown': 'Not in our word list.',
+  'reason.unknown': 'Not a word we know.',
+  'reason.unchecked': 'Couldn’t check this word. Try it again.',
   'reason.fast': 'Too fast. Take a breath!',
   'reason.time': 'Time’s up.',
 
