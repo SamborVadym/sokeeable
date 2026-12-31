@@ -11,6 +11,9 @@
 //     minus scripts/word-builder/exclude.txt (leftover names, abbreviations), or
 //   - a word from scripts/word-builder/include.txt (hand-picked everyday words the frequency lists miss, such as
 //     irregular past forms like "threw" or "slept" and words like "canoe" or "acorn"), or
+//   - a word from scripts/word-builder/capitalised.txt (everyday words written with a capital letter: days, months,
+//     holidays, languages and nationalities, such as "easter" or "monday"; the Scrabble list has none of them, so they
+//     skip that check; never people's names or places), or
 //   - a regular inflection (plural, past tense, -ing, -er, -est, -ly) of such a word that is also in the
 //     50,000 most popular words of `popular-english-words` (this filters out forms like "hads" or "feer"
 //     that only exist in Scrabble lists);
@@ -69,11 +72,13 @@ for (const kind of ['noun', 'verb', 'adj', 'adv']) {
 const shortWords = new Set(tokens(new URL('./short-words.txt', import.meta.url)));
 const excluded = new Set(tokens(new URL('./exclude.txt', import.meta.url)));
 const included = new Set(tokens(new URL('./include.txt', import.meta.url)));
+const capitalised = tokens(new URL('./capitalised.txt', import.meta.url));
 const candidates = tokens(new URL('./candidates.txt', import.meta.url));
 
 const bases = new Set([
   ...[...shortWords].filter((w) => scrabble.has(w)),
   ...[...included].filter((w) => scrabble.has(w)),
+  ...capitalised,
   ...frequent.filter((w) => w.length >= 4 && scrabble.has(w) && !excluded.has(w)),
   ...popularRanked
     .slice(0, BASE_POPULAR_LIMIT)
@@ -110,7 +115,7 @@ const isPlainInflection = (word, known) =>
   (word.endsWith('ed') && known.has(word.slice(0, -2))) ||
   (word.endsWith('ed') && !word.endsWith('eed') && known.has(word.slice(0, -1)));
 // Different words that merely look like a plural.
-const KEEP_FORMS = new Set(['news', 'hers', 'ours', 'yours', 'pants']);
+const KEEP_FORMS = new Set(['news', 'hers', 'ours', 'yours', 'pants', 'brass', 'princess']);
 const dictionary = [...common].filter(
   (w) => w.length >= MIN_WORD && (KEEP_FORMS.has(w) || !isPlainInflection(w, common)),
 );
