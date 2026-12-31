@@ -82,3 +82,48 @@ begin
 end;
 $$;
 select count(*) as boards from public.memory_runs
+
+-- case: rounds come in the dealing order, not the bank's (Listen, Phrasal, Irregular, Tense Detective, Verb Shuffle)
+do $$
+declare
+  i int;
+begin
+  for i in 1..5 loop
+    perform public.start_listen_run('word', 'beginner');
+    perform public.start_phrasal_run('intermediate');
+    perform public.start_irregular_run('advanced', 'uk');
+    perform public.start_tense_run(1);
+    perform public.start_verb_run('easy');
+  end loop;
+end $$;
+-- Whether every round of a game lists its items as they sit in the bank (five random rounds never all do).
+create temp view dealt as
+  select 'listen' as game, r.id, x.i, b.n from public.listen_runs r, unnest(r.items) with ordinality as x(v, i)
+    join (select text as k, row_number() over () as n from public.listen_items) as b on b.k = x.v
+  union all
+  select 'phrasal', r.id, x.i, b.n from public.phrasal_runs r, unnest(r.items) with ordinality as x(v, i)
+    join (select sentence as k, row_number() over () as n from public.phrasal_items) as b on b.k = x.v
+  union all
+  select 'irregular', r.id, x.i, b.n from public.irregular_runs r, unnest(r.verbs) with ordinality as x(v, i)
+    join (select base as k, row_number() over () as n from public.irregular_verbs) as b on b.k = x.v
+  union all
+  select 'tense', r.id, x.i, b.n from public.tense_runs r, unnest(r.items) with ordinality as x(v, i)
+    join (select sentence as k, row_number() over () as n from public.tense_items) as b on b.k = x.v
+  union all
+  select 'verb', r.id, x.i, b.n from public.verb_runs r, unnest(r.items) with ordinality as x(v, i)
+    join (select id as k, row_number() over () as n from public.verb_puzzles) as b on b.k = x.v;
+do $$
+declare
+  sorted text;
+begin
+  select string_agg(game, ', ') into sorted
+  from (
+    select game, bool_and(in_order) as always
+    from (select game, id, array_agg(n order by i) = array_agg(n order by n) as in_order from dealt group by game, id) as rounds
+    group by game
+  ) as games
+  where always;
+  if sorted is not null then raise exception 'dealt in bank order: %', sorted; end if;
+  if (select count(distinct game) from dealt) <> 5 then raise exception 'a game dealt nothing'; end if;
+end $$;
+select true as ok
