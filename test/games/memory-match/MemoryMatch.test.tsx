@@ -193,7 +193,7 @@ describe('Memory Match on the server', () => {
     await clearBoard(2);
     expect(rpc).toHaveBeenCalledWith('flip_memory_card', { p_run: 'run-1', p_card: cardOf(0) });
     expect(screen.getByTestId('memory-score')).toHaveTextContent('30.5 s');
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Memory Match 🃏 30.5 s');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('🃏 I found 1 pair in Memory Match in 30.5 s!');
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('https://samborvadym.github.io/sokeeable/memory-match?from=share')));
     expect(screen.getByTestId('memory-note')).toHaveTextContent('New personal best! Your best was 41.0 s.');
     expect(screen.getByText('one')).toHaveAttribute('lang', 'en');

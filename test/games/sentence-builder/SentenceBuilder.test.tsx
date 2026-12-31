@@ -88,7 +88,7 @@ describe('Sentence Builder (bundled sentences, checked in the browser)', () => {
       goOn();
     }
     expect(screen.getByTestId('builder-score')).toHaveTextContent('9 of 10 solved');
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Sentence Builder 🔤 9 of 10 solved');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('🔤 I solved 9 of 10 sentences in Sentence Builder!');
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('https://samborvadym.github.io/sokeeable/sentence-builder?from=share')));
     expect(screen.getByText('Right on the first try: 8')).toBeInTheDocument();
     expect(screen.getByText('Look at these again')).toBeInTheDocument();

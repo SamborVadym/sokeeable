@@ -99,4 +99,8 @@ export const wordDice = {
   'class.words': 'Слова',
   'class.endText': 'Твій хід закінчиться зараз із тими балами, що є, і ти повернешся до гри класу.',
   'class.leaveText': 'Якщо підеш зараз, твій хід закінчиться з тими балами, що є.',
+  'share.result': { one: '🎲 У мене {count} очко у Word Dice!', few: '🎲 У мене {count} очки у Word Dice!', many: '🎲 У мене {count} очок у Word Dice!', other: '🎲 У мене {count} очка у Word Dice!' },
+  'share.did': { one: 'Вдалося скласти {count} англійське слово із випадкових літер.', few: 'Вдалося скласти {count} англійські слова із випадкових літер.', many: 'Вдалося скласти {count} англійських слів із випадкових літер.', other: 'Вдалося скласти {count} англійського слова із випадкових літер.' },
+  'share.about': 'Тут треба складати англійські слова з випадкових літер.',
+  'share.challenge': 'Зможеш набрати більше?',
 } as const satisfies Record<keyof typeof en, Message>;

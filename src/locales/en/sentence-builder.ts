@@ -46,4 +46,7 @@ export const sentenceBuilder = {
   'results.again': 'New sentences',
   'results.practise': 'Practise my tricky sentences',
   'results.practiceDone': 'Practice done. A sentence you build right on the first try leaves your tricky list. Practice counts on no board.',
+  'share.result': '🔤 I solved {solved} of {total} sentences in Sentence Builder!',
+  'share.about': 'You put mixed-up English words in the right order.',
+  'share.challenge': 'Can you beat my score?',
 } as const satisfies Record<string, Message>;

@@ -1,6 +1,6 @@
 import type { CardLayout } from '../../../../src/games/word-builder/types/share';
 import { translator } from '../../../../src/games/word-builder/utils/i18n';
-import { SHARE_URL_DISPLAY, shareText } from '../../../../src/games/word-builder/utils/share';
+import { SHARE_URL_DISPLAY, shareSections, shareText } from '../../../../src/games/word-builder/utils/share';
 import { CARD_HEIGHT, CARD_WIDTH, cardLayout, downloadBlob, drawCard, renderCard, saveCard, shareCard, shareImage } from '../../../../src/games/word-builder/utils/shareCard';
 
 const content = { bigWord: 'trouble', found: 9, total: 38 };
@@ -15,10 +15,10 @@ describe('cardLayout', () => {
     expect(CARD_WIDTH / CARD_HEIGHT).toBeCloseTo(9 / 16);
   });
 
-  it('says exactly what the shared text says, line for line (without the site’s name after the title, the link without https:// and without the friend’s skip)', () => {
+  it('draws its own short lines, line for line (the shared text says more: the challenge and where to play)', () => {
     for (const dailyStreak of [null, 3]) {
       const full = { ...content, dailyStreak };
-      expect(texts(cardLayout(full))).toEqual(shareText(full).replace(' on Sokeeable', '').replace('https://', '').replace('?skip=trouble&from=share', '').split('\n'));
+      expect(texts(cardLayout(full))).toEqual(shareSections(full, SHARE_URL_DISPLAY).map(({ text }) => text));
     }
   });
 
@@ -224,6 +224,6 @@ describe('cardLayout in Ukrainian', () => {
     const t = translator('uk');
     const layout = cardLayout({ bigWord: 'trouble', found: 3, total: 9 }, t);
     const drawn = layout.ops.flatMap((op) => (op.kind === 'text' ? [op.text] : []));
-    expect(drawn).toContain('Я знайшов 3 з 9 слів!');
+    expect(drawn).toContain('Знайдено 3 з 9 слів!');
   });
 });

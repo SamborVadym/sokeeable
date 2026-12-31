@@ -47,22 +47,25 @@ export const shareSections = (
   { kind: 'link', text: t('share.lineLink', { url }) },
 ];
 
-/** The lines of the shared text: the picture's, with the site's name after the title (it is too long for the picture). */
-const textSections = (content: ShareContent, t: Translate): ShareSection[] =>
-  shareSections(content, shareUrl(content.bigWord), t).map((section) => (section.kind === 'title' ? { ...section, text: t('share.onSite', { title: section.text }) } : section));
+/**
+ * The shared text in Vadym's challenge style (2026-12-31), without the link: what the player found ("🧩 I found 12 of 40
+ * words in Word Builder!") and from which big word, the daily streak and the day's place when there are any, and the call
+ * to play ("Can you find more? Play free on Sokeeable:"). With no word found, the game's name and what it is about
+ * instead, so it never brags about 0. The story picture keeps its own short lines (`shareSections`).
+ */
+export const shareMessage = ({ bigWord, found, total, dailyStreak = null, challenge = null }: ShareContent, t: Translate = defaultTranslate): string => {
+  const word = bigWord.toUpperCase();
+  const scored = found > 0;
+  const head = scored
+    ? [challenge ? t('share.textResultDaily', { found, total, number: challenge.number }) : t('share.textResult', { found, total }), t('share.textDid', { word })]
+    : [challenge ? t('share.lineChallenge', { number: challenge.number }) : t('share.lineTitle'), t('share.textAbout', { word })];
+  const streak = dailyStreak === null ? [] : [t('share.lineStreak', { count: dailyStreak })];
+  const place = !challenge || challenge.place === null || challenge.total === null ? [] : [t('share.linePlace', { place: challenge.place, total: challenge.total })];
+  return [...head, ...streak, ...place, t('share.textCall', { challenge: scored ? t('share.textChallenge') : t('share.textTry') })].join('\n');
+};
 
-/** The result without the link: for networks that take the link as a separate part. */
-export const shareMessage = (content: ShareContent, t: Translate = defaultTranslate): string =>
-  textSections(content, t)
-    .filter(({ kind }) => kind !== 'link')
-    .map(({ text }) => text)
-    .join('\n');
-
-/** The text of a shared result: the big word, the score and the link. */
-export const shareText = (content: ShareContent, t: Translate = defaultTranslate): string =>
-  textSections(content, t)
-    .map(({ text }) => text)
-    .join('\n');
+/** The text of a shared result: the message and the link. */
+export const shareText = (content: ShareContent, t: Translate = defaultTranslate): string => `${shareMessage(content, t)}\n${shareUrl(content.bigWord)}`;
 
 /**
  * Direct share links for the networks that have a public share page (Instagram and TikTok have none, so only the phone's

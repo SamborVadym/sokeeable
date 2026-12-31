@@ -1,6 +1,5 @@
 import type { GuessFinish, Mark } from '../types/guess';
 import { gameShareUrl } from '../../../utils/resultShare';
-import { MAX_TRIES } from './marks';
 
 
 /** The address parameter of a shared link that names the group of words a friend's first round must not come from. */
@@ -32,12 +31,7 @@ export const parseSkip = (value: string | null): number | null => {
 export const shareUrl = (word: string): string => gameShareUrl('/guess-the-word', { [SKIP_PARAM]: String(wordGroup(word)) });
 
 /**
- * A result to share without giving the word away: the title (with the word of the day's number) and the tries ("4/6", or
- * "X/6" when the word wasn't found), then a row of coloured squares for each try.
+ * The tries of a shared result without giving the word away: a blank line, then a row of coloured squares for each try.
+ * They follow the shared lines ("🟩 I found the hidden word in Guess the Word in 4 tries!").
  */
-export const shareLines = (finish: GuessFinish, title: string): string[] => {
-  const heading = finish.number === null ? title : `${title} #${finish.number}`;
-  const score = `${finish.solved ? finish.guesses.length : 'X'}/${MAX_TRIES}`;
-  const rows = finish.guesses.map(({ marks }) => marks.map((mark) => SQUARES[mark]).join(''));
-  return [`${heading} ${score}`, '', ...rows];
-};
+export const shareSquares = (finish: GuessFinish): string[] => ['', ...finish.guesses.map(({ marks }) => marks.map((mark) => SQUARES[mark]).join(''))];

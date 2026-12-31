@@ -71,4 +71,7 @@ export const listenAndType = {
   'results.saved': 'Збережено в «Мої слова»',
   'results.saveFailed': 'Не вдалося зберегти. Спробуй ще раз.',
   'results.playAgain': 'Грати ще',
+  'share.result': '🎧 У мене {right} з {total} у Listen & Type!',
+  'share.about': 'Тут треба почути англійське слово чи речення й написати його.',
+  'share.challenge': 'Зможеш набрати більше?',
 } as const satisfies Record<keyof typeof english, Message>;

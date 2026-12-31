@@ -121,7 +121,7 @@ describe('Guess the Word without a server', () => {
     expect(screen.getByTestId('guess-help')).toHaveTextContent(hiddenOf(practiceWord)?.meaning ?? 'missing');
     expect(screen.getByTestId('guess-note')).toHaveTextContent('Played offline');
     expect(screen.getByText(/Sign in to save words/)).toBeInTheDocument();
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Guess the Word 2/6');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('🟩 I found the hidden word in Guess the Word in 2 tries!');
     expect(screen.getByTestId('result-share')).not.toHaveTextContent(practiceWord);
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining('t.me'));
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
@@ -142,7 +142,7 @@ describe('Guess the Word without a server', () => {
     expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Not this time');
     expect(screen.getByTestId('guess-note')).toHaveTextContent('Played offline');
     await click('Copy result');
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Guess the Word X/6 on Sokeeable'));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('Guess the Word 🟩\nYou have 6 tries to find a 5-letter English word.'));
     expect(screen.getByText(/Copied/)).toBeInTheDocument();
     writeText.mockRejectedValueOnce(new Error('denied'));
     await click('Copy result');
@@ -198,7 +198,7 @@ describe('Guess the Word without a server', () => {
     await screen.findByText('Try 1 of 6');
     await type(other);
     expect(await screen.findByTestId('guess-heading')).toHaveTextContent('Found on the first try!');
-    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('Try it too, you’ll get a different word:')));
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('Can you do it in fewer tries? You’ll get a different word. Play free on Sokeeable:')));
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent(`guess-the-word?skip=${wordGroup(other)}`)));
   });
 

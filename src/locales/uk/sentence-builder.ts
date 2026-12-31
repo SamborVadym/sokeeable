@@ -46,4 +46,7 @@ export const sentenceBuilder = {
   'results.again': 'Нові речення',
   'results.practise': 'Потренувати складні речення',
   'results.practiceDone': 'Тренування завершено. Речення, складене правильно з першої спроби, зникає зі списку складних. Тренування не враховується в рейтингах.',
+  'share.result': '🔤 У мене {solved} з {total} речень у Sentence Builder!',
+  'share.about': 'Тут треба розставити перемішані англійські слова в правильному порядку.',
+  'share.challenge': 'Зможеш набрати більше?',
 } as const satisfies Record<keyof typeof en, Message>;

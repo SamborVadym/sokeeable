@@ -81,7 +81,7 @@ export const PictureResults = ({ named, stars, account, ended, onPlayAgain }: Pr
         </Button>
         <HomeButton size="lg" />
       </div>
-      {!ended && <ResultShare lines={[t('share.title'), t('results.stars', { stars, total })]} url={gameShareUrl('/picture-match')} />}
+      {!ended && <ResultShare title={t('share.title')} result={stars > 0 ? t('share.result', { stars, total }) : null} about={t('share.about')} challenge={t('share.challenge')} url={gameShareUrl('/picture-match')} />}
     </section>
   );
 };

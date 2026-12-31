@@ -15,23 +15,28 @@ import {
 import { translator } from '../../../../src/games/word-builder/utils/i18n';
 
 describe('shareText', () => {
-  it('says the word, the score and where to play', () => {
+  it('says the score, the big word, the challenge and where to play', () => {
     expect(shareText({ bigWord: 'trouble', found: 9, total: 38 })).toBe(
-      `Word Builder 🧩 on Sokeeable\nWord: TROUBLE\nI found 9 of 38 words!\nTry it: ${SHARE_URL}?skip=trouble&from=share`,
+      `🧩 I found 9 of 38 words in Word Builder!\nI made English words from the letters of TROUBLE.\nCan you find more? Play free on Sokeeable:\n${SHARE_URL}?skip=trouble&from=share`,
     );
   });
 
   it('adds the streak for the daily word', () => {
-    expect(shareText({ bigWord: 'trouble', found: 9, total: 38, dailyStreak: 3 })).toContain(
-      'Word: TROUBLE\nDaily word, 3 day streak 🔥\nI found 9 of 38 words!',
-    );
+    expect(shareText({ bigWord: 'trouble', found: 9, total: 38, dailyStreak: 3 })).toContain('TROUBLE.\nDaily word, 3 day streak 🔥\nCan you find more?');
   });
 
   it('numbers a daily challenge and adds the place when it counts', () => {
     expect(shareText({ bigWord: 'trouble', found: 9, total: 38, challenge: { number: 12, place: 3, total: 41 } })).toBe(
-      `Word Builder Daily #12 🧩 on Sokeeable\nWord: TROUBLE\n#3 of 41 today 🏆\nI found 9 of 38 words!\nTry it: ${SHARE_URL}?skip=trouble&from=share`,
+      `🧩 I found 9 of 38 words in Word Builder Daily #12!\nI made English words from the letters of TROUBLE.\n#3 of 41 today 🏆\nCan you find more? Play free on Sokeeable:\n${SHARE_URL}?skip=trouble&from=share`,
     );
     expect(shareText({ bigWord: 'trouble', found: 9, total: 38, challenge: { number: 12, place: null, total: null } })).not.toContain('today');
+  });
+
+  it('never brags about 0 words: the game, what it is about and "Give it a try!"', () => {
+    expect(shareMessage({ bigWord: 'trouble', found: 0, total: 38 })).toBe(
+      'Word Builder 🧩\nYou make English words from the letters of one big word: TROUBLE.\nGive it a try! Play free on Sokeeable:',
+    );
+    expect(shareMessage({ bigWord: 'trouble', found: 0, total: 38, challenge: { number: 12, place: null, total: null } })).toMatch(/^Word Builder Daily #12 🧩\n/);
   });
 
   it('never lists any word the player found or missed, only the big word', () => {
@@ -105,7 +110,7 @@ describe('shareMessage and shareLinks', () => {
 
   it('leaves the link out of the message, for networks that take it separately', () => {
     expect(shareMessage(content)).not.toContain('http');
-    expect(shareText(content)).toBe(`${shareMessage(content)}\nTry it: ${SHARE_URL}?skip=trouble&from=share`);
+    expect(shareText(content)).toBe(`${shareMessage(content)}\n${SHARE_URL}?skip=trouble&from=share`);
   });
 
   it('builds a direct link for each network, with the text and the site address encoded', () => {
@@ -225,15 +230,15 @@ describe('the shared result in Ukrainian', () => {
   it('says the same lines in Ukrainian, with the streak in the right form', () => {
     const t = translator('uk');
     expect(shareText(content, t).split('\n').slice(0, 4)).toEqual([
-      'Word Builder 🧩 на Sokeeable',
-      'Слово: TROUBLE',
+      '🧩 У мене 12 з 40 слів у Word Builder!',
+      'Вдалося скласти англійські слова з літер слова TROUBLE.',
       'Слово дня, серія 2 дні 🔥',
-      'Я знайшов 12 з 40 слів!',
+      'Зможеш знайти більше? Грай безкоштовно на Sokeeable:',
     ]);
     expect(shareText({ ...content, dailyStreak: 5 }, t)).toContain('серія 5 днів');
-    expect(shareMessage(content, t)).not.toContain('Спробуй');
+    expect(shareMessage(content, t)).not.toContain('https://');
     const reddit = shareLinks(content, t).find((link) => link.id === 'reddit');
-    expect(decodeURIComponent(reddit?.href ?? '')).toContain('Я знайшов 12 з 40 слів у Word Builder');
+    expect(decodeURIComponent(reddit?.href ?? '')).toContain('Знайдено 12 з 40 слів у Word Builder');
   });
 });
 

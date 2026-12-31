@@ -70,4 +70,7 @@ export const listenAndType = {
   'results.saved': 'Saved to My words',
   'results.saveFailed': 'Couldn’t save them. Try again.',
   'results.playAgain': 'Play again',
+  'share.result': '🎧 I got {right} of {total} right in Listen & Type!',
+  'share.about': 'You hear English words or sentences and type them.',
+  'share.challenge': 'Can you beat my score?',
 } as const satisfies Record<string, Message>;

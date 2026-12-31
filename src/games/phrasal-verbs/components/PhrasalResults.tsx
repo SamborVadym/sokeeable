@@ -85,7 +85,7 @@ export const PhrasalResults = ({ game }: Props) => {
           </ul>
         </div>
       )}
-      {!state.ended && <ResultShare lines={[t('share.title'), t('results.score', { right, total: state.total })]} url={gameShareUrl('/phrasal-verbs')} />}
+      {!state.ended && <ResultShare title={t('share.title')} result={right > 0 ? t('share.result', { right, total: state.total }) : null} about={t('share.about')} challenge={t('share.challenge')} url={gameShareUrl('/phrasal-verbs')} />}
     </section>
   );
 };

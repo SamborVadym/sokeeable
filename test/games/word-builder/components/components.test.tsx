@@ -173,7 +173,7 @@ describe('ResultsScreen', () => {
         }
         expect(within(dialog).getByRole('link', { name: 'Viber' })).not.toHaveAttribute('target');
         const href = within(dialog).getByRole('link', { name: 'WhatsApp' }).getAttribute('href') as string;
-        expect(decodeURIComponent(href)).toContain('I found 2 of 10 words!');
+        expect(decodeURIComponent(href)).toContain('I found 2 of 10 words in Word Builder!');
         expect(decodeURIComponent(href)).toContain('Daily word, 3 day streak 🔥');
         expect(decodeURIComponent(href)).not.toContain('cheat');
         expect(within(dialog).getByRole('button', { name: 'Close' })).toHaveFocus();
@@ -206,7 +206,7 @@ describe('ResultsScreen', () => {
           await userEvent.click(screen.getByRole('button', { name: 'Share' }));
           const link = screen.getByRole('link', { name });
           await userEvent.click(link);
-          expect(writeText).toHaveBeenCalledWith(expect.stringContaining('I found 2 of 10 words!'));
+          expect(writeText).toHaveBeenCalledWith(expect.stringContaining('I found 2 of 10 words in Word Builder!'));
           expect(open).toHaveBeenCalledWith('about:blank', '_blank');
           expect(opened.location.href).toBe(link.getAttribute('href'));
           expect(await screen.findByText('Result copied. Paste it into your post with Cmd+V (Ctrl+V on Windows).')).toBeInTheDocument();
@@ -239,7 +239,7 @@ describe('ResultsScreen', () => {
         renderResults();
         await userEvent.click(screen.getByRole('button', { name: 'Share' }));
         await userEvent.click(screen.getByRole('button', { name: 'Copy text' }));
-        expect(writeText).toHaveBeenCalledWith(expect.stringContaining('I found 2 of 10 words!'));
+        expect(writeText).toHaveBeenCalledWith(expect.stringContaining('I found 2 of 10 words in Word Builder!'));
         expect(await screen.findByText('Copied!')).toBeInTheDocument();
       });
 
@@ -261,7 +261,7 @@ describe('ResultsScreen', () => {
         Object.defineProperty(navigator, 'share', { value: share, configurable: true });
         renderResults();
         await userEvent.click(screen.getByRole('button', { name: 'Share' }));
-        expect(share).toHaveBeenCalledWith({ title: 'Word Builder', text: expect.stringContaining('I found 2 of 10 words!') });
+        expect(share).toHaveBeenCalledWith({ title: 'Word Builder', text: expect.stringContaining('I found 2 of 10 words in Word Builder!') });
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
       });
 

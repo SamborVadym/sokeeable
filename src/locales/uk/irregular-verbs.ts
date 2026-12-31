@@ -61,4 +61,7 @@ export const irregularVerbs = {
   'results.mark.w': 'неправильно',
   'results.mark.t': 'час вийшов',
   'results.playAgain': 'Грати ще',
+  'share.result': '🕰️ У мене {right} з {total} дієслів в Irregular Verbs!',
+  'share.about': 'Тут треба писати минулі форми англійських неправильних дієслів, по 15 секунд на кожне.',
+  'share.challenge': 'Зможеш набрати більше?',
 } as const satisfies Record<string, Message>;

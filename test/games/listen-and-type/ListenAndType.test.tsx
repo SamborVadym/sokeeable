@@ -147,8 +147,8 @@ describe('Listen & Type without a server', () => {
     await click('See results');
     expect(screen.getByRole('heading', { name: 'Round finished' })).toBeInTheDocument();
     expect(screen.getByTestId('listen-score')).toHaveTextContent('9 of 10 right');
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Listen & Type 🎧 9 of 10 right');
-    expect(screen.getByTestId('result-share')).not.toHaveTextContent('Try it too');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('🎧 I got 9 of 10 right in Listen & Type! You hear English words or sentences and type them.');
+    expect(screen.getByTestId('result-share')).not.toHaveTextContent('Play free');
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('https://samborvadym.github.io/sokeeable/listen-and-type?from=share')));
     expect(screen.getByText('1 with a clue')).toBeInTheDocument();
     expect(screen.getByText('Well done! Listen again to the ones you missed.')).toBeInTheDocument();

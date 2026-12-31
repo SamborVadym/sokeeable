@@ -203,4 +203,7 @@ export const tenseDetective = {
   'results.youPicked': 'You picked:',
   'results.playAgain': 'Play again',
   'results.mistakes': 'The situations you missed come back in My Mistakes.',
+  'share.result': '🕵️ I solved {right} of {total} cases in Tense Detective!',
+  'share.about': 'You work out which English tense fits each situation.',
+  'share.challenge': 'Can you beat my score?',
 } as const satisfies Record<string, Message>;

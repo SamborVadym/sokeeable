@@ -1,31 +1,30 @@
 import { useDuelShare } from '../hooks/useDuelShare';
 import { useI18n } from '../hooks/useI18n';
 import { buttonClass } from '../utils/buttonClass';
-import { shareMessage } from '../utils/resultShare';
+import { shareLines, shareMessage, type ShareParts } from '../utils/resultShare';
 import { Button } from './Button';
 
-type Props = {
-  /** The game's lines: its name and the score, never an answer. */
-  lines: readonly string[];
+type Props = ShareParts & {
   /** The link (`gameShareUrl`): the game's start page. */
   url: string;
-  /** The line asking a friend to try, when the game says more than the usual one. */
+  /** The game's question to beat the result ("Can you beat my score?"); "Play free on Sokeeable:" follows it. */
+  challenge: string;
+  /** What to ask instead when there is no result to beat; "Give it a try!" when left out. */
   invite?: string | undefined;
-  /**
-   * Vadym's challenge style (2026-12-31): the lines already say the game and what was done, so the message is the lines and
-   * this challenge ("Can you beat my score? Play free on Sokeeable:"), without "on Sokeeable" or "Try it too:".
-   */
-  challenge?: string | undefined;
 };
 
 /**
  * "Share your result" on every game's end screen, the same everywhere (Vadym): the result, "Copy result" and the chat
- * apps of duel links. The page shows only the game's lines; "Try it too:" and the link go only into what is sent (Vadym).
- * The game gives its lines and link.
+ * apps of duel links. Every game uses Vadym's challenge style (2026-12-31): `result` is what the player scored, with the
+ * game's emoji and name ("🎲 I scored 54 points in Word Dice!"), never an answer, or null when there is nothing to beat (a
+ * score of 0); `detail` what they did ("I made 28 English words from random letters."), else `about`, what the game is
+ * about ("You make English words from random letters."); `extra` more lines (Guess the Word's squares). The page shows the
+ * lines; the call to play and the link go only into what is sent (Vadym).
  */
-export const ResultShare = ({ lines, url, invite, challenge }: Props) => {
+export const ResultShare = ({ url, challenge, invite, ...parts }: Props) => {
   const { t } = useI18n();
-  const message = challenge ? shareMessage(lines, challenge) : shareMessage(lines, invite ?? t('share.invite'), (game) => t('share.onSite', { game }));
+  const lines = shareLines(parts);
+  const message = shareMessage(lines, t('share.call', { challenge: parts.result === null ? (invite ?? t('share.tryIt')) : challenge }));
   const share = useDuelShare(url, message);
   return (
     <section className="flex flex-col gap-2" aria-labelledby="result-share">

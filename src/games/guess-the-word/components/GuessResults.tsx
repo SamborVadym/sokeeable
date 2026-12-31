@@ -9,7 +9,7 @@ import { headingKey, resultNoteKey } from '../utils/format';
 import { GuessStatsCard } from './GuessStatsCard';
 import { LetterTile } from './LetterTile';
 import { ResultShare } from '../../../components/ResultShare';
-import { shareLines, shareUrl } from '../utils/share';
+import { shareSquares, shareUrl } from '../utils/share';
 import { NextWord } from './NextWord';
 
 type Save = { can: boolean; state: 'idle' | 'busy' | 'done' | 'failed'; onSave: () => void };
@@ -24,13 +24,11 @@ type Props = {
   translationFirst: boolean;
   stats: GuessStats | null;
   save: Save;
-  /** The shared result's title and the line asking a friend to try. */
-  share: { title: string; invite: string };
   onAgain: () => void;
 };
 
 /** The end of a round: the word with its meaning or translation, the tries, points, sharing, the player's numbers, and what's next. */
-export const GuessResults = ({ finish, kept, online, signedIn, translationFirst, stats, save, share, onAgain }: Props) => {
+export const GuessResults = ({ finish, kept, online, signedIn, translationFirst, stats, save, onAgain }: Props) => {
   const { t } = useI18n();
   const tries = finish.guesses.length;
   const note = resultNoteKey({ finish, online, signedIn });
@@ -92,7 +90,17 @@ export const GuessResults = ({ finish, kept, online, signedIn, translationFirst,
         <HomeButton />
       </div>
       {/* Only a practice word is shared (Vadym): the word of the day is the same for everyone, so its link would mean nothing. */}
-      {!finish.ended && finish.daily === null && <ResultShare lines={shareLines(finish, share.title)} url={shareUrl(finish.word)} invite={share.invite} />}
+      {!finish.ended && finish.daily === null && (
+        <ResultShare
+          title={t('share.title')}
+          result={finish.solved ? t('share.result', { count: tries }) : null}
+          about={t('share.about')}
+          extra={shareSquares(finish)}
+          challenge={t('share.challenge')}
+          invite={t('share.challengeMissed')}
+          url={shareUrl(finish.word)}
+        />
+      )}
       {stats && <GuessStatsCard stats={stats} tries={finish.solved ? tries : null} />}
     </section>
   );

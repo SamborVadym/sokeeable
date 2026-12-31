@@ -48,4 +48,7 @@ export const pictureMatch = {
   'results.playAgain': 'Грати ще',
   'results.counts': 'Твої зірки йдуть у тижневу лігу.',
   'results.signIn': 'Увійди, щоб зберігати зірки й отримувати значки.',
+  'share.result': '🐱 У мене {stars} з {total} картинок із першої спроби у Picture Match!',
+  'share.about': 'Тут треба вибрати англійське слово до кожної картинки.',
+  'share.challenge': 'Зможеш більше?',
 } as const satisfies Record<keyof typeof english, Message>;

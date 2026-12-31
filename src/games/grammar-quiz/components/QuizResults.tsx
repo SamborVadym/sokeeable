@@ -82,7 +82,7 @@ export const QuizResults = ({ summary, explainIn, onNewQuestions }: Props) => {
         </Button>
         <HomeButton />
       </div>
-      {!summary.ended && <ResultShare lines={[t('share.title'), t('results.score', { score: summary.score, total: summary.total })]} url={gameShareUrl('/grammar-quiz')} />}
+      {!summary.ended && <ResultShare title={t('share.title')} result={summary.score > 0 ? t('share.result', { score: summary.score, total: summary.total }) : null} about={t('share.about')} challenge={t('share.challenge')} url={gameShareUrl('/grammar-quiz')} />}
     </section>
   );
 };

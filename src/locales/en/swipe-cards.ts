@@ -91,4 +91,7 @@ export const swipeCards = {
   'class.wrong': 'Wrong',
   'class.endText': 'Your turn ends now with the score you have, and you go back to the class game.',
   'class.leaveText': 'If you leave now, your turn ends with the score you have.',
+  'share.result': { one: '👆 I got {count} card right in Swipe Cards!', other: '👆 I got {count} cards right in Swipe Cards!' },
+  'share.about': 'You have 60 seconds to say if each meaning fits its English word.',
+  'share.challenge': 'Can you get more right?',
 } as const satisfies Record<string, Message>;

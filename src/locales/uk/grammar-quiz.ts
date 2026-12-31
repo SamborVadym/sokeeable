@@ -35,4 +35,7 @@ export const grammarQuiz = {
   'results.yourAnswer': 'Твоя відповідь: {answer}',
   'results.rightAnswer': 'Правильна відповідь: {answer}',
   'results.newQuestions': 'Нові запитання',
+  'share.result': '📝 У мене {score} з {total} у Grammar Quiz!',
+  'share.about': 'Тут треба відповідати на запитання з англійської граматики для свого рівня.',
+  'share.challenge': 'Зможеш набрати більше?',
 } as const satisfies Record<keyof typeof en, Message>;

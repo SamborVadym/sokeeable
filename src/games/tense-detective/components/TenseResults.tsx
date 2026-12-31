@@ -84,7 +84,7 @@ export const TenseResults = ({ game }: Props) => {
           </ul>
         </div>
       )}
-      {!state.ended && <ResultShare lines={[t('share.title'), t('results.score', { right, total: state.total })]} url={gameShareUrl('/tense-detective')} />}
+      {!state.ended && <ResultShare title={t('share.title')} result={right > 0 ? t('share.result', { right, total: state.total }) : null} about={t('share.about')} challenge={t('share.challenge')} url={gameShareUrl('/tense-detective')} />}
     </section>
   );
 };

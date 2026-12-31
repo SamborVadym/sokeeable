@@ -83,4 +83,7 @@ export const myMistakes = {
   'results.youAnswered': 'You answered:',
   'results.playAgain': 'Next mistakes',
   'results.playGame': 'Play {game}',
+  'share.result': '🔁 I fixed {right} of {total} of my mistakes in My Mistakes!',
+  'share.about': 'It brings back the English questions you got wrong in other games.',
+  'share.challenge': 'Ready to fix yours?',
 } as const satisfies Record<string, Message>;

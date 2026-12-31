@@ -77,7 +77,7 @@ export const VerbsResults = ({ game }: Props) => {
           </ul>
         </div>
       )}
-      {!state.ended && <ResultShare lines={[t('share.title'), t('results.score', { right, total: state.total })]} url={gameShareUrl('/irregular-verbs')} />}
+      {!state.ended && <ResultShare title={t('share.title')} result={right > 0 ? t('share.result', { right, total: state.total }) : null} about={t('share.about')} challenge={t('share.challenge')} url={gameShareUrl('/irregular-verbs')} />}
     </section>
   );
 };

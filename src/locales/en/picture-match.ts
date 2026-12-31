@@ -47,4 +47,7 @@ export const pictureMatch = {
   'results.playAgain': 'Play again',
   'results.counts': 'Your stars count in your weekly league.',
   'results.signIn': 'Sign in to keep your stars and earn badges.',
+  'share.result': '🐱 I got {stars} of {total} pictures right on the first try in Picture Match!',
+  'share.about': 'You tap the English word for each picture.',
+  'share.challenge': 'Can you get more?',
 } as const satisfies Record<string, Message>;

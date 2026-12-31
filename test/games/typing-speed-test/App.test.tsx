@@ -310,7 +310,7 @@ describe('TypingSpeedTest', () => {
     act(() => jest.advanceTimersByTime(3000));
     fireEvent.change(input(), { target: { value: fullText() } });
     expect(screen.getByTestId('result-wpm')).toBeInTheDocument();
-    expect(screen.getByTestId('result-share')).toHaveTextContent(/Typing Speed Test ⌨️ \d+ WPM · \d+% accuracy · \d+ s/);
+    expect(screen.getByTestId('result-share')).toHaveTextContent(/⌨️ I typed \d+ words? per minute in the Typing Speed Test! \d+% accuracy in \d+ seconds? of typing in English\./);
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('https://samborvadym.github.io/sokeeable/typing-speed-test?from=share')));
   });
 
