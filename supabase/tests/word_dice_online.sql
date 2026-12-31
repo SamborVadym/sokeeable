@@ -105,3 +105,14 @@ select private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definiti
 -- case: FAIL players can't read the kept answers
 set local role authenticated;
 select * from private.dice_web_words
+
+-- case: abbreviations and chat shorthand the dictionary knows are refused without asking
+create or replace function private.dice_web_enabled() returns boolean language sql as $$ select true $$;
+do $$
+begin
+  if exists (select 1 from unnest(array['nato', 'lol', 'omg', 'asap', 'ufo']) as w
+    where private.dice_web_verdict(w) <> 'unknown-cached') then
+    raise exception 'an abbreviation got through';
+  end if;
+end $$;
+select true as ok
