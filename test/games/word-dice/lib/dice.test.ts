@@ -29,6 +29,7 @@ describe('reading the server’s replies', () => {
     expect(parseWord({ ok: true, word: 'cat', points: 1 })).toBeNull();
     expect(parseWord({ ok: false, word: 'xyz', reason: 'unknown' })).toEqual({ ok: false, word: 'xyz', reason: 'unknown' });
     expect(parseWord({ ok: false, word: null, reason: 'path' })).toEqual({ ok: false, word: '', reason: 'path' });
+    expect(parseWord({ ok: false, word: 'tac', reason: 'unchecked' })).toEqual({ ok: false, word: 'tac', reason: 'unchecked' });
     expect(parseWord({ ok: false, word: 'x', reason: 'odd' })).toBeNull();
     expect(parseWord({ word: 'x' })).toBeNull();
   });

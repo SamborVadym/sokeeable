@@ -126,7 +126,7 @@ describe('Word Dice without a server', () => {
     expect(screen.getByTestId('dice-feedback')).toHaveTextContent('You already have it.');
     await type('rre');
     await press('Enter');
-    expect(screen.getByTestId('dice-feedback')).toHaveTextContent('Not in our word list.');
+    expect(screen.getByTestId('dice-feedback')).toHaveTextContent('Not a word we know.');
     await type('ea');
     await press('Enter');
     expect(screen.getByTestId('dice-feedback')).toHaveTextContent('At least 3 letters.');
@@ -209,7 +209,7 @@ describe('Word Dice on the server', () => {
     await press('Enter');
     await type('tac');
     await press('Enter');
-    expect(screen.getByTestId('dice-feedback')).toHaveTextContent('Not in our word list.');
+    expect(screen.getByTestId('dice-feedback')).toHaveTextContent('Not a word we know.');
     expect(screen.getByTestId('dice-score')).toHaveTextContent('3');
     await act(async () => {
       jest.advanceTimersByTime(181_000);
@@ -240,6 +240,27 @@ describe('Word Dice on the server', () => {
     expect(rpc).not.toHaveBeenCalledWith('finish_dice_run', expect.anything());
     await act(async () => answer());
     expect(rpc).toHaveBeenCalledWith('finish_dice_run', { p_run: 'run-1' });
+  });
+
+  it('shows a word as being checked while the dictionary is asked, and says when it couldn’t be checked', async () => {
+    let answer = () => {};
+    const { client } = server({
+      submit_dice_word: () =>
+        new Promise((resolve) => {
+          answer = () => resolve({ ok: false, word: 'tac', reason: 'unchecked' });
+        }),
+    });
+    signIn();
+    renderGame(client);
+    await click('Roll the dice');
+    await type('tac');
+    await press('Enter');
+    expect(screen.getByTestId('dice-feedback')).toHaveTextContent('Checking…');
+    // The next word can be made meanwhile.
+    await type('cat');
+    expect(screen.getByTestId('dice-tray')).toHaveTextContent('cat');
+    await act(async () => answer());
+    expect(screen.getByTestId('dice-feedback')).toHaveTextContent('tac · Couldn’t check this word. Try it again.');
   });
 
   it('says when the round couldn’t be checked at the end, and keeps the words found', async () => {
