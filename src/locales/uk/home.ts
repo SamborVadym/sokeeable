@@ -84,6 +84,8 @@ export const home = {
   'game.guess-the-word.description': 'Слово з 5 літер за 6 спроб',
   'game.listen-and-type.title': 'Listen & Type',
   'game.listen-and-type.description': 'Послухай слово й напиши його',
+  'game.tense-detective.title': 'Tense Detective',
+  'game.tense-detective.description': 'Коли вживати який час',
   'game.phrasal-verbs.title': 'Phrasal Verbs',
   'game.phrasal-verbs.description': 'Фразові дієслова в реченнях',
   'game.irregular-verbs.title': 'Irregular Verbs',

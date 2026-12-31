@@ -204,6 +204,8 @@ export const profile = {
   'report.groupRounds': 'Зіграно раундів',
   'report.groupSolved': 'Розгадано головоломок',
   'report.groupFound': 'Знайдено груп',
+  'report.tenseRounds': 'Зіграно раундів',
+  'report.tenseSolved': 'Розгадано ситуацій',
   'report.mistakeRounds': 'Зіграно раундів',
   'report.mistakesFixed': 'Виправлено помилок',
   'report.mistakesLeft': 'Лишилося виправити',

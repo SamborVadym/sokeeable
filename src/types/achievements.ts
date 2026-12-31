@@ -63,6 +63,12 @@ export type AchievementProgress = {
   groupsPerfect: number;
   /** Word Groups groups found in counted rounds. */
   groupsFound: number;
+  /** Tense Detective rounds played to the end at a person's pace. */
+  tenseRounds: number;
+  /** Tense Detective rounds with all ten situations solved. */
+  tensePerfect: number;
+  /** Tense Detective situations solved (meaning and sentence right) in counted rounds. */
+  tenseSolved: number;
 };
 
 type AchievementMetric = keyof AchievementProgress;
@@ -112,7 +118,10 @@ export type AchievementId =
   | 'irregularVerbs'
   | 'groupsRounds'
   | 'groupsPerfect'
-  | 'groupsFound';
+  | 'groupsFound'
+  | 'tenseRounds'
+  | 'tensePerfect'
+  | 'tenseSolved';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
 export type AchievementGroup = 'platform' | GameId;

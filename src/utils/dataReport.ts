@@ -1,4 +1,4 @@
-import type { DataExport, DataReport, DiceTotals, GroupTotals, GuessTotals, IrregularTotals, ListenTotals, MemoryTotals, MistakeTotals, PhrasalTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals } from '../types/accountData';
+import type { DataExport, DataReport, DiceTotals, GroupTotals, GuessTotals, IrregularTotals, ListenTotals, MemoryTotals, MistakeTotals, PhrasalTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals, TenseTotals } from '../types/accountData';
 import type { Language } from '../types/i18n';
 import { personalRecords } from './activity';
 import { parseLanguage } from './i18n';
@@ -108,6 +108,13 @@ const groupTotals = (rows: readonly unknown[]): GroupTotals => {
   };
 };
 
+/** Tense Detective: rounds finished (not left early), and the situations solved in them ('r': meaning and sentence right). */
+const tenseTotals = (rows: readonly unknown[]): TenseTotals => {
+  const finished = records(rows).filter((row) => typeof row['finished_at'] === 'string' && row['ended'] !== true);
+  const solved = finished.reduce((total, row) => total + (typeof row['marks'] === 'string' ? row['marks'].replace(/[^r]/g, '').length : 0), 0);
+  return { rounds: finished.length, solved };
+};
+
 const mistakeTotals = (runs: readonly unknown[], left: readonly unknown[]): MistakeTotals => {
   const finished = records(runs).filter((row) => typeof row['finished_at'] === 'string' && row['ended'] !== true);
   const fixed = finished.reduce((total, row) => total + (typeof row['marks'] === 'string' ? row['marks'].replace(/w/g, '').length : 0), 0);
@@ -139,6 +146,7 @@ export const buildReport = (data: DataExport): DataReport => {
     phrasal: phrasalTotals(data.phrasalRuns),
     irregular: irregularTotals(data.irregularRuns),
     groups: groupTotals(data.groupRuns),
+    tense: tenseTotals(data.tenseRuns),
     mistakes: mistakeTotals(data.mistakeRuns, data.mistakes),
     recentTests: newestFirst(tests).slice(0, RECENT_LIMIT),
     recentRounds: newestFirst(rounds).slice(0, RECENT_LIMIT),

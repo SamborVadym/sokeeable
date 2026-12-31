@@ -202,6 +202,8 @@ export const profile = {
   'report.groupRounds': 'Rounds played',
   'report.groupSolved': 'Puzzles solved',
   'report.groupFound': 'Groups found',
+  'report.tenseRounds': 'Rounds played',
+  'report.tenseSolved': 'Situations solved',
   'report.mistakeRounds': 'Rounds played',
   'report.mistakesFixed': 'Mistakes fixed',
   'report.mistakesLeft': 'Mistakes to fix',
