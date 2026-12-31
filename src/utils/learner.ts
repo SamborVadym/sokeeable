@@ -16,8 +16,8 @@ export const LEVELS: readonly EnglishLevel[] = [
 export const DEFAULT_LEVEL: EnglishLevel = 'intermediate';
 
 /**
- * What a signed-out visitor plays at (Vadym, 2026-12-23: they see everything in English): the lowest level where every
- * game that picks a language by level explains in English.
+ * What a signed-out visitor plays at (Vadym, 2026-12-23): the lowest level where no Ukrainian translation shows next to
+ * English words (`wantsTranslation`).
  */
 export const SIGNED_OUT_LEVEL: EnglishLevel = 'upper-intermediate';
 
@@ -39,8 +39,8 @@ const LAST_TRANSLATED_LEVEL: EnglishLevel = 'pre-intermediate';
 export const wantsTranslation = (level: EnglishLevel): boolean => LEVELS.indexOf(level) <= LEVELS.indexOf(LAST_TRANSLATED_LEVEL);
 
 /**
- * English Traps' explanations: English when the interface is English or the level is above pre-intermediate (signed-out
- * visitors play above it), Ukrainian otherwise.
+ * Explanations of a rule (Grammar Quiz, English Traps, Tense Detective, My Mistakes) follow the interface language at
+ * every English level (Vadym, 2026-12-31: "we follow the user's level, but don't forget the platform's language").
+ * Translations next to English words still follow the level (`wantsTranslation`).
  */
-export const explainsTrapsInEnglish = (level: EnglishLevel, language: Language): boolean =>
-  language === 'en' || !wantsTranslation(level);
+export const explainsInEnglish = (language: Language): boolean => language === 'en';

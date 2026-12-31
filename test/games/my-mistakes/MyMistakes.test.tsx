@@ -204,8 +204,8 @@ describe('My Mistakes', () => {
     expect(rpc).toHaveBeenCalledWith('answer_mistake', { p_run: 'run-1', p_answer: 'a' });
     expect(screen.getByTestId('mistakes-verdict')).toHaveTextContent('✗ Not quite.');
     expect(screen.getByText('The right answer:')).toBeInTheDocument();
-    // Grammar Quiz explains in Ukrainian at pre-intermediate and below.
-    expect(screen.getByText('Перед голосним — an.')).toHaveAttribute('lang', 'uk');
+    // The English interface explains in English at every level.
+    expect(screen.getByText('Use an before a vowel sound.')).toHaveAttribute('lang', 'en');
     expect(screen.getByRole('button', { name: /^an$/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Next question' })).toHaveFocus();
     await click('Next question');
@@ -377,14 +377,14 @@ describe('My Mistakes', () => {
     expect(screen.queryByRole('button', { name: /Listen/ })).not.toBeInTheDocument();
   });
 
-  it('explains Grammar Quiz in English above intermediate, and opens the translation from the start for beginners', async () => {
+  it('explains in Ukrainian in the Ukrainian interface even at advanced, and opens the translation from the start for beginners', async () => {
     signIn('advanced');
     const { client } = fakeClient({ my_mistakes: [COUNT], start_mistake_run: [START], answer_mistake: [GRAMMAR_REPLY] });
     renderGame(client, '/my-mistakes', 'uk');
     await flush();
     await click('Почати');
     await click('the');
-    expect(screen.getByText('Use an before a vowel sound.')).toHaveAttribute('lang', 'en');
+    expect(screen.getByText('Перед голосним — an.')).toHaveAttribute('lang', 'uk');
 
     act(() => useAppStore.setState((state) => ({ settings: { ...state.settings, level: 'beginner' } }) as never));
     await click('Наступне питання');

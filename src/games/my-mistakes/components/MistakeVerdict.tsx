@@ -4,11 +4,11 @@ import { NextButton } from '../../../components/NextButton';
 import { UkrainianHelp } from '../../../components/UkrainianHelp';
 import type { MyMistakesGame } from '../hooks/useMyMistakes';
 import { useI18n } from '../hooks/useI18n';
-import type { MistakeItem, MistakeReply, MistakeReveal } from '../types/mistakes';
+import type { MistakeReply, MistakeReveal } from '../types/mistakes';
 import { explanationOf } from '../utils/explain';
 import { sentenceText } from '../utils/sentence';
 
-type Props = { game: MyMistakesGame; item: MistakeItem; reply: MistakeReply };
+type Props = { game: MyMistakesGame; reply: MistakeReply };
 
 const VERDICT = { r: 'round.correct', c: 'round.correctClue', w: 'round.wrong' } as const;
 
@@ -52,10 +52,10 @@ const ListenReveal = ({ reveal, typed, correct }: { reveal: Extract<MistakeRevea
 };
 
 /** After an answer: right or wrong (with a sign), the right answer, its explanation or translation, and Next. */
-export const MistakeVerdict = ({ game, item, reply }: Props) => {
+export const MistakeVerdict = ({ game, reply }: Props) => {
   const { t, language } = useI18n();
   const { reveal } = reply;
-  const explanation = reveal.kind === 'choice' ? explanationOf(item, reveal, game.level, language) : null;
+  const explanation = reveal.kind === 'choice' ? explanationOf(reveal, language) : null;
   return (
     <output className="flex flex-col gap-3 rounded-2xl border border-slate-700 bg-slate-800 p-4">
       <p data-testid="mistakes-verdict" className={reply.correct ? 'font-semibold text-emerald-400' : 'font-semibold text-rose-300'}>

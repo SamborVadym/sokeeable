@@ -17,8 +17,10 @@ then picks the sentence whose tense fits, and sees the tense on a timeline with 
   Each lesson's tenses are also in `scripts/tense-detective/build-items.mjs` and `tense_lesson_tenses` in the database.
 - Every situation must have exactly one right sentence: the wrong one is the same sentence in the other tense, and the
   situation gives the clue (a finished time, "still", "right now"). Situations and sentences are always English
-  (`lang="en"`). The rules, the meaning question and why are English, or Ukrainian for a learner at pre-intermediate or
-  below in the Ukrainian interface (`explainsTrapsInEnglish`, like English Traps; signed-out visitors get English).
+  (`lang="en"`). The rules, the meaning question, the notes after examples and why follow the interface language at
+  every English level (Vadym, 2026-12-31: in the Ukrainian interface the rules showed in English), here and in My
+  Mistakes. A note on an example is its own text (`lesson.<id>.note.<tense>`, the example named in `noted`), never
+  written into the English example.
 - A situation's mark: ✓ solved (meaning and sentence right; in the mixed round the sentence alone), ½ the right sentence
   after a wrong meaning (no point), ✗ the wrong sentence. After the meaning is answered only the picked and the right
   meaning stay once the sentence is in, so the explanation fits on a phone.

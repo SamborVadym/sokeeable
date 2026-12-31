@@ -4,7 +4,7 @@ import items from '../../../../src/games/tense-detective/data/items.json';
 import { loadItems } from '../../../../src/games/tense-detective/data/items';
 import { LESSON_IDS, LESSONS, lessonOf, lessonTense, tensesOf } from '../../../../src/games/tense-detective/data/lessons';
 import { tenseDetective } from '../../../../src/locales/en/tense-detective';
-import { lessonKey, tenseKey, tenseNameKey, timelineKey } from '../../../../src/games/tense-detective/utils/keys';
+import { lessonKey, noteKey, tenseKey, tenseNameKey, timelineKey } from '../../../../src/games/tense-detective/utils/keys';
 
 const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261231100100_tense_detective_items.sql'), 'utf8');
 const unquote = (text: string | undefined) => text?.replaceAll("''", "'");
@@ -53,7 +53,11 @@ describe('the lessons', () => {
     expect(LESSONS.map(({ id }) => id)).toEqual(LESSON_IDS);
     for (const id of LESSON_IDS) {
       for (const part of ['title', 'short', 'intro', 'question'] as const) expect(texts[lessonKey(id, part)]).toEqual(expect.any(String));
-      for (const { tense, shape, examples, signals } of lessonOf(id).tenses) {
+      for (const { tense, shape, examples, signals, noted } of lessonOf(id).tenses) {
+        // A note is its own text (so it is translated), never written into the English example.
+        expect(noted === undefined || examples.includes(noted)).toBe(true);
+        expect(noted === undefined || typeof texts[noteKey(id, tense)] === 'string').toBe(true);
+        for (const example of examples) expect(example).not.toContain('(');
         for (const part of ['meaning', 'rule', 'form'] as const) expect(texts[tenseKey(id, part, tense)]).toEqual(expect.any(String));
         expect(texts[tenseNameKey(tense)]).toEqual(expect.any(String));
         expect(texts[timelineKey(shape)]).toEqual(expect.any(String));
@@ -63,5 +67,6 @@ describe('the lessons', () => {
       }
     }
     expect(lessonTense(1, 'will')).toBeUndefined();
+    expect(LESSONS.flatMap(({ tenses }) => tenses).filter(({ noted }) => noted !== undefined)).toHaveLength(6);
   });
 });

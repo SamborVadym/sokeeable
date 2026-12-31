@@ -3,10 +3,12 @@ import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { usePlayLevel, useSignedOut } from '../../../hooks/usePlayLevel';
 import { useSupabase } from '../../../hooks/useSupabase';
+import { explainsInEnglish } from '../../../utils/learner';
 import { toSeed } from '../../../utils/seededRandom';
 import { answerQuestion, endRun, localQuestions, nextQuestions, startRun } from '../lib/questions';
 import type { Question, QuizLevel, QuizQuestion } from '../types/quiz';
-import { explanationLanguage, quizLevelFor } from '../utils/levels';
+import { quizLevelFor } from '../utils/levels';
+import { useI18n } from './useI18n';
 import { initialQuizState, isChecking, isFinished, presentQuestion, QUESTION_COUNT, reduceQuiz, revealLocally, summarize } from '../utils/quiz';
 
 /** The server takes an answer only a second after the question was handed out (or the last answer). */
@@ -26,6 +28,7 @@ type Source = { kind: 'server'; client: SupabaseClient; run: string } | { kind: 
 export const useGrammarQuiz = () => {
   const client = useSupabase();
   const profileLevel = usePlayLevel();
+  const { language } = useI18n();
   const ownLevel = !useSignedOut();
   const level = quizLevelFor(profileLevel);
   const [state, dispatch] = useReducer(reduceQuiz, initialQuizState);
@@ -120,7 +123,8 @@ export const useGrammarQuiz = () => {
     phase: state.phase,
     level,
     ownLevel,
-    explainIn: explanationLanguage(profileLevel),
+    /** The rule's explanation follows the interface language at every level (`explainsInEnglish`). */
+    explainIn: explainsInEnglish(language) ? ('en' as const) : ('uk' as const),
     step: state.step,
     total: state.questions.length || QUESTION_COUNT,
     presented,

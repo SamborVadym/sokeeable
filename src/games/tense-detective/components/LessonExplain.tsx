@@ -3,7 +3,7 @@ import { cardClass } from '../../../utils/cardClass';
 import { lessonOf } from '../data/lessons';
 import type { TenseGame } from '../hooks/useTenseDetective';
 import { useI18n } from '../hooks/useI18n';
-import { lessonKey, tenseKey, tenseNameKey } from '../utils/keys';
+import { lessonKey, noteKey, tenseKey, tenseNameKey } from '../utils/keys';
 import { Timeline } from './Timeline';
 
 type Props = { game: TenseGame };
@@ -53,7 +53,7 @@ export const LessonExplain = ({ game }: Props) => {
         </p>
       </div>
       <div className={`grid gap-4 ${lessonOf(lesson).tenses.length === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
-        {lessonOf(lesson).tenses.map(({ tense, shape, signals, examples }) => (
+        {lessonOf(lesson).tenses.map(({ tense, shape, signals, examples, noted }) => (
           <article key={tense} className={`${cardClass('panel')} flex flex-col gap-3`}>
             <h3 lang="en" className="text-xl font-bold text-slate-100">
               {t(tenseNameKey(tense))}
@@ -72,7 +72,16 @@ export const LessonExplain = ({ game }: Props) => {
               <h4 className="text-sm font-semibold text-slate-300">{t('explain.examples')}</h4>
               <ul lang="en" className="mt-1 flex list-disc flex-col gap-1 pl-5 text-slate-100">
                 {examples.map((example) => (
-                  <li key={example}>{example}</li>
+                  <li key={example}>
+                    {example}
+                    {example === noted && (
+                      <span lang={explainLanguage} className="text-slate-400">
+                        {' ('}
+                        {explain(noteKey(lesson, tense))}
+                        {')'}
+                      </span>
+                    )}
+                  </li>
                 ))}
               </ul>
             </div>

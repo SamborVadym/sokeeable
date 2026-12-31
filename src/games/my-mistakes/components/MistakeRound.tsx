@@ -50,7 +50,7 @@ export const MistakeRound = ({ game, item }: Props) => {
           <Button onClick={game.start}>{t('round.newRound')}</Button>
         </div>
       )}
-      {reply && <MistakeVerdict game={game} item={item} reply={reply} />}
+      {reply && <MistakeVerdict game={game} reply={reply} />}
     </section>
   );
 };
