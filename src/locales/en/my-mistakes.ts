@@ -8,15 +8,16 @@ export const myMistakes = {
   'game.phrasal-verbs': 'Phrasal Verbs',
   'game.irregular-verbs': 'Irregular Verbs',
   'game.listen-and-type': 'Listen & Type',
+  'game.tense-detective': 'Tense Detective',
 
   'intro.text':
-    'The questions you got wrong in English Grammar Quiz, English Traps, Sentence Builder and Phrasal Verbs, the irregular verbs you didn’t know and what you misspelt in Listen & Type come back here. Answer one right and it leaves your list; miss it again and it comes back later.',
+    'The questions you got wrong in English Grammar Quiz, English Traps, Sentence Builder, Phrasal Verbs and Tense Detective, the irregular verbs you didn’t know and what you misspelt in Listen & Type come back here. Answer one right and it leaves your list; miss it again and it comes back later.',
   'intro.count': { one: 'You have {count} mistake to fix:', other: 'You have {count} mistakes to fix:' },
   'intro.points': 'Up to ten in a round. A round played to the end earns a league point for each mistake you fix.',
   'intro.start': 'Start',
   'intro.loading': 'Getting ready…',
   'intro.signIn':
-    'Sign in, and what you get wrong in English Grammar Quiz, English Traps, Sentence Builder, Phrasal Verbs, Irregular Verbs and Listen & Type will come back here for you to practise.',
+    'Sign in, and what you get wrong in English Grammar Quiz, English Traps, Sentence Builder, Phrasal Verbs, Tense Detective, Irregular Verbs and Listen & Type will come back here for you to practise.',
   'intro.none': 'No mistakes to fix right now. Well done! The questions you get wrong in these games come back here:',
   'intro.failed': 'Your mistakes can’t be loaded right now. Try again in a moment.',
 

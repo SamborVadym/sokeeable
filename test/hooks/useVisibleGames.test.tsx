@@ -6,7 +6,7 @@ import { SupabaseContext } from '../../src/hooks/useSupabase';
 import { useVisibleGames } from '../../src/hooks/useVisibleGames';
 import { useAppStore } from '../../src/store/appStore';
 
-const COUNT = { total: 6, 'grammar-quiz': 1, 'english-traps': 0, 'sentence-builder': 3, 'phrasal-verbs': 1, 'irregular-verbs': 0, 'listen-and-type': 1 };
+const COUNT = { total: 6, 'grammar-quiz': 1, 'english-traps': 0, 'sentence-builder': 3, 'phrasal-verbs': 1, 'irregular-verbs': 0, 'listen-and-type': 1, 'tense-detective': 0 };
 
 const wrap = (rpc: jest.Mock | null) => ({ children }: { children: ReactNode }) => (
   <SupabaseContext value={rpc ? ({ rpc } as unknown as SupabaseClient) : null}>{children}</SupabaseContext>
@@ -40,7 +40,7 @@ describe('My mistakes on the home and Games pages', () => {
     const ids = (games: readonly { id: string }[]) => games.map(({ id }) => id);
     const signedOut = renderHook(() => useVisibleGames(), { wrapper: wrap(jest.fn(async () => ({ data: COUNT, error: null }))) });
     expect(ids(signedOut.result.current)).not.toContain('my-mistakes');
-    expect(signedOut.result.current).toHaveLength(14);
+    expect(signedOut.result.current).toHaveLength(15);
 
     signIn();
     const none = renderHook(() => useVisibleGames(), { wrapper: wrap(jest.fn(async () => ({ data: { ...COUNT, total: 0 }, error: null }))) });
@@ -49,6 +49,6 @@ describe('My mistakes on the home and Games pages', () => {
 
     const some = renderHook(() => useVisibleGames(), { wrapper: wrap(jest.fn(async () => ({ data: COUNT, error: null }))) });
     await waitFor(() => expect(ids(some.result.current)).toContain('my-mistakes'));
-    expect(some.result.current).toHaveLength(15);
+    expect(some.result.current).toHaveLength(16);
   });
 });

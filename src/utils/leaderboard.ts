@@ -23,10 +23,11 @@ export const BOARD_GAMES: Readonly<Record<BoardGame, { path: string; a: readonly
   'phrasal-verbs': { path: '/phrasal-verbs', a: [0], b: [0] },
   'irregular-verbs': { path: '/irregular-verbs', a: [0], b: [0] },
   'word-groups': { path: '/word-groups', a: [0], b: [0] },
+  'tense-detective': { path: '/tense-detective', a: [0], b: [0] },
 };
 
 /** The boards that add up a game's points over the period (their card says how the points are earned). */
-const POINTS_BOARDS: readonly BoardGame[] = ['guess-the-word', 'listen-and-type', 'phrasal-verbs', 'irregular-verbs', 'word-groups'];
+const POINTS_BOARDS: readonly BoardGame[] = ['guess-the-word', 'listen-and-type', 'phrasal-verbs', 'irregular-verbs', 'word-groups', 'tense-detective'];
 export const isPointsBoard = (game: BoardGame): game is PointsBoard => POINTS_BOARDS.includes(game);
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;

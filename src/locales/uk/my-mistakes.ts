@@ -9,9 +9,10 @@ export const myMistakes = {
   'game.phrasal-verbs': 'Phrasal Verbs',
   'game.irregular-verbs': 'Irregular Verbs',
   'game.listen-and-type': 'Listen & Type',
+  'game.tense-detective': 'Tense Detective',
 
   'intro.text':
-    'Сюди повертаються питання з English Grammar Quiz, English Traps, Sentence Builder і Phrasal Verbs, де була помилка, неправильні дієслова, яких ти не знав, і те, що ти написав з помилкою в Listen & Type. Дай правильну відповідь, і питання зникне зі списку; помилишся знову, і воно повернеться пізніше.',
+    'Сюди повертаються питання з English Grammar Quiz, English Traps, Sentence Builder, Phrasal Verbs і Tense Detective, де була помилка, неправильні дієслова, яких ти не знав, і те, що ти написав з помилкою в Listen & Type. Дай правильну відповідь, і питання зникне зі списку; помилишся знову, і воно повернеться пізніше.',
   'intro.count': {
     one: 'Треба виправити {count} помилку:',
     few: 'Треба виправити {count} помилки:',
@@ -22,7 +23,7 @@ export const myMistakes = {
   'intro.start': 'Почати',
   'intro.loading': 'Готуємо…',
   'intro.signIn':
-    'Увійди, і те, у чому ти помилишся в English Grammar Quiz, English Traps, Sentence Builder, Phrasal Verbs, Irregular Verbs і Listen & Type, повертатиметься сюди для практики.',
+    'Увійди, і те, у чому ти помилишся в English Grammar Quiz, English Traps, Sentence Builder, Phrasal Verbs, Tense Detective, Irregular Verbs і Listen & Type, повертатиметься сюди для практики.',
   'intro.none': 'Зараз немає помилок, які треба виправити. Чудово! Питання з помилками в цих іграх повертаються сюди:',
   'intro.failed': 'Зараз не вдається завантажити твої помилки. Спробуй ще раз за хвилину.',
 

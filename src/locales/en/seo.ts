@@ -16,6 +16,7 @@ export const seo = {
   'seo.guess-the-word.description': 'Guess the hidden five-letter English word in six tries, with a new word of the day for everyone and colour hints after each try.',
   'seo.irregular-verbs.description': 'See an English irregular verb and type its past simple and past participle in 15 seconds. Ten verbs a round, at your level.',
   'seo.listen-and-type.description': 'Listen to an English word or sentence and type what you hear. Practise listening and spelling at your level, with clues when you need them.',
+  'seo.tense-detective.description': 'Learn when to use each English tense: short lessons with timelines and examples, then real situations where you pick the sentence that fits.',
   'seo.phrasal-verbs.description': 'Practise English phrasal verbs like give up, look after and run out of: pick the word that fills the gap and learn what each verb means, at your level.',
   'seo.word-groups.description': 'Find the hidden groups among English words: things of one kind, parts of one thing or words that mean the same. Easy with 3 groups, hard with 4.',
   'seo.my-mistakes.description': 'Answer again the English questions, verbs and dictations you got wrong in Sokeeable’s games, until you get them right.',

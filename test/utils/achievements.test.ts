@@ -59,6 +59,9 @@ const RAW = {
   groups_rounds: 0,
   groups_perfect: 0,
   groups_found: 0,
+  tense_rounds: 0,
+  tense_perfect: 0,
+  tense_solved: 0,
   mistakes_fixed: 0,
 };
 
@@ -103,7 +106,7 @@ describe('badge levels', () => {
 
   it('adds up the levels earned', () => {
     expect(levelsEarned(achievementStates(progress))).toBe(23);
-    expect(ALL_LEVELS).toBe(210);
+    expect(ALL_LEVELS).toBe(225);
   });
 
   it('fills the bar from the last level reached to the next', () => {

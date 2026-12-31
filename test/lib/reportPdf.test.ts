@@ -57,6 +57,7 @@ const EMPTY: DataReport = {
   phrasal: { rounds: 0, right: 0 },
   irregular: { rounds: 0, right: 0 },
   groups: { rounds: 0, solved: 0, found: 0 },
+  tense: { rounds: 0, solved: 0 },
   mistakes: { rounds: 0, fixed: 0, left: 0 },
   recentTests: [],
   recentRounds: [],
@@ -75,6 +76,7 @@ const FULL: DataReport = {
   phrasal: { rounds: 7, right: 58 },
   irregular: { rounds: 2, right: 15 },
   groups: { rounds: 5, solved: 3, found: 17 },
+  tense: { rounds: 4, solved: 31 },
   mistakes: { rounds: 3, fixed: 22, left: 5 },
   profile: {
     email: 'olena@example.com',
