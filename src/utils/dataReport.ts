@@ -1,4 +1,4 @@
-import type { DataExport, DataReport, DiceTotals, GroupTotals, GuessTotals, IrregularTotals, ListenTotals, MemoryTotals, MistakeTotals, PhrasalTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals, TenseTotals } from '../types/accountData';
+import type { DataExport, DataReport, DiceTotals, GroupTotals, GuessTotals, IrregularTotals, ListenTotals, MemoryTotals, MistakeTotals, PhrasalTotals, PictureTotals, ReportProfile, RunTotals, SentenceTotals, SwipeTotals, TenseTotals, VerbTotals } from '../types/accountData';
 import type { Language } from '../types/i18n';
 import { personalRecords } from './activity';
 import { parseLanguage } from './i18n';
@@ -115,6 +115,13 @@ const tenseTotals = (rows: readonly unknown[]): TenseTotals => {
   return { rounds: finished.length, solved };
 };
 
+/** Verb Shuffle: rounds finished (not left early), and the sentences right in them ('r'). */
+const verbTotals = (rows: readonly unknown[]): VerbTotals => {
+  const finished = records(rows).filter((row) => typeof row['finished_at'] === 'string' && row['ended'] !== true);
+  const right = finished.reduce((total, row) => total + (typeof row['marks'] === 'string' ? row['marks'].replace(/[^r]/g, '').length : 0), 0);
+  return { rounds: finished.length, right };
+};
+
 const mistakeTotals = (runs: readonly unknown[], left: readonly unknown[]): MistakeTotals => {
   const finished = records(runs).filter((row) => typeof row['finished_at'] === 'string' && row['ended'] !== true);
   const fixed = finished.reduce((total, row) => total + (typeof row['marks'] === 'string' ? row['marks'].replace(/w/g, '').length : 0), 0);
@@ -147,6 +154,7 @@ export const buildReport = (data: DataExport): DataReport => {
     irregular: irregularTotals(data.irregularRuns),
     groups: groupTotals(data.groupRuns),
     tense: tenseTotals(data.tenseRuns),
+    verbs: verbTotals(data.verbRuns),
     mistakes: mistakeTotals(data.mistakeRuns, data.mistakes),
     recentTests: newestFirst(tests).slice(0, RECENT_LIMIT),
     recentRounds: newestFirst(rounds).slice(0, RECENT_LIMIT),

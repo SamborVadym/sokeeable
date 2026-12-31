@@ -55,6 +55,7 @@ export type DataExport = {
   irregularRuns: unknown[];
   groupRuns: unknown[];
   tenseRuns: unknown[];
+  verbRuns: unknown[];
   /** My mistakes still to put right: which game and question, how often missed and when. */
   mistakes: unknown[];
   /** My mistakes rounds: the questions dealt, how each answer went, when, left early or counted. */
@@ -105,6 +106,9 @@ export type GroupTotals = { rounds: number; solved: number; found: number };
 /** Tense Detective: rounds played to the end, and the situations solved in them. */
 export type TenseTotals = { rounds: number; solved: number };
 
+/** Verb Shuffle: rounds played to the end, and the sentences right in them. */
+export type VerbTotals = { rounds: number; right: number };
+
 /** My mistakes: rounds played to the end, mistakes put right in them, and mistakes still to put right. */
 export type MistakeTotals = { rounds: number; fixed: number; left: number };
 
@@ -144,6 +148,7 @@ export type DataReport = {
   irregular: IrregularTotals;
   groups: GroupTotals;
   tense: TenseTotals;
+  verbs: VerbTotals;
   /** My mistakes: rounds played to the end, mistakes put right, and mistakes still to put right. */
   mistakes: MistakeTotals;
   /** The latest tests and rounds, newest first. */

@@ -1,0 +1,26 @@
+# Verb Shuffle: why a form fits. Each sentence of the bank names one of these. Written for Sokeeable.
+# use | tense (English name, shown as it is) | why (English) | why (Ukrainian)
+ps-habit | Present Simple | Something that happens regularly: a habit or a routine. | Те, що відбувається регулярно: звичка або розпорядок.
+ps-fact | Present Simple | Something that is always or generally true. | Те, що завжди або загалом є правдою.
+ps-state | Present Simple | A state, an opinion or what someone has: verbs like know, think and have (own) don't take -ing here. | Стан, думка або те, що хтось має: дієслова на кшталт know, think і have (мати) тут не беруть -ing.
+ps-timetable | Present Simple | A fixed timetable, even in the future: trains, films, lessons. | Сталий розклад, навіть у майбутньому: потяги, фільми, уроки.
+pc-now | Present Continuous | Happening right now, at the moment of speaking. | Відбувається саме зараз, у момент мовлення.
+pc-temporary | Present Continuous | A temporary situation around now, not the usual one. | Тимчасова ситуація приблизно зараз, а не звична.
+pc-arrangement | Present Continuous | A future plan that is already arranged, often with a time or a place. | Майбутній план, про який уже домовилися, часто з часом чи місцем.
+past-finished | Past Simple | A finished action at a finished time in the past. | Завершена дія в завершений момент у минулому.
+past-sequence | Past Simple | Finished actions one after another, as in a story. | Завершені дії одна за одною, як в історії.
+pastc-progress | Past Continuous | An action in progress at a moment in the past, often when something else happened. | Дія, що тривала в певний момент у минулому, часто коли сталося щось інше.
+pp-result | Present Perfect | A past action with a result now; when it happened doesn't matter. | Дія в минулому з результатом зараз; коли саме, неважливо.
+pp-experience | Present Perfect | Experience in your life up to now: ever, never, twice. | Досвід у житті до цього моменту: ever, never, twice.
+pp-recent | Present Perfect | Finished just now or not yet: just, already, yet. | Щойно завершилося або ще ні: just, already, yet.
+pp-unfinished | Present Perfect | A state that began in the past and is still true: since, for. | Стан, що почався в минулому й досі триває: since, for.
+ppc-duration | Present Perfect Continuous | An activity that began in the past and is still going on; we say how long. | Дія, що почалася в минулому й досі триває; кажемо, як довго.
+ppc-evidence | Present Perfect Continuous | An activity that has just stopped, and we can still see its signs. | Дія, що щойно припинилася, і її сліди ще видно.
+pastp-before | Past Perfect | It happened before another moment in the past. | Це сталося раніше за інший момент у минулому.
+pastpc-duration | Past Perfect Continuous | An activity that went on for a while up to a moment in the past. | Дія, що тривала якийсь час до певного моменту в минулому.
+will-decision | will | A decision, offer or promise made at the moment of speaking. | Рішення, пропозиція чи обіцянка в момент мовлення.
+will-prediction | will | What we think or expect about the future, not based on what we see now. | Те, що ми думаємо чи очікуємо про майбутнє, а не те, що бачимо зараз.
+goingto-plan | going to | A plan or intention decided before now. | План чи намір, ухвалений ще до цієї розмови.
+goingto-evidence | going to | A prediction based on what we can see now. | Передбачення на основі того, що ми бачимо зараз.
+fc-progress | Future Continuous | An action that will be in progress at a moment in the future. | Дія, що триватиме в певний момент у майбутньому.
+fp-done | Future Perfect | An action that will be finished before a moment in the future: by. | Дія, що завершиться до певного моменту в майбутньому: by.

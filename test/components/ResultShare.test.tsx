@@ -22,6 +22,17 @@ describe('ResultShare', () => {
     expect(screen.getByRole('link', { name: 'Viber' })).not.toHaveAttribute('target');
   });
 
+  it('sends a challenge as it is, without "on Sokeeable" or "Try it too:"', () => {
+    render(
+      <LanguageContext value="en">
+        <ResultShare lines={['🎲 I scored 12 points in Word Dice!', 'I made 6 words.']} url={URL} challenge="Can you beat my score? Play free on Sokeeable:" />
+      </LanguageContext>,
+    );
+    expect(screen.getByTestId('result-share').textContent).toBe('🎲 I scored 12 points in Word Dice!\nI made 6 words.');
+    const message = encodeURIComponent(`🎲 I scored 12 points in Word Dice!\nI made 6 words.\n\nCan you beat my score? Play free on Sokeeable:\n${URL}`);
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', `https://t.me/share/url?url=${message}`);
+  });
+
   it('copies the text with the link, and says when that fails', async () => {
     const writeText = jest.fn(async () => {});
     Object.assign(navigator, { clipboard: { writeText } });

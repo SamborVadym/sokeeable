@@ -206,6 +206,8 @@ export const profile = {
   'report.groupFound': 'Знайдено груп',
   'report.tenseRounds': 'Зіграно раундів',
   'report.tenseSolved': 'Розгадано ситуацій',
+  'report.verbRounds': 'Зіграно раундів',
+  'report.verbRight': 'Правильних речень',
   'report.mistakeRounds': 'Зіграно раундів',
   'report.mistakesFixed': 'Виправлено помилок',
   'report.mistakesLeft': 'Лишилося виправити',

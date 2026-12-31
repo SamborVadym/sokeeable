@@ -5,10 +5,10 @@ const client = (rpc: jest.Mock) => ({ rpc }) as unknown as SupabaseClient;
 
 describe('the mistakes count', () => {
   it('reads the total and each game, and nothing that is not whole counts', () => {
-    const all = { 'grammar-quiz': 1, 'english-traps': 2, 'sentence-builder': 0, 'phrasal-verbs': 3, 'irregular-verbs': 5, 'listen-and-type': 4, 'tense-detective': 0 };
+    const all = { 'grammar-quiz': 1, 'english-traps': 2, 'sentence-builder': 0, 'phrasal-verbs': 3, 'irregular-verbs': 5, 'listen-and-type': 4, 'tense-detective': 0, 'verb-shuffle': 0 };
     expect(parseMistakeCount({ total: 10, ...all })).toEqual({ total: 10, ...all });
     expect(parseMistakeCount({ total: 3, ...all, 'english-traps': -1 })).toBeNull();
-    expect(parseMistakeCount({ total: 3, 'grammar-quiz': 1, 'english-traps': 2, 'sentence-builder': 0 })).toMatchObject({ 'phrasal-verbs': 0, 'irregular-verbs': 0, 'listen-and-type': 0, 'tense-detective': 0 });
+    expect(parseMistakeCount({ total: 3, 'grammar-quiz': 1, 'english-traps': 2, 'sentence-builder': 0 })).toMatchObject({ 'phrasal-verbs': 0, 'irregular-verbs': 0, 'listen-and-type': 0, 'tense-detective': 0, 'verb-shuffle': 0 });
     expect(parseMistakeCount({ total: 'many' })).toBeNull();
     expect(parseMistakeCount(null)).toBeNull();
   });

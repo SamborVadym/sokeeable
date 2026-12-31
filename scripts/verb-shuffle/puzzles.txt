@@ -1,0 +1,324 @@
+# Verb Shuffle's bank. Written for Sokeeable (never copied from a book, a course or a site).
+# A puzzle starts with "## <easy|hard> | <verb> | <Ukrainian translation>", then three sentences:
+#   <sentence with ___ where the verb goes> | <the form that fits> | <use, from uses.txt> | <the clue: words of the sentence>
+# A hard puzzle ends with "+ <a fourth form that fits none of the three sentences>".
+# Every sentence must take exactly one of the puzzle's forms: the clue (a time word, a second sentence) rules out the rest.
+# Add puzzles at the end; a change needs a new migration (npm run build:verb-puzzles -- <migration name>).
+
+## easy | go | йти, їхати
+These days my dad ___ to work by bus every morning. | goes | ps-habit | These days
+Last summer we ___ to the seaside for a week. | went | past-finished | Last summer
+Look! The children ___ into the park right now. | are going | pc-now | right now
+
+## easy | eat | їсти
+My sister never ___ meat, so she always orders a salad. | eats | ps-habit | always orders
+Two hours ago we ___ a huge pizza together. | ate | past-finished | Two hours ago
+Please call back later. We ___ dinner at the moment. | are eating | pc-now | at the moment
+
+## easy | write | писати
+My grandma still ___ me a letter every month. | writes | ps-habit | every month
+Shakespeare ___ Hamlet more than four hundred years ago. | wrote | past-finished | more than four hundred years ago
+I know! I ___ to the hotel tomorrow and ask about the room. | will write | will-decision | I know!
+
+## easy | play | грати
+Now that he is older, Tom ___ football every Saturday. | plays | ps-habit | every Saturday
+Listen! My brothers ___ the piano in the next room. | are playing | pc-now | Listen!
+We ___ chess for three hours yesterday evening. | played | past-finished | yesterday evening
+
+## easy | drink | пити
+My mum still ___ a big cup of coffee every morning. | drinks | ps-habit | every morning
+Anna is in the kitchen. She ___ tea with Grandma. | is drinking | pc-now | Anna is in the kitchen
+At the party last night, nobody ___ the orange juice. | drank | past-finished | last night
+
+## easy | buy | купувати
+I ___ a new phone last week, and I love it. | bought | past-finished | last week
+We need milk? Don't worry, I ___ some on my way home. | will buy | will-decision | Don't worry
+My aunt still ___ her bread from the same bakery every day. | buys | ps-habit | every day
+
+## easy | see | бачити
+I ___ a great film at the cinema last Friday. | saw | past-finished | last Friday
+I ___ snow in my whole life, so this trip is very exciting. | have never seen | pp-experience | in my whole life
+I'm sure you ___ lots of old friends at the party tomorrow. | will see | will-prediction | I'm sure
+
+## easy | swim | плавати
+Look! A dolphin ___ next to our boat! | is swimming | pc-now | Look!
+Fish ___ with their fins and tails. | swim | ps-fact | Fish
+When I was six, I ___ across the lake with my dad. | swam | past-finished | When I was six
+
+## easy | rain | іти (про дощ)
+Take an umbrella. It ___ outside right now. | is raining | pc-now | right now
+London is famous for its weather: it ___ a lot there. | rains | ps-fact | is famous
+It ___ all day yesterday, so we stayed at home. | rained | past-finished | yesterday
+
+## easy | make | робити, готувати
+On Sundays my dad always ___ pancakes, and today is Sunday! | makes | ps-habit | always
+Don't open the door! Mum ___ a birthday cake for you right now. | is making | pc-now | right now
+I ___ a silly mistake in the test yesterday. | made | past-finished | yesterday
+
+## easy | study | вчити, навчатися
+Be quiet, please. Ira ___ for her exam in her room. | is studying | pc-now | Be quiet, please.
+Ira ___ English for an hour every day, and her English gets better and better. | studies | ps-habit | every day
+Ira ___ French at school years ago, but she has forgotten most of it. | studied | past-finished | years ago
+
+## easy | sleep | спати
+Shh! The baby ___ in the next room. | is sleeping | pc-now | Shh!
+Cats ___ for up to sixteen hours a day. | sleep | ps-fact | up to sixteen hours a day
+I ___ badly last night because of the noise. | slept | past-finished | last night
+
+## easy | watch | дивитися
+I ___ a funny video on my phone ten minutes ago. | watched | past-finished | ten minutes ago
+My grandpa ___ the news every evening at eight, and he never misses it. | watches | ps-habit | every evening
+I can't talk now. I ___ the final of the match! | am watching | pc-now | I can't talk now.
+
+## easy | take | брати
+These days I ___ my dog for a walk twice a day. | take | ps-habit | twice a day
+Wait a moment, I ___ a photo of the sunset. | am taking | pc-now | Wait a moment
+Someone ___ my pen from my desk an hour ago! | took | past-finished | an hour ago
+
+## easy | speak | розмовляти
+My friend Marta ___ four languages, and she is only fifteen. | speaks | ps-fact | she is only fifteen
+I ___ to the manager yesterday, and he said yes. | spoke | past-finished | yesterday
+Sorry, Dad can't come to the phone. He ___ to a client. | is speaking | pc-now | can't come to the phone
+
+## easy | run | бігати
+Our cat ___ away from the dog last night. | ran | past-finished | last night
+Olena ___ five kilometres every morning these days. | runs | ps-habit | every morning these days
+Look at Max! He ___ after the bus. | is running | pc-now | Look at Max!
+
+## easy | come | приходити
+The bus to the airport ___ every twenty minutes. | comes | ps-timetable | every twenty minutes
+My cousins ___ to visit us last Christmas. | came | past-finished | last Christmas
+Don't worry, I'm sure Ivan ___ to your party tomorrow. | will come | will-prediction | I'm sure
+
+## easy | read | читати
+Every night Dad ___ my little brother a story, and he falls asleep quickly. | reads | ps-habit | Every night
+I ___ this book three times. It's my favourite! | have read | pp-experience | three times
+Don't disturb Grandpa. He ___ his newspaper. | is reading | pc-now | Don't disturb Grandpa.
+
+## easy | open | відчиняти
+The museum ___ at nine o'clock every day except Monday. | opens | ps-timetable | every day except Monday
+It's hot in here. I ___ the window. | will open | will-decision | It's hot in here.
+Someone ___ the door at midnight, and the dog started barking. | opened | past-sequence | the dog started barking
+
+## easy | work | працювати
+My mum ___ in a hospital. She's a nurse. | works | ps-fact | She's a nurse.
+Sorry, I can't talk now. I ___ on an important report. | am working | pc-now | I can't talk now.
+My grandpa ___ as a teacher for forty years before he retired. | worked | past-finished | before he retired
+
+## easy | cry | плакати
+Listen! The baby ___ again. | is crying | pc-now | Listen!
+Babies often ___ when they are hungry. | cry | ps-fact | often
+I ___ at the end of the film last night. | cried | past-finished | last night
+
+## easy | fly | літати
+Many birds ___ south every autumn. | fly | ps-fact | every autumn
+Look up! A big plane ___ over our house. | is flying | pc-now | Look up!
+We ___ to Rome for our holiday in 2024. | flew | past-finished | in 2024
+
+## easy | learn | вчитися, вивчати
+At the moment I ___ to drive, and I have lessons twice a week. | am learning | pc-temporary | At the moment
+I ___ to swim when I was five. | learned | past-finished | when I was five
+Don't worry about the new rules. You ___ them quickly, I promise. | will learn | will-prediction | I promise
+
+## easy | ride | їздити (на велосипеді, верхи)
+I ___ my bike to school every day, and it takes ten minutes. | ride | ps-habit | every day
+Look! Granny ___ a horse! | is riding | pc-now | Look!
+We ___ camels in the desert two years ago. | rode | past-finished | two years ago
+
+## easy | sing | співати
+Listen! The birds ___ outside. | are singing | pc-now | Listen!
+My mum ___ in a choir every Sunday, and she loves it. | sings | ps-habit | every Sunday
+Everybody ___ "Happy Birthday" when I came in. | sang | past-sequence | when I came in
+
+## easy | wear | носити (одяг)
+Look at Max! Today he ___ a funny hat for the school party. | is wearing | pc-temporary | Today
+Doctors usually ___ white coats at work. | wear | ps-fact | usually
+I ___ my best dress to my sister's wedding last June. | wore | past-finished | last June
+
+## easy | call | дзвонити
+I ___ you yesterday, but you didn't answer. | called | past-finished | yesterday
+My grandma ___ me every Sunday evening, and we talk for hours. | calls | ps-habit | every Sunday evening
+I'm busy now, but I ___ you back in an hour, OK? | will call | will-decision | in an hour, OK?
+
+## easy | do | робити
+I usually ___ my homework right after school, and then I play football. | do | ps-habit | usually
+Where are the neighbours? They ___ some work in their garden right now. | are doing | pc-now | right now
+I ___ a really difficult puzzle yesterday. | did | past-finished | yesterday
+
+## easy | sell | продавати
+This little shop ___ the best ice cream in town. | sells | ps-fact | the best ice cream in town
+We ___ our old car last month. | sold | past-finished | last month
+Look, that man ___ hot chestnuts on the corner. | is selling | pc-now | Look
+
+## easy | wait | чекати
+Hurry up! Everybody ___ for you in the car. | is waiting | pc-now | Hurry up!
+I ___ for the bus for forty minutes yesterday! | waited | past-finished | yesterday
+Don't worry, I ___ for you outside the cinema. | will wait | will-decision | Don't worry
+
+## hard | read | читати
+I ___ this book all week, and I'm still only halfway. | have been reading | ppc-duration | all week, and I'm still
+I ___ this book twice, so I can tell you how it ends. | have read | pp-experience | twice
+By the time the film came out, I ___ the book three times. | had read | pastp-before | By the time the film came out
++ am reading
+
+## hard | leave | іти, від'їжджати
+Sorry, you've missed her by a minute. She ___, and her coat isn't on the chair any more. | has just left | pp-recent | you've missed her by a minute
+When I got to the party at ten, Anna wasn't there. She ___ an hour before. | had left | pastp-before | an hour before
+I met Tom at the door as I came in. He ___, so we only said a quick hello. | was leaving | pastc-progress | as I came in
++ leaves
+
+## hard | rain | іти (про дощ)
+The ground is wet because it ___ all morning, and it hasn't stopped yet. | has been raining | ppc-duration | it hasn't stopped yet
+When I looked out of the window at six, it ___ hard, so I took an umbrella. | was raining | pastc-progress | When I looked out of the window at six
+It ___ only twice in the whole of last August. | rained | past-finished | last August
++ rains
+
+## hard | cook | готувати
+My dad usually ___ on Sundays, but this month he's too busy. | cooks | ps-habit | usually
+Mum ___ something special in the kitchen right now, so don't go in. | is cooking | pc-now | right now
+He ___ for us three times this year, and every meal was great. | has cooked | pp-experience | three times this year
++ will cook
+
+## hard | live | жити
+My grandparents ___ in this house since 1975. | have lived | pp-unfinished | since 1975
+By the time I was born, my parents ___ in Kyiv for six years. | had lived | pastp-before | By the time I was born
+In the 1920s my great-grandparents ___ in a small village near Poltava. | lived | past-finished | In the 1920s
++ are living
+
+## hard | fly | літати
+Don't call me between nine and twelve tomorrow: I ___ to Lisbon then. | will be flying | fc-progress | between nine and twelve tomorrow
+By the end of this year, our pilot ___ more than 500 hours. | will have flown | fp-done | By the end of this year
+Last year she ___ to six different countries for work. | flew | past-finished | Last year
++ has flown
+
+## hard | finish | закінчувати
+You can use the computer now. Ira ___ her project. | has just finished | pp-recent | You can use the computer now.
+When I arrived, the meeting ___, so I went home. | had already finished | pastp-before | When I arrived
+Call me at six. I ___ the report by then. | will have finished | fp-done | by then
++ finishes
+
+## hard | break | ламати
+My little brother ___ his leg skiing in 2023. | broke | past-finished | in 2023
+Our dog is so gentle: he ___ anything in the house. | has never broken | pp-experience | so gentle
+By the time the police arrived, the thieves ___ two windows. | had broken | pastp-before | By the time the police arrived
++ is breaking
+
+## hard | paint | фарбувати, малювати
+Dad ___ the fence all morning, and he still has one side to do. | has been painting | ppc-duration | all morning, and he still has
+She ___ three pictures so far this week. | has painted | pp-result | so far this week
+Leonardo ___ the Mona Lisa more than 500 years ago. | painted | past-finished | more than 500 years ago
++ had been painting
+
+## hard | wait | чекати
+I ___ for forty minutes, and the bus still isn't here! | have been waiting | ppc-duration | the bus still isn't here
+When the doctor finally called my name, I ___ for over two hours. | had been waiting | pastpc-duration | When the doctor finally called my name
+At exactly eight o'clock yesterday I ___ for the bus, so I couldn't answer your call. | was waiting | pastc-progress | At exactly eight o'clock yesterday
++ will wait
+
+## hard | know | знати
+Ira and I ___ each other since we were five. | have known | pp-unfinished | since we were five
+When I started school in 2010, I ___ only three words of English. | knew | past-finished | in 2010
+By the time they got married, they ___ each other for ten years. | had known | pastp-before | By the time they got married
++ am knowing
+
+## hard | fall | падати
+Look at that tree! It's leaning badly. It ___ on the house! | is going to fall | goingto-evidence | It's leaning badly.
+She ___ asleep at about midnight last night. | fell | past-finished | last night
+By the time the storm ended, three trees ___ in our street. | had fallen | pastp-before | By the time the storm ended
++ has fallen
+
+## hard | meet | зустрічати
+Nice to see you again! We ___ at Anna's wedding last spring, remember? | met | past-finished | last spring
+This is the third time we ___ this week! Are you following me? | have met | pp-experience | This is the third time
+She was nervous at dinner because she ___ his parents before. | had never met | pastp-before | She was nervous
++ meet
+
+## hard | study | вчити, навчатися
+Max looks exhausted. He ___ for his exams since seven this morning. | has been studying | ppc-duration | since seven this morning
+Years ago he ___ Spanish at school, but he doesn't remember much now. | studied | past-finished | Years ago
+By the time the exam started, he ___ for eleven hours without a break. | had been studying | pastpc-duration | By the time the exam started
++ studies
+
+## hard | stay | залишатися, зупинятися
+My brother usually lives in Lviv, but this month he ___ with us. | is staying | pc-temporary | but this month
+Whenever we go to London, we ___ at the same small hotel. | stay | ps-habit | Whenever we go to London
+We ___ in this hotel three times already, and we love it. | have stayed | pp-experience | three times already
++ had stayed
+
+## hard | do | робити
+"The kitchen is a mess!" "Relax, I ___ the washing-up!" | will do | will-decision | Relax
+At this time tomorrow I ___ my driving test, so wish me luck. | will be doing | fc-progress | At this time tomorrow
+By Friday I ___ all my homework, so we can go out then. | will have done | fp-done | By Friday
++ had done
+
+## hard | think | думати
+I ___ this is the best pizza in town. | think | ps-state | this is the best pizza
+Be quiet for a second, I ___ about what to say. | am thinking | pc-now | Be quiet for a second
+At first I ___ he was joking, but he was serious. | thought | past-finished | At first
++ have thought
+
+## hard | have | мати
+Sorry, Olga can't come to the phone. She ___ a shower. | is having | pc-now | can't come to the phone
+Olga ___ two cats and a dog, and she walks the dog twice a day. | has | ps-state | she walks the dog
+Olga was sad because she ___ a terrible day at work. | had had | pastp-before | was sad because
++ will have
+
+## hard | lose | губити, програвати
+Our team ___ only one game so far this season. | has lost | pp-result | so far this season
+I ___ my wallet on the train last Tuesday. | lost | past-finished | last Tuesday
+By the time we found a taxi, we ___ an hour. | had lost | pastp-before | By the time we found a taxi
++ loses
+
+## hard | walk | ходити пішки
+I ___ through the park when I suddenly saw an old friend. | was walking | pastc-progress | when I suddenly saw
+Yesterday I got up at seven, ___ to the station and caught the early train. | walked | past-sequence | got up at seven
+By lunchtime we ___ fifteen kilometres, so we stopped to rest. | had walked | pastp-before | By lunchtime
++ have walked
+
+## hard | cry | плакати
+Her eyes are red, and her face is wet. She ___. | has been crying | ppc-evidence | Her eyes are red
+Tough old Ivan ___ at a film in his life. | has never cried | pp-experience | in his life
+When I came into the room, the little girl ___ quietly in the corner. | was crying | pastc-progress | When I came into the room
++ had cried
+
+## hard | teach | навчати, викладати
+Mrs Kim ___ at our school since 2015. | has taught | pp-unfinished | since 2015
+She ___ my mother too, back in the nineties. | taught | past-finished | back in the nineties
+By next June she ___ here for ten years. | will have taught | fp-done | By next June
++ teaches
+
+## hard | drive | їхати (за кермом)
+I ___ to work when my phone rang. | was driving | pastc-progress | when my phone rang
+Last summer we ___ all the way from Kyiv to Lisbon. | drove | past-finished | Last summer
+My grandma ___ the same car for thirty years, and it still works. | has driven | pp-unfinished | for thirty years, and it still works
++ drives
+
+## hard | begin | починати(ся)
+Shh, sit down quickly! The film ___. | has just begun | pp-recent | sit down quickly
+When we got to the cinema, the film ___, so we missed the start. | had already begun | pastp-before | so we missed the start
+Don't be late tomorrow: the concert ___ at eight o'clock sharp. | begins | ps-timetable | at eight o'clock sharp
++ was beginning
+
+## hard | give | давати, дарувати
+My uncle ___ me a book for my birthday every year since I was six. | has given | pp-unfinished | since I was six
+Last week my uncle ___ me a book about space. | gave | past-finished | Last week
+By the time I was ten, he ___ me more than fifty books. | had given | pastp-before | By the time I was ten
++ gives
+
+## hard | sleep | спати
+Don't wake him! He ___ for only an hour. | has been sleeping | ppc-duration | Don't wake him!
+Last night I ___ only three hours because of the storm. | slept | past-finished | Last night
+By the time the plane landed, I ___ for nine hours. | had slept | pastp-before | By the time the plane landed
++ sleeps
+
+## hard | work | працювати
+Ben looks so tired because he ___ in the garden since breakfast. | has been working | ppc-duration | since breakfast
+Before she retired in 2020, she ___ in a bank. | worked | past-finished | in 2020
+Don't phone me tomorrow between nine and five: I ___ then. | will be working | fc-progress | between nine and five
++ works
+
+## hard | grow | рости
+Look how tall you are! You ___ so much since last summer. | have grown | pp-result | since last summer
+I ___ up in a small town by the sea, and I still miss it. | grew | past-finished | I still miss it
+Our city ___ fast these days: there are new buildings everywhere. | is growing | pc-temporary | these days
++ had grown

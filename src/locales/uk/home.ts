@@ -86,6 +86,8 @@ export const home = {
   'game.listen-and-type.description': 'Послухай слово й напиши його',
   'game.tense-detective.title': 'Tense Detective',
   'game.tense-detective.description': 'Коли вживати який час',
+  'game.verb-shuffle.title': 'Verb Shuffle',
+  'game.verb-shuffle.description': 'Кожну форму дієслова на місце',
   'game.phrasal-verbs.title': 'Phrasal Verbs',
   'game.phrasal-verbs.description': 'Фразові дієслова в реченнях',
   'game.irregular-verbs.title': 'Irregular Verbs',

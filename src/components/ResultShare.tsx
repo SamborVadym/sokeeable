@@ -11,6 +11,11 @@ type Props = {
   url: string;
   /** The line asking a friend to try, when the game says more than the usual one. */
   invite?: string | undefined;
+  /**
+   * Vadym's challenge style (2026-12-31): the lines already say the game and what was done, so the message is the lines and
+   * this challenge ("Can you beat my score? Play free on Sokeeable:"), without "on Sokeeable" or "Try it too:".
+   */
+  challenge?: string | undefined;
 };
 
 /**
@@ -18,9 +23,9 @@ type Props = {
  * apps of duel links. The page shows only the game's lines; "Try it too:" and the link go only into what is sent (Vadym).
  * The game gives its lines and link.
  */
-export const ResultShare = ({ lines, url, invite }: Props) => {
+export const ResultShare = ({ lines, url, invite, challenge }: Props) => {
   const { t } = useI18n();
-  const message = shareMessage(lines, invite ?? t('share.invite'), (game) => t('share.onSite', { game }));
+  const message = challenge ? shareMessage(lines, challenge) : shareMessage(lines, invite ?? t('share.invite'), (game) => t('share.onSite', { game }));
   const share = useDuelShare(url, message);
   return (
     <section className="flex flex-col gap-2" aria-labelledby="result-share">

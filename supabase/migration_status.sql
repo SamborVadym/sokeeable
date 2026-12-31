@@ -123,7 +123,9 @@ with files (version, name) as (
     ('20261229180000', '20261229180000_utc_days'),
     ('20261230080000', '20261230080000_rounds_with_mistakes_count'),
     ('20261231100000', '20261231100000_tense_detective'),
-    ('20261231100100', '20261231100100_tense_detective_items')
+    ('20261231100100', '20261231100100_tense_detective_items'),
+    ('20261231120000', '20261231120000_verb_shuffle'),
+    ('20261231120100', '20261231120100_verb_shuffle_puzzles')
 )
 select
   coalesce(f.version, a.version) as version,

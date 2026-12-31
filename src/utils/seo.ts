@@ -31,6 +31,7 @@ export const INDEXED_GAMES = [
   'irregular-verbs',
   'word-groups',
   'tense-detective',
+  'verb-shuffle',
 ] as const;
 
 type SeoLink = { readonly path: string; readonly text: string };

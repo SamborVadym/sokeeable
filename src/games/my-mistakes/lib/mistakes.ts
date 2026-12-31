@@ -16,7 +16,7 @@ export const parseItem = (raw: unknown): MistakeItem | null => {
   const level = isText(raw['level']) ? raw['level'] : null;
   if (pos === null || pos < 1 || level === null) return null;
   const { game, kind } = raw;
-  if (kind === 'choice' && (game === 'grammar-quiz' || game === 'english-traps' || game === 'phrasal-verbs' || game === 'tense-detective')) {
+  if (kind === 'choice' && (game === 'grammar-quiz' || game === 'english-traps' || game === 'phrasal-verbs' || game === 'tense-detective' || game === 'verb-shuffle')) {
     const options = texts(raw['options']);
     return isText(raw['prompt']) && options ? { pos, game, kind, level, prompt: raw['prompt'], options } : null;
   }

@@ -14,7 +14,8 @@ begin
     'sentences', 0, 'memory_boards', 0, 'memory_clean', 0, 'memory_fastest_ms', null, 'picture_rounds', 0, 'picture_perfect', 0, 'dice_rounds', 0, 'dice_best', 0, 'dice_long', 0, 'swipe_rounds', 0, 'swipe_best', 0, 'swipe_clean', 0,
     'guess_solved', 0, 'guess_sharp', 0, 'guess_streak', 0, 'listen_rounds', 0, 'listen_perfect', 0, 'listen_sentences', 0, 'phrasal_rounds', 0, 'phrasal_perfect', 0, 'phrasal_right', 0,
     'mistakes_fixed', 0, 'irregular_rounds', 0, 'irregular_perfect', 0, 'irregular_verbs', 0, 'groups_rounds', 0, 'groups_perfect', 0, 'groups_found', 0,
-    'tense_rounds', 0, 'tense_perfect', 0, 'tense_solved', 0) then
+    'tense_rounds', 0, 'tense_perfect', 0, 'tense_solved', 0)
+    || jsonb_build_object('verb_rounds', 0, 'verb_perfect', 0, 'verb_right', 0) then
     raise exception 'wrong counts: %', a;
   end if;
   perform set_config('request.jwt.claim.sub', '', true);

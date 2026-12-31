@@ -69,6 +69,12 @@ export type AchievementProgress = {
   tensePerfect: number;
   /** Tense Detective situations solved (meaning and sentence right) in counted rounds. */
   tenseSolved: number;
+  /** Verb Shuffle rounds played to the end at a person's pace. */
+  verbRounds: number;
+  /** Verb Shuffle rounds with every sentence right. */
+  verbPerfect: number;
+  /** Verb Shuffle sentences right in counted rounds. */
+  verbRight: number;
 };
 
 type AchievementMetric = keyof AchievementProgress;
@@ -121,7 +127,10 @@ export type AchievementId =
   | 'groupsFound'
   | 'tenseRounds'
   | 'tensePerfect'
-  | 'tenseSolved';
+  | 'tenseSolved'
+  | 'verbRounds'
+  | 'verbPerfect'
+  | 'verbRight';
 
 /** The platform's own badges, or the game a badge belongs to (its id in `src/data/games.ts`). */
 export type AchievementGroup = 'platform' | GameId;

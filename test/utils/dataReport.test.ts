@@ -30,6 +30,7 @@ const EMPTY: DataExport = {
   irregularRuns: [],
   groupRuns: [],
   tenseRuns: [],
+  verbRuns: [],
   mistakes: [],
   mistakeRuns: [],
   classGames: [],
@@ -101,6 +102,7 @@ describe('the data report', () => {
     expect(report.irregular).toEqual({ rounds: 0, right: 0 });
     expect(report.groups).toEqual({ rounds: 0, solved: 0, found: 0 });
     expect(report.tense).toEqual({ rounds: 0, solved: 0 });
+    expect(report.verbs).toEqual({ rounds: 0, right: 0 });
     expect(report.mistakes).toEqual({ rounds: 0, fixed: 0, left: 0 });
     expect(report.recentTests).toEqual([]);
     expect(report.leagueWeeks).toEqual([]);
@@ -204,6 +206,13 @@ describe('the data report', () => {
         { finished_at: '2026-12-31T12:00:00Z', ended: false },
         'junk',
       ],
+      verbRuns: [
+        { finished_at: '2026-12-31T10:00:00Z', marks: 'rrwrrrrrrwwrrrr', ended: false },
+        { finished_at: '2026-12-31T11:00:00Z', marks: 'rrr', ended: true },
+        { finished_at: null, marks: 'rrr', ended: false },
+        { finished_at: '2026-12-31T12:00:00Z', ended: false },
+        'junk',
+      ],
       mistakes: [{ game: 'grammar-quiz' }, { game: 'sentence-builder' }],
       mistakeRuns: [
         { finished_at: '2026-12-24T10:00:00Z', marks: 'rrrwr', ended: false },
@@ -246,6 +255,7 @@ describe('the data report', () => {
     expect(report.groups).toEqual({ rounds: 3, solved: 1, found: 5 });
     // Tense Detective: rounds left early or still on are not rounds played; half marks ('h') are not solved.
     expect(report.tense).toEqual({ rounds: 2, solved: 8 });
+    expect(report.verbs).toEqual({ rounds: 2, right: 12 });
     // My mistakes: rounds played to the end, the mistakes put right in them, and the ones still to put right.
     expect(report.mistakes).toEqual({ rounds: 2, fixed: 4, left: 2 });
   });
