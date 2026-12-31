@@ -115,4 +115,7 @@ export const memoryMatch = {
   'duel.creatorWon': 'Перемога першого гравця.',
   'duel.opponentWon': 'Перемога другого гравця.',
   'duel.solo': 'Зіграти раунд',
+  'share.result': { one: '🃏 Усі {count} пару в Memory Match знайдено за {time}!', few: '🃏 Усі {count} пари в Memory Match знайдено за {time}!', many: '🃏 Усі {count} пар у Memory Match знайдено за {time}!', other: '🃏 Усі {count} пари в Memory Match знайдено за {time}!' },
+  'share.about': 'Тут треба поєднувати англійські слова з перекладом.',
+  'share.challenge': 'Зможеш швидше?',
 } as const satisfies Record<keyof typeof en, Message>;

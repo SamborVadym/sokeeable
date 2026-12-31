@@ -90,7 +90,7 @@ export const MistakesResults = ({ game }: Props) => {
           </ul>
         </div>
       )}
-      {!state.ended && <ResultShare lines={[t('share.title'), t('results.score', { right, total })]} url={gameShareUrl('/my-mistakes')} />}
+      {!state.ended && <ResultShare title={t('share.title')} result={right > 0 ? t('share.result', { right, total }) : null} about={t('share.about')} challenge={t('share.challenge')} url={gameShareUrl('/my-mistakes')} />}
     </section>
   );
 };

@@ -35,4 +35,7 @@ export const grammarQuiz = {
   'results.yourAnswer': 'Your answer: {answer}',
   'results.rightAnswer': 'Right answer: {answer}',
   'results.newQuestions': 'New questions',
+  'share.result': '📝 I scored {score} of {total} in Grammar Quiz!',
+  'share.about': 'You answer English grammar questions at your level.',
+  'share.challenge': 'Can you beat my score?',
 } as const satisfies Record<string, Message>;

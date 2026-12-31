@@ -59,4 +59,7 @@ export const wordGroups = {
   'results.offline': 'Цей раунд зіграно без зʼєднання, тому він не зараховується.',
   'results.groups': 'Групи',
   'results.playAgain': 'Грати ще',
+  'share.result': '🗂️ У мене {found} з {total} груп у Word Groups!',
+  'share.about': 'Тут треба розкладати англійські слова на приховані групи.',
+  'share.challenge': 'Зможеш набрати більше?',
 } as const satisfies Record<keyof typeof en, Message>;

@@ -63,8 +63,11 @@ export const guessTheWord = {
   'next.minutes': '{minutes} min',
   'results.again': 'New word',
 
-  'share.title': 'Guess the Word',
-  'share.invite': 'Try it too, you’ll get a different word:',
+  'share.title': 'Guess the Word 🟩',
+  'share.result': { one: '🟩 I found the hidden word in Guess the Word in {count} try!', other: '🟩 I found the hidden word in Guess the Word in {count} tries!' },
+  'share.about': 'You have 6 tries to find a 5-letter English word.',
+  'share.challenge': 'Can you do it in fewer tries? You’ll get a different word.',
+  'share.challengeMissed': 'Can you find yours? You’ll get a different word.',
 
   'stats.title': 'Your numbers',
   'stats.played': 'Played',

@@ -41,7 +41,7 @@ export const DiceResults = ({ finish, score, found, ended, online, signedIn, cha
         <ChallengeButton challenge={challenge} />
         <HomeButton />
       </div>
-      {!ended && <ResultShare lines={[t('share.title'), t('results.score', { count: score }), t('results.wordCount', { count: words.length })]} url={gameShareUrl('/word-dice')} />}
+      {!ended && <ResultShare title={t('share.title')} result={score > 0 ? t('share.result', { count: score }) : null} about={t('share.about')} challenge={t('share.challenge')} detail={t('share.did', { count: words.length })} url={gameShareUrl('/word-dice')} />}
     </section>
   );
 };

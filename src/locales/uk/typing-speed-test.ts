@@ -42,7 +42,10 @@ export const typingSpeedTest = {
   'controls.tipEsc': 'Підказка: натисни Esc, щоб почати заново.',
 
   'share.title': 'Typing Speed Test ⌨️',
-  'share.line': '{wpm} слів/хв · точність {accuracy}% · {seconds} с',
+  'share.result': { one: '⌨️ У мене {count} слово за хвилину в Typing Speed Test!', few: '⌨️ У мене {count} слова за хвилину в Typing Speed Test!', many: '⌨️ У мене {count} слів за хвилину в Typing Speed Test!', other: '⌨️ У мене {count} слова за хвилину в Typing Speed Test!' },
+  'share.did': { one: 'Точність {accuracy}% за {count} секунду друку англійською.', few: 'Точність {accuracy}% за {count} секунди друку англійською.', many: 'Точність {accuracy}% за {count} секунд друку англійською.', other: 'Точність {accuracy}% за {count} секунди друку англійською.' },
+  'share.about': 'Тут можна перевірити, як швидко ти друкуєш англійською.',
+  'share.challenge': 'Зможеш швидше?',
   'results.title': 'Результати',
   'results.newBest': 'Новий особистий рекорд!',
   'results.playAgain': 'Грати знову',

@@ -61,4 +61,7 @@ export const irregularVerbs = {
   'results.mark.w': 'wrong',
   'results.mark.t': 'time ran out',
   'results.playAgain': 'Play again',
+  'share.result': '🕰️ I got {right} of {total} verbs right in Irregular Verbs!',
+  'share.about': 'You type the past forms of English irregular verbs, 15 seconds for each.',
+  'share.challenge': 'Can you beat my score?',
 } as const satisfies Record<string, Message>;

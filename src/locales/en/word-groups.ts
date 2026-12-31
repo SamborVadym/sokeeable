@@ -58,4 +58,7 @@ export const wordGroups = {
   'results.offline': 'This round was played without a connection, so it doesn’t count.',
   'results.groups': 'The groups',
   'results.playAgain': 'Play again',
+  'share.result': '🗂️ I found {found} of {total} groups in Word Groups!',
+  'share.about': 'You sort English words into hidden groups.',
+  'share.challenge': 'Can you beat my score?',
 } as const satisfies Record<string, Message>;

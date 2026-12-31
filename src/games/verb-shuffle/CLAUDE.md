@@ -31,7 +31,7 @@ The repo-wide conventions are in the root `CLAUDE.md`.
   the run (`end_verb_run`) and shows the answers so far, not counted. Without a server the browser plays from the
   bundled bank, which counts nowhere.
 - Wrong sentences go to My Mistakes (item `<puzzle id>:<n>`, a choice between the puzzle's forms).
-- Sharing uses Vadym's challenge style (2026-12-31): the score, what was done, then "Can you beat my score? Play free on
-  Sokeeable:" (`ResultShare challenge`).
+- Sharing uses Vadym's challenge style (2026-12-31), like every game: the score, what the game is about, then "Can you
+  beat my score? Play free on Sokeeable:" (root `CLAUDE.md`, Sharing a result).
 - A round must fit a 390 × 664 phone with Check visible: on a phone the sentences are 15 px with tighter lines and the
   forms smaller (Hard's four forms in two rows).

@@ -37,4 +37,7 @@ export const englishTraps = {
   'results.yourAnswer': 'Твоя відповідь: {answer}',
   'results.rightAnswer': 'Правильна відповідь: {answer}',
   'results.again': 'Грати ще',
+  'share.result': '🪤 У мене {score} з {total} в English Traps!',
+  'share.about': 'Тут треба оминати хибних друзів перекладача, підступні прийменники та інші пастки англійської.',
+  'share.challenge': 'Зможеш набрати більше?',
 } as const satisfies Record<keyof typeof en, Message>;

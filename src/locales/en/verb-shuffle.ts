@@ -48,9 +48,10 @@ export const verbShuffle = {
 
   'end.text': 'The round stops now and doesn’t count. You’ll see the sentences you answered so far.',
 
+  'share.title': 'Verb Shuffle 🔀',
   'share.result': '🔀 I scored {right} of {total} in Verb Shuffle!',
-  'share.did': { one: 'I put {count} verb form into the right sentence.', other: 'I put {count} verb forms into the right sentences.' },
-  'share.challenge': 'Can you beat my score? Play free on Sokeeable:',
+  'share.about': 'You put each English verb form into the sentence where it fits.',
+  'share.challenge': 'Can you beat my score?',
   'results.title': 'Round over',
   'results.ended': 'The round was ended early, so it doesn’t count.',
   'results.score': '{right} of {total} right',

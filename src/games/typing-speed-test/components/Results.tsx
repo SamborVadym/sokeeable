@@ -78,7 +78,7 @@ export const Results = ({ stats, isNewBest, showRawWpm, chart, onPlayAgain, shar
         </Button>
         <HomeButton />
       </div>
-      {shareable && !ended && <ResultShare lines={[t('share.title'), t('share.line', { wpm: stats.wpm, accuracy: stats.accuracy, seconds: Math.round(stats.elapsedMs / 1000) })]} url={gameShareUrl('/typing-speed-test')} />}
+      {shareable && !ended && <ResultShare title={t('share.title')} result={stats.wpm > 0 ? t('share.result', { count: stats.wpm }) : null} about={t('share.about')} challenge={t('share.challenge')} detail={t('share.did', { count: Math.round(stats.elapsedMs / 1000), accuracy: stats.accuracy })} url={gameShareUrl('/typing-speed-test')} />}
     </section>
   );
 };

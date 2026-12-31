@@ -64,8 +64,11 @@ export const guessTheWord = {
   'next.minutes': '{minutes} хв',
   'results.again': 'Нове слово',
 
-  'share.title': 'Guess the Word',
-  'share.invite': 'Спробуй і ти, тобі випаде інше слово:',
+  'share.title': 'Guess the Word 🟩',
+  'share.result': { one: '🟩 Вдалося знайти слово в Guess the Word за {count} спробу!', few: '🟩 Вдалося знайти слово в Guess the Word за {count} спроби!', many: '🟩 Вдалося знайти слово в Guess the Word за {count} спроб!', other: '🟩 Вдалося знайти слово в Guess the Word за {count} спроби!' },
+  'share.about': 'Тут є 6 спроб, щоб знайти англійське слово з 5 літер.',
+  'share.challenge': 'Зможеш за менше спроб? Тобі дістанеться інше слово.',
+  'share.challengeMissed': 'Знайдеш своє? Тобі дістанеться інше слово.',
 
   'stats.title': 'Твої цифри',
   'stats.played': 'Зіграно',

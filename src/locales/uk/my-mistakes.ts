@@ -94,4 +94,7 @@ export const myMistakes = {
   'results.youAnswered': 'Твоя відповідь:',
   'results.playAgain': 'Наступні помилки',
   'results.playGame': 'Грати в {game}',
+  'share.result': '🔁 Вдалося виправити {right} з {total} помилок у My Mistakes!',
+  'share.about': 'Тут повертаються англійські запитання з інших ігор, де була помилка.',
+  'share.challenge': 'Виправиш свої?',
 } as const satisfies Record<keyof typeof en, Message>;

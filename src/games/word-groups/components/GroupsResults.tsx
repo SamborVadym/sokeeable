@@ -58,7 +58,10 @@ export const GroupsResults = ({ game }: Props) => {
       )}
       {!state.ended && (
         <ResultShare
-          lines={[t('share.title'), t('results.score', { found, total: state.size }), t('results.mistakes', { count: state.mistakes })]}
+          title={t('share.title')}
+          result={found > 0 ? t('share.result', { found, total: state.size }) : null}
+          about={t('share.about')}
+          challenge={t('share.challenge')}
           url={gameShareUrl('/word-groups')}
         />
       )}

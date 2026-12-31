@@ -42,7 +42,7 @@ export const MemoryResults = ({ finish, lang, wrong, flips, online, signedIn, ch
         <ChallengeButton challenge={challenge} />
         <HomeButton />
       </div>
-      <ResultShare lines={[t('share.title'), t('board.seconds', { seconds: formatSeconds(finish.ms, language) }), t('results.wrong', { count: wrong })]} url={gameShareUrl('/memory-match')} />
+      <ResultShare title={t('share.title')} result={finish.pairs.length > 0 ? t('share.result', { count: finish.pairs.length, time: t('board.seconds', { seconds: formatSeconds(finish.ms, language) }) }) : null} about={t('share.about')} challenge={t('share.challenge')} url={gameShareUrl('/memory-match')} />
     </section>
   );
 };

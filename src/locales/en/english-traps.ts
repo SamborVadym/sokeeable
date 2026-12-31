@@ -37,4 +37,7 @@ export const englishTraps = {
   'results.yourAnswer': 'Your answer: {answer}',
   'results.rightAnswer': 'Right answer: {answer}',
   'results.again': 'Play again',
+  'share.result': '🪤 I scored {score} of {total} in English Traps!',
+  'share.about': 'You dodge false friends, tricky prepositions and other traps of English.',
+  'share.challenge': 'Can you beat my score?',
 } as const satisfies Record<string, Message>;

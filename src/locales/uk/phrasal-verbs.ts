@@ -46,4 +46,7 @@ export const phrasalVerbs = {
   'results.wrong': 'неправильно',
   'results.youPicked': 'Твоя відповідь:',
   'results.playAgain': 'Грати ще',
+  'share.result': '🔗 У мене {right} з {total} у Phrasal Verbs!',
+  'share.about': 'Тут треба заповнювати пропуски в англійських реченнях правильним фразовим дієсловом.',
+  'share.challenge': 'Зможеш набрати більше?',
 } as const satisfies Record<keyof typeof english, Message>;

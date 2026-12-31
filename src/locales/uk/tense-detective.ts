@@ -200,4 +200,7 @@ export const tenseDetective = {
   'results.youPicked': 'Твоя відповідь:',
   'results.playAgain': 'Грати ще',
   'results.mistakes': 'Ситуації з помилками повернуться в My Mistakes.',
+  'share.result': '🕵️ У мене {right} з {total} розкритих справ у Tense Detective!',
+  'share.about': 'Тут треба з’ясувати, який англійський час пасує до кожної ситуації.',
+  'share.challenge': 'Зможеш набрати більше?',
 } as const satisfies Record<keyof typeof english, Message>;

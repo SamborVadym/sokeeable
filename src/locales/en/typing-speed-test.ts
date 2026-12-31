@@ -41,7 +41,10 @@ export const typingSpeedTest = {
   'controls.tipEsc': 'Tip: press Esc to restart.',
 
   'share.title': 'Typing Speed Test ⌨️',
-  'share.line': '{wpm} WPM · {accuracy}% accuracy · {seconds} s',
+  'share.result': { one: '⌨️ I typed {count} word per minute in the Typing Speed Test!', other: '⌨️ I typed {count} words per minute in the Typing Speed Test!' },
+  'share.did': { one: '{accuracy}% accuracy in {count} second of typing in English.', other: '{accuracy}% accuracy in {count} seconds of typing in English.' },
+  'share.about': 'It checks how fast you type in English.',
+  'share.challenge': 'Can you type faster?',
   'results.title': 'Results',
   'results.newBest': 'New personal best!',
   'results.playAgain': 'Play again',

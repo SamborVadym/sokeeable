@@ -84,7 +84,7 @@ export const BuilderResults = ({ summary, canPractice, onAgain, onPractise }: Pr
         )}
         <HomeButton />
       </div>
-      {!summary.practice && !summary.ended && <ResultShare lines={[t('share.title'), t('results.solved', { solved: summary.solved, total: summary.total }), t('results.firstTry', { count: summary.firstTry })]} url={gameShareUrl('/sentence-builder')} />}
+      {!summary.practice && !summary.ended && <ResultShare title={t('share.title')} result={summary.solved > 0 ? t('share.result', { solved: summary.solved, total: summary.total }) : null} about={t('share.about')} challenge={t('share.challenge')} url={gameShareUrl('/sentence-builder')} />}
     </section>
   );
 };

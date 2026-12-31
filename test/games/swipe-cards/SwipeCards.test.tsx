@@ -203,8 +203,8 @@ describe('Swipe Cards without a server', () => {
       jest.advanceTimersByTime(9_000);
     });
     expect(screen.getByTestId('swipe-final')).toHaveTextContent('0 right');
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Swipe Cards 👆 0 right 0 wrong');
-    expect(screen.getByTestId('result-share')).not.toHaveTextContent('Try it too');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('Swipe Cards 👆 You have 60 seconds to say if each meaning fits its English word.');
+    expect(screen.getByTestId('result-share')).not.toHaveTextContent('Play free');
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('https://samborvadym.github.io/sokeeable/swipe-cards?from=share')));
     expect(screen.getByText('No mistakes. Well done!')).toBeInTheDocument();
   });

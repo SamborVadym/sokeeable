@@ -45,4 +45,7 @@ export const phrasalVerbs = {
   'results.wrong': 'wrong',
   'results.youPicked': 'You picked:',
   'results.playAgain': 'Play again',
+  'share.result': '🔗 I got {right} of {total} right in Phrasal Verbs!',
+  'share.about': 'You fill the gaps in English sentences with the right phrasal verb.',
+  'share.challenge': 'Can you beat my score?',
 } as const satisfies Record<string, Message>;

@@ -67,7 +67,7 @@ describe('useShareMenu', () => {
       const event = { preventDefault: jest.fn() };
       await act(async () => result.current.followLink(link, event));
       expect(event.preventDefault).toHaveBeenCalled();
-      expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining('I found 9 of 38 words!'));
+      expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining('I found 9 of 38 words in Word Builder!'));
       expect(tab.location.href).toBe(link.href);
       expect(result.current.linkStatus).toBe('copied');
       expect(result.current.open).toBe(true);

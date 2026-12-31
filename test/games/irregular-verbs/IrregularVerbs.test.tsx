@@ -153,7 +153,7 @@ describe('Irregular Verbs without a server', () => {
     expect(screen.getByText(`${first.base} – ${first.past.join(' / ')} – ${first.participle.join(' / ')}`)).toBeInTheDocument();
     expect(screen.getByText('one form right')).toBeInTheDocument();
     expect(screen.getByText(`${first.past[0]}, nope`)).toBeInTheDocument();
-    expect(screen.getByTestId('result-share')).toHaveTextContent('Irregular Verbs 🕰️ 8 of 10 verbs right');
+    expect(screen.getByTestId('result-share')).toHaveTextContent('🕰️ I got 8 of 10 verbs right in Irregular Verbs!');
     expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', expect.stringContaining(encodeURIComponent('https://samborvadym.github.io/sokeeable/irregular-verbs?from=share')));
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
 

@@ -91,4 +91,7 @@ export const swipeCards = {
   'class.wrong': 'Неправильно',
   'class.endText': 'Твій хід закінчиться зараз із тими балами, що є, і ти повернешся до гри класу.',
   'class.leaveText': 'Якщо підеш зараз, твій хід закінчиться з тими балами, що є.',
+  'share.result': { one: '👆 У мене {count} правильна картка у Swipe Cards!', few: '👆 У мене {count} правильні картки у Swipe Cards!', many: '👆 У мене {count} правильних карток у Swipe Cards!', other: '👆 У мене {count} правильної картки у Swipe Cards!' },
+  'share.about': 'Тут є 60 секунд, щоб сказати, чи пасує значення до англійського слова.',
+  'share.challenge': 'Зможеш більше?',
 } as const satisfies Record<string, Message>;

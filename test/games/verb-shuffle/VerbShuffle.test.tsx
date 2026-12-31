@@ -112,7 +112,7 @@ describe('Verb Shuffle without a server', () => {
     expect(screen.getByTestId('verb-score')).toHaveTextContent('13 of 15 right');
     expect(screen.getByTestId('verb-note')).toHaveTextContent('played offline');
     expect(screen.getByText('Well done! Read why for the ones you missed.')).toBeInTheDocument();
-    expect(screen.getByTestId('result-share').textContent).toBe('🔀 I scored 13 of 15 in Verb Shuffle!\nI put 13 verb forms into the right sentences.');
+    expect(screen.getByTestId('result-share').textContent).toBe('🔀 I scored 13 of 15 in Verb Shuffle!\nYou put each English verb form into the sentence where it fits.');
     expect(screen.getAllByText('You put:')).toHaveLength(2);
     expect(sessionStorage.getItem('verb-shuffle:recent')).toContain(first.id);
 

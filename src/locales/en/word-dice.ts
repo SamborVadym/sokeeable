@@ -99,4 +99,8 @@ export const wordDice = {
   'class.words': 'Words',
   'class.endText': 'Your turn ends now with the score you have, and you go back to the class game.',
   'class.leaveText': 'If you leave now, your turn ends with the score you have.',
+  'share.result': { one: '🎲 I scored {count} point in Word Dice!', other: '🎲 I scored {count} points in Word Dice!' },
+  'share.did': { one: 'I made {count} English word from random letters.', other: 'I made {count} English words from random letters.' },
+  'share.about': 'You make English words from random letters.',
+  'share.challenge': 'Can you beat my score?',
 } as const satisfies Record<string, Message>;

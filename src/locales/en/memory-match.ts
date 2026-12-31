@@ -115,4 +115,7 @@ export const memoryMatch = {
   'duel.creatorWon': 'The first player won.',
   'duel.opponentWon': 'The second player won.',
   'duel.solo': 'Play a round',
+  'share.result': { one: '🃏 I found {count} pair in Memory Match in {time}!', other: '🃏 I found all {count} pairs in Memory Match in {time}!' },
+  'share.about': 'You match English words with their translations.',
+  'share.challenge': 'Can you do it faster?',
 } as const satisfies Record<string, Message>;
