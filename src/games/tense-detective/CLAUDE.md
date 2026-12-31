@@ -11,6 +11,10 @@ then picks the sentence whose tense fits, and sees the tense on a timeline with 
   Quiz only tests). He asked for more examples so it is easier to understand: every tense in a lesson has 4-5 examples
   and its signal words (`data/lessons.ts`). He showed grammarway.com: only used to check that the lessons cover the
   usual rules; every text is written for Sokeeable, never copied.
+- How to build each tense (Vadym, 2026-12-31: "formulas, and negatives and questions, in the rules"): every tense card
+  shows its formula for the positive, the negative and the question (`formula.<tense>.<form>`, in the explanation's
+  language; the English helper words stay English), each with one English example of the same sentence
+  (`data/forms.ts`). A formula with two shapes (he / she / it + verb + -s) is split on ` · ` into two lines.
 - Lessons, easiest first: 1 Present Simple / Present Continuous, 2 Past Simple / Past Continuous, 3 Past Simple / Present
   Perfect, 4 Present Perfect / Present Perfect Continuous, 5 the future (will, going to, Present Continuous), 6 Past
   Perfect / Past Simple, plus a mixed round of all of them with no meaning question. `?play=round` starts the mixed round.

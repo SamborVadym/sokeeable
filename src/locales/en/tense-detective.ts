@@ -28,9 +28,7 @@ export const tenseDetective = {
     'Habits, routines, facts and things that are always true. State verbs (know, like, want, need, believe, belong) stay in Present Simple even when we mean now.',
   'lesson.1.rule.present-continuous':
     'Actions happening at this moment, temporary situations (this week, at the moment) and things that are changing (getting better, going up).',
-  'lesson.1.form.present-simple': 'I work · she works · do you work?',
   'lesson.1.note.present-simple': 'know is a state verb',
-  'lesson.1.form.present-continuous': 'I am working · she is working · are you working?',
 
   'lesson.2.title': 'Past Simple or Past Continuous',
   'lesson.2.short': 'A finished action, or one in progress',
@@ -43,8 +41,6 @@ export const tenseDetective = {
     'Finished actions at a past time, a list of events in order, and the short action that interrupts a longer one.',
   'lesson.2.rule.past-continuous':
     'An action in progress at a past moment (at 8 pm, when you called), the longer background action, and two actions going on at the same time.',
-  'lesson.2.form.past-simple': 'I worked · she went · did you go?',
-  'lesson.2.form.past-continuous': 'I was working · they were going · were you going?',
 
   'lesson.3.title': 'Past Simple or Present Perfect',
   'lesson.3.short': 'Finished time, or connected to now',
@@ -57,9 +53,7 @@ export const tenseDetective = {
     'Something that happened at a finished time we name or know (yesterday, last week, ago, when I was ten), questions with When, and people who are no longer alive.',
   'lesson.3.rule.present-perfect':
     'A past action with a result now, life experience (ever, never), and something that started in the past and goes on now (since, for, so far, How long). Never with a finished time like yesterday.',
-  'lesson.3.form.past-simple': 'I lived · she saw · did you see?',
   'lesson.3.note.past-simple': 'he doesn’t work now',
-  'lesson.3.form.present-perfect': 'I have lived · she has seen · have you seen?',
   'lesson.3.note.present-perfect': 'she still lives here',
 
   'lesson.4.title': 'Present Perfect or Present Perfect Continuous',
@@ -73,8 +67,6 @@ export const tenseDetective = {
     'A finished action whose result matters now, numbers (three emails, twice, so far), and state verbs (know, have, like, understand), which never take -ing.',
   'lesson.4.rule.present-perfect-continuous':
     'An activity that started in the past and is still going on (for an hour, since May), or one that just stopped and left signs (you’re wet, your eyes are red).',
-  'lesson.4.form.present-perfect': 'I have written · she has read',
-  'lesson.4.form.present-perfect-continuous': 'I have been writing · she has been reading',
 
   'lesson.5.title': 'The future: will, going to or Present Continuous',
   'lesson.5.short': 'A decision now, a plan, or an arrangement',
@@ -90,10 +82,7 @@ export const tenseDetective = {
     'A plan or intention decided before now (I’ve decided), and a prediction from what we can see now (Look at those clouds!).',
   'lesson.5.rule.present-continuous':
     'An arrangement already fixed, usually with another person, a time or a place (tickets booked, an appointment, a meeting).',
-  'lesson.5.form.will': 'I will go · I’ll go · I won’t go',
-  'lesson.5.form.going-to': 'I am going to go · she is going to go',
   'lesson.5.note.going-to': 'I decided last week',
-  'lesson.5.form.present-continuous': 'I am meeting · we are flying',
 
   'lesson.6.title': 'Past Perfect or Past Simple',
   'lesson.6.short': 'Earlier in the past, or in order',
@@ -106,15 +95,40 @@ export const tenseDetective = {
     'An action that was over before another past action or time (by the time, already, It was the first time).',
   'lesson.6.rule.past-simple':
     'Events told in the order they happened (then, and, as soon as, first … then), and one event at a past time.',
-  'lesson.6.form.past-perfect': 'I had gone · she had seen',
   'lesson.6.note.past-perfect': 'we missed the beginning',
-  'lesson.6.form.past-simple': 'I went · she saw',
   'lesson.6.note.past-simple': 'it started just then',
 
   'lesson.mixed.title': 'Mixed round',
   'lesson.mixed.intro':
     'Ten situations from all six lessons, without the meaning question: read the situation and pick the sentence that fits. After each one you see the tense and why.',
 
+  'formula.present-simple.positive': 'I / you / we / they + verb · he / she / it + verb + -s',
+  'formula.present-simple.negative': 'subject + don’t / doesn’t + verb',
+  'formula.present-simple.question': 'Do / Does + subject + verb?',
+  'formula.present-continuous.positive': 'subject + am / is / are + verb + -ing',
+  'formula.present-continuous.negative': 'subject + am not / isn’t / aren’t + verb + -ing',
+  'formula.present-continuous.question': 'Am / Is / Are + subject + verb + -ing?',
+  'formula.past-simple.positive': 'subject + verb + -ed, or the 2nd form (went, saw)',
+  'formula.past-simple.negative': 'subject + didn’t + verb',
+  'formula.past-simple.question': 'Did + subject + verb?',
+  'formula.past-continuous.positive': 'subject + was / were + verb + -ing',
+  'formula.past-continuous.negative': 'subject + wasn’t / weren’t + verb + -ing',
+  'formula.past-continuous.question': 'Was / Were + subject + verb + -ing?',
+  'formula.present-perfect.positive': 'subject + have / has + the 3rd form (worked, seen)',
+  'formula.present-perfect.negative': 'subject + haven’t / hasn’t + the 3rd form',
+  'formula.present-perfect.question': 'Have / Has + subject + the 3rd form?',
+  'formula.present-perfect-continuous.positive': 'subject + have / has been + verb + -ing',
+  'formula.present-perfect-continuous.negative': 'subject + haven’t / hasn’t been + verb + -ing',
+  'formula.present-perfect-continuous.question': 'Have / Has + subject + been + verb + -ing?',
+  'formula.will.positive': 'subject + will (’ll) + verb',
+  'formula.will.negative': 'subject + won’t + verb',
+  'formula.will.question': 'Will + subject + verb?',
+  'formula.going-to.positive': 'subject + am / is / are going to + verb',
+  'formula.going-to.negative': 'subject + am not / isn’t / aren’t going to + verb',
+  'formula.going-to.question': 'Am / Is / Are + subject + going to + verb?',
+  'formula.past-perfect.positive': 'subject + had + the 3rd form (gone, seen)',
+  'formula.past-perfect.negative': 'subject + hadn’t + the 3rd form',
+  'formula.past-perfect.question': 'Had + subject + the 3rd form?',
   'tense.present-simple': 'Present Simple',
   'tense.present-continuous': 'Present Continuous',
   'tense.past-simple': 'Past Simple',
@@ -125,7 +139,10 @@ export const tenseDetective = {
   'tense.going-to': 'going to',
   'tense.past-perfect': 'Past Perfect',
 
-  'explain.form': 'Form:',
+  'explain.positive': 'Positive',
+  'explain.negative': 'Negative',
+  'explain.question': 'Question',
+  'explain.formsLabel': 'How to build it',
   'explain.signals': 'Often with:',
   'explain.examples': 'Examples',
   'explain.askYourself': 'Ask yourself:',
