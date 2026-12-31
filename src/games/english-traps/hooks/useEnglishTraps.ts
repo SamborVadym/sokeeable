@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useEndGame } from '../../../hooks/useEndGame';
 import { usePlayLevel } from '../../../hooks/usePlayLevel';
-import { explainsTrapsInEnglish } from '../../../utils/learner';
+import { explainsInEnglish } from '../../../utils/learner';
 import { useSupabase } from '../../../hooks/useSupabase';
 import { toSeed } from '../../../utils/seededRandom';
 import { answerTrap, endRun, localTraps, nextTraps, startRun } from '../lib/traps';
@@ -125,7 +125,7 @@ export const useEnglishTraps = () => {
     best: state.best,
     summary,
     /** English in the English interface and above pre-intermediate (signed out too), else Ukrainian. */
-    inEnglish: explainsTrapsInEnglish(level, language),
+    inEnglish: explainsInEnglish(language),
     /** "End game": asks, then stops the run and shows the end screen (the round doesn't count). */
     end: useEndGame(endRound),
     start: () => void start(),

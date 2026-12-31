@@ -183,11 +183,15 @@ describe('Tense Detective without a server', () => {
     expect(screen.getByTestId('tense-verdict')).toHaveTextContent('✓ Right!');
   });
 
-  it('explains in Ukrainian to a learner at pre-intermediate or below in the Ukrainian interface', async () => {
-    signIn('elementary');
+  it('explains in Ukrainian in the Ukrainian interface at every level; situations and examples stay English', async () => {
+    signIn('advanced');
     renderGame(null, 'uk');
     expect(screen.getByRole('heading', { level: 2, name: 'Уроки' })).toBeInTheDocument();
     await click('Відкрити');
+    expect(screen.getByRole('heading', { level: 2, name: translate('uk', 'lesson.1.title') })).toBeInTheDocument();
+    expect(screen.getByText(translate('uk', 'lesson.1.rule.present-simple'))).toHaveAttribute('lang', 'uk');
+    // The example's note is Ukrainian too; the example stays English.
+    expect(screen.getByText('I know her brother.')).toHaveTextContent(`I know her brother. (${translate('uk', 'lesson.1.note.present-simple')})`);
     await click('Почати практику');
     const item = current();
     await click(meaningText(1, item.tense, 'uk'));
@@ -195,11 +199,11 @@ describe('Tense Detective without a server', () => {
     expect(screen.getByText(item.whyUk)).toBeInTheDocument();
   });
 
-  it('explains in English from intermediate up, even in the Ukrainian interface', async () => {
-    signIn('intermediate');
-    renderGame(null, 'uk');
-    await click('Відкрити');
-    expect(screen.getByRole('heading', { level: 2, name: 'Present Simple or Present Continuous' })).toBeInTheDocument();
+  it('explains in English in the English interface, notes included', async () => {
+    signIn('beginner');
+    renderGame();
+    await click('Open');
+    expect(screen.getByText('I know her brother.')).toHaveTextContent('I know her brother. (know is a state verb)');
   });
 });
 

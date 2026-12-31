@@ -1,4 +1,4 @@
-import { explanationLanguage, levelDistance, levelWindow, quizLevelFor } from '../../../../src/games/grammar-quiz/utils/levels';
+import { levelDistance, levelWindow, quizLevelFor } from '../../../../src/games/grammar-quiz/utils/levels';
 
 describe('levels', () => {
   it('maps every profile level to a quiz level', () => {
@@ -8,11 +8,6 @@ describe('levels', () => {
     expect(quizLevelFor('intermediate')).toBe('B1');
     expect(quizLevelFor('upper-intermediate')).toBe('B2');
     expect(quizLevelFor('advanced')).toBe('C1');
-  });
-
-  it('explains the rule in Ukrainian at pre-intermediate and below and in English above', () => {
-    expect((['beginner', 'elementary', 'pre-intermediate'] as const).map(explanationLanguage)).toEqual(['uk', 'uk', 'uk']);
-    expect((['intermediate', 'upper-intermediate', 'advanced'] as const).map(explanationLanguage)).toEqual(['en', 'en', 'en']);
   });
 
   it('takes questions from the level and the one below it', () => {

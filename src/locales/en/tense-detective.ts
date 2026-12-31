@@ -29,6 +29,7 @@ export const tenseDetective = {
   'lesson.1.rule.present-continuous':
     'Actions happening at this moment, temporary situations (this week, at the moment) and things that are changing (getting better, going up).',
   'lesson.1.form.present-simple': 'I work · she works · do you work?',
+  'lesson.1.note.present-simple': 'know is a state verb',
   'lesson.1.form.present-continuous': 'I am working · she is working · are you working?',
 
   'lesson.2.title': 'Past Simple or Past Continuous',
@@ -57,7 +58,9 @@ export const tenseDetective = {
   'lesson.3.rule.present-perfect':
     'A past action with a result now, life experience (ever, never), and something that started in the past and goes on now (since, for, so far, How long). Never with a finished time like yesterday.',
   'lesson.3.form.past-simple': 'I lived · she saw · did you see?',
+  'lesson.3.note.past-simple': 'he doesn’t work now',
   'lesson.3.form.present-perfect': 'I have lived · she has seen · have you seen?',
+  'lesson.3.note.present-perfect': 'she still lives here',
 
   'lesson.4.title': 'Present Perfect or Present Perfect Continuous',
   'lesson.4.short': 'The result, or the activity',
@@ -89,6 +92,7 @@ export const tenseDetective = {
     'An arrangement already fixed, usually with another person, a time or a place (tickets booked, an appointment, a meeting).',
   'lesson.5.form.will': 'I will go · I’ll go · I won’t go',
   'lesson.5.form.going-to': 'I am going to go · she is going to go',
+  'lesson.5.note.going-to': 'I decided last week',
   'lesson.5.form.present-continuous': 'I am meeting · we are flying',
 
   'lesson.6.title': 'Past Perfect or Past Simple',
@@ -103,7 +107,9 @@ export const tenseDetective = {
   'lesson.6.rule.past-simple':
     'Events told in the order they happened (then, and, as soon as, first … then), and one event at a past time.',
   'lesson.6.form.past-perfect': 'I had gone · she had seen',
+  'lesson.6.note.past-perfect': 'we missed the beginning',
   'lesson.6.form.past-simple': 'I went · she saw',
+  'lesson.6.note.past-simple': 'it started just then',
 
   'lesson.mixed.title': 'Mixed round',
   'lesson.mixed.intro':

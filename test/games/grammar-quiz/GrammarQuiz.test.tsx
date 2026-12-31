@@ -64,14 +64,23 @@ describe('GrammarQuiz (bundled questions, checked in the browser)', () => {
     expect(within(results).getByText(/Your answer:/)).toBeInTheDocument();
   });
 
-  it('explains the rule in Ukrainian at a low level, and says so when everything is right', async () => {
+  it('explains the rule in the Ukrainian interface in Ukrainian, even at advanced', async () => {
+    setLevel('advanced');
+    renderQuiz('uk');
+    await start('Почати тест');
+    answerRight();
+    expect(screen.getByRole('status')).toHaveTextContent(question().explanationUk);
+    expect(screen.getByRole('status')).not.toHaveTextContent(question().explanationEn);
+  });
+
+  it('explains the rule in English in the English interface at a low level, and says so when everything is right', async () => {
     setLevel('elementary');
     renderQuiz();
     expect(screen.getByText('Your level: A2')).toBeInTheDocument();
     await start();
     answerRight();
     expect(screen.getByRole('status')).toHaveTextContent('Correct!');
-    expect(screen.getByRole('status')).toHaveTextContent(question().explanationUk);
+    expect(screen.getByRole('status')).toHaveTextContent(question().explanationEn);
     fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
     finishWith(Array.from({ length: 9 }, () => 'right' as const));
     expect(screen.getByTestId('quiz-score')).toHaveTextContent('10 of 10 right');

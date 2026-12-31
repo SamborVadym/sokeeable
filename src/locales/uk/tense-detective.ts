@@ -26,6 +26,7 @@ export const tenseDetective = {
   'lesson.1.rule.present-continuous':
     'Дії, що відбуваються в цю мить, тимчасові ситуації (this week, at the moment) і те, що змінюється (getting better, going up).',
   'lesson.1.form.present-simple': 'I work · she works · do you work?',
+  'lesson.1.note.present-simple': 'know — дієслово стану',
   'lesson.1.form.present-continuous': 'I am working · she is working · are you working?',
 
   'lesson.2.title': 'Past Simple чи Past Continuous',
@@ -54,7 +55,9 @@ export const tenseDetective = {
   'lesson.3.rule.present-perfect':
     'Дія в минулому з результатом зараз, життєвий досвід (ever, never) і те, що почалося в минулому й триває досі (since, for, so far, How long). Ніколи не вживається із завершеним часом, як-от yesterday.',
   'lesson.3.form.past-simple': 'I lived · she saw · did you see?',
+  'lesson.3.note.past-simple': 'зараз він уже не працює',
   'lesson.3.form.present-perfect': 'I have lived · she has seen · have you seen?',
+  'lesson.3.note.present-perfect': 'вона й досі тут живе',
 
   'lesson.4.title': 'Present Perfect чи Present Perfect Continuous',
   'lesson.4.short': 'Результат чи сам процес',
@@ -86,6 +89,7 @@ export const tenseDetective = {
     'Домовленість, уже узгоджена, зазвичай з іншою людиною, з часом чи місцем (квитки куплені, запис до лікаря, зустріч).',
   'lesson.5.form.will': 'I will go · I’ll go · I won’t go',
   'lesson.5.form.going-to': 'I am going to go · she is going to go',
+  'lesson.5.note.going-to': 'рішення ухвалене ще минулого тижня',
   'lesson.5.form.present-continuous': 'I am meeting · we are flying',
 
   'lesson.6.title': 'Past Perfect чи Past Simple',
@@ -100,7 +104,9 @@ export const tenseDetective = {
   'lesson.6.rule.past-simple':
     'Події в тому порядку, як вони відбувалися (then, and, as soon as, first … then), і одна подія в минулому.',
   'lesson.6.form.past-perfect': 'I had gone · she had seen',
+  'lesson.6.note.past-perfect': 'ми пропустили початок',
   'lesson.6.form.past-simple': 'I went · she saw',
+  'lesson.6.note.past-simple': 'він почався саме тоді',
 
   'lesson.mixed.title': 'Змішаний раунд',
   'lesson.mixed.intro':

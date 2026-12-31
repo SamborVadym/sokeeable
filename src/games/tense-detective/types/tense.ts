@@ -27,8 +27,15 @@ export type TimelineShape =
   | 'arrangement'
   | 'before-past';
 
-/** One tense as a lesson teaches it: its timeline, the words that often go with it, and example sentences (English). */
-type LessonTense = { tense: Tense; shape: TimelineShape; signals: readonly string[]; examples: readonly string[] };
+/** One tense as a lesson teaches it: its timeline, the words that often go with it, and example sentences (English), one of them maybe with a note. */
+type LessonTense = {
+  tense: Tense;
+  shape: TimelineShape;
+  signals: readonly string[];
+  examples: readonly string[];
+  /** The example that gets a note after it, in the explanation's language (`lesson.<id>.note.<tense>`). */
+  noted?: string;
+};
 
 /** A lesson: the tenses it compares (two, or three for the future). Its texts are `lesson.<id>.*` in the locale files. */
 export type Lesson = { id: LessonId; tenses: readonly LessonTense[] };
