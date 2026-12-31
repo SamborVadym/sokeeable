@@ -91,7 +91,7 @@ export const DiceBoard = ({ round, onRetry, retryLabel, end, endText, leaveText 
           </div>
           <output data-testid="dice-feedback" className="block min-h-6 text-center font-semibold">
             {state.phase === 'finishing' && <span className="text-slate-300">{t('board.timeUp')}</span>}
-            {state.phase !== 'finishing' && feedback && (
+            {state.phase !== 'finishing' && state.waiting === 0 && feedback && (
               <span key={feedback.id} className={`inline-block ${feedback.ok ? 'dice-pop text-emerald-400' : 'dice-shake text-rose-400'}`}>
                 <span lang="en" className="uppercase">
                   {feedback.word}
@@ -100,7 +100,7 @@ export const DiceBoard = ({ round, onRetry, retryLabel, end, endText, leaveText 
                 {feedback.ok ? t('board.points', { count: feedback.points }) : t(`reason.${feedback.reason}`)}
               </span>
             )}
-            {state.phase === 'playing' && !feedback && state.waiting > 0 && <span className="text-slate-400">{t('board.checking')}</span>}
+            {state.phase === 'playing' && state.waiting > 0 && <span className="text-slate-400">{t('board.checking')}</span>}
           </output>
           <FoundWords words={state.found} />
         </div>

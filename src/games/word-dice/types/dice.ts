@@ -7,8 +7,8 @@ export type Path = readonly number[];
 /** A round as the server (or the browser) starts it, or picks it up again in a duel. */
 export type DiceRound = { run: string; tiles: Tile[]; secondsLeft: number; found: string[]; score: number };
 
-/** Why a word didn't count. */
-export type Rejection = 'path' | 'short' | 'long' | 'found' | 'unknown' | 'fast' | 'time';
+/** Why a word didn't count. `unchecked`: not on our list, and the online dictionary couldn't be asked (slow or down). */
+export type Rejection = 'path' | 'short' | 'long' | 'found' | 'unknown' | 'unchecked' | 'fast' | 'time';
 
 /** The answer to a word: counted with its points and the new totals, or why not. */
 export type WordReply = { ok: true; word: string; points: number; score: number } | { ok: false; word: string; reason: Rejection };

@@ -35,7 +35,8 @@ export const wordDice = {
   'reason.short': 'Щонайменше 3 літери.',
   'reason.long': 'Щонайбільше 10 літер.',
   'reason.found': 'Це слово вже є.',
-  'reason.unknown': 'Цього слова немає в нашому списку.',
+  'reason.unknown': 'Такого слова ми не знаємо.',
+  'reason.unchecked': 'Не вдалося перевірити слово. Спробуй ще раз.',
   'reason.fast': 'Занадто швидко. Видихни!',
   'reason.time': 'Час вийшов.',
 
