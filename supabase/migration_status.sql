@@ -126,7 +126,8 @@ with files (version, name) as (
     ('20261231100100', '20261231100100_tense_detective_items'),
     ('20261231120000', '20261231120000_verb_shuffle'),
     ('20261231120100', '20261231120100_verb_shuffle_puzzles'),
-    ('20261231140000', '20261231140000_turn_away')
+    ('20261231140000', '20261231140000_turn_away'),
+    ('20261231150000', '20261231150000_verb_shuffle_more_puzzles')
 )
 select
   coalesce(f.version, a.version) as version,

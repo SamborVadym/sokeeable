@@ -5,7 +5,7 @@ import { loadBank } from '../../../../src/games/verb-shuffle/data/puzzles';
 import type { Bank } from '../../../../src/games/verb-shuffle/types/verbs';
 
 const bank = data as Bank;
-const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261231120100_verb_shuffle_puzzles.sql'), 'utf8');
+const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261231150000_verb_shuffle_more_puzzles.sql'), 'utf8');
 
 describe('Verb Shuffle’s bank', () => {
   it('is the same in the bundle and in the database', () => {
@@ -21,8 +21,8 @@ describe('Verb Shuffle’s bank', () => {
 
   it('has both levels; every sentence has one gap, a clue from its own words and a known reason; forms differ; Hard has a fourth form', () => {
     const uses = new Set(bank.uses.map(({ use }) => use));
-    expect(bank.puzzles.filter(({ mode }) => mode === 'easy').length).toBeGreaterThanOrEqual(30);
-    expect(bank.puzzles.filter(({ mode }) => mode === 'hard').length).toBeGreaterThanOrEqual(25);
+    expect(bank.puzzles.filter(({ mode }) => mode === 'easy').length).toBeGreaterThanOrEqual(60);
+    expect(bank.puzzles.filter(({ mode }) => mode === 'hard').length).toBeGreaterThanOrEqual(60);
     for (const puzzle of bank.puzzles) {
       expect(puzzle.sentences).toHaveLength(3);
       const forms = [...puzzle.sentences.map(({ answer }) => answer), ...(puzzle.extra ? [puzzle.extra] : [])];
