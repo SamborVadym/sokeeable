@@ -3,11 +3,11 @@ import { join } from 'node:path';
 import words from '../../../../src/games/word-dice/data/dice-words.json';
 import { loadDictionary } from '../../../../src/games/word-dice/data/words';
 
-// The list is loaded by the first migration and extended by later ones (each `on conflict do nothing`).
-const WORD_MIGRATIONS = ['20261219210100_word_dice_words', '20261222120100_word_dice_long_words'];
-const sqlWords = WORD_MIGRATIONS.flatMap((name) =>
-  [...readFileSync(join(__dirname, `../../../../supabase/migrations/${name}.sql`), 'utf8').matchAll(/\('([a-z]+)'\)/g)].map((match) => match[1]),
-);
+// The newest word migration holds the whole list (it adds new words and removes the ones taken out).
+const LATEST_WORDS = '20261231160000_word_dice_everyday_words';
+const sqlWords = [
+  ...readFileSync(join(__dirname, `../../../../supabase/migrations/${LATEST_WORDS}.sql`), 'utf8').matchAll(/\('([a-z]+)'\)/g),
+].map((match) => match[1]);
 
 describe('the Word Dice dictionary', () => {
   it('is the same in the bundle and in the database', () => {
@@ -20,6 +20,10 @@ describe('the Word Dice dictionary', () => {
     expect(words.filter((word) => /q(?!u)/.test(word))).toEqual([]);
     expect([...words].sort()).toEqual(words);
     expect(words).toEqual(expect.arrayContaining(['cat', 'house', 'quiet', 'garden', 'animation']));
+    // Everyday words written with a capital letter, and mild everyday words (Vadym played "easter" and "fart").
+    expect(words).toEqual(expect.arrayContaining(['easter', 'monday', 'january', 'english', 'ukrainian', 'fart']));
+    // Never names or places.
+    for (const word of ['london', 'john', 'spain', 'paris']) expect(words).not.toContain(word);
     // Word Builder's rule: a word that is just another word plus "s" or "ed" is out.
     expect(words).not.toContain('cats');
   });
