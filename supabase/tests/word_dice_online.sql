@@ -82,9 +82,13 @@ begin
 end $$;
 reset role;
 update public.dice_runs set web_checks = 30;
+insert into private.dice_web_words (word, ok) values ('sat', true);
 set local role anon;
 do $$
 begin
+  if public.submit_dice_word(((select reply from got) ->> 'run')::uuid, array[3, 1, 2]) ->> 'ok' <> 'true' then
+    raise exception 'a kept word over the limit';
+  end if;
   if public.submit_dice_word(((select reply from got) ->> 'run')::uuid, array[2, 6, 7]) ->> 'reason' <> 'unknown' then
     raise exception 'over the limit';
   end if;
@@ -100,6 +104,10 @@ select private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definiti
   and not private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"A male given name."}]}]}]')
   and not private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"Obsolete spelling of show."}]}]}]')
   and not private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"proper noun","definitions":[{"definition":"A river in England."}]}]}]')
+  and private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"A state of nervous excitement."}]}]}]')
+  and private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"A country dance."}]}]}]')
+  and not private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"A state in India."}]}]}]')
+  and not private.dice_web_entry_ok('[{"meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"A city, the capital of a province."}]}]}]')
   and not private.dice_web_entry_ok('{"title":"No Definitions Found"}') as ok
 
 -- case: FAIL players can't read the kept answers
