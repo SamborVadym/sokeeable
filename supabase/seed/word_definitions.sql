@@ -80,6 +80,7 @@ from (values
 ('hardware', '[{"partOfSpeech": "noun", "text": "Fixtures, equipment, tools and devices used for general-purpose construction and repair of a structure or object. Also such equipment as sold as stock by a store of the same name, e.g. hardware store."}]'::jsonb),
 ('harvest', '[{"partOfSpeech": "noun", "text": "The third season of the year; autumn; fall."}, {"partOfSpeech": "verb", "text": "To bring in a harvest; reap; glean."}]'::jsonb),
 ('heritage', '[{"partOfSpeech": "noun", "text": "An inheritance; property that may be inherited."}]'::jsonb),
+('historic', '[{"partOfSpeech": "adjective", "text": "Famous or important in history, or likely to be seen that way in the future."}]'::jsonb),
 ('homeland', '[{"partOfSpeech": "noun", "text": "The country that one regards as home."}]'::jsonb),
 ('hospital', '[{"partOfSpeech": "noun", "text": "A large medical facility, usually in a building with multiple floors, where seriously ill or injured patients are given extensive medical and/or surgical treatment."}, {"partOfSpeech": "adjective", "text": "Hospitable."}]'::jsonb),
 ('increase', '[{"partOfSpeech": "noun", "text": "An amount by which a quantity is increased."}, {"partOfSpeech": "verb", "text": "(of a quantity, etc.) To become larger or greater."}]'::jsonb),
