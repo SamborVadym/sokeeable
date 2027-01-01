@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { DuelsCard } from '../../src/components/DuelsCard';
 import { DuelsSection } from '../../src/components/profile/DuelsSection';
@@ -44,8 +44,30 @@ describe('the "Your duels" card', () => {
     expect(within(card).getByRole('link', { name: 'Duels waiting for your move: 2' })).toHaveAttribute('href', '/duels?filter=waiting');
     expect(within(card).getByRole('link', { name: /vs Ann_A.*Won 4:2/ })).toHaveAttribute('href', '/word-builder/duel/d1');
     expect(within(card).getByRole('link', { name: /vs a player.*Draw 1:1/ })).toBeInTheDocument();
-    expect(within(card).getByRole('link', { name: 'Start a new duel' })).toHaveAttribute('href', '/word-builder?play=duel');
+    expect(within(card).getByRole('button', { name: 'Start a new duel' })).toBeInTheDocument();
     expect(within(card).getByRole('link', { name: 'All duels' })).toHaveAttribute('href', '/duels');
+  });
+
+  it('asks which game a new duel is in, and links to that game’s duel start', async () => {
+    signIn();
+    renderWith(RECORD);
+    const card = await screen.findByRole('region', { name: 'Your duels' });
+    fireEvent.click(within(card).getByRole('button', { name: 'Start a new duel' }));
+    const dialog = screen.getByRole('dialog', { name: 'Choose a game' });
+    expect(dialog).toHaveAccessibleDescription('Which game do you want to play the duel in?');
+    const links = within(dialog).getAllByRole('link');
+    expect(links.map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['🧩Word Builder', '/word-builder?play=duel'],
+      ['🃏Memory Match', '/memory-match?play=duel'],
+      ['🎲Word Dice', '/word-dice?play=duel'],
+      ['👆Swipe Cards', '/swipe-cards?play=duel'],
+    ]);
+    expect(links[0]).toHaveFocus();
+    fireEvent.click(links[2] as HTMLElement);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    fireEvent.click(within(card).getByRole('button', { name: 'Start a new duel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('names an opponent who deleted their account “Deleted player”', async () => {
@@ -76,7 +98,7 @@ describe('the "Your duels" card', () => {
     const card = await screen.findByRole('region', { name: 'Your duels' });
     expect(within(card).queryByRole('list')).not.toBeInTheDocument();
     expect(within(card).queryByText(/waiting for your move/)).not.toBeInTheDocument();
-    expect(within(card).getByRole('link', { name: 'Start a new duel' })).toBeInTheDocument();
+    expect(within(card).getByRole('button', { name: 'Start a new duel' })).toBeInTheDocument();
     empty.unmount();
     const broken = renderWith('nope');
     await act(async () => {});

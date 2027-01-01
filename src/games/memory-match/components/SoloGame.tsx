@@ -20,6 +20,8 @@ export const SoloGame = () => {
     return (
       <div className="flex flex-col gap-8">
         <PlayFromAddress onStart={game.start} />
+        {/* "Start a new duel": with no language picked yet, the picker asks for one and "Challenge a friend" makes the duel. */}
+        <PlayFromAddress play="duel" onStart={game.challenge} />
         <MemoryIntro level={game.level} signedIn={game.signedIn} language={game.language} challenge={challenge} onStart={game.start} />
         <CardBackPicker backs={game.backs} />
       </div>

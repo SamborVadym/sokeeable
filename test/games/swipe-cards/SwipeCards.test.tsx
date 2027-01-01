@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, waitFor, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { SwipeCards } from '../../../src/games/swipe-cards/SwipeCards';
 import { LanguageContext } from '../../../src/hooks/useI18n';
@@ -17,11 +17,11 @@ const CARDS = [
 ];
 const TRUTH = [true, false, false, true];
 
-const renderGame = (client: SupabaseClient | null = null) =>
+const renderGame = (client: SupabaseClient | null = null, path = '/swipe-cards') =>
   render(
     <LanguageContext value="en">
       <SupabaseContext value={client}>
-        <MemoryRouter initialEntries={['/swipe-cards']}>
+        <MemoryRouter initialEntries={[path]}>
           <Routes>
             <Route path="/swipe-cards" element={<SwipeCards />} />
             <Route path="/" element={<p>Home page</p>} />
@@ -307,6 +307,13 @@ describe('Swipe Cards on the server', () => {
     await click('Challenge a friend');
     expect(rpc).toHaveBeenCalledWith('create_swipe_duel', undefined);
     expect(await screen.findByText('This duel doesn’t exist.')).toBeInTheDocument();
+  });
+
+  it('makes a duel at once from “Start a new duel” (?play=duel)', async () => {
+    const { client, rpc } = server();
+    signIn();
+    renderGame(client, '/swipe-cards?play=duel');
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith('create_swipe_duel', undefined));
   });
 
   it('says when today’s duels for a student are used up', async () => {

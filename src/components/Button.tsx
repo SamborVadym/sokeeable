@@ -1,10 +1,10 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps, Ref } from 'react';
 import { Link, type LinkProps } from 'react-router';
 import type { ButtonStyle } from '../types/button';
 import { buttonClass } from '../utils/buttonClass';
 
 type ButtonProps = ButtonStyle & Omit<ComponentProps<'button'>, 'className'>;
-type ButtonLinkProps = ButtonStyle & Omit<LinkProps, 'className'>;
+type ButtonLinkProps = ButtonStyle & Omit<LinkProps, 'className'> & { ref?: Ref<HTMLAnchorElement> | undefined };
 
 /** The one button of the platform: pick the look with `variant` and `size`; every size has a single height. */
 export const Button = ({ variant, size, fullWidth, className, type = 'button', ...rest }: ButtonProps) => (

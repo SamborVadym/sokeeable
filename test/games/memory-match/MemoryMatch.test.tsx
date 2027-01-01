@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, waitFor, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { FALLBACK_PAIRS } from '../../../src/games/memory-match/data/fallbackPairs';
 import { MemoryMatch } from '../../../src/games/memory-match/MemoryMatch';
@@ -288,6 +288,18 @@ describe('Memory Match on the server', () => {
     expect(rpc).toHaveBeenCalledWith('create_memory_duel', { p_level: 'medium', p_lang: 'uk' });
     // The new duel's page opens (this server can't read duels).
     expect(await screen.findByText('Couldn’t load the duel. Trying again…')).toBeInTheDocument();
+  });
+
+  it('makes a duel at once from “Start a new duel” (?play=duel), or asks for the language first', async () => {
+    const { client, rpc } = server();
+    signIn();
+    const view = renderGame(client, '/memory-match?play=duel');
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith('create_memory_duel', { p_level: 'medium', p_lang: 'uk' }));
+    view.unmount();
+    rpc.mockClear();
+    renderGame(client, '/memory-match?play=duel', null);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Choose the second language first.');
+    expect(rpc).not.toHaveBeenCalledWith('create_memory_duel', expect.anything());
   });
 
   it('says when today’s duels for a student are used up', async () => {

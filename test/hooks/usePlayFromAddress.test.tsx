@@ -8,12 +8,12 @@ import { useAppStore } from '../../src/store/appStore';
 
 const Where = () => <output data-testid="where">{useLocation().search}</output>;
 
-const renderAt = (path: string, start: () => void, { client = null as SupabaseClient | null, ready = true } = {}) =>
+const renderAt = (path: string, start: () => void, { client = null as SupabaseClient | null, ready = true, play = undefined as 'round' | 'duel' | undefined } = {}) =>
   render(
     <StrictMode>
       <SupabaseContext value={client}>
         <MemoryRouter initialEntries={[path]}>
-          <PlayFromAddress onStart={start} ready={ready} />
+          <PlayFromAddress onStart={start} ready={ready} play={play} />
           <Where />
         </MemoryRouter>
       </SupabaseContext>
@@ -38,6 +38,19 @@ describe('PlayFromAddress', () => {
     expect(screen.getByTestId('where')).toHaveTextContent('?x=1');
     await tick();
     expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it('makes a duel for ?play=duel when asked to, and leaves ?play=round alone then', async () => {
+    const challenge = jest.fn();
+    const view = renderAt('/game?play=duel', challenge, { play: 'duel' });
+    await tick();
+    expect(challenge).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('where')).toHaveTextContent('');
+    view.unmount();
+    const other = jest.fn();
+    renderAt('/game?play=round', other, { play: 'duel' });
+    await tick();
+    expect(other).not.toHaveBeenCalled();
   });
 
   it('does nothing without the request', async () => {

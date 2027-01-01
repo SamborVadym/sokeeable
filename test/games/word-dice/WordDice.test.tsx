@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, waitFor, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { WordDice } from '../../../src/games/word-dice/WordDice';
 import { LanguageContext } from '../../../src/hooks/useI18n';
@@ -321,6 +321,13 @@ describe('Word Dice on the server', () => {
     renderGame(client);
     await click('Challenge a friend');
     expect(screen.getByRole('alert')).toHaveTextContent('students can play up to 10 new duels a day');
+  });
+
+  it('makes a duel at once from “Start a new duel” (?play=duel)', async () => {
+    const { client, rpc } = server();
+    signIn();
+    renderGame(client, '/word-dice?play=duel');
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith('create_dice_duel', undefined));
   });
 
   it('makes a duel from the start screen, or says it couldn’t', async () => {
