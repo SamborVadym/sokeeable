@@ -12,7 +12,7 @@ export const INCOMING_SHOWN = 3;
 export const DUEL_FILTERS: readonly DuelFilter[] = ['all', 'waiting', 'finished'];
 
 /** The games with duels, in the order of their cards. */
-const DUEL_GAMES: readonly DuelGame[] = ['word-builder', 'memory-match', 'word-dice', 'swipe-cards'];
+export const DUEL_GAMES: readonly DuelGame[] = ['word-builder', 'memory-match', 'word-dice', 'swipe-cards'];
 /** The game chips of "All duels": every game, then each game with duels. */
 export const DUEL_GAME_FILTERS: readonly DuelGameFilter[] = ['all', ...DUEL_GAMES];
 
@@ -89,6 +89,9 @@ export const DUEL_GAME_EMOJI: Readonly<Record<DuelGame, string>> = { 'word-build
 /** Where a duel of the record opens: its game's duel page. */
 export const duelRecordPath = (item: Pick<DuelRecordItem, 'id' | 'game'>): string =>
   item.game === 'word-builder' ? `/word-builder/duel/${item.id}` : `/${item.game}?duel=${item.id}`;
+
+/** Where "Start a new duel" sends the player for a game: its start screen, which makes a duel at once (`?play=duel`). */
+export const newDuelPath = (game: DuelGame): string => `/${game}?play=duel`;
 
 /** How a decided duel's two scores are written: words and points as they are, times as seconds with one decimal ("—" unfinished). */
 export const duelScores = (item: Pick<DuelRecordItem, 'game' | 'mine' | 'theirs'>, language: string): { mine: string; theirs: string } => {

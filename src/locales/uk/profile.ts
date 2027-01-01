@@ -97,6 +97,8 @@ export const profile = {
   'duels.card': 'Твої дуелі',
   'duels.yourMove': 'Дуелі, що чекають на твій хід: {count}',
   'duels.start': 'Почати нову дуель',
+  'duels.pick.title': 'Обери гру',
+  'duels.pick.text': 'У якій грі влаштуємо дуель?',
   'duels.all': 'Усі дуелі',
   'duelsPage.title': 'Усі дуелі',
   'duelsPage.signIn': 'Увійди, щоб побачити свої дуелі.',

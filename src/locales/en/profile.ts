@@ -95,6 +95,8 @@ export const profile = {
   'duels.card': 'Your duels',
   'duels.yourMove': 'Duels waiting for your move: {count}',
   'duels.start': 'Start a new duel',
+  'duels.pick.title': 'Choose a game',
+  'duels.pick.text': 'Which game do you want to play the duel in?',
   'duels.all': 'All duels',
   'duelsPage.title': 'All duels',
   'duelsPage.signIn': 'Sign in to see your duels.',

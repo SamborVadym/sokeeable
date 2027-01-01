@@ -4,18 +4,21 @@ import { useI18n } from '../hooks/useI18n';
 import { CARD_DUELS } from '../utils/duelRecord';
 import { DuelList } from './DuelList';
 import { DuelTotals } from './DuelTotals';
-import { ButtonLink } from './Button';
+import { Button, ButtonLink } from './Button';
+import { NewDuelDialog } from './NewDuelDialog';
+import { useNewDuel } from '../hooks/useNewDuel';
 import { cardClass } from '../utils/cardClass';
 
 const QUERY = { filter: 'finished', limit: CARD_DUELS, offset: 0 } as const;
 
 /**
  * "Your duels": won, lost and drawn, a line when duels wait for your move, the latest finished duels, and buttons to
- * start a duel or see them all. Signed in only.
+ * start a duel (in the game the player picks) or see them all. Signed in only.
  */
 export const DuelsCard = () => {
   const { t } = useI18n();
   const { record, avatarOf } = useDuelRecord(QUERY);
+  const newDuel = useNewDuel();
   if (!record) return null;
   return (
     <section aria-label={t('duels.card')} className={`${cardClass('panel')} flex w-full flex-col gap-4 text-left`}>
@@ -28,13 +31,12 @@ export const DuelsCard = () => {
       )}
       {record.items.length > 0 && <DuelList items={record.items} avatarOf={avatarOf} />}
       <div className="flex flex-wrap gap-3">
-        <ButtonLink to="/word-builder?play=duel">
-          {t('duels.start')}
-        </ButtonLink>
+        <Button onClick={newDuel.pick}>{t('duels.start')}</Button>
         <ButtonLink to="/duels" variant="secondary">
           {t('duels.all')}
         </ButtonLink>
       </div>
+      {newDuel.picking && <NewDuelDialog onClose={newDuel.close} />}
     </section>
   );
 };

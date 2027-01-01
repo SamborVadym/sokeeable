@@ -17,6 +17,7 @@ export const SoloGame = () => {
     return (
       <>
         <PlayFromAddress onStart={game.start} />
+        <PlayFromAddress play="duel" onStart={game.challenge} />
         <SwipeIntro signedIn={game.signedIn} challenge={challenge} onStart={game.start} />
       </>
     );
