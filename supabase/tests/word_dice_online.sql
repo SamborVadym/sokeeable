@@ -61,6 +61,7 @@ end $$;
 select true as ok
 
 -- case: a kept answer is used without asking again, and a round asks the dictionary at most 30 times
+create or replace function private.dice_web_trial() returns boolean language sql as $$ select false $$;
 create or replace function private.dice_web_enabled() returns boolean language sql as $$ select true $$;
 create or replace function private.dice_web_fetch(p_word text)
 returns table (status int, body text) language sql as $$ select 500, null::text $$;
@@ -124,3 +125,80 @@ begin
   end if;
 end $$;
 select true as ok
+
+-- case: the trial (20270101120000): every word is asked and timed, the list still decides, kept answers and the round's limit don't apply
+create table public.web_asked (word text);
+grant insert, select on public.web_asked to anon;
+create or replace function private.dice_web_trial() returns boolean language sql as $$ select true $$;
+create or replace function private.dice_web_enabled() returns boolean language sql as $$ select true $$;
+create or replace function private.dice_web_fetch(p_word text)
+returns table (status int, body text) language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.web_asked values (p_word);
+  if p_word = 'tea' then
+    return query select 200, '[{"word":"tea","meanings":[{"partOfSpeech":"noun","definitions":[{"definition":"A drink."}]}]}]';
+  else
+    return query select 404, '{"title":"No Definitions Found"}';
+  end if;
+end $$;
+delete from public.dice_words where word in ('tea', 'cate', 'sat');
+insert into public.dice_words (word) values ('cat') on conflict do nothing;
+insert into private.dice_web_words (word, ok) values ('tea', false);
+set local role anon;
+create temp table got on commit drop as select public.start_dice_run() as reply;
+grant select on got to anon;
+reset role;
+update public.dice_runs set tiles = array['c','a','t','s','qu','i','e','a','r','n','o','d','l','p','m','b'],
+  started_at = now() - interval '60 seconds', web_checks = 30;
+set local role anon;
+do $$
+declare
+  run uuid := ((select reply from got) ->> 'run')::uuid;
+begin
+  -- On the list: the dictionary doesn't know it here, but it counts.
+  if public.submit_dice_word(run, array[0, 1, 2]) ->> 'ok' <> 'true' then raise exception 'listed cat'; end if;
+  -- Kept as "not a word", over the round's 30 lookups: asked again, and now it counts.
+  if public.submit_dice_word(run, array[2, 6, 7]) ->> 'ok' <> 'true' then raise exception 'tea asked again'; end if;
+  if public.submit_dice_word(run, array[0, 1, 2, 6]) ->> 'reason' <> 'unknown' then raise exception 'cate'; end if;
+end $$;
+reset role;
+do $$
+begin
+  if (select array_agg(word order by word) from public.web_asked) <> array['cat', 'cate', 'tea'] then
+    raise exception 'asked: %', (select array_agg(word) from public.web_asked);
+  end if;
+  if (select array_agg(word || ':' || verdict || ':' || listed order by word) from private.dice_web_timings)
+    <> array['cat:unknown:true', 'cate:unknown:false', 'tea:ok:false'] then
+    raise exception 'timings: %', (select array_agg(word || ':' || verdict) from private.dice_web_timings);
+  end if;
+  if exists (select 1 from private.dice_web_timings where ms < 0) then raise exception 'ms'; end if;
+  if not (select ok from private.dice_web_words where word = 'tea') then raise exception 'tea kept'; end if;
+end $$;
+-- 120 lookups in the last minute: a listed word still counts without asking, another one couldn't be checked.
+insert into private.dice_web_timings (word, ms, status, verdict, listed)
+select 'x', 1, 200, 'ok', true from generate_series(1, 120);
+delete from public.web_asked;
+set local role anon;
+do $$
+declare
+  run uuid := ((select reply from got) ->> 'run')::uuid;
+begin
+  if public.submit_dice_word(run, array[3, 1, 2]) ->> 'reason' is distinct from 'unchecked' then raise exception 'sat busy'; end if;
+end $$;
+reset role;
+delete from public.web_asked;
+insert into public.dice_words (word) values ('sat') on conflict do nothing;
+set local role anon;
+do $$
+declare
+  run uuid := ((select reply from got) ->> 'run')::uuid;
+begin
+  if public.submit_dice_word(run, array[3, 1, 2]) ->> 'ok' <> 'true' then raise exception 'listed sat busy'; end if;
+end $$;
+reset role;
+do $$ begin if exists (select 1 from public.web_asked) then raise exception 'asked while busy'; end if; end $$;
+select true as ok
+
+-- case: FAIL players can't read the trial's times
+set local role authenticated;
+select * from private.dice_web_timings
