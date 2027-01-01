@@ -133,7 +133,8 @@ with files (version, name) as (
     ('20261231180000', '20261231180000_word_denylist_abbreviations'),
     ('20261231190000', '20261231190000_rounds_in_dealt_order'),
     ('20261231200000', '20261231200000_word_dice_online_fixes'),
-    ('20270101120000', '20270101120000_word_dice_dictionary_trial')
+    ('20270101120000', '20270101120000_word_dice_dictionary_trial'),
+    ('20270101130000', '20270101130000_word_dice_end_dictionary_trial')
 )
 select
   coalesce(f.version, a.version) as version,
