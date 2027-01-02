@@ -100,7 +100,7 @@ export const LESSONS: readonly Lesson[] = [
       {
         tense: 'present-perfect',
         shape: 'up-to-now',
-        signals: ['how many', 'how much', 'three times', 'so far', 'already', 'state verbs: know, have, like'],
+        signals: ['how many', 'how much', 'three times', 'so far', 'already', 'state verbs: know, have (own), like'],
         examples: [
           'I have read three books this month.',
           'She has painted the kitchen. It looks great!',
