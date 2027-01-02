@@ -7,7 +7,7 @@ import { tenseDetective } from '../../../../src/locales/en/tense-detective';
 import { FORM_EXAMPLES, FORMS } from '../../../../src/games/tense-detective/data/forms';
 import { formNameKey, formulaKey, lessonKey, noteKey, tenseKey, tenseNameKey, timelineKey } from '../../../../src/games/tense-detective/utils/keys';
 
-const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261231100100_tense_detective_items.sql'), 'utf8');
+const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20270102170100_tense_detective_items_02.sql'), 'utf8');
 const unquote = (text: string | undefined) => text?.replaceAll("''", "'");
 
 describe('Tense Detective’s bank', () => {
@@ -81,6 +81,6 @@ describe('the lessons', () => {
       }
     }
     expect(lessonTense(1, 'will')).toBeUndefined();
-    expect(LESSONS.flatMap(({ tenses }) => tenses).filter(({ noted }) => noted !== undefined)).toHaveLength(6);
+    expect(LESSONS.flatMap(({ tenses }) => tenses).filter(({ noted }) => noted !== undefined)).toHaveLength(7);
   });
 });

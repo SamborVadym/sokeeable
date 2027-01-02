@@ -12,7 +12,8 @@ describe('Tense Detective’s server replies', () => {
     expect(parseItem({ ...ITEM, meaning: undefined })?.meaning).toBe(false);
     expect(parseItem({ ...ITEM, options: ['Same.', 'Same.'] })).toBeNull();
     expect(parseItem({ ...ITEM, pos: 0 })).toBeNull();
-    expect(parseItem({ ...ITEM, lesson: 7 })).toBeNull();
+    expect(parseItem({ ...ITEM, lesson: 8 })).toBeNull();
+    expect(parseItem({ ...ITEM, lesson: 7 })).toEqual({ ...ITEM, lesson: 7 });
     expect(parseItem(null)).toBeNull();
     expect(parseStart({ run: 'r1', lesson: 0, total: 10, item: ITEM })).toEqual({ run: 'r1', lesson: 0, total: 10, item: ITEM });
     expect(parseStart({ run: 'r1', lesson: 9, total: 10, item: ITEM })).toBeNull();

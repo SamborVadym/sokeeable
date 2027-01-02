@@ -13,8 +13,11 @@ export type Tense =
 /** The three forms a tense's formula is shown in. */
 export type Form = 'positive' | 'negative' | 'question';
 
-/** The six lessons, easiest first; 0 is the mixed round of all of them (no meaning question). */
-export type LessonId = 1 | 2 | 3 | 4 | 5 | 6;
+/**
+ * The seven lessons; 0 is the mixed round of all of them (no meaning question). An id never changes (runs, My Mistakes and
+ * the bank keep it), so lesson 7 (Present Simple or Past Simple, added later) is shown first: `LESSON_IDS` gives the order.
+ */
+export type LessonId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export type RoundLesson = LessonId | 0;
 
 /** How a tense's timeline looks (the `Timeline` component draws each one). */

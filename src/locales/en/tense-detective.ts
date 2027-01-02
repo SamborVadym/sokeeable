@@ -12,10 +12,23 @@ export const tenseDetective = {
   'intro.lessonNumber': 'Lesson {number}',
   'intro.open': 'Open',
   'intro.mixed': 'Mixed round',
-  'intro.mixedText': 'All six lessons together, with no meaning question. Try it once the lessons feel easy.',
+  'intro.mixedText': 'All seven lessons together, with no meaning question. Try it once the lessons feel easy.',
   'intro.counts': 'Each situation you solve earns a league point.',
   'intro.signIn': 'Sign in to earn league points and badges.',
   'intro.loading': 'Getting ready…',
+
+  'lesson.7.title': 'Present Simple or Past Simple',
+  'lesson.7.short': 'True now, or finished in the past',
+  'lesson.7.intro':
+    'Present Simple talks about now: habits, routines, facts and states that are true today. Past Simple talks about a finished time: something that happened once, or was true then but isn’t any more. The same sentence changes its meaning: I live in Kyiv (now), I lived in Kyiv (before, not now).',
+  'lesson.7.question': 'Is it true now, or finished in the past?',
+  'lesson.7.meaning.present-simple': 'Now: a habit, a fact, or a state that is true today',
+  'lesson.7.meaning.past-simple': 'Past: it happened and is over, or it was true then but not now',
+  'lesson.7.rule.present-simple':
+    'Habits, routines, facts and states that are true now (I live, she works, he knows). With he / she / it the verb gets -s; negatives and questions use don’t / doesn’t and do / does.',
+  'lesson.7.rule.past-simple':
+    'Something that happened and finished at a past time (yesterday, last week, ago), and habits or states that were true then but not now. Regular verbs add -ed (worked), irregular verbs have their 2nd form (went); negatives and questions use didn’t / did + verb; is / are become was / were.',
+  'lesson.7.note.past-simple': 'I don’t live there now',
 
   'lesson.1.title': 'Present Simple or Present Continuous',
   'lesson.1.short': 'Habits and facts, or right now',
@@ -100,7 +113,7 @@ export const tenseDetective = {
 
   'lesson.mixed.title': 'Mixed round',
   'lesson.mixed.intro':
-    'Ten situations from all six lessons, without the meaning question: read the situation and pick the sentence that fits. After each one you see the tense and why.',
+    'Ten situations from all seven lessons, without the meaning question: read the situation and pick the sentence that fits. After each one you see the tense and why.',
 
   'formula.present-simple.positive': 'I / you / we / they + verb · he / she / it + verb + -s / -es',
   'formula.present-simple.negative': 'subject + don’t / doesn’t + verb',
