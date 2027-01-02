@@ -4,7 +4,7 @@ import type { Message } from '../../types/i18n';
 /** Тексти Picture Match українською. Ключі ті самі, що в англійському файлі. Слова на кнопках лишаються англійськими. */
 export const pictureMatch = {
   'intro.text': 'Подивись на картинку й натисни її англійське слово. Помилився? Просто спробуй ще раз. Таймера немає, тож не поспішай.',
-  'intro.group': 'Картинки',
+  'intro.group': 'Категорії',
   'intro.group.all': 'Усі',
   'intro.group.animals': 'Тварини',
   'intro.group.food': 'Їжа',

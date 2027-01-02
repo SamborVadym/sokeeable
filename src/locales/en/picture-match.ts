@@ -3,7 +3,7 @@ import type { Message } from '../../types/i18n';
 /** All text of Picture Match's interface. The keys here are the reference: every other language has exactly the same ones. The words on the buttons stay English. */
 export const pictureMatch = {
   'intro.text': 'Look at the picture and tap its English word. If you get it wrong, just try again. There is no clock, so take your time.',
-  'intro.group': 'Pictures',
+  'intro.group': 'Categories',
   'intro.group.all': 'All',
   'intro.group.animals': 'Animals',
   'intro.group.food': 'Food',
