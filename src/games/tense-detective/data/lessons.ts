@@ -1,12 +1,42 @@
 import type { Lesson, LessonId, Tense } from '../types/tense';
 
 /**
- * The six lessons, easiest first, each comparing tenses that are easy to mix up. The examples and signal words are
+ * The seven lessons, in the order the start screen shows them (easiest first; lesson 7 came later, so it is first), each comparing tenses that are easy to mix up. The examples and signal words are
  * English (written for Sokeeable); the rules, the meaning question and its answers are texts (`lesson.<id>.*` in
  * `src/locales/<language>/tense-detective.ts`). Each lesson's tenses are also in `scripts/tense-detective/build-items.mjs`
  * and `tense_lesson_tenses` in the database.
  */
 export const LESSONS: readonly Lesson[] = [
+  {
+    id: 7,
+    tenses: [
+      {
+        tense: 'present-simple',
+        shape: 'habit',
+        signals: ['every day', 'usually', 'always', 'often', 'never', 'on Sundays', 'now (know, like, have, want)'],
+        examples: [
+          'My mum teaches maths.',
+          'We go to the mountains every winter.',
+          'He doesn’t drink milk.',
+          'Do you like jazz?',
+          'I live in Odesa.',
+        ],
+      },
+      {
+        tense: 'past-simple',
+        shape: 'past-point',
+        signals: ['yesterday', 'last week', 'two years ago', 'in 2015', 'when I was a child', 'then'],
+        examples: [
+          'My mum taught maths before she retired.',
+          'We went to the mountains last winter.',
+          'He didn’t drink milk when he was little.',
+          'Did you like the film?',
+          'I lived in Lviv when I was a child.',
+        ],
+        noted: 'I lived in Lviv when I was a child.',
+      },
+    ],
+  },
   {
     id: 1,
     tenses: [
@@ -191,7 +221,11 @@ export const LESSONS: readonly Lesson[] = [
   },
 ];
 
-export const LESSON_IDS: readonly LessonId[] = [1, 2, 3, 4, 5, 6];
+/** The lessons in the order the start screen shows them (the same order as `LESSONS`). */
+export const LESSON_IDS: readonly LessonId[] = LESSONS.map(({ id }) => id);
+
+/** The number a lesson shows ("Lesson 1"): its place on the start screen, not its id. */
+export const lessonNumber = (id: LessonId): number => LESSON_IDS.indexOf(id) + 1;
 
 export const lessonOf = (id: LessonId): Lesson => LESSONS.find((lesson) => lesson.id === id) as Lesson;
 

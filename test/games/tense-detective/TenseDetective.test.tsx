@@ -82,8 +82,8 @@ describe('Tense Detective without a server', () => {
     renderGame();
     expect(screen.getByRole('heading', { level: 1, name: /Tense Detective/ })).toBeInTheDocument();
     expect(screen.getByText('Sign in to earn league points and badges.')).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: 'Open' })).toHaveLength(7);
-    await click('Open', 2);
+    expect(screen.getAllByRole('button', { name: 'Open' })).toHaveLength(8);
+    await click('Open', 3);
     expect(screen.getByRole('heading', { level: 2, name: 'Past Simple or Present Perfect' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Past Simple' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Present Perfect' })).toBeInTheDocument();
@@ -97,14 +97,30 @@ describe('Tense Detective without a server', () => {
     await click('All lessons');
     expect(screen.getByRole('heading', { level: 2, name: 'Lessons' })).toBeInTheDocument();
     // The mixed round says how it works.
-    await click('Open', 6);
+    await click('Open', 7);
     expect(screen.getByRole('heading', { level: 2, name: 'Mixed round' })).toBeInTheDocument();
+  });
+
+  it('shows Present Simple or Past Simple first, as lesson 1, with its own examples; the other lessons keep their ids', async () => {
+    signOut();
+    renderGame();
+    expect(screen.getAllByText(/^Lesson \d$/).map((label) => label.textContent)).toEqual(['Lesson 1', 'Lesson 2', 'Lesson 3', 'Lesson 4', 'Lesson 5', 'Lesson 6', 'Lesson 7']);
+    expect(screen.getByRole('heading', { level: 3, name: 'Present Simple or Past Simple' })).toHaveAttribute('id', 'tense-lesson-7');
+    await click('Open');
+    expect(screen.getByText('Lesson 1')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Present Simple or Past Simple' })).toBeInTheDocument();
+    expect(screen.getByText('I lived in Lviv when I was a child.')).toHaveTextContent('I lived in Lviv when I was a child. (I don’t live there now)');
+    await click('Start practice');
+    const item = current();
+    expect(item.lesson).toBe(7);
+    await click(meaningText(7, item.tense));
+    expect(screen.getByTestId('tense-verdict')).toHaveTextContent('✓');
   });
 
   it('asks the meaning, then the sentence, explains each and ends with every answer', async () => {
     signOut();
     renderGame();
-    await click('Open', 2);
+    await click('Open', 3);
     await click('Start practice');
     expect(screen.getByText('Situation 1 of 10')).toBeInTheDocument();
     // Only the meaning question at first.
@@ -151,7 +167,7 @@ describe('Tense Detective without a server', () => {
   it('praises a perfect round', async () => {
     signOut();
     renderGame();
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     for (let i = 0; i < 10; i += 1) {
       await answer();
@@ -163,7 +179,7 @@ describe('Tense Detective without a server', () => {
   it('ends a round on End game, after a question, and shows the answers so far; it doesn’t count', async () => {
     signOut();
     renderGame();
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     await answer();
     await click('End game');
@@ -192,7 +208,7 @@ describe('Tense Detective without a server', () => {
     signIn('advanced');
     renderGame(null, 'uk');
     expect(screen.getByRole('heading', { level: 2, name: 'Уроки' })).toBeInTheDocument();
-    await click('Відкрити');
+    await click('Відкрити', 1);
     expect(screen.getByRole('heading', { level: 2, name: translate('uk', 'lesson.1.title') })).toBeInTheDocument();
     expect(screen.getByText(translate('uk', 'lesson.1.rule.present-simple'))).toHaveAttribute('lang', 'uk');
     expect(screen.getByText('Do / Does + підмет + дієслово?')).toHaveAttribute('lang', 'uk');
@@ -210,7 +226,7 @@ describe('Tense Detective without a server', () => {
   it('explains in English in the English interface, notes included', async () => {
     signIn('beginner');
     renderGame();
-    await click('Open');
+    await click('Open', 1);
     expect(screen.getByText('I know her brother.')).toHaveTextContent('I know her brother. (know is a state verb)');
   });
 });
@@ -277,7 +293,7 @@ describe('Tense Detective on the server', () => {
     const { client, rpc } = server();
     renderGame(client);
     expect(screen.getByText('Each situation you solve earns a league point.')).toBeInTheDocument();
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     expect(rpc).toHaveBeenCalledWith('start_tense_run', { p_lesson: 1, p_recent: [] });
     await playAll();
@@ -293,7 +309,7 @@ describe('Tense Detective on the server', () => {
     signIn();
     const slow = server();
     renderGame(slow.client);
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     const original = slow.rpc.getMockImplementation();
     slow.rpc.mockImplementation(async (name: string, args: Record<string, unknown> = {}) => {
@@ -310,7 +326,7 @@ describe('Tense Detective on the server', () => {
     signIn();
     const broken = server({ answer_tense_meaning: () => undefined });
     renderGame(broken.client);
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     await click(meaningText(1, current().tense));
     expect(screen.getByRole('alert')).toHaveTextContent('The connection was lost');
@@ -323,7 +339,7 @@ describe('Tense Detective on the server', () => {
     signIn();
     const broken = server({ answer_tense: () => undefined });
     renderGame(broken.client);
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     await answer();
     expect(screen.getByRole('alert')).toHaveTextContent('The connection was lost');
@@ -333,7 +349,7 @@ describe('Tense Detective on the server', () => {
     signIn();
     const none = server({ start_tense_run: () => undefined });
     renderGame(none.client);
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     expect(screen.getByText('Situation 1 of 10')).toBeInTheDocument();
     await answer();
@@ -344,14 +360,14 @@ describe('Tense Detective on the server', () => {
     signIn();
     const left = server();
     const { unmount } = renderGame(left.client);
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     unmount();
     expect(left.rpc).toHaveBeenCalledWith('end_tense_run', { p_run: 'run-1' });
 
     const ended = server();
     renderGame(ended.client);
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     await click('End game');
     await act(async () => {
@@ -375,7 +391,7 @@ describe('Tense Detective on the server', () => {
       return original(name, args);
     });
     renderGame(slow.client);
-    await click('Open');
+    await click('Open', 1);
     await click('Start practice');
     await click(meaningText(1, current().tense));
     await click('End game');

@@ -136,7 +136,9 @@ with files (version, name) as (
     ('20270101120000', '20270101120000_word_dice_dictionary_trial'),
     ('20270101130000', '20270101130000_word_dice_end_dictionary_trial'),
     ('20270102150000', '20270102150000_guess_the_word_capitalised'),
-    ('20270102160000', '20270102160000_guess_the_word_online_check')
+    ('20270102160000', '20270102160000_guess_the_word_online_check'),
+    ('20270102170000', '20270102170000_tense_detective_present_past'),
+    ('20270102170100', '20270102170100_tense_detective_items_02')
 )
 select
   coalesce(f.version, a.version) as version,

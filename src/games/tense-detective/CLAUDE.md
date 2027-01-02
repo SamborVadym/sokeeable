@@ -1,6 +1,6 @@
 # Tense Detective module
 
-Learn when to use each English tense: six lessons, each comparing tenses that are easy to mix up, then ten situations.
+Learn when to use each English tense: seven lessons, each comparing tenses that are easy to mix up, then ten situations.
 For each situation the player first says what it means (finished time or connected to now? a habit or right now?),
 then picks the sentence whose tense fits, and sees the tense on a timeline with why. A module of Sokeeable
 (`src/games/tense-detective`, route `/tense-detective`). The repo-wide conventions are in the root `CLAUDE.md`.
@@ -15,10 +15,15 @@ then picks the sentence whose tense fits, and sees the tense on a timeline with 
   shows its formula for the positive, the negative and the question (`formula.<tense>.<form>`, in the explanation's
   language; the English helper words stay English), each with one English example of the same sentence
   (`data/forms.ts`). A formula with two shapes (he / she / it + verb + -s) is split on ` · ` into two lines.
-- Lessons, easiest first: 1 Present Simple / Present Continuous, 2 Past Simple / Past Continuous, 3 Past Simple / Present
-  Perfect, 4 Present Perfect / Present Perfect Continuous, 5 the future (will, going to, Present Continuous), 6 Past
-  Perfect / Past Simple, plus a mixed round of all of them with no meaning question. `?play=round` starts the mixed round.
-  Each lesson's tenses are also in `scripts/tense-detective/build-items.mjs` and `tense_lesson_tenses` in the database.
+- Lessons, easiest first, by their ids: 7 Present Simple / Past Simple (a player asked for it, 2027-01-02), 1 Present Simple
+  / Present Continuous, 2 Past Simple / Past Continuous, 3 Past Simple / Present Perfect, 4 Present Perfect / Present
+  Perfect Continuous, 5 the future (will, going to, Present Continuous), 6 Past Perfect / Past Simple, plus a mixed round
+  of all of them with no meaning question. `?play=round` starts the mixed round. An id never changes (runs, My Mistakes
+  and the tab's recent list keep it), so a new lesson gets the next id and takes its place in `LESSONS`, whose order
+  is the start screen's; the number it shows ("Lesson 1") is that place (`lessonNumber`). Each lesson's tenses are also
+  in `scripts/tense-detective/build-items.mjs` and `tense_lesson_tenses` in the database (a new lesson also widens the
+  lesson checks and `start_tense_run`, as `20270102170000_tense_detective_present_past` did). A new lesson's examples
+  and situations are new ones, never a repeat or near repeat of another lesson's.
 - Every situation must have exactly one right sentence: the wrong one is the same sentence in the other tense, and the
   situation gives the clue (a finished time, "still", "right now"). Situations and sentences are always English
   (`lang="en"`). The rules, the meaning question, the notes after examples and why follow the interface language at

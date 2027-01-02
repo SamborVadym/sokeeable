@@ -1,13 +1,13 @@
 import { Button } from '../../../components/Button';
 import { cardClass } from '../../../utils/cardClass';
-import { LESSON_IDS } from '../data/lessons';
+import { LESSON_IDS, lessonNumber } from '../data/lessons';
 import type { TenseGame } from '../hooks/useTenseDetective';
 import { useI18n } from '../hooks/useI18n';
 import { lessonKey } from '../utils/keys';
 
 type Props = { game: TenseGame };
 
-/** The start screen: what the game is, the six lessons and the mixed round; each opens its explanation. */
+/** The start screen: what the game is, the seven lessons and the mixed round; each opens its explanation. */
 export const LessonList = ({ game }: Props) => {
   const { t, explain, explainLanguage } = useI18n();
   return (
@@ -18,14 +18,14 @@ export const LessonList = ({ game }: Props) => {
       <ol className="grid gap-3 sm:grid-cols-2">
         {LESSON_IDS.map((id) => (
           <li key={id} className={`${cardClass('soft')} flex flex-col items-start gap-2`}>
-            <p className="text-sm font-semibold text-red-300">{t('intro.lessonNumber', { number: id })}</p>
+            <p className="text-sm font-semibold text-red-300">{t('intro.lessonNumber', { number: lessonNumber(id) })}</p>
             <h3 id={`tense-lesson-${id}`} lang={explainLanguage} className="font-bold text-slate-100">
               {explain(lessonKey(id, 'title'))}
             </h3>
             <p lang={explainLanguage} className="flex-1 text-sm text-slate-400">
               {explain(lessonKey(id, 'short'))}
             </p>
-            <Button variant="secondary" size="sm" aria-describedby={`tense-lesson-${id}`} onClick={() => game.open(id)} data-focus-first={id === 1 ? true : undefined}>
+            <Button variant="secondary" size="sm" aria-describedby={`tense-lesson-${id}`} onClick={() => game.open(id)} data-focus-first={id === LESSON_IDS[0] ? true : undefined}>
               {t('intro.open')}
             </Button>
           </li>

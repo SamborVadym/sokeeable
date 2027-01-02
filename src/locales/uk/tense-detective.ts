@@ -9,10 +9,23 @@ export const tenseDetective = {
   'intro.lessonNumber': 'Урок {number}',
   'intro.open': 'Відкрити',
   'intro.mixed': 'Змішаний раунд',
-  'intro.mixedText': 'Усі шість уроків разом, без питання про значення. Спробуй, коли уроки здаватимуться легкими.',
+  'intro.mixedText': 'Усі сім уроків разом, без питання про значення. Спробуй, коли уроки здаватимуться легкими.',
   'intro.counts': 'Кожна розгадана ситуація дає бал у лізі.',
   'intro.signIn': 'Увійди, щоб отримувати бали в лізі й значки.',
   'intro.loading': 'Готуємо…',
+
+  'lesson.7.title': 'Present Simple чи Past Simple',
+  'lesson.7.short': 'Правда зараз чи вже минуло',
+  'lesson.7.intro':
+    'Present Simple — про теперішнє: звички, розпорядок, факти й стани, які правдиві сьогодні. Past Simple — про час, що минув: те, що сталося, або те, що було правдою тоді, але вже ні. Те саме речення змінює значення: I live in Kyiv (зараз), I lived in Kyiv (раніше, а тепер ні).',
+  'lesson.7.question': 'Це правда зараз чи вже минуло?',
+  'lesson.7.meaning.present-simple': 'Зараз: звичка, факт або стан, правдивий сьогодні',
+  'lesson.7.meaning.past-simple': 'Минуле: це сталося й минуло, або було правдою тоді, але не зараз',
+  'lesson.7.rule.present-simple':
+    'Звички, розпорядок, факти й стани, правдиві зараз (I live, she works, he knows). З he / she / it дієслово отримує -s; заперечення й питання — з don’t / doesn’t і do / does.',
+  'lesson.7.rule.past-simple':
+    'Те, що сталося й завершилося в минулому (yesterday, last week, ago), і звички чи стани, правдиві тоді, але не зараз. Правильні дієслова додають -ed (worked), неправильні мають 2-гу форму (went); заперечення й питання — з didn’t / did + дієслово; is / are стають was / were.',
+  'lesson.7.note.past-simple': 'зараз я там не живу',
 
   'lesson.1.title': 'Present Simple чи Present Continuous',
   'lesson.1.short': 'Звички й факти чи просто зараз',
@@ -97,7 +110,7 @@ export const tenseDetective = {
 
   'lesson.mixed.title': 'Змішаний раунд',
   'lesson.mixed.intro':
-    'Десять ситуацій з усіх шести уроків, без питання про значення: прочитай ситуацію й обери речення, яке підходить. Після кожної побачиш час і чому.',
+    'Десять ситуацій з усіх семи уроків, без питання про значення: прочитай ситуацію й обери речення, яке підходить. Після кожної побачиш час і чому.',
 
   'formula.present-simple.positive': 'I / you / we / they + дієслово · he / she / it + дієслово + -s / -es',
   'formula.present-simple.negative': 'підмет + don’t / doesn’t + дієслово',

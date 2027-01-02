@@ -3,9 +3,9 @@
 -- case: the bank is loaded with enough situations in every lesson, each with tenses of its lesson
 do $$
 begin
-  if (select count(*) from public.tense_items) < 180 then raise exception 'bank'; end if;
+  if (select count(*) from public.tense_items) < 210 then raise exception 'bank'; end if;
   if exists (select 1 from (select lesson, count(*) as n from public.tense_items group by lesson) as g where g.n < 30)
-    or (select count(distinct lesson) from public.tense_items) <> 6 then
+    or (select count(distinct lesson) from public.tense_items) <> 7 then
     raise exception 'a lesson has too few situations';
   end if;
   if exists (select 1 from public.tense_items i where not (i.tense = any (public.tense_lesson_tenses(i.lesson)))) then
@@ -83,6 +83,34 @@ begin
   if r -> 'item' ->> 'meaning' <> 'false' or (r ->> 'lesson')::int <> 0 then raise exception 'mixed: %', r; end if;
 end $$;
 
+-- case: lesson 7 (Present Simple or Past Simple) deals its own situations and takes its own tenses
+set local role anon;
+create temp table got on commit drop as select public.start_tense_run(7) as reply;
+grant select on got to anon;
+reset role;
+do $$
+begin
+  if exists (select 1 from public.tense_runs r, unnest(r.items) as s join public.tense_items i on i.sentence = s where i.lesson <> 7)
+    or (select cardinality(items) from public.tense_runs) <> 10 then
+    raise exception 'lesson 7 dealt another lesson';
+  end if;
+  if public.tense_lesson_tenses(7) <> array['present-simple', 'past-simple'] then raise exception 'tenses'; end if;
+end $$;
+update public.tense_runs set last_at = now() - interval '1 minute';
+set local role anon;
+do $$
+declare
+  r jsonb := (select reply from got);
+begin
+  if (r ->> 'lesson')::int <> 7 or r -> 'item' ->> 'meaning' <> 'true' then raise exception 'a bad start: %', r; end if;
+  perform public.answer_tense_meaning((r ->> 'run')::uuid, 'past-simple');
+end $$;
+
+-- case: FAIL lesson 7 takes no tense of another lesson
+set local role anon;
+create temp table got on commit drop as select public.start_tense_run(7) as reply;
+select public.answer_tense_meaning((select (reply ->> 'run')::uuid from got), 'present-continuous');
+
 -- case: FAIL the mixed round has no meaning question
 set local role anon;
 create temp table got on commit drop as select public.start_tense_run(0) as reply;
@@ -104,7 +132,7 @@ create temp table got on commit drop as select public.start_tense_run(0) as repl
 select public.answer_tense((select (reply ->> 'run')::uuid from got), 'Something else.');
 
 -- case: FAIL a lesson that doesn't exist
-select public.start_tense_run(7);
+select public.start_tense_run(8);
 
 -- case: FAIL no answer after the round is over
 set local role anon;

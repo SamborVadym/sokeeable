@@ -1,7 +1,7 @@
 import { Button } from '../../../components/Button';
 import { cardClass } from '../../../utils/cardClass';
 import { FORM_EXAMPLES, FORMS } from '../data/forms';
-import { lessonOf } from '../data/lessons';
+import { lessonNumber, lessonOf } from '../data/lessons';
 import type { TenseGame } from '../hooks/useTenseDetective';
 import { useI18n } from '../hooks/useI18n';
 import { formNameKey, formulaKey, lessonKey, noteKey, tenseKey, tenseNameKey } from '../utils/keys';
@@ -42,7 +42,7 @@ export const LessonExplain = ({ game }: Props) => {
     // data-wide: the rule cards side by side get the whole page frame (GameShell).
     <section aria-labelledby="tense-explain" data-wide className="flex flex-col gap-5">
       <div className="flex max-w-2xl flex-col gap-2">
-        <p className="text-sm font-semibold text-red-300">{t('intro.lessonNumber', { number: lesson })}</p>
+        <p className="text-sm font-semibold text-red-300">{t('intro.lessonNumber', { number: lessonNumber(lesson) })}</p>
         <h2 id="tense-explain" lang={explainLanguage} className="text-2xl font-bold text-slate-100">
           {explain(lessonKey(lesson, 'title'))}
         </h2>
