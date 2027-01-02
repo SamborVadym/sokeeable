@@ -29,10 +29,9 @@ export const Header = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
       ref={menu.headerRef}
       className="site-header sticky top-0 z-30 bg-slate-900 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
     >
-      {/* Wide screens: a three-column grid with equal side columns, so the menu sits in the middle of the header. The grid
-          is wider than the page (64rem, not 56rem): the side columns are as wide as the switches and the photo, and at
-          56rem the owner's five Ukrainian links pushed the photo out past the edge (Vadym, 2027-01-02). */}
-      <div className="mx-auto flex w-full max-w-4xl items-center gap-3 px-5 py-4 lg:grid lg:max-w-5xl lg:grid-cols-[1fr_auto_1fr]">
+      {/* Wide screens: a three-column grid with equal side columns, so the menu sits in the middle of the header. As wide
+          as the page frame (`max-w-6xl`, Vadym, 2027-01-02), on narrow pages too, so the header never shifts. */}
+      <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-5 py-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
           aria-label={t('header.home')}

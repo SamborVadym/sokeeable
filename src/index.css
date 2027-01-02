@@ -289,6 +289,11 @@ html:has(.game-stage[data-accent='yellow']) {
 html:has(.game-stage[data-at-start]) {
   --game-glow: 22%;
 }
+/* A game keeps a narrow column (`NARROW_PAGE`), but a screen of cards side by side (Tense Detective's rules) marks itself
+   `data-wide` and gets the whole page frame, like the home page (Vadym, 2027-01-02). */
+.game-stage:has([data-wide]) {
+  max-width: var(--container-6xl);
+}
 .page-glow {
   position: relative;
   isolation: isolate;

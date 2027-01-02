@@ -33,7 +33,9 @@ export const Layout = ({ theme, onToggleTheme, onLanguageChange, account }: Prop
     </a>
     <Header theme={theme} onToggleTheme={onToggleTheme} onLanguageChange={onLanguageChange} account={account} />
     <div className="flex flex-1 flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
-      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-5 pb-[env(safe-area-inset-bottom)]">
+      {/* The frame is wide (1152px, Vadym, 2027-01-02) for pages of cards and lists; games and pages of text and forms keep a
+          narrower column inside it (`NARROW_PAGE`). */}
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-[env(safe-area-inset-bottom)]">
         {/* tabIndex -1: a new page moves focus here (usePageTop); it isn't a tab stop. */}
         <main id="main" ref={mainRef} tabIndex={-1} className="flex flex-1 flex-col gap-10 outline-none">
           <PageErrorBoundary>
