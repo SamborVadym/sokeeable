@@ -18,7 +18,8 @@ const MenuLink = ({ item, onClick, fullWidth = false }: { item: Item; onClick?: 
       variant={item.active ? 'secondary' : 'nav'}
       size="md"
       fullWidth={fullWidth}
-      className={fullWidth ? 'justify-start' : ''}
+      // The row in the header uses less padding than a button, so the owner's five links fit centred in Ukrainian too.
+      className={fullWidth ? 'justify-start' : 'lg:px-3'}
       aria-current={item.active ? 'page' : undefined}
       onClick={onClick}
     >
