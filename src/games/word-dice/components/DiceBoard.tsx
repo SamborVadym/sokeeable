@@ -76,7 +76,10 @@ export const DiceBoard = ({ round, onRetry, retryLabel, end, endText, leaveText 
             <p data-testid="dice-tray" lang="en" className="min-h-8 text-2xl leading-8 sm:min-h-10 sm:text-4xl sm:leading-10 font-black tracking-[0.2em] text-slate-100 uppercase">
               {word || <span className="text-base font-normal tracking-normal text-slate-500 normal-case">{t('board.trayEmpty')}</span>}
             </p>
-            {word.length >= 3 && <p className="text-xs text-teal-300">{t('board.points', { count: pointsFor(word) })}</p>}
+            {/* The line is always there, so the box keeps its height when the points show up. */}
+            <p data-testid="dice-word-points" className="min-h-4 text-xs leading-4 text-teal-300">
+              {word.length >= 3 && t('board.points', { count: pointsFor(word) })}
+            </p>
           </div>
           <div className="flex gap-2">
             <Button type="button" variant="secondary" disabled={!playing || path.length === 0} onMouseDown={keepFocus} onClick={round.clear}>
