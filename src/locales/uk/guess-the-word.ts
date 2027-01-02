@@ -39,6 +39,7 @@ export const guessTheWord = {
   'reason.short': 'Введи всі 5 літер.',
   'reason.length': 'Потрібно 5 англійських літер.',
   'reason.unknown': 'Цього слова немає в нашому списку.',
+  'reason.unchecked': 'Не вдалося перевірити слово. Спробуй ще раз.',
   'reason.repeat': 'Це слово вже було.',
   'reason.over': 'Цей раунд закінчився.',
 

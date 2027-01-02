@@ -8,7 +8,7 @@ export type Guess = { word: string; marks: readonly Mark[] };
 export type GuessRound = { run: string; daily: string | null; number: number | null; guesses: Guess[]; over: boolean; solved: boolean };
 
 /** Why a try wasn't taken (it doesn't use one of the six). `short`: fewer than 5 letters (only the browser says it). */
-export type Rejection = 'short' | 'length' | 'unknown' | 'repeat' | 'over';
+export type Rejection = 'short' | 'length' | 'unknown' | 'unchecked' | 'repeat' | 'over';
 
 /** The answer to a try: its marks and where the round is, or why it wasn't taken. */
 export type GuessReply = { ok: true; word: string; marks: Mark[]; tries: number; over: boolean; solved: boolean } | { ok: false; word: string; reason: Rejection };

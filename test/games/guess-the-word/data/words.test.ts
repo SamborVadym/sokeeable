@@ -1,10 +1,17 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import answers from '../../../../src/games/guess-the-word/data/answers.json';
 import guesses from '../../../../src/games/guess-the-word/data/guesses.json';
 import { loadWords } from '../../../../src/games/guess-the-word/data/words';
 
-const sql = readFileSync(join(__dirname, '../../../../supabase/migrations/20261222210100_guess_the_word_words.sql'), 'utf8');
+// The latest migration that loads the words (each one is generated whole by scripts/guess-the-word/build-words.mjs).
+const migrations = join(__dirname, '../../../../supabase/migrations');
+const sql = readdirSync(migrations)
+  .filter((file) => file.endsWith('.sql'))
+  .sort()
+  .map((file) => readFileSync(join(migrations, file), 'utf8'))
+  .filter((text) => text.startsWith("-- Guess the Word's words"))
+  .at(-1) ?? '';
 
 describe('Guess the Word’s words', () => {
   it('are the same in the bundle and in the database, in the order of the words of the day', () => {
@@ -30,6 +37,8 @@ describe('Guess the Word’s words', () => {
     });
     expect(guesses.length).toBeGreaterThan(4000);
     expect(guesses).toEqual(expect.arrayContaining(['games', 'owned', 'tried']));
+    // Everyday words written with a capital letter (scripts/word-builder/capitalised.txt), as in Word Builder and Word Dice.
+    expect(guesses).toEqual(expect.arrayContaining(['irish', 'april', 'latin', 'asian', 'hindi']));
   });
 
   it('load once, with every hidden word allowed as a try', async () => {

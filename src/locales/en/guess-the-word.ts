@@ -38,6 +38,7 @@ export const guessTheWord = {
   'reason.short': 'Type all 5 letters.',
   'reason.length': 'Use 5 English letters.',
   'reason.unknown': 'Not in our word list.',
+  'reason.unchecked': 'Couldn’t check this word. Try it again.',
   'reason.repeat': 'You’ve tried this word.',
   'reason.over': 'This round is over.',
 

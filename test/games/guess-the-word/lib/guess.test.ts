@@ -33,6 +33,7 @@ describe('reading the server’s replies', () => {
     );
     expect(parseReply({ ok: true, word: 'plate', marks: 'cccpa', tries: 1 })).toBeNull();
     expect(parseReply({ ok: false, word: 'qzxvw', reason: 'unknown' })).toEqual({ ok: false, word: 'qzxvw', reason: 'unknown' });
+    expect(parseReply({ ok: false, word: 'qzxvw', reason: 'unchecked' })).toEqual({ ok: false, word: 'qzxvw', reason: 'unchecked' });
     expect(parseReply({ ok: false, reason: 'repeat' })).toEqual({ ok: false, word: '', reason: 'repeat' });
     expect(parseReply({ ok: false, reason: 'other' })).toBeNull();
     expect(parseReply({ ok: 'yes' })).toBeNull();
