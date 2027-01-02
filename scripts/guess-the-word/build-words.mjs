@@ -7,7 +7,9 @@
 // The hidden words come in a fixed shuffled order (`daily_order`): the word of the day walks through it, so every word
 // is the word of the day once before any comes again. The tries a player may type: every 5-letter word of the
 // `word-list` Scrabble list among the 100,000 most popular English words (`popular-english-words`), which keeps plurals
-// and past tenses ("games", "owned") but drops rare junk, plus every hidden word.
+// and past tenses ("games", "owned") but drops rare junk, plus every hidden word and the 5-letter words of
+// scripts/word-builder/capitalised.txt (days, months, holidays, nationalities: the Scrabble list has none, so "irish"
+// and "april" were turned down; Word Builder and Word Dice read the same file). They are only tries, never hidden.
 import fs from 'node:fs';
 import wordListPath from 'word-list';
 
@@ -51,8 +53,13 @@ const scrabble = new Set(read(wordListPath).split('\n'));
 const popular = [...read(new URL('../../node_modules/popular-english-words/words.js', import.meta.url)).matchAll(/'([a-z]+)'/g)]
   .map((m) => m[1])
   .slice(0, POPULAR_LIMIT);
+const capitalised = read(new URL('../word-builder/capitalised.txt', import.meta.url))
+  .split(/\s+/)
+  .filter((w) => /^[a-z]{5}$/.test(w));
 const hidden = new Set(answers.map(({ word }) => word));
-const guesses = [...new Set(popular.filter((w) => w.length === 5 && scrabble.has(w) && !hidden.has(w)))].sort();
+const guesses = [
+  ...new Set([...popular.filter((w) => w.length === 5 && scrabble.has(w)), ...capitalised].filter((w) => !hidden.has(w))),
+].sort();
 
 const data = new URL('../../src/games/guess-the-word/data/', import.meta.url);
 fs.mkdirSync(data, { recursive: true });

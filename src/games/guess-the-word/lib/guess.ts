@@ -36,7 +36,7 @@ export const parseRound = (raw: unknown): GuessRound | null => {
   return { run: raw['run'], ...daily, guesses, over: raw['over'], solved: raw['solved'] };
 };
 
-const REASONS: readonly Rejection[] = ['length', 'unknown', 'repeat', 'over'];
+const REASONS: readonly Rejection[] = ['length', 'unknown', 'unchecked', 'repeat', 'over'];
 
 /** The answer to a try; null when the reply isn't one. */
 export const parseReply = (raw: unknown): GuessReply | null => {
