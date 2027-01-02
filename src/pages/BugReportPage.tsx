@@ -9,6 +9,7 @@ import { useI18n } from '../hooks/useI18n';
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, MAX_SCREENSHOTS, SCREENSHOT_INPUT_TYPES } from '../utils/bugReport';
 import { cardClass } from '../utils/cardClass';
 import { EMAIL_MAX } from '../utils/credentials';
+import { NARROW_PAGE } from '../utils/pageWidth';
 
 const DESCRIPTION_ERROR = 'report-description-error';
 const DESCRIPTION_HINT = 'report-description-hint';
@@ -28,7 +29,7 @@ export const BugReportPage = () => {
 
   if (report.outcome) {
     return (
-      <section className="flex max-w-2xl flex-col gap-4 py-8" aria-live="polite">
+      <section className={`${NARROW_PAGE} flex flex-col gap-4 py-8 *:max-w-2xl`} aria-live="polite">
         <h1 className="text-3xl font-extrabold text-slate-100">{t('bugReport.sent.title')}</h1>
         <p className="text-slate-300">{t(report.outcome === 'sent' ? 'bugReport.sent.text' : 'bugReport.sent.partial')}</p>
         <div className="flex flex-wrap gap-3">
@@ -46,7 +47,7 @@ export const BugReportPage = () => {
 
   const { errors } = report;
   return (
-    <article className="flex max-w-2xl flex-col gap-6 py-8">
+    <article className={`${NARROW_PAGE} flex flex-col gap-6 py-8 *:max-w-2xl`}>
       <BackButton />
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-extrabold text-slate-100">{t('bugReport.title')}</h1>

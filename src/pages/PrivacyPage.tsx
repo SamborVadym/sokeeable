@@ -2,6 +2,7 @@ import { BackButton } from '../components/BackButton';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useI18n } from '../hooks/useI18n';
 import type { MessageKey } from '../types/i18n';
+import { NARROW_PAGE } from '../utils/pageWidth';
 
 const SECTIONS: ReadonlyArray<{ title: MessageKey; text: MessageKey }> = [
   { title: 'privacy.saved.title', text: 'privacy.saved.text' },
@@ -19,7 +20,7 @@ export const PrivacyPage = () => {
   const { t } = useI18n();
   useDocumentTitle(t('privacy.title'), t('seo.privacy.description'));
   return (
-    <article className="flex max-w-2xl flex-col gap-6 py-8">
+    <article className={`${NARROW_PAGE} flex flex-col gap-6 py-8 *:max-w-2xl`}>
       <BackButton />
       <h1 className="text-3xl font-extrabold text-slate-100">{t('privacy.title')}</h1>
       <p className="text-slate-300">{t('privacy.intro')}</p>

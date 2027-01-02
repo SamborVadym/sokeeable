@@ -39,7 +39,8 @@ export const LessonExplain = ({ game }: Props) => {
     );
   }
   return (
-    <section aria-labelledby="tense-explain" className="flex flex-col gap-5">
+    // data-wide: the rule cards side by side get the whole page frame (GameShell).
+    <section aria-labelledby="tense-explain" data-wide className="flex flex-col gap-5">
       <div className="flex max-w-2xl flex-col gap-2">
         <p className="text-sm font-semibold text-red-300">{t('intro.lessonNumber', { number: lesson })}</p>
         <h2 id="tense-explain" lang={explainLanguage} className="text-2xl font-bold text-slate-100">

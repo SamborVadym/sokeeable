@@ -8,6 +8,7 @@ import { useGameShell } from '../hooks/useGameShell';
 import { useI18n } from '../hooks/useI18n';
 import { LeaveGuardContext } from '../hooks/useLeaveGuard';
 import type { GameLook } from '../types/game';
+import { NARROW_PAGE } from '../utils/pageWidth';
 import { EndGameQuestion } from './EndGameQuestion';
 import { LeaveBlocker } from './LeaveBlocker';
 
@@ -32,7 +33,8 @@ export const GameShell = ({ path, title, description, look, children }: Props) =
       ref={boxRef}
       data-accent={look.accent}
       data-at-start={shell.atStart ? 'true' : undefined}
-      className="game-stage flex flex-col gap-6"
+      // A narrow column (`NARROW_PAGE`), unless the screen showing marks itself `data-wide` (`.game-stage` in index.css).
+      className={`game-stage ${NARROW_PAGE} flex flex-col gap-6`}
     >
       {shell.atStart ? (
         <Link to={shell.back.to} className="back-link" onClick={shell.back.onClick}>

@@ -96,7 +96,7 @@ export const SiteMenuPanel = ({ items, onNavigate, children }: PanelProps) => {
       aria-label={t('menu.label')}
       className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-slate-800 lg:hidden"
     >
-      <div className="mx-auto flex w-full max-w-4xl flex-col gap-1 px-5 pt-2 pb-4">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 pt-2 pb-4">
         {items.map((item) => (
           <MenuLink key={item.id} item={item} onClick={onNavigate} fullWidth />
         ))}
