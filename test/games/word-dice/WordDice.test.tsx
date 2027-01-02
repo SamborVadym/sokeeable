@@ -108,10 +108,12 @@ describe('Word Dice without a server', () => {
     await pick(1, 0, 3);
     expect(tile(1)).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('dice-tray')).toHaveTextContent('ear');
-    expect(screen.getByText('+1 point')).toBeInTheDocument();
+    expect(screen.getByTestId('dice-word-points')).toHaveTextContent('+1 point');
     // Tapping the last letter again takes it back; another picked one does nothing.
     await pick(3);
     expect(screen.getByTestId('dice-tray')).toHaveTextContent('ea');
+    // The points line stays in place (empty) under 3 letters, so the box doesn't jump.
+    expect(screen.getByTestId('dice-word-points')).toBeEmptyDOMElement();
     await pick(1);
     expect(screen.getByTestId('dice-tray')).toHaveTextContent('ea');
     await pick(3);
