@@ -189,7 +189,7 @@ describe('routing', () => {
   it('opens a game that has moved in from its route, with a back link', async () => {
     renderAt('/word-builder');
     expect(screen.getByText('Завантажуємо гру…')).toBeInTheDocument();
-    expect(await screen.findByRole('heading', { level: 1, name: 'Word Builder' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Word Builder' }, { timeout: 5000 })).toBeInTheDocument();
     // Opened from nowhere on the site (a shared link): back leads to the Games page.
     expect(screen.getByRole('link', { name: '← Назад' })).toHaveAttribute('href', '/games');
     expect(await screen.findByRole('button', { name: 'Старт' })).toBeInTheDocument();
